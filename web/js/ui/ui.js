@@ -3,6 +3,7 @@ import { renderTitle } from './screens/title.js';
 import { renderLoading } from './screens/loading.js';
 import { createHud } from './screens/hud.js';
 import { createDialogue } from './screens/dialogue.js';
+import { createSpeechChips } from './world-labels.js';
 import { renderNotebook } from './screens/notebook.js';
 import { renderSettings } from './screens/settings.js';
 import { renderPause } from './screens/pause.js';
@@ -74,6 +75,7 @@ export function initUI({ send, onMessage, onLabels }) {
   };
   ctx.hud = createHud(ctx);
   ctx.dialogue = createDialogue(ctx);
+  ctx.speechChips = createSpeechChips(ctx);
   ctx.startGame = () => {
     state.starting = true;
     cmd('new_game');
@@ -96,7 +98,10 @@ export function initUI({ send, onMessage, onLabels }) {
     const restoreFocus = !modal && dialogOpener;
     if (!modal) dialogOpener = null;
     const inGame = state.screen !== 'title' && state.screen !== 'loading';
-    root.replaceChildren(...(inGame ? [ctx.hud.el, ctx.dialogue.el] : []));
+    if (!inGame) {
+      ctx.speechChips.clear();
+    }
+    root.replaceChildren(...(inGame ? [ctx.hud.el, ctx.speechChips.el, ctx.dialogue.el] : []));
     if (restoreFocus?.isConnected) restoreFocus.focus();
     if (state.screen === 'title') {
       renderTitle(ctx);
@@ -214,6 +219,7 @@ export function initUI({ send, onMessage, onLabels }) {
 
   onLabels((labels) => {
     state.labels = Array.isArray(labels) ? labels : [];
+    ctx.speechChips.set(state.labels);
     ctx.dialogue.placeBubble();
   });
 

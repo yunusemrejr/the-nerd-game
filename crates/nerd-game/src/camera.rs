@@ -95,6 +95,12 @@ impl OrbitCamera {
             }
             t += 0.4;
         }
+        // Walls and buildings pull the camera in too, using the same collision as the player.
+        let wanted = self.focus + dir.to_f64() * allowed as f64;
+        let clear = world.clear_distance(self.focus, wanted) as f32;
+        if clear < allowed {
+            allowed = (clear - 0.1).max(0.8);
+        }
         // Pull in at once, ease back out.
         self.cur_dist = if allowed < self.cur_dist || dt == f32::MAX {
             allowed

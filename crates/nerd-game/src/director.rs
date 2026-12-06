@@ -50,6 +50,16 @@ pub const ONBOARDING_ACTIONS: [&str; 3] = [
     "Sketch an arc",
 ];
 
+/// The concept each onboarding step teaches and the encounter kind its quest
+/// line promises: a walk, a sketch that accepts a straight line, a sketch that
+/// accepts an arc. A catalog that lacks one of them (a test fixture, a graph
+/// without these ids) falls back to the tier scan in `onboarding_offer`.
+pub const ONBOARDING_SCRIPT: [(&str, EncounterKind); 3] = [
+    ("math.arith.counting", EncounterKind::Explore),
+    ("math.arith.number_line", EncounterKind::Margin),
+    ("phys.kin.projectile", EncounterKind::Margin),
+];
+
 /// The six encounter surfaces from docs/CONTENT.md.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EncounterKind {
@@ -476,17 +486,20 @@ impl Director {
         let order = self.onboarding_order();
         let taken = self.onboarding_taken;
 
-        let mut chosen = None;
-        let mut chosen_kind = None;
-        'preference: for &kind in preferences {
-            for &concept in &order {
-                if taken.contains(&Some(concept)) || !self.in_landing_cove(catalog, concept) {
-                    continue;
-                }
-                if catalog.encounter(concept).map(|e| e.kind) == Some(kind) {
-                    chosen = Some(concept);
-                    chosen_kind = Some(kind);
-                    break 'preference;
+        let scripted = self.scripted_concept(step, catalog);
+        let mut chosen = scripted;
+        let mut chosen_kind = scripted.map(|_| ONBOARDING_SCRIPT[step].1);
+        if scripted.is_none() {
+            'preference: for &kind in preferences {
+                for &concept in &order {
+                    if taken.contains(&Some(concept)) || !self.in_landing_cove(catalog, concept) {
+                        continue;
+                    }
+                    if catalog.encounter(concept).map(|e| e.kind) == Some(kind) {
+                        chosen = Some(concept);
+                        chosen_kind = Some(kind);
+                        break 'preference;
+                    }
                 }
             }
         }
@@ -661,6 +674,15 @@ impl Director {
             predicted_success,
             tier_gap,
         }
+    }
+
+    /// The scripted concept for onboarding `step`, when the graph has it and
+    /// the catalog serves the encounter kind the step's title promises.
+    fn scripted_concept(&self, step: usize, catalog: &dyn EncounterCatalog) -> Option<usize> {
+        let (id, kind) = ONBOARDING_SCRIPT[step];
+        let concept = self.graph.index_of(id)?;
+        let served = catalog.encounter(concept).map(|encounter| encounter.kind);
+        (served == Some(kind) && !self.onboarding_taken.contains(&Some(concept))).then_some(concept)
     }
 
     fn onboarding_order(&self) -> Vec<usize> {
@@ -948,6 +970,52 @@ mod tests {
             assert!(!concepts.contains(&offer.concept));
             concepts.push(offer.concept);
         }
+    }
+
+    #[test]
+    fn onboarding_names_its_concepts_whatever_the_seed_or_the_other_encounters() {
+        for seed in 0..8 {
+            let graph = real_graph();
+            let model = PlayerModel::new(&graph);
+            let mut director = Director::new(graph, model, seed);
+            let mut catalog = TestCatalog::empty(director.graph());
+            // Every low-tier concept offers a margin or explore encounter, so a
+            // tier scan would pick them first.
+            for index in 0..director.graph().len() {
+                if director.graph().concepts()[index].tier <= 1 {
+                    catalog.kinds[index] = Some(EncounterKind::Margin);
+                    catalog.zones[index] = Some(ONBOARDING_ZONE);
+                }
+            }
+            for (id, kind) in ONBOARDING_SCRIPT {
+                let index = director.graph().index_of(id).expect("scripted concept");
+                catalog.kinds[index] = Some(kind);
+            }
+            for (step, (id, kind)) in ONBOARDING_SCRIPT.iter().enumerate() {
+                let offer = director.next_offer(&catalog).expect("onboarding offer");
+                assert_eq!(offer.reason, OfferReason::Onboarding);
+                assert_eq!(offer.title, ONBOARDING_ACTIONS[step]);
+                assert_eq!(director.graph().index_of(id), Some(offer.concept));
+                assert_eq!(offer.encounter.kind, *kind, "seed {seed} step {step}");
+            }
+        }
+    }
+
+    #[test]
+    fn onboarding_scans_when_a_scripted_concept_serves_the_wrong_kind() {
+        let graph = real_graph();
+        let model = PlayerModel::new(&graph);
+        let mut director = Director::new(graph, model, 4);
+        let mut catalog = TestCatalog::empty(director.graph());
+        catalog.zones.fill(Some(ONBOARDING_ZONE));
+        let line = director.graph().index_of(ONBOARDING_SCRIPT[1].0).unwrap();
+        catalog.kinds[line] = Some(EncounterKind::Explore);
+        let first = director.next_offer(&catalog).expect("first offer");
+        let second = director.next_offer(&catalog).expect("second offer");
+        assert_eq!(first.title, ONBOARDING_ACTIONS[0]);
+        assert_eq!(second.title, ONBOARDING_ACTIONS[1]);
+        assert_ne!(first.concept, second.concept);
+        assert_ne!(second.encounter.kind, EncounterKind::Margin);
     }
 
     #[test]

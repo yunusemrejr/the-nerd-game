@@ -397,6 +397,7 @@ export function createMockBridge({ now = () => performance.now() } = {}) {
     onLabels([
       { id: 1, kind: 1, x: width * 0.4, y: height * 0.58, depth: 0.4, text: 'Mika', aux: 0 },
       { id: 1, kind: 2, x: width * 0.4, y: height * 0.56, depth: 0.4, text: '', aux: 0 },
+      { id: 2, kind: 6, x: width * 0.68, y: height * 0.47, depth: 0.4, text: 'Snow is coming in early tonight.', aux: 1 },
     ])
   }
 

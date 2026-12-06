@@ -17,7 +17,7 @@ Rust decides everything that is simulated or drawn. JS only (1) executes the dra
 
 ## Repo map and ownership
 
-One owner per file at a time. Owners are in `.coord/LANES.md`; read it before you edit.
+One owner per file at a time. When several contributors work in one checkout, owners are listed in the local `.coord/LANES.md` (git ignores it); read it before you edit.
 
 | Path | Purpose |
 | --- | --- |

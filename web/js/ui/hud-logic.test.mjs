@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  chipOpacity,
   clampBubble,
   compassOffset,
   createTypewriter,
@@ -86,6 +87,16 @@ test('clampBubble flips below near the top and stays above the dialogue strip', 
   assert.equal(flipped.top, 54);
   const low = clampBubble({ ...view, anchorX: 500, anchorY: 30, bottomSafe: 560 });
   assert.equal(low.top <= 600 - 560 - 60 - 8 || low.top === 8, true);
+});
+
+test('chipOpacity maps aux to a 0..1 display strength, defaulting to shown', () => {
+  assert.equal(chipOpacity(0), 0);
+  assert.equal(chipOpacity(1), 1);
+  assert.equal(chipOpacity(0.4), 0.4);
+  assert.equal(chipOpacity(-2), 0);
+  assert.equal(chipOpacity(3), 1);
+  assert.equal(chipOpacity(Number.NaN), 1);
+  assert.equal(chipOpacity(undefined), 1);
 });
 
 test('projectPoi scales metres to dial pixels and pins far points to the rim', () => {

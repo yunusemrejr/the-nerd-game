@@ -97,7 +97,7 @@ jobs:
 
       - name: UI unit tests
         run: |
-          for test in web/js/ui/*.test.mjs; do
+          for test in web/js/ui/*.test.mjs web/js/app/*.test.mjs; do
             echo "== $test"
             node "$test"
           done

@@ -119,6 +119,19 @@ export function projectPoi(poi, player, radius, dialRadius) {
   return { x: dx * dialRadius / distance, y: dy * dialRadius / distance, rim: true };
 }
 
+/**
+ * Display strength of an ambient speech chip (ABI label kind 6) from `aux`:
+ * 0 hides it, 1 shows it fully; a missing or non-finite value counts as shown,
+ * because a label that the core listed is meant to be visible.
+ */
+export function chipOpacity(aux) {
+  const value = Number(aux);
+  if (!Number.isFinite(value)) {
+    return 1;
+  }
+  return clamp(value, 0, 1);
+}
+
 /** In-game reduce-motion setting or the system preference. Safe outside a browser. */
 export function prefersReducedMotion(settings) {
   if (settings?.reduce_motion) {

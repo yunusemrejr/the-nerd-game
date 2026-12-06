@@ -303,8 +303,8 @@
       "gravity",
       "range"
     ],
-    "zone": "Basecamp Bernoulli",
-    "scene": "The player fires the canteen snowball cannon at a fence-line target, tilting the barrel until the arc lands on the mark.",
+    "zone": "Landing Cove",
+    "scene": "The player fires the pier's snowball cannon at a fence-line target, tilting the barrel until the arc lands on the mark.",
     "teachers": [
       "enc.margin.parabola_cannon"
     ],

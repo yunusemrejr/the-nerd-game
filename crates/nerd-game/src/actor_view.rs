@@ -1,4 +1,5 @@
 //! World-anchored actor placement and animation.
+use crate::crowd_adapter::CrowdDirector;
 use nerd_actors::{
     anim::{AnimState, FootstepEvent, HumanoidPose},
     creatures::{CreatureActor, CreatureSpecies},
@@ -8,7 +9,7 @@ use nerd_actors::{
 use nerd_gfx::RenderSink;
 use nerd_math::DVec3;
 
-const CAST: [(NpcId, f64, f64); 8] = [
+pub(crate) const CAST: [(NpcId, f64, f64); 8] = [
     (NpcId::ProfAmara, -20.0, -110.0),
     (NpcId::DrKenji, -145.0, 90.0),
     (NpcId::DrLeyla, 10.0, 70.0),
@@ -29,6 +30,7 @@ pub struct ActorView {
     cast: Vec<ActorScene>,
     animals: Vec<(ActorScene, CreatureActor)>,
     pose: HumanoidPose,
+    cast_poses: [HumanoidPose; 8],
     labels: Vec<(String, DVec3)>,
 }
 impl ActorView {
@@ -53,6 +55,7 @@ impl ActorView {
             cast,
             animals,
             pose: HumanoidPose::default(),
+            cast_poses: std::array::from_fn(|_| HumanoidPose::default()),
             labels: Vec::new(),
         }
     }
@@ -96,22 +99,18 @@ impl ActorView {
             .draw_humanoid(sink, pos, cam, heading, &self.pose);
         self.pose.footsteps.clone()
     }
-    pub fn draw_npcs_and_creatures(
+    pub(crate) fn draw_npcs_and_creatures(
         &mut self,
         sink: &mut impl RenderSink,
         cam: DVec3,
         time: f64,
         dt: f32,
+        crowd: &CrowdDirector,
         world_height_fn: impl Fn(f64, f64) -> f32,
     ) {
         self.labels.clear();
-        for (i, (id, x, z)) in CAST.iter().enumerate() {
-            let patrol_x = if *id == NpcId::Gauss {
-                *x + 3.0 * (time * 0.25).sin()
-            } else {
-                *x
-            };
-            let pos = DVec3::new(patrol_x, world_height_fn(patrol_x, *z) as f64, *z);
+        for (i, (id, _, _)) in CAST.iter().enumerate() {
+            let pos = crowd.position(i);
             if (pos - cam).length() > 75.0 {
                 continue;
             }
@@ -119,9 +118,15 @@ impl ActorView {
             if *id == NpcId::Gauss {
                 self.cast[i].draw_gauss(sink, pos, cam, time as f32);
             } else {
-                let mut pose = HumanoidPose::default();
-                pose.update(AnimState::Idle, dt, 0.0, 0.0, 0.0, 0.0);
-                self.cast[i].draw_humanoid(sink, pos, cam, 0.0, &pose);
+                let speed = crowd.speed(i);
+                let state = if speed > 0.1 {
+                    AnimState::Walk
+                } else {
+                    AnimState::Idle
+                };
+                let pose = &mut self.cast_poses[i];
+                pose.update(state, dt, speed, 0.0, 0.0, 0.0);
+                self.cast[i].draw_humanoid(sink, pos, cam, crowd.heading(i), pose);
             }
             self.labels.push((name, pos + DVec3::new(0.0, 2.1, 0.0)));
         }

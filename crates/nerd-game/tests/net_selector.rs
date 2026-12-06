@@ -124,7 +124,7 @@ fn onboarding_stays_in_landing_cove() {
         let offer = director.next_offer(&catalog).expect("onboarding offer");
         assert_eq!(&offer.title, action);
         let concept = director.graph().concept(offer.concept).unwrap();
-        assert!(concept.tier <= 1);
+        assert!(concept.tier <= 2);
         assert_eq!(catalog.concept_zone(offer.concept), Some(0));
     }
 }

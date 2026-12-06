@@ -32,6 +32,49 @@
     }
   },
   {
+    "id": "enc.margin.pier_rail",
+    "kind": "margin",
+    "teaches": "math.arith.number_line",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "obstacles": [],
+      "tolerance": [
+        0.1,
+        0.1
+      ]
+    },
+    "setup": "Three numbered posts stand along the pier. Lay the new rail through all three.",
+    "goal": "path_connect",
+    "hints": [
+      "Look at where the three posts stand.",
+      "The posts sit in one row, so a single straight line can touch them all.",
+      "Press at the first post, drag straight across to the last one, and let go."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
     "id": "enc.explore.number_line",
     "kind": "explore",
     "teaches": "math.arith.number_line",
@@ -603,8 +646,8 @@
           0
         ],
         [
-          3,
-          2
+          6,
+          0
         ]
       ],
       "obstacles": [],
@@ -613,12 +656,12 @@
         0.1
       ]
     },
-    "setup": "A crate waits at grid point (3, 2); Gauss starts at (0, 0). Trace a route through (3, 0) to the crate.",
+    "setup": "A crate waits at grid point (6, 0); Gauss starts at (0, 0). Trace a route through the marker at (3, 0) to the crate.",
     "goal": "path_connect",
     "hints": [
-      "Find the crate on the grid.",
-      "Read the first coordinate across and the second upward.",
-      "Go through (3, 0), then continue to (3, 2)."
+      "Find Gauss and the crate on the grid.",
+      "Read the first number across and the second upward: all three markers share the same second number.",
+      "The markers sit level, so one straight line from Gauss through the middle marker reaches the crate."
     ],
     "script": {
       "intro": "dlg.generic.intro",

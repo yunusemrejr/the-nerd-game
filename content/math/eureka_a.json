@@ -27,7 +27,7 @@
     "id": "eur.math.number_line",
     "concept": "math.arith.number_line",
     "title": "Numbers sit on a line, and you can walk both ways",
-    "scene": "You walked the numbered pier in both directions to find a stranded crate.",
+    "scene": "You laid a rail along the numbered pier posts, one straight line through every post.",
     "intuition": "Put the numbers on a straight line with equal gaps. Every step is one more or one less. Walking one way adds; walking the other way subtracts. Zero is just one more place on the line, not a wall.",
     "terms": [
       {

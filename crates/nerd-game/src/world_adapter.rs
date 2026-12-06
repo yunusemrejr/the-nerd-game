@@ -102,6 +102,18 @@ impl WorldAdapter {
     }
 }
 impl WorldSource for WorldAdapter {
+    fn clear_distance(&self, from: DVec3, to: DVec3) -> f64 {
+        let delta = to - from;
+        let wanted = delta.length();
+        if !(wanted.is_finite() && wanted > 1e-6) {
+            return 0.0;
+        }
+        let stopped = self.resolve_move(from, delta, 0.35, 0.5, 0.0);
+        if !stopped.is_finite() {
+            return 0.0;
+        }
+        (stopped - from).length().min(wanted)
+    }
     fn height_at(&self, x: f64, z: f64) -> f32 {
         if self.in_archive() {
             nerd_world::ARCHIVE_ORIGIN.y as f32

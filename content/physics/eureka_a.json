@@ -225,7 +225,7 @@
     "id": "eur.phys.projectile",
     "concept": "phys.kin.projectile",
     "title": "A thrown thing draws a curve called a parabola",
-    "scene": "You fired the canteen snowball cannon at a fence-line target and tilted the barrel until the arc landed on the mark.",
+    "scene": "You fired the pier's snowball cannon at a fence-line target and tilted the barrel until the arc landed on the mark.",
     "intuition": "Sideways, the snowball keeps the speed it left with. Downward, gravity speeds it up. Both happen at once, and together they draw a smooth curve that rises, peaks and falls.",
     "terms": [
       {"word": "projectile", "meaning": "Anything thrown or fired that moves only under the pull of gravity."},

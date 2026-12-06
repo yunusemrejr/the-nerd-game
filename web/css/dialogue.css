@@ -143,3 +143,37 @@
   top: -9px;
   transform: scaleY(-1);
 }
+
+/* Ambient speech (label kind 6): a white paper chip above the speaker. The
+   core drives its strength through `aux`; the UI dissolves it over 3 s. */
+.speech-chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.speech-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(240px, 56vw);
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.speech-chip[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-chip {
+    transition: none;
+  }
+}

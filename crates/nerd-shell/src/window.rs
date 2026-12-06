@@ -52,6 +52,8 @@ pub fn run(port: u16, webview_dir: &Path) -> Result<(), String> {
             _ => {}
         });
 
+    // Tells the page it runs inside the native shell, where the loopback server stores saves.
+    let builder = builder.with_initialization_script("window.__NERD_SHELL__ = true;");
     #[cfg(not(debug_assertions))]
     let builder = builder.with_initialization_script(
         "document.addEventListener('contextmenu', function (event) { event.preventDefault(); });",

@@ -2,6 +2,8 @@
 import { INPUT, KEY_IDS } from '../gl/abi.js';
 
 const isTyping = (el) => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+// A focused button or link owns Enter and Space: the browser clicks it, the game does not see the key.
+const isActivating = (el, code) => !!el && (code === 'Enter' || code === 'Space') && (el.tagName === 'BUTTON' || el.tagName === 'A');
 
 /**
  * @param canvas the game canvas
@@ -26,6 +28,7 @@ export function attachInput(canvas, send, hooks = {}) {
     const id = KEY_IDS[e.code];
     if (!id) return;
     if (isTyping(e.target) && id !== 10) return;
+    if (isActivating(e.target, e.code)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
     gesture();
@@ -46,7 +49,7 @@ export function attachInput(canvas, send, hooks = {}) {
   };
   const onMouseButton = (e) => {
     const isDown = e.type === 'mousedown';
-    if (isDown) { gesture(); if (e.target === canvas && !locked && e.button === 0 && hooks.lockAllowed?.() !== false) canvas.requestPointerLock?.(); }
+    if (isDown) { gesture(); if (e.target === canvas) document.activeElement?.blur?.(); if (e.target === canvas && !locked && e.button === 0 && hooks.lockAllowed?.() !== false) canvas.requestPointerLock?.(); }
     if (e.target === canvas || locked) send(INPUT.MOUSE_BUTTON, e.button, isDown ? 1 : 0, 0);
   };
   const onWheel = (e) => {

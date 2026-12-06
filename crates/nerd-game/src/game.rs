@@ -4,6 +4,7 @@ use crate::actor_view::ActorView;
 use crate::bridge;
 use crate::camera::OrbitCamera;
 use crate::content::{Content, Encounter};
+use crate::crowd_adapter::CrowdDirector;
 use crate::director::{Director, EncounterKind, OfferReason};
 use crate::input::{Input, Key};
 use crate::interact::{
@@ -17,6 +18,8 @@ use crate::sky::{Atmosphere, Sky};
 use crate::ui::UiBridge;
 use crate::world::{FrameCtx, WorldSource, ZONES};
 use crate::world_adapter::WorldAdapter;
+use nerd_brain::rng::Rng;
+use nerd_brain::speech::{SpeechContext, SpeechNet};
 use nerd_json::{parse, JsonWriter, Value};
 use nerd_math::{DVec3, Frustum, Mat4, Pcg32, Vec3};
 
@@ -108,6 +111,11 @@ pub struct Game {
     sky: Sky,
     world: WorldAdapter,
     actors: ActorView,
+    crowd: CrowdDirector,
+    speech: SpeechNet,
+    speech_rng: Rng,
+    bubble: Option<(usize, String, f32)>,
+    speech_cooldown: f32,
     packet: Packet,
     pub ui: UiBridge,
     size: (u32, u32, f32),
@@ -187,6 +195,15 @@ impl Game {
             sky: Sky::new(seed, START_TOD),
             world,
             actors,
+            crowd: CrowdDirector::new(seed),
+            speech: SpeechNet::from_blobs(
+                include_bytes!("../../nerd-brain/models/speech_policy.nnw"),
+                include_bytes!("../../nerd-brain/models/speech_rank.nnw"),
+            )
+            .expect("bundled speech networks must be valid"),
+            speech_rng: Rng::new(seed),
+            bubble: None,
+            speech_cooldown: 0.0,
             packet,
             ui,
             size: (1280, 720, 1.0),
@@ -297,6 +314,10 @@ impl Game {
         self.seed = seed;
         self.world.reset(seed, &mut self.packet);
         self.actors.reset(&mut self.packet);
+        self.crowd = CrowdDirector::new(seed);
+        self.speech_rng = Rng::new(seed);
+        self.bubble = None;
+        self.speech_cooldown = 0.0;
         let spawn = self.world.spawn_point();
         self.player = Player::new(spawn.x, spawn.y, std::f32::consts::PI, &self.world);
         self.camera = OrbitCamera::new(self.player.pos, std::f32::consts::PI);
@@ -605,7 +626,7 @@ impl Game {
                 step = ev.step;
                 if ev.landed {
                     self.packet
-                        .push_audio(1, self.player.surface as u8 as f32, 2.0, 0.0);
+                        .push_audio(1, self.player.surface.footstep_id(), 2.0, 0.0);
                 }
             }
             Mode::Title => {
@@ -624,10 +645,11 @@ impl Game {
         let atm = self.sky.atmosphere();
         if step {
             self.packet
-                .push_audio(1, self.player.surface as u8 as f32, self.player.speed, 0.0);
+                .push_audio(1, self.player.surface.footstep_id(), self.player.speed, 0.0);
         }
         if self.mode == Mode::Playing && dt > 0.0 {
             self.tick_gameplay(dt);
+            self.tick_crowd(dt, atm.tod);
         }
 
         let (vp, view, proj) = self.matrices();
@@ -660,14 +682,28 @@ impl Game {
             );
         }
         let world = &self.world;
-        self.actors
-            .draw_npcs_and_creatures(&mut self.packet, cam, self.time, dt, |x, z| {
-                world.height_at(x, z)
-            });
+        self.actors.draw_npcs_and_creatures(
+            &mut self.packet,
+            cam,
+            self.time,
+            dt,
+            &self.crowd,
+            |x, z| world.height_at(x, z),
+        );
         for (id, (name, pos)) in self.actors.label_anchors().iter().enumerate() {
             let rel = (*pos - cam).to_f32();
             self.packet
                 .push_label(id as u32, 0, [rel.x, rel.y, rel.z], name, 0.0);
+        }
+        if let Some((slot, text, remaining)) = &self.bubble {
+            let pos = self.crowd.position(*slot) + DVec3::new(0.0, 2.8, 0.0) - cam;
+            self.packet.push_label(
+                0x8000_0000,
+                6,
+                [pos.x as f32, pos.y as f32, pos.z as f32],
+                text,
+                remaining.min(1.0),
+            );
         }
         if self.mode != Mode::Title {
             let beacon = self.poi.as_ref().map(|poi| poi.pos);
@@ -755,6 +791,100 @@ impl Game {
         self.packet.finish_frame(flags, &u, stats);
         self.input.end_frame();
         let _ = self.init_failed;
+    }
+
+    fn tick_crowd(&mut self, dt: f32, tod: f32) {
+        const SPEAKERS: [&str; 8] = [
+            "amara", "kenji", "leyla", "sofia", "tobias", "mika", "dara", "gauss",
+        ];
+        let target = self
+            .active
+            .as_ref()
+            .filter(|a| a.encounter.kind == EncounterKind::Npc)
+            .map(|a| (&a.encounter, a.poi_pos, true))
+            .or_else(|| {
+                self.offer
+                    .as_ref()
+                    .filter(|o| o.encounter.kind == EncounterKind::Npc)
+                    .and_then(|o| self.poi.as_ref().map(|p| (&o.encounter, p.pos, false)))
+            })
+            .map(|(encounter, pos, open)| {
+                let voice = self
+                    .curriculum
+                    .as_ref()
+                    .and_then(|c| c.content.grammar.group_voice(&encounter.script.intro));
+                let slot = voice
+                    .and_then(|v| SPEAKERS.iter().position(|name| *name == v))
+                    .unwrap_or_else(|| {
+                        (0..SPEAKERS.len())
+                            .min_by(|&a, &b| {
+                                let (_, ax, az) = crate::actor_view::CAST[a];
+                                let (_, bx, bz) = crate::actor_view::CAST[b];
+                                (ax - pos.x)
+                                    .hypot(az - pos.z)
+                                    .total_cmp(&(bx - pos.x).hypot(bz - pos.z))
+                            })
+                            .unwrap_or(0)
+                    });
+                (slot, pos, open)
+            });
+        self.crowd
+            .update(dt, &self.world, tod, self.player.pos, target);
+        self.speech_cooldown = (self.speech_cooldown - dt).max(0.0);
+        if let Some((_, _, remaining)) = &mut self.bubble {
+            *remaining -= dt;
+        }
+        if self
+            .bubble
+            .as_ref()
+            .is_some_and(|(_, _, remaining)| *remaining <= 0.0)
+            || self.active.is_some()
+        {
+            self.bubble = None;
+        }
+        if self.speech_cooldown > 0.0 || self.bubble.is_some() || self.active.is_some() {
+            return;
+        }
+        for event in self.crowd.events() {
+            let nerd_brain::crowd::CrowdEvent::Speak { agent } = *event else {
+                continue;
+            };
+            let slot = usize::from(agent);
+            let Some(speaker) = SPEAKERS.get(slot) else {
+                continue;
+            };
+            let distance = (self.crowd.position(slot) - self.player.pos).length() as f32;
+            if distance > 12.0 {
+                continue;
+            }
+            let Some(cur) = &self.curriculum else {
+                continue;
+            };
+            let context = SpeechContext {
+                hour: tod,
+                distance,
+                ..SpeechContext::default()
+            };
+            match self.speech.respond(
+                &cur.content.grammar,
+                speaker,
+                &context,
+                0.7,
+                &[],
+                &mut self.speech_rng,
+            ) {
+                Ok(Some(line)) => {
+                    self.bubble = Some((slot, line.text, 3.5));
+                    self.speech_cooldown = 8.0;
+                    break;
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    self.ui.send_text("error", &format!("speech: {error}"));
+                    break;
+                }
+            }
+        }
     }
 
     /// One gameplay step: loading progress, the open encounter, offers, prompt and map.

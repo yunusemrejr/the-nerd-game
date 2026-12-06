@@ -7,6 +7,7 @@ pub mod actor_view;
 pub mod bridge;
 mod camera;
 pub mod content;
+mod crowd_adapter;
 pub mod director;
 pub mod encounters;
 mod game;

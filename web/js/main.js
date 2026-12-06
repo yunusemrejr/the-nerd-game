@@ -6,6 +6,7 @@ import { GLError } from './gl/glutil.js';
 import { showError, StatsOverlay } from './gl/overlay.js';
 import { loadCore, LoadError } from './loader.js';
 import { attachInput } from './app/input.js';
+import { createSaves } from './app/saves.js';
 
 const params = new URLSearchParams(location.search);
 const QUALITY_NAMES = { auto: 0, low: 1, medium: 2, high: 3 };
@@ -64,14 +65,19 @@ async function boot() {
   const send = (k, a = 0, b = 0, c = 0) => ex.nerd_input(k, a, b, c);
   const uiHandlers = [];
   const labelHandlers = [];
-  const uiSend = (cmd) => {
-    if (cmd && cmd.c === 'setting') applySetting(cmd.key, cmd.value);
+  let saves = null;
+  const forwardUi = (cmd) => {
     const bytes = encoder.encode(JSON.stringify(cmd));
     const ptr = ex.nerd_alloc(bytes.length);
     mem.refresh();
     mem.u8.set(bytes, ptr);
     ex.nerd_ui_send(ptr, bytes.length);
     ex.nerd_dealloc(ptr, bytes.length);
+  };
+  const uiSend = (cmd) => {
+    if (saves && saves.handleCommand(cmd)) return;
+    if (cmd && cmd.c === 'setting') applySetting(cmd.key, cmd.value);
+    forwardUi(cmd);
   };
   function applySetting(key, value) {
     if (key === 'quality') renderer.setQuality(parseQuality(value));
@@ -81,11 +87,14 @@ async function boot() {
   let audio = null;
   const audioApi = { event() {}, resume() {} };
   if (useUi) {
-    import('./ui/ui.js').then((m) => m.initUI({
-      send: uiSend,
-      onMessage: (fn) => uiHandlers.push(fn),
-      onLabels: (fn) => labelHandlers.push(fn),
-    })).catch((e) => console.info('UI module not loaded:', e.message));
+    import('./ui/ui.js').then((m) => {
+      m.initUI({
+        send: uiSend,
+        onMessage: (fn) => uiHandlers.push(fn),
+        onLabels: (fn) => labelHandlers.push(fn),
+      });
+      saves?.start();
+    }).catch((e) => console.info('UI module not loaded:', e.message));
     import('./audio/audio.js').then(async (m) => {
       const ret = await m.initAudio(audioApi);
       audio = ret && typeof ret.event === 'function' ? ret : audioApi;
@@ -107,14 +116,43 @@ async function boot() {
     renderer.setQuality(renderer.requestedQuality);
   }
 
-  const handleUi = (raw) => {
-    let msg;
-    try { msg = JSON.parse(raw); } catch (e) { console.warn('bad UI message', raw); return; }
+  function dispatchUi(msg) {
     if (msg.t === 'settings') { if (msg.quality != null) applySetting('quality', msg.quality); if (msg.render_scale !== undefined) applySetting('render_scale', msg.render_scale); }
     else if (msg.t === 'margin') { marginOpen = !!msg.open; if (marginOpen) input.exitLock(); }
     else if (msg.t === 'error') console.error('[core]', msg.message);
     for (const h of uiHandlers) { try { h(msg); } catch (e) { console.error(e); } }
+  }
+  const handleUi = (raw) => {
+    let msg;
+    try { msg = JSON.parse(raw); } catch (e) { console.warn('bad UI message', raw); return; }
+    // The page owns the save slots: the core's one-slot list is replaced by the store's.
+    if (msg.t === 'saved' && saves) { saves.noteCoreSaved(); return; }
+    dispatchUi(msg);
   };
+
+  if (!useFixture) {
+    const coreSaves = {
+      readSave: () => {
+        const ptr = ex.nerd_save_ptr();
+        const len = ex.nerd_save_len();
+        mem.refresh();
+        if (!len || ptr > mem.u8.length || len > mem.u8.length - ptr) return new Uint8Array(0);
+        return mem.u8.slice(ptr, ptr + len);
+      },
+      loadSave: (bytes) => {
+        const ptr = ex.nerd_alloc(bytes.length);
+        if (!ptr) return 3;
+        try {
+          mem.refresh();
+          mem.u8.set(bytes, ptr);
+          return ex.nerd_save_load(ptr, bytes.length);
+        } finally {
+          ex.nerd_dealloc(ptr, bytes.length);
+        }
+      },
+    };
+    saves = createSaves({ core: coreSaves, send: dispatchUi, forward: forwardUi, shell: !!window.__NERD_SHELL__ });
+  }
 
   // labels: preallocated objects, text decoded only when its bytes change
   const labelOut = Array.from({ length: 48 }, () => ({ id: 0, kind: 0, x: 0, y: 0, depth: 0, text: '', aux: 0 }));
@@ -152,7 +190,9 @@ async function boot() {
     renderer.stats.cpuMs = cpu;
 
     // UI messages (drain), audio events, labels
-    for (let n = ex.nerd_ui_poll(), guard = 0; n > 0 && guard < 64; n = ex.nerd_ui_poll(), guard++) {
+    for (let guard = 0; guard < 64; guard++) {
+      const n = ex.nerd_ui_poll();
+      if (n <= 0) break;
       mem.refresh();
       const p = ex.nerd_ui_msg_ptr();
       handleUi(decoder.decode(mem.u8.subarray(p, p + n)));

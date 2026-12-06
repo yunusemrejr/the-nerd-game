@@ -28,8 +28,9 @@
       "line"
     ],
     "zone": "Landing Cove",
-    "scene": "The player walks a numbered pier in both directions to find a stranded crate.",
+    "scene": "The player sketches a rail along the numbered pier posts, one straight line through every post.",
     "teachers": [
+      "enc.margin.pier_rail",
       "enc.explore.number_line"
     ],
     "eureka": "eur.math.number_line"
