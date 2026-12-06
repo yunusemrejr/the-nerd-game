@@ -108,11 +108,43 @@ impl WorldSource for WorldAdapter {
         if !(wanted.is_finite() && wanted > 1e-6) {
             return 0.0;
         }
-        let stopped = self.resolve_move(from, delta, 0.35, 0.5, 0.0);
-        if !stopped.is_finite() {
-            return 0.0;
+        // Ray against each building's box, grown by the camera's radius. From outside the ray
+        // stops at the wall; from inside it stops at the wall it leaves through.
+        const CAMERA_RADIUS: f64 = 0.35;
+        const BOX_HEIGHT: f64 = 3.8;
+        let mut stop = 1.0f64;
+        for b in nerd_world::buildings::BUILDINGS.iter() {
+            let floor = nerd_world::buildings::building_height(self.seed, b) as f64 - 0.3;
+            let lo = [
+                b.x - b.half_x as f64 - CAMERA_RADIUS,
+                floor,
+                b.z - b.half_z as f64 - CAMERA_RADIUS,
+            ];
+            let hi = [
+                b.x + b.half_x as f64 + CAMERA_RADIUS,
+                floor + BOX_HEIGHT,
+                b.z + b.half_z as f64 + CAMERA_RADIUS,
+            ];
+            let origin = [from.x, from.y, from.z];
+            let dir = [delta.x, delta.y, delta.z];
+            let (mut t0, mut t1) = (f64::NEG_INFINITY, f64::INFINITY);
+            let mut miss = false;
+            for axis in 0..3 {
+                if dir[axis].abs() < 1e-9 {
+                    miss |= origin[axis] < lo[axis] || origin[axis] > hi[axis];
+                } else {
+                    let a = (lo[axis] - origin[axis]) / dir[axis];
+                    let c = (hi[axis] - origin[axis]) / dir[axis];
+                    t0 = t0.max(a.min(c));
+                    t1 = t1.min(a.max(c));
+                }
+            }
+            if miss || t0 > t1 || t1 <= 0.0 || t0 >= 1.0 {
+                continue;
+            }
+            stop = stop.min(if t0 > 0.0 { t0 } else { t1.min(1.0) });
         }
-        (stopped - from).length().min(wanted)
+        stop * wanted
     }
     fn height_at(&self, x: f64, z: f64) -> f32 {
         if self.in_archive() {
@@ -210,5 +242,46 @@ impl WorldSource for WorldAdapter {
             loaded: self.world.stats.chunks as u32,
             coverage: self.coverage.clamp(0.0, 1.0),
         }
+    }
+}
+
+#[cfg(test)]
+mod camera_clearance_tests {
+    use super::*;
+
+    fn at(w: &WorldAdapter, x: f64, z: f64) -> DVec3 {
+        DVec3::new(x, w.height_at(x, z) as f64 + 1.4, z)
+    }
+
+    #[test]
+    fn open_ground_is_clear_and_a_wall_stops_the_camera() {
+        let w = WorldAdapter::new(5);
+        // The ferry shack stands at (0, -260), 10 m by 8 m.
+        let free_from = at(&w, 40.0, -300.0);
+        let free_to = at(&w, 40.0, -310.0);
+        assert!(
+            (w.clear_distance(free_from, free_to) - (free_to - free_from).length()).abs() < 1e-6
+        );
+        let from = at(&w, 12.0, -260.0);
+        let behind_wall = at(&w, -12.0, -260.0);
+        let clear = w.clear_distance(from, behind_wall);
+        assert!(
+            clear < 24.0 - 15.0,
+            "the shack must stop the ray, got {clear}"
+        );
+        assert!(
+            clear > 4.0,
+            "it stops at the wall, not at the player, got {clear}"
+        );
+    }
+
+    #[test]
+    fn a_camera_beside_a_building_keeps_its_distance() {
+        let w = WorldAdapter::new(5);
+        // Basecamp canteen at (0, -130), 16 m by 12 m: a player at x = 12 with the camera
+        // 5 m behind must not be pulled in by the wall on the side.
+        let from = at(&w, 12.0, -130.0);
+        let cam = at(&w, 12.0, -135.0);
+        assert!((w.clear_distance(from, cam) - (cam - from).length()).abs() < 1e-6);
     }
 }

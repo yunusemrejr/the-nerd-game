@@ -86,7 +86,16 @@ The world is generated per chunk from a seed. The Floe Sea beyond the coast has 
 
 **In a browser**: <https://yunusemrejr.github.io/the-nerd-game/> (any browser with WebGL2).
 
-**From source** (stable Rust, the `wasm32-unknown-unknown` target and Node.js 22 or newer):
+**One command on Linux and macOS** (Rust from [rustup.rs](https://rustup.rs) and Node.js 22 or newer):
+
+```sh
+./run.sh              # builds everything, then opens the game in its own small window
+./run.sh --browser    # the same build, served at http://127.0.0.1:5173 and opened in your browser
+```
+
+The script adds the WebAssembly target for you. On Linux it needs the WebKitGTK 4.1 and GTK 3 development packages for the window (see [CONTRIBUTING.md](CONTRIBUTING.md)) and starts in the browser if they are missing.
+
+**Step by step** (stable Rust, the `wasm32-unknown-unknown` target and Node.js 22 or newer):
 
 ```sh
 rustup target add wasm32-unknown-unknown
