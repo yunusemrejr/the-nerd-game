@@ -117,11 +117,11 @@ Linux needs WebKitGTK 4.1 and the GTK development packages (see [CONTRIBUTING.md
 
 | Platform | Architectures | State |
 | --- | --- | --- |
-| Linux | x86-64, ARM64 | CI builds and tests the shell on Ubuntu; played by hand on x86-64 |
+| Linux | x86-64, ARM64 | CI builds and tests the shell on Ubuntu; the x86-64 shell was started and checked on a virtual display |
 | Windows | x86-64, ARM64 (optional) | CI builds and tests the shell on Windows |
 | macOS | Intel, Apple silicon | CI builds and tests the shell on macOS |
 
-Tagged releases build all six targets ([release workflow](.github/workflows/release.yml)). Only Linux has been played by a person so far; Windows and macOS builds are checked by CI, not yet by hand.
+Tagged releases build all six targets ([release workflow](.github/workflows/release.yml)). The browser build has been played from the title screen through the first Margin sketches by an automated headless-Chrome run (`node tools/playthrough.mjs`); no person has played the desktop builds on Windows or macOS yet, and they are checked by CI only.
 
 ## How it fits together
 
