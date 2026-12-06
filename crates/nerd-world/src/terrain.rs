@@ -26,7 +26,7 @@ fn base_height(seed: u64, x: f64, z: f64) -> f32 {
     let coast = ((340.0 - r) / 50.0).clamp(0.0, 1.0) as f32;
     let n = simplex2((x / 90.0) as f32, (z / 90.0) as f32, seed as u32) * 3.0;
     let peak = (1.0 - ((x).hypot(z - 85.0) / 115.0)).clamp(0.0, 1.0) as f32;
-    let spring = (1.0 - ((x - 70.0).hypot(z - 220.0) / 35.0)).clamp(0.0, 1.0) as f32;
+    let spring = (1.0 - ((x - 100.0).hypot(z - 220.0) / 35.0)).clamp(0.0, 1.0) as f32;
     (1.0 + n + peak * peak * 34.0 - spring * 4.0) * coast - (1.0 - coast) * 1.2
 }
 fn height(seed: u64, x: f64, z: f64) -> f32 {
@@ -47,7 +47,7 @@ pub fn sample_terrain(seed: u64, x: f64, z: f64) -> TerrainSample {
     let dx = height(seed, x + 0.5, z) - height(seed, x - 0.5, z);
     let dz = height(seed, x, z + 0.5) - height(seed, x, z - 0.5);
     let zone = zone_at(x, z, false);
-    let spring = (x - 70.0).hypot(z - 220.0) < 16.0;
+    let spring = (x - 100.0).hypot(z - 220.0) < 16.0;
     let surface = if spring {
         SurfaceKind::Water
     } else if zone == ZoneId::TheFloeSea {
