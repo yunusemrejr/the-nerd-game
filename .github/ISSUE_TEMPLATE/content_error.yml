@@ -1,0 +1,18 @@
+name: Wrong or confusing teaching content
+description: A concept, Eureka card or encounter is incorrect or unclear
+labels: [content]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept id or card title
+      placeholder: phys.kin.projectile
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear
+      description: Quote the sentence if you can, and say what the correct statement is.
+    validations:
+      required: true

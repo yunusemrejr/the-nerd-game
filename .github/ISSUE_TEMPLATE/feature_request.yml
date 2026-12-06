@@ -1,0 +1,11 @@
+name: Idea
+description: A new place, creature, concept or mechanic
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the player does in the world, and what they come to understand.
+    validations:
+      required: true

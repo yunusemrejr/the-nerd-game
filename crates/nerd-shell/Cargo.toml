@@ -1,0 +1,15 @@
+[package]
+name = "nerd-shell"
+description = "The Nerd Game: native window (tao + wry) and loopback server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "the-nerd-game"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
