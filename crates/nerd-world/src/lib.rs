@@ -5,6 +5,7 @@ pub mod buildings;
 pub mod chunks;
 pub mod climate;
 pub mod collision;
+pub mod interiors;
 pub mod terrain;
 pub mod zones;
 pub use chunks::{World, WorldStats, SURFACE_TARGET};

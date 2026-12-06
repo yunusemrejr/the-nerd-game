@@ -136,6 +136,7 @@ pub fn shell_mesh(seed: u64, b: &Building) -> MeshData {
         .color(0x6C4936)
         .material(material::MATTE)
         .add_box(Vec3::new(-2.0, 0.0, 1.0), Vec3::new(2.0, 0.8, 2.0));
+    crate::interiors::furnish(&mut m, b);
     if b.id == BuildingId::Observatory {
         m.color(0x33406B).material(material::METAL).add_cylinder(
             Vec3::new(0.0, 0.0, 0.0),
