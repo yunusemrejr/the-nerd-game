@@ -1,0 +1,9 @@
+/target
+**/target
+/web/dist
+/dist
+.coord/
+node_modules
+*.log
+.DS_Store
+/crates/nerd-shell/embedded
