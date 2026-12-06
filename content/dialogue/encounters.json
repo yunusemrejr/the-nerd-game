@@ -1,0 +1,389 @@
+{
+  "dlg.cannon.intro": [
+    {
+      "text": "The cannon cannot clear the fence. Yunoko, can you sketch its arc?",
+      "tags": [
+        "dara",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.cannon.win": [
+    {
+      "text": "It cleared the fence! I will fetch the snowball.",
+      "tags": [
+        "dara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.cannon.miss": [
+    {
+      "text": "It fell short. Let us adjust the arc and try again.",
+      "tags": [
+        "dara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.bridge.intro": [
+    {
+      "text": "The bridge sags under the load. Can your sketch help support it?",
+      "tags": [
+        "resident",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.bridge.win": [
+    {
+      "text": "The bridge is holding. We can cross carefully now.",
+      "tags": [
+        "resident",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.bridge.miss": [
+    {
+      "text": "Still sagging. Let us give the support another shape.",
+      "tags": [
+        "resident",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.orbit.intro": [
+    {
+      "text": "The Orbit-fox keeps circling its cache. Can you match its path?",
+      "tags": [
+        "tobias",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.orbit.win": [
+    {
+      "text": "That matches its path. The fox can settle down now.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.orbit.miss": [
+    {
+      "text": "The curve missed its path. Watch one more circuit.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.wave.intro": [
+    {
+      "text": "The signal is drifting. Yunoko, can you sketch the wave we need?",
+      "tags": [
+        "amara",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.wave.win": [
+    {
+      "text": "The signal lines up again. Listen to that steady tone.",
+      "tags": [
+        "amara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.wave.miss": [
+    {
+      "text": "The waves are out of step. Watch their peaks and try again.",
+      "tags": [
+        "amara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.decay.intro": [
+    {
+      "text": "The reading fades as the device runs. Can you sketch its decline?",
+      "tags": [
+        "amara",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.decay.win": [
+    {
+      "text": "That curve follows the reading. Now we can plan around it.",
+      "tags": [
+        "amara",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.decay.miss": [
+    {
+      "text": "The sketch fades at a different rate. Let us compare the readings.",
+      "tags": [
+        "amara",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.creature.intro": [
+    {
+      "text": "The Sine-hare is restless. Could you trace the shape of its hops?",
+      "tags": [
+        "tobias",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.creature.win": [
+    {
+      "text": "The hare has settled. Look at those quiet ears.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.creature.miss": [
+    {
+      "text": "That path does not follow its hops yet. Give it room and watch.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.classify.intro": [
+    {
+      "text": "The sorter keeps mixing the samples. Can you help set its rules?",
+      "tags": [
+        "kenji",
+        "curious",
+        "cs"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.classify.win": [
+    {
+      "text": "The samples are in their trays. I will check the labels.",
+      "tags": [
+        "kenji",
+        "warm",
+        "cs"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.classify.miss": [
+    {
+      "text": "A sample went into the wrong tray. Let us inspect the rule.",
+      "tags": [
+        "kenji",
+        "warm",
+        "cs"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.archive.intro": [
+    {
+      "text": "This Archive door is stuck. The marks beside it might show a pattern.",
+      "tags": [
+        "leyla",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.archive.win": [
+    {
+      "text": "The door moved! I will keep a hand on the latch.",
+      "tags": [
+        "leyla",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.archive.miss": [
+    {
+      "text": "The door stayed shut. Let us look at those marks again.",
+      "tags": [
+        "leyla",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.generic.intro": [
+    {
+      "text": "Something here does not add up. Have a look with me?",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I was about to give up on this. Maybe you see it differently.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Come over here. I think this is more interesting than it looks.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Odd thing happened today. Can you help me make sense of it?",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I keep staring at this and getting nowhere. Fresh eyes?",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.generic.win": [
+    {
+      "text": "That is it. I cannot believe I missed that.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "It fits now. Thank you, that was worth the walk.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Right. That makes sense, and I will remember it.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Good. Everything lines up. Let me write this down.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    }
+  ],
+  "dlg.generic.miss": [
+    {
+      "text": "Not quite. Let us look at it again.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Close, but something is still off. Try another angle.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "No luck yet. Take your time, there is no rush.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hm. That did not settle it. What else could be going on?",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio lab</title>
+  <style>
+    :root {
+      --paper: #EEF3FA;
+      --shade: #DCE5F2;
+      --grid: #B8C7E0;
+      --ink: #0F1B3D;
+      --soft: #3A4A78;
+      --blue: #2457E6;
+      --red: #F0412D;
+      --green: #1FA971;
+      font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--paper);
+      padding: 16px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    h1 { font-size: 25px; line-height: 1.15; font-weight: 700; margin: 0 0 4px; }
+    h2 { font-size: 20px; line-height: 1.2; font-weight: 700; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    .intro { color: var(--soft); margin: 0 0 16px; max-width: 60ch; }
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .panel {
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 8px),
+        repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 8px);
+      border: 2px solid var(--ink);
+      padding: 16px;
+      clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+      min-width: 0;
+    }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      padding: 8px 12px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--shade); }
+    button:active { transform: translateY(1px); background: var(--shade); }
+    button:disabled { cursor: default; }
+    input, select { font: inherit; color: var(--ink); }
+    select {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      padding: 8px 12px;
+      min-height: 44px;
+      max-width: 100%;
+    }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .start-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    #start { font-size: 20px; font-weight: 700; padding: 10px 20px; }
+    #start.running { color: var(--green); border-color: var(--green); }
+    .status { margin: 0; font-size: 13px; color: var(--soft); }
+    .status b { font-weight: 700; color: var(--ink); }
+    .error { color: var(--red); font-size: 20px; font-weight: 700; margin: 8px 0 0; }
+    .error:empty { display: none; }
+    .field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "label value" "input input";
+      column-gap: 8px;
+      margin-bottom: 12px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field > label { grid-area: label; font-size: 13px; font-weight: 700; color: var(--soft); }
+    .field > input, .field > select { grid-area: input; min-width: 0; }
+    .value { grid-area: value; font-size: 13px; font-weight: 700; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+    .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; cursor: pointer; margin: 0 0 8px; }
+    .check:last-child { margin-bottom: 0; }
+    .check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+    input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
+    .btn-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+    .cpu-nums { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 12px; font-size: 13px; color: var(--soft); }
+    .cpu-nums b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .meter {
+      position: relative;
+      height: 16px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .meter-fill { height: 100%; width: 0; background: var(--blue); }
+    .meter-mark { position: absolute; top: 0; bottom: 0; left: 25%; width: 2px; border-left: 2px solid var(--ink); }
+    .meter-note { margin: 8px 0 0; font-size: 13px; color: var(--soft); }
+    .pad {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      border: 2px solid var(--ink);
+      touch-action: none;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 8px),
+        repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 8px);
+    }
+    .pad canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+    .log { margin: 0; font-size: 13px; line-height: 1.5; color: var(--soft); list-style: none; padding: 0; min-height: 1.5em; }
+    .log li { padding: 2px 0; border-bottom: 1px solid var(--grid); }
+    .log li:last-child { border-bottom: 0; }
+    .log .k { font-weight: 700; color: var(--ink); }
+    .log .rep { font-weight: 700; color: var(--ink); }
+    .pad:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 360px) {
+      body { padding: 12px; }
+      .panel { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="panel" aria-labelledby="lab-title">
+    <h1 id="lab-title">Audio lab</h1>
+    <p class="intro">A test bench for the island's procedural audio. Every control sends one event to the running sound engine.</p>
+    <div class="start-row">
+      <button id="start" type="button">Start audio</button>
+      <p class="status">Context <b id="st-context">idle</b> &middot; Mode <b id="st-mode">idle</b> &middot; Sample rate <b id="st-rate">&mdash;</b></p>
+    </div>
+    <p class="error" id="err" role="alert"></p>
+  </section>
+
+  <div class="layout">
+    <div class="col">
+      <section class="panel" aria-labelledby="cpu-title">
+        <h2 id="cpu-title">CPU</h2>
+        <div class="cpu-nums">
+          <span>avg <b id="cpu-avg">&mdash;</b> ms</span>
+          <span>max <b id="cpu-max">&mdash;</b> ms</span>
+          <span>quantum <b id="cpu-quantum">&mdash;</b> ms</span>
+          <span>use <b id="cpu-percent">&mdash;</b>%</span>
+        </div>
+        <div class="meter" id="meter" role="meter" aria-label="CPU use" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="meter-fill" id="meter-fill"></div>
+          <div class="meter-mark"></div>
+        </div>
+        <p class="meter-note">The budget line sits at 25%.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="mix-title">
+        <h2 id="mix-title">Mix</h2>
+        <div class="field">
+          <label for="master">Master</label>
+          <input id="master" type="range" min="0" max="1" step="0.01" value="0.8">
+          <span class="value" id="master-v">0.80</span>
+        </div>
+        <div class="field">
+          <label for="music">Music</label>
+          <input id="music" type="range" min="0" max="1" step="0.01" value="1">
+          <span class="value" id="music-v">1.00</span>
+        </div>
+        <div class="field">
+          <label for="effects">Effects</label>
+          <input id="effects" type="range" min="0" max="1" step="0.01" value="1">
+          <span class="value" id="effects-v">1.00</span>
+        </div>
+        <label class="check"><input id="mute" type="checkbox"> Mute</label>
+      </section>
+
+      <section class="panel" aria-labelledby="weather-title">
+        <h2 id="weather-title">Weather</h2>
+        <div class="field">
+          <label for="wind">Wind</label>
+          <input id="wind" type="range" min="0" max="1" step="0.01" value="0.25">
+          <span class="value" id="wind-v">0.25</span>
+        </div>
+        <div class="field">
+          <label for="snow">Snow</label>
+          <input id="snow" type="range" min="0" max="1" step="0.01" value="0">
+          <span class="value" id="snow-v">0.00</span>
+        </div>
+        <div class="field">
+          <label for="rain">Rain</label>
+          <input id="rain" type="range" min="0" max="1" step="0.01" value="0">
+          <span class="value" id="rain-v">0.00</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="world-title">
+        <h2 id="world-title">World</h2>
+        <div class="field">
+          <label for="zone">Zone</label>
+          <select id="zone"></select>
+        </div>
+        <div class="field">
+          <label for="hour">Hour</label>
+          <input id="hour" type="range" min="0" max="24" step="1" value="12">
+          <span class="value" id="hour-v">12</span>
+        </div>
+        <label class="check"><input id="indoor" type="checkbox"> Indoor</label>
+      </section>
+
+      <section class="panel" aria-labelledby="mood-title">
+        <h2 id="mood-title">Mood</h2>
+        <div class="field">
+          <label for="energy">Energy</label>
+          <input id="energy" type="range" min="0" max="1" step="0.01" value="0.4">
+          <span class="value" id="energy-v">0.40</span>
+        </div>
+        <div class="field">
+          <label for="tension">Tension</label>
+          <input id="tension" type="range" min="0" max="1" step="0.01" value="0.2">
+          <span class="value" id="tension-v">0.20</span>
+        </div>
+        <div class="field">
+          <label for="wonder">Wonder</label>
+          <input id="wonder" type="range" min="0" max="1" step="0.01" value="0.3">
+          <span class="value" id="wonder-v">0.30</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="foot-title">
+        <h2 id="foot-title">Footsteps</h2>
+        <div class="btn-row" id="foot-buttons"></div>
+        <div class="field" style="margin-top:12px">
+          <label for="fspeed">Speed</label>
+          <input id="fspeed" type="range" min="0" max="8" step="0.1" value="3">
+          <span class="value" id="fspeed-v">3.0</span>
+        </div>
+        <div class="field">
+          <label for="fpan">Pan</label>
+          <input id="fpan" type="range" min="-1" max="1" step="0.01" value="0">
+          <span class="value" id="fpan-v">0.00</span>
+        </div>
+        <label class="check"><input id="walk" type="checkbox"> Walk</label>
+        <div class="field">
+          <label for="surface">Walk surface</label>
+          <select id="surface"></select>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ui-title">
+        <h2 id="ui-title">UI sounds</h2>
+        <div class="btn-row" id="ui-buttons"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="creature-title">
+        <h2 id="creature-title">Creatures</h2>
+        <div class="field">
+          <label for="cdistance">Distance</label>
+          <input id="cdistance" type="range" min="0" max="1" step="0.01" value="0.5">
+          <span class="value" id="cdistance-v">0.50</span>
+        </div>
+        <div class="field">
+          <label for="cpan">Pan</label>
+          <input id="cpan" type="range" min="-1" max="1" step="0.01" value="0">
+          <span class="value" id="cpan-v">0.00</span>
+        </div>
+        <div class="btn-row" id="creature-buttons"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="door-title">
+        <h2 id="door-title">Doors</h2>
+        <div class="btn-row" id="door-buttons"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="eureka-title">
+        <h2 id="eureka-title">Eureka</h2>
+        <div class="btn-row" id="eureka-buttons"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="thunder-title">
+        <h2 id="thunder-title">Thunder</h2>
+        <div class="field">
+          <label for="tdistance">Distance</label>
+          <input id="tdistance" type="range" min="0" max="1" step="0.01" value="0.5">
+          <span class="value" id="tdistance-v">0.50</span>
+        </div>
+        <button id="thunder" type="button">Thunder</button>
+      </section>
+
+      <section class="panel" aria-labelledby="pen-title">
+        <h2 id="pen-title">Margin pen</h2>
+        <div class="pad" id="pad" role="application" tabindex="0" aria-label="Drawing pad for the margin pen. Draw with a pointer, or use the arrow keys to move the pen and Enter to lift it.">
+          <canvas id="pad-canvas"></canvas>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="log-title">
+        <h2 id="log-title">Log</h2>
+        <ul class="log" id="log"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createAudio } from './js/audio/audio.js';
+
+    const ZONES = [
+      'Landing Cove', 'Basecamp Bernoulli', 'Pendulum Hall', 'Turing Annex',
+      'Euler Observatory', 'Kepler Reserve', 'Fourier Greenhouses',
+      'Carnot Springs', 'The Archive', 'The Floe Sea',
+    ];
+    const SURFACES = ['Packed snow', 'Powder', 'Ice', 'Wood floor', 'Stone', 'Metal grating', 'Carpet'];
+    const UI_SOUNDS = ['move', 'select', 'back', 'open notebook', 'close notebook', 'toast'];
+    const DOORS = [
+      ['open wood', 1, 0], ['close wood', 0, 0],
+      ['open metal', 1, 1], ['close metal', 0, 1],
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const api = window.__audioLab = { audio: null, lastCpu: null, lastState: {}, sent: [] };
+    const logEntries = [];
+    const view = { context: 'idle', mode: 'idle', sampleRate: null };
+    let audio = null;
+    let manifestUrl = null;
+    let manifestLoading = null;
+
+    function status() {
+      $('st-context').textContent = view.context;
+      $('st-mode').textContent = view.mode;
+      $('st-rate').textContent = view.sampleRate == null ? '—' : view.sampleRate + ' Hz';
+    }
+
+    function showError(message) {
+      $('err').textContent = message;
+    }
+
+    function onState(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      api.lastState = Object.assign({}, api.lastState, msg);
+      if (msg.type === 'context') {
+        view.context = String(msg.state);
+        status();
+      } else if (msg.type === 'mode') {
+        view.mode = String(msg.mode);
+        view.sampleRate = Number(msg.sampleRate);
+        status();
+      } else if (msg.type === 'cpu') {
+        api.lastCpu = msg;
+        renderCpu(msg);
+      } else if (msg.type === 'error') {
+        showError(String(msg.message));
+      }
+    }
+
+    function renderCpu(msg) {
+      const avg = Number(msg.avgMs) || 0;
+      const max = Number(msg.maxMs) || 0;
+      const quantum = Number(msg.quantumMs) || 0;
+      const percent = Number.isFinite(Number(msg.percent))
+        ? Number(msg.percent)
+        : (quantum > 0 ? (avg / quantum) * 100 : 0);
+      $('cpu-avg').textContent = avg.toFixed(2);
+      $('cpu-max').textContent = max.toFixed(2);
+      $('cpu-quantum').textContent = quantum.toFixed(2);
+      $('cpu-percent').textContent = percent.toFixed(1);
+      const fill = $('meter-fill');
+      fill.style.width = Math.max(0, Math.min(100, percent)) + '%';
+      fill.style.background = percent > 25 ? 'var(--red)' : 'var(--blue)';
+      $('meter').setAttribute('aria-valuenow', String(Math.max(0, Math.min(100, percent))));
+    }
+
+    function record(kind, a, b, c) {
+      api.sent.push([kind, a, b, c]);
+      if (api.sent.length > 500) api.sent.shift();
+      const last = logEntries[logEntries.length - 1];
+      if (last && last.ev[0] === kind && last.ev[1] === a && last.ev[2] === b && last.ev[3] === c) {
+        last.count++;
+      } else {
+        logEntries.push({ ev: [kind, a, b, c], count: 1 });
+      }
+      renderLog();
+    }
+
+    function send(kind, a = 0, b = 0, c = 0) {
+      record(kind, a, b, c);
+      if (audio) audio.event(kind, a, b, c);
+    }
+
+    function renderLog() {
+      const ul = $('log');
+      if (!ul) return;
+      ul.textContent = '';
+      const start = Math.max(0, logEntries.length - 8);
+      for (let i = logEntries.length - 1; i >= start; i--) {
+        const { ev, count } = logEntries[i];
+        const li = document.createElement('li');
+        const k = document.createElement('span');
+        k.className = 'k';
+        k.textContent = 'Event ' + ev[0];
+        li.appendChild(k);
+        li.appendChild(document.createTextNode(' · a ' + ev[1] + ' · b ' + ev[2] + ' · c ' + ev[3]));
+        if (count > 1) {
+          const rep = document.createElement('span');
+          rep.className = 'rep';
+          rep.textContent = ' ×' + count;
+          li.appendChild(rep);
+        }
+        ul.appendChild(li);
+      }
+    }
+
+    function button(label, onClick, row) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', onClick);
+      row.appendChild(b);
+      return b;
+    }
+
+    ZONES.forEach((name, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = name;
+      $('zone').appendChild(opt);
+    });
+    SURFACES.forEach((name, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = name;
+      $('surface').appendChild(opt);
+    });
+
+    SURFACES.forEach((name, id) => {
+      button(name, () => send(1, id, Number($('fspeed').value), Number($('fpan').value)), $('foot-buttons'));
+    });
+    UI_SOUNDS.forEach((name, id) => {
+      button(name, () => send(5, id, 0, 0), $('ui-buttons'));
+    });
+    for (let species = 0; species < 5; species++) {
+      button('species ' + species, () => send(6, species, Number($('cdistance').value), Number($('cpan').value)), $('creature-buttons'));
+    }
+    DOORS.forEach(([name, open, material]) => {
+      button(name, () => send(7, open, material, 0), $('door-buttons'));
+    });
+    for (let tier = 0; tier < 10; tier++) {
+      button('tier ' + tier, () => send(9, tier, 0, 0), $('eureka-buttons'));
+    }
+
+    function volume(inputId, valueId, apply) {
+      const input = $(inputId);
+      input.addEventListener('input', () => {
+        const v = Number(input.value);
+        $(valueId).textContent = v.toFixed(2);
+        if (audio) apply(v);
+      });
+    }
+    volume('master', 'master-v', (v) => audio.setMasterVolume(v));
+    volume('music', 'music-v', (v) => audio.setMusicVolume(v));
+    volume('effects', 'effects-v', (v) => audio.setEffectsVolume(v));
+    $('mute').addEventListener('change', (e) => {
+      if (audio) audio.setMuted(e.target.checked);
+    });
+
+    const weather = ['wind', 'snow', 'rain'].map($);
+    function sendAmbience() {
+      send(2, Number($('wind').value), Number($('snow').value), Number($('rain').value));
+    }
+    weather.forEach((input) => {
+      input.addEventListener('input', () => {
+        $(input.id + '-v').textContent = Number(input.value).toFixed(2);
+        sendAmbience();
+      });
+    });
+    setInterval(() => {
+      if (weather.some((input) => Number(input.value) !== 0)) sendAmbience();
+    }, 250);
+
+    function sendZone() {
+      send(3, Number($('zone').value), Number($('hour').value), $('indoor').checked ? 1 : 0);
+    }
+    $('zone').addEventListener('change', sendZone);
+    $('hour').addEventListener('input', () => {
+      $('hour-v').textContent = $('hour').value;
+      sendZone();
+    });
+    $('indoor').addEventListener('change', sendZone);
+
+    ['energy', 'tension', 'wonder'].forEach((id) => {
+      $(id).addEventListener('input', () => {
+        $(id + '-v').textContent = Number($(id).value).toFixed(2);
+        send(4, Number($('energy').value), Number($('tension').value), Number($('wonder').value));
+      });
+    });
+
+    $('fspeed').addEventListener('input', () => {
+      $('fspeed-v').textContent = Number($('fspeed').value).toFixed(1);
+      if ($('walk').checked) startWalk();
+    });
+    $('fpan').addEventListener('input', () => {
+      $('fpan-v').textContent = Number($('fpan').value).toFixed(2);
+    });
+
+    let walkTimer = null;
+    function stepDelay() {
+      return Math.round(480 * (3 / Math.max(0.5, Number($('fspeed').value))));
+    }
+    function startWalk() {
+      if (walkTimer) clearInterval(walkTimer);
+      walkTimer = setInterval(() => {
+        send(1, Number($('surface').value), Number($('fspeed').value), Number($('fpan').value));
+      }, stepDelay());
+    }
+    $('walk').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        send(1, Number($('surface').value), Number($('fspeed').value), Number($('fpan').value));
+        startWalk();
+      } else {
+        if (walkTimer) clearInterval(walkTimer);
+        walkTimer = null;
+      }
+    });
+
+    ['cdistance', 'cpan', 'tdistance'].forEach((id) => {
+      $(id).addEventListener('input', () => {
+        $(id + '-v').textContent = Number($(id).value).toFixed(2);
+      });
+    });
+    $('thunder').addEventListener('click', () => {
+      send(10, Number($('tdistance').value), 0, 0);
+    });
+
+    const pad = $('pad');
+    const canvas = $('pad-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let lastPoint = null;
+    let lastInk = 0;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = pad.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function localPoint(e) {
+      const rect = pad.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+    function pressureOf(e) {
+      return (!e.pressure || e.pressure === 0.5) ? 0.6 : e.pressure;
+    }
+    function drawSegment(from, to) {
+      ctx.strokeStyle = '#F0412D';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+      ctx.stroke();
+    }
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      pad.setPointerCapture(e.pointerId);
+      drawing = true;
+      lastPoint = localPoint(e);
+      lastInk = performance.now();
+      drawSegment(lastPoint, lastPoint);
+      send(8, pressureOf(e), 0, 0);
+    });
+    pad.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const point = localPoint(e);
+      const now = performance.now();
+      const dt = Math.max(1, now - lastInk);
+      const speed = Math.max(0, Math.min(1, (Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y) / dt) / 1.5));
+      drawSegment(lastPoint, point);
+      lastPoint = point;
+      if (now - lastInk >= 33) {
+        lastInk = now;
+        send(8, pressureOf(e), speed, 0);
+      }
+    });
+    function endStroke(e) {
+      if (!drawing) return;
+      drawing = false;
+      lastPoint = null;
+      send(8, 0, 0, 0);
+      if (e && e.pointerId != null && pad.hasPointerCapture(e.pointerId)) {
+        pad.releasePointerCapture(e.pointerId);
+      }
+    }
+    pad.addEventListener('pointerup', endStroke);
+    pad.addEventListener('pointercancel', endStroke);
+    pad.addEventListener('pointerleave', endStroke);
+
+    // Keyboard drawing: arrows move the pen, Space or Enter lifts it.
+    let penDown = false;
+    let penAt = { x: 24, y: 24 };
+    pad.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 16 : 4;
+      const moves = {
+        ArrowLeft: [-step, 0], ArrowRight: [step, 0],
+        ArrowUp: [0, -step], ArrowDown: [0, step],
+      };
+      if (moves[e.key]) {
+        e.preventDefault();
+        const rect = pad.getBoundingClientRect();
+        const [dx, dy] = moves[e.key];
+        const next = {
+          x: Math.max(0, Math.min(rect.width, penAt.x + dx)),
+          y: Math.max(0, Math.min(rect.height, penAt.y + dy)),
+        };
+        if (penDown) drawSegment(penAt, next);
+        penAt = next;
+        if (penDown) send(8, 0.6, 0.5, 0);
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        penDown = !penDown;
+        if (penDown) {
+          drawSegment(penAt, penAt);
+          send(8, 0.6, 0, 0);
+        } else {
+          send(8, 0, 0, 0);
+        }
+      }
+    });
+
+    async function loadManifest() {
+      const res = await fetch('dist/manifest.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('dist/manifest.json returned ' + res.status);
+      const manifest = await res.json();
+      if (!manifest || typeof manifest.audio !== 'string' || !/^[\w.-]+\.wasm$/.test(manifest.audio)) {
+        throw new Error('dist/manifest.json has no audio wasm entry');
+      }
+      return 'dist/' + manifest.audio;
+    }
+
+    $('start').addEventListener('click', async () => {
+      const btn = $('start');
+      try {
+        if (!manifestUrl) {
+          manifestLoading = manifestLoading || loadManifest();
+          try {
+            manifestUrl = await manifestLoading;
+          } finally {
+            manifestLoading = null;
+          }
+        }
+        if (!audio) {
+          audio = createAudio({ wasmUrl: manifestUrl, onState });
+          api.audio = audio;
+          audio.setMasterVolume(Number($('master').value));
+          audio.setMusicVolume(Number($('music').value));
+          audio.setEffectsVolume(Number($('effects').value));
+          audio.setMuted($('mute').checked);
+        }
+        await audio.resume();
+        showError('');
+        btn.textContent = 'Audio running';
+        btn.classList.add('running');
+        btn.disabled = true;
+      } catch (err) {
+        const message = err && err.message ? err.message : String(err);
+        showError('Audio did not start: ' + message);
+      }
+    });
+
+    status();
+    loadManifest().then((url) => {
+      manifestUrl = url;
+    }).catch((err) => {
+      showError('Audio did not load: ' + (err && err.message ? err.message : String(err)));
+    });
+    renderLog();
+  </script>
+</body>
+</html>

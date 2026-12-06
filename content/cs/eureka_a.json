@@ -1,0 +1,523 @@
+[
+  {
+    "id": "eur.cs.binary_counting",
+    "concept": "cs.bits.binary_counting",
+    "title": "Each new lamp doubles the count",
+    "scene": "You flipped the pier's lamp stamps, each full or empty, until the tally on the ferry manifest matched the cargo you had counted.",
+    "intuition": "With one lamp you can show two things: lit or dark. Add a second lamp and each of those choices doubles, so four tallies fit. Keep doubling and a few lamps count a whole pier. The trick is that each lamp is worth twice the one to its right.",
+    "terms": [
+      {"word": "bit", "meaning": "One on-off choice, written 1 or 0."},
+      {"word": "place value", "meaning": "The amount a lamp contributes by its position: 1, 2, 4, 8 and so on."}
+    ],
+    "formal": "With n bits there are {{m: 2^n}} distinct patterns, and the value they encode is {{m: N = sum_(i=0)^(n-1) b_i * 2^i}}, where each {{m: b_i}} is 0 or 1. Counting starts at 0, so n bits cover 0 to {{m: 2^n - 1}}.",
+    "worked": "You counted 13 crates. Four lamps give place values 8, 4, 2 and 1. Since 13 = 8 + 4 + 1, the stamps read 1 1 0 1: the 8 lamp is lit, the 4 lamp is lit, the 2 lamp is dark, the 1 lamp is lit. Check: {{m: 8 + 4 + 0 + 1 = 13}}. Four lamps hold {{m: 2^4 = 16}} patterns, enough for 0 to 15.",
+    "deeper": "Grouping eight bits into one byte is the next step, because a byte is the natural block a computer moves and stores (cs.bits.byte_colours).",
+    "next": ["cs.bits.byte_colours", "cs.net.addressing"],
+    "mistake": "It feels as if the number of stamps should equal the count. Each lamp doubles in value, so four lamps reach 15 and eight reach 255; the count grows far faster than the lamp count."
+  },
+  {
+    "id": "eur.cs.and_or",
+    "concept": "cs.logic.and_or",
+    "title": "And needs both; or needs one",
+    "scene": "You stepped on the red and blue pedals until the workshop door opened, then held one lever or the other to keep the lamp lit.",
+    "intuition": "Two conditions can combine in two useful ways. For the door, both must be true at once. For the lamp, one is enough. Written down, these are two tiny rules that a circuit can follow with switches.",
+    "terms": [
+      {"word": "AND gate", "meaning": "A rule that outputs true only when both of its inputs are true."},
+      {"word": "OR gate", "meaning": "A rule that outputs true when at least one of its inputs is true."}
+    ],
+    "formal": "For inputs A and B: A AND B is 1 exactly when {{m: A = 1}} and {{m: B = 1}}; A OR B is 1 exactly when {{m: A = 1}}, {{m: B = 1}}, or both. With 1 for true and 0 for false: {{m: 0 AND 0 = 0}}, {{m: 0 AND 1 = 0}}, {{m: 1 AND 1 = 1}}; {{m: 0 OR 0 = 0}}, {{m: 0 OR 1 = 1}}, {{m: 1 OR 1 = 1}}.",
+    "worked": "The door obeys AND. Red only: 1 AND 0 = 0, shut. Blue only: 0 AND 1 = 0, shut. Both: 1 AND 1 = 1, open. The lamp obeys OR: red only 1 OR 0 = 1, lit; blue only 0 OR 1 = 1, lit; neither 0 OR 0 = 0, dark. So AND opens for 1 of the 4 pedal pairs, while OR lights for 3 of 4.",
+    "deeper": "A NOT gate flips an answer, and combining all three gives the full truth table of any circuit (cs.logic.not_switch).",
+    "next": ["cs.logic.not_switch", "cs.logic.truth_table"],
+    "mistake": "People often read OR as one or the other but not both. In logic OR includes both, which is why the lamp stays lit when both levers are held."
+  },
+  {
+    "id": "eur.cs.recipe",
+    "concept": "cs.algo.recipe",
+    "title": "Order is part of the answer",
+    "scene": "You reordered the soup robot's picture cards until its sequence ended in a full bowl instead of broth on the floor.",
+    "intuition": "Soup needs the same few actions every time, but only in one order. A list of exact steps, followed without thinking, gives the same result whoever runs it. That is what a computer follows too.",
+    "terms": [
+      {"word": "algorithm", "meaning": "A finite list of exact steps that turns an input into an output and then stops."},
+      {"word": "instruction", "meaning": "One single action the machine can carry out without further decisions."}
+    ],
+    "formal": "An algorithm is a finite sequence of unambiguous instructions that, given an input, performs finitely many steps and stops with an output. Reordering the steps changes the result: with 4 distinct cards there are {{m: 4! = 24}} orders, and not every order is a valid algorithm for making soup.",
+    "worked": "Four cards: heat broth, add noodles, simmer, ladle. The robot has {{m: 4! = 4 * 3 * 2 * 1 = 24}} possible orders. Ladle first spills: ladle, heat, add, simmer ends empty. Heat, add, simmer, ladle fills the bowl. Same cards, different order, different result.",
+    "deeper": "Searching a list one item at a time is the next recipe, and it shows why a fixed procedure can still be slow (cs.algo.linear_search).",
+    "next": ["cs.algo.linear_search", "cs.auto.vending_machine"],
+    "mistake": "It feels as if the robot just needs all the right actions. A set of actions is not an algorithm until the order and the stopping point are fixed."
+  },
+  {
+    "id": "eur.cs.line_of_crates",
+    "concept": "cs.ds.line_of_crates",
+    "title": "A row gives every crate a number",
+    "scene": "You called out crate positions to Dara at the crane, who could not read the labels on the ferry row.",
+    "intuition": "A list is a row of things with a number for each place. Once you know the number, you point straight at the item. Without it, you walk the row from the start.",
+    "terms": [
+      {"word": "list", "meaning": "A collection that stores items in a fixed order, with one position for each item."},
+      {"word": "index", "meaning": "The position number used to reach one element of a list."}
+    ],
+    "formal": "A list of n elements stores them in order at positions called indices, {{m: 0, 1, ..., n-1}} in most programming languages. Reading the element at index i takes one step; finding a value by scanning takes at most n steps.",
+    "worked": "The pier numbers crates 1 to 12. Dara needs the seventh crate from the ramp. Seven minus one is six, so six crates sit between the ramp and that crate, and it is at index 6 counting from 0. She needs one call to name it, not seven checks.",
+    "deeper": "A chain of links stores the same items without fixed positions, and reaching an item then means following pointers (cs.ds.linked_list).",
+    "next": ["cs.ds.stack_queue", "cs.ds.linked_list"],
+    "mistake": "It feels as if position and value are the same thing. Crate number 7 is the seventh crate, not the crate holding 7 items; position and content are separate."
+  },
+  {
+    "id": "eur.cs.signal_yes_no",
+    "concept": "cs.info.signal_yes_no",
+    "title": "One flag carries one yes or no",
+    "scene": "You raised one flag or none on the line from the hot pools so Tobias at the ranger hut knew whether the steam was safe.",
+    "intuition": "A single flag has two states, up or down, so it can carry one answer: yes or no. Two flags carry four answers, three flags eight. Every extra yes-or-no question doubles what you can say.",
+    "terms": [
+      {"word": "bit", "meaning": "A single yes-or-no unit of information."},
+      {"word": "signal", "meaning": "A physical mark that carries a message, such as a raised flag."}
+    ],
+    "formal": "A signal with two distinguishable states carries at most 1 bit. With n independent two-state signals there are {{m: 2^n}} patterns, so they can encode at most {{m: 2^n}} messages, and the most information they can carry is n bits.",
+    "worked": "One flag: up means safe, down means unsafe, {{m: 2^1 = 2}} messages. Add a flag for which pool: {{m: 2^2 = 4}} messages. A third flag doubles again to {{m: 2^3 = 8}}. Four flags would carry {{m: 2^4 = 16}}.",
+    "deeper": "Eight such signals together form a byte, and a byte can name one of 256 values (cs.bits.byte_colours).",
+    "next": ["cs.bits.byte_colours", "cs.net.packet_postcard"],
+    "mistake": "It feels as if a flag can also carry a warning or a question. Two states can say only two things at a time, unless you agree on a code that uses several flags in sequence."
+  },
+  {
+    "id": "eur.cs.pixels",
+    "concept": "cs.graphics.pixels",
+    "title": "A picture is a grid of dots",
+    "scene": "You pressed single tiles on the data hall's old display wall to redraw the annex fox sign, tile by tile.",
+    "intuition": "A screen is a grid of tiny lamps. Each lamp shows one colour, and from a distance your eye blends them into a picture. More tiles mean finer detail, not a different kind of picture.",
+    "terms": [
+      {"word": "pixel", "meaning": "One dot of colour at a fixed place in a picture grid."},
+      {"word": "resolution", "meaning": "The width and height of the grid, which sets how fine the detail can be."}
+    ],
+    "formal": "An image is a grid of {{m: w * h}} pixels, each at a coordinate {{m: (x, y)}} with {{m: 0 <= x < w}} and {{m: 0 <= y < h}}. Each pixel stores one colour code; if there are k possible colours and k is a power of two, naming one takes {{m: log_2 k}} bits.",
+    "worked": "The fox sign is 16 tiles wide and 16 tall, so it has {{m: 16 * 16 = 256}} pixels. On the wall 24 lamps were burnt out, leaving {{m: 256 - 24 = 232}} that could light. With 8 colours per lamp, each colour is named by {{m: log_2 8 = 3}} bits.",
+    "deeper": "Filling a triangle on a grid of pixels is rasterisation, the step that turns shapes into lit tiles (cs.graphics.rasterisation).",
+    "next": ["cs.graphics.rasterisation", "cs.bits.byte_colours"],
+    "mistake": "It feels as if a pixel is a tiny square shape. At normal viewing distance you cannot see the squares, so a pixel is better thought of as one sample of colour at a point."
+  },
+  {
+    "id": "eur.cs.byte_colours",
+    "concept": "cs.bits.byte_colours",
+    "title": "Eight switches hold one of 256 values",
+    "scene": "You flipped the eight switches beside the display until the lamp matched the orange of Kenji's mug.",
+    "intuition": "Eight on-off switches, read together, make one small number. There are 256 possible settings because each switch doubles the count. Colour codes on a screen are just such numbers, or three of them side by side.",
+    "terms": [
+      {"word": "byte", "meaning": "A group of eight bits, holding a value from 0 to 255."},
+      {"word": "colour channel", "meaning": "One number giving the amount of red, green or blue in a colour."}
+    ],
+    "formal": "A byte is 8 bits, so it has {{m: 2^8 = 256}} states, written 0 to 255. A common screen colour uses three bytes, one each for red, green and blue, giving {{m: 256^3 = 16,777,216}} colours. Hexadecimal writes each byte as two digits from 00 to FF.",
+    "worked": "The eight switches set the red channel. 224 = 128 + 64 + 32 = 11100000; the green byte is 128 = 10000000; the blue byte is 0 = 00000000. So the colour is 11100000 10000000 00000000, or E0 80 00 in hex. Check: {{m: 128 + 64 + 32 = 224}}.",
+    "deeper": "Flipping chosen bits of a byte is a mask, the next step for reading and setting individual flags (cs.bits.bitwise_masks).",
+    "next": ["cs.bits.bitwise_masks", "cs.net.addressing"],
+    "mistake": "It feels as if 256 values are a lot. For one lamp they are, but a single photo needs millions of such bytes, which is why picture files are compressed."
+  },
+  {
+    "id": "eur.cs.not_switch",
+    "concept": "cs.logic.not_switch",
+    "title": "The bell rings when the lever is let go",
+    "scene": "You rewired the circuit shop's relay until the alarm stayed quiet while you held the lever and rang when you released it.",
+    "intuition": "NOT does one thing: it flips an answer. Held becomes released, on becomes off. Twice flipped returns the original, so a double NOT changes nothing.",
+    "terms": [
+      {"word": "NOT gate", "meaning": "An output that is the opposite of its single input."},
+      {"word": "relay", "meaning": "A switch moved by an electromagnet, which can turn a signal into its opposite."}
+    ],
+    "formal": "NOT maps 0 to 1 and 1 to 0: {{m: NOT 0 = 1}} and {{m: NOT 1 = 0}}. For any input A, {{m: NOT (NOT A) = A}}. A relay implements this by wiring the bell to the contact that closes when the coil is off.",
+    "worked": "Lever held: input 1, bell off, output 0. Lever released: input 0, bell on, output 1. The two-row table is complete because one input has only two values. Flip twice: 0 to 1 to 0, back where you started.",
+    "deeper": "With AND, OR and NOT you can build a truth table for any rule, which is the next concept (cs.logic.truth_table).",
+    "next": ["cs.logic.truth_table", "cs.auto.vending_machine"],
+    "mistake": "It feels as if the inverted bell is broken because it rings when the lever is free. The wiring is correct; the bell is deliberately on in the safe state."
+  },
+  {
+    "id": "eur.cs.linear_search",
+    "concept": "cs.algo.linear_search",
+    "title": "Check them one by one, and count the checks",
+    "scene": "You opened the storeroom drawers in order until you found the lost dorm key, while Mika counted every drawer.",
+    "intuition": "The plainest search opens the first place, then the next, until the thing appears. With no other clue, any order does as well as any other. The cost is the number of looks.",
+    "terms": [
+      {"word": "linear search", "meaning": "Checking items one at a time in sequence until the target is found."},
+      {"word": "worst case", "meaning": "The input that makes an algorithm take the most steps."}
+    ],
+    "formal": "For a list of n items, linear search performs at most n comparisons. If the target is equally likely to be in any of the n positions, the expected number of comparisons is {{m: (n+1)/2}}. If the target is absent, all n items are checked.",
+    "worked": "Twelve drawers, one key. The key was in drawer 9, so you opened nine drawers. Had it been in the last, you would have opened all 12. Averaged over all 12 equally likely places, {{m: (12+1)/2 = 6.5}} drawers: six or seven.",
+    "deeper": "If the drawers were sorted, you could halve the range with each check instead, which is binary search (cs.algo.binary_search).",
+    "next": ["cs.algo.binary_search", "cs.complexity.big_o"],
+    "mistake": "It feels as if searching backwards would be faster because the key turned up late. Without a clue about where it is, every order has the same average cost."
+  },
+  {
+    "id": "eur.cs.stack_queue",
+    "concept": "cs.ds.stack_queue",
+    "title": "A pile serves the newest, a queue the oldest",
+    "scene": "You stacked lunch trays on the spring pile and served people at the hatch queue, and felt the two orders in your hands.",
+    "intuition": "A pile lets you take only the top item, so the last one placed comes off first. A queue lets you join at the back and leave at the front, so the first to join leaves first. Same items, opposite service order.",
+    "terms": [
+      {"word": "stack", "meaning": "A collection where items are added and removed at one end, the top."},
+      {"word": "queue", "meaning": "A collection where items are added at the back and removed from the front."}
+    ],
+    "formal": "A stack supports push (add to the top) and pop (remove from the top), so the last item in is the first out, called LIFO. A queue supports enqueue at the rear and dequeue at the front, called FIFO. Both take constant time per operation.",
+    "worked": "Three trays arrive A, then B, then C. On the stack, C sits on top: lift order C, B, A. In the queue, A is at the front: serve order A, B, C. With five trays the stack gives E, D, C, B, A while the queue keeps A, B, C, D, E.",
+    "deeper": "A chain of linked nodes stores items without fixed positions, so you can insert in the middle without shifting a whole row (cs.ds.linked_list).",
+    "next": ["cs.ds.linked_list", "cs.ds.graph"],
+    "mistake": "It feels as if a queue is just a slow stack. They answer different questions: a stack is for the most recent unfinished job, a queue for fair arrival order."
+  },
+  {
+    "id": "eur.cs.nested_boxes",
+    "concept": "cs.recur.nested_boxes",
+    "title": "A box can hold the same job again",
+    "scene": "You unpacked the supply shipment, opening a smaller box inside each one until the labels ran out.",
+    "intuition": "Opening a box is the same action as opening the box inside it. So the job repeats itself on a smaller version until there is nothing left to open. That is recursion: do the same thing again, on less.",
+    "terms": [
+      {"word": "recursion", "meaning": "Solving a problem by applying the same procedure to a smaller instance of it."},
+      {"word": "base case", "meaning": "The smallest instance, handled directly so the repetition can stop."}
+    ],
+    "formal": "A recursive definition has a base case and a recursive case that refers to a smaller instance of the same problem. Unpacking box k opens box k+1 while one exists and stops when no box remains. Termination requires every chain to reach the base case in finitely many steps.",
+    "worked": "The shipment held a box inside a box inside a box, with the label in the innermost. That is depth 3: open the outer box, then the next, then the third, and you hold the label. Three boxes, three opens. A chain 7 deep would take 7 opens.",
+    "deeper": "A factorial builds itself the same way, each step calling a smaller one (cs.recur.factorial_chain).",
+    "next": ["cs.recur.factorial_chain", "cs.recur.hanoi"],
+    "mistake": "It feels as if recursion needs a special new instruction. It is an ordinary procedure that calls itself on a smaller input, with a stopping case added."
+  },
+  {
+    "id": "eur.cs.step_count",
+    "concept": "cs.complexity.step_count",
+    "title": "Count the pulls, not the scenery",
+    "scene": "You compared two routes to the ferry at the pier gate, whose counter clicked once for every lever pull, and counted each pull and stride.",
+    "intuition": "Two routes can look different and still be compared by counting the work each one takes. Give every small action a cost of one and add them up. The route with the smaller total is cheaper for that trip.",
+    "terms": [
+      {"word": "operation count", "meaning": "The number of basic steps an algorithm performs."},
+      {"word": "cost model", "meaning": "The agreed cost assigned to each kind of basic step."}
+    ],
+    "formal": "Fix a cost model that gives each basic operation cost 1. The running time of an algorithm on input size n is the sum of the costs of all operations it performs, written {{m: T(n)}}. Comparing algorithms means comparing their {{m: T(n)}} functions, not their stopwatch times on one machine.",
+    "worked": "Route A: 12 lever pulls and 40 strides, cost {{m: 12 + 40 = 52}}. Route B: 8 pulls but 55 strides, cost {{m: 8 + 55 = 63}}. A is cheaper by {{m: 63 - 52 = 11}}. Fewer pulls alone does not win; the total is what the gate counts.",
+    "deeper": "Growth matters more than one trip: how the count rises as the pile doubles is big-O (cs.complexity.big_o).",
+    "next": ["cs.complexity.big_o", "cs.os.processes"],
+    "mistake": "It feels as if the route with fewer lever pulls must be cheaper. A pull and a stride can differ in cost, so a fair comparison uses one agreed model for both."
+  },
+  {
+    "id": "eur.cs.caesar_wheel",
+    "concept": "cs.crypto.caesar_wheel",
+    "title": "A turn of the dial hides a message",
+    "scene": "You spun the brass cipher dial on the observatory locker by three letters until Leyla's note turned into a shopping list.",
+    "intuition": "Take each letter and move it a fixed number of places along the alphabet, wrapping around at the end. The receiver turns the same dial the other way. The shift is the secret, and there are only 26 of them.",
+    "terms": [
+      {"word": "cipher", "meaning": "A rule that scrambles a message so that only the key holder can undo it."},
+      {"word": "key", "meaning": "The secret number or word the rule needs."},
+      {"word": "shift", "meaning": "The number of alphabet places each letter is moved."}
+    ],
+    "formal": "Number the letters A=0 up to Z=25. Encryption with shift k is {{m: c = (p + k) mod 26}}; decryption is {{m: p = (c - k) mod 26}}. A Caesar cipher has only 26 possible keys, so trying every key recovers the message.",
+    "worked": "With k=3, CAT becomes FDW. C is 2, so {{m: (2 + 3) mod 26 = 5}}, which is F. A is 0, so {{m: (0 + 3) mod 26 = 3}}, which is D. T is 19, so {{m: (19 + 3) mod 26 = 22}}, which is W. To read FDW back, subtract 3: F to C, D to A, W to T.",
+    "deeper": "Letter patterns survive a shift, so counting them can break the cipher (cs.crypto.frequency_analysis).",
+    "next": ["cs.crypto.frequency_analysis", "cs.crypto.rsa"],
+    "mistake": "It feels as if a secret shift makes the note unreadable. Only 26 shifts exist, and a patient reader can try them all in minutes."
+  },
+  {
+    "id": "eur.cs.chore_order",
+    "concept": "cs.os.chore_order",
+    "title": "Do the earliest deadline first",
+    "scene": "You shuffled the canteen's chore cards into an order that got breakfast to the tables before the bread cooled.",
+    "intuition": "With several jobs and only one pair of hands, the order decides who waits too long. A good rule is to start the job that must finish soonest. Doing a late job first can make an early one miss its time for no gain.",
+    "terms": [
+      {"word": "deadline", "meaning": "The time by which a job must finish."},
+      {"word": "schedule", "meaning": "The order and start times assigned to a set of jobs."}
+    ],
+    "formal": "For independent jobs on one machine, all available at time 0, each with a processing time and a deadline, ordering by earliest deadline first meets all deadlines whenever any order does. A job finishing at time F meets its deadline d exactly when {{m: F <= d}}.",
+    "worked": "Three chores: bread 6 min, due 10; soup 4 min, due 12; tea 2 min, due 14. Earliest first: bread finishes 6 (met), soup finishes {{m: 6 + 4 = 10}} (met), tea finishes {{m: 10 + 2 = 12}} (met). If soup and tea went before bread, bread would finish {{m: 4 + 2 + 6 = 12}}, past its deadline of 10.",
+    "deeper": "A computer runs many jobs the same way, switching between them so none waits forever (cs.os.processes).",
+    "next": ["cs.os.processes", "cs.os.deadlock"],
+    "mistake": "It feels fair to finish quick jobs first. That shortens the average wait, but it can make a long job with an early deadline late, so the rule depends on what you are optimizing."
+  },
+  {
+    "id": "eur.cs.truth_table",
+    "concept": "cs.logic.truth_table",
+    "title": "Every rule has a table of all its cases",
+    "scene": "You filled the pattern grid at the circuit shop's test bench until the lamp's rule for three switches became visible.",
+    "intuition": "A rule about switches can be written as a table: one row for every combination of settings, and the answer for each. With three switches there are only eight rows, so the whole rule fits on a card. Nothing about the lamp is left out.",
+    "terms": [
+      {"word": "truth table", "meaning": "A table listing the output for every combination of inputs."},
+      {"word": "Boolean function", "meaning": "A rule whose inputs and output are each 0 or 1."}
+    ],
+    "formal": "A Boolean function of n inputs has {{m: 2^n}} input rows, and there are {{m: 2^(2^n)}} such functions in total. A truth table listing all {{m: 2^n}} rows and their outputs specifies the function completely.",
+    "worked": "Three switches give {{m: 2^3 = 8}} rows. Let the lamp light when at least two switches are up. Rows with exactly two up: 3. Rows with three up: 1. Total lit rows {{m: 3 + 1 = 4}}, so the lamp is dark in the other 4. Across all 8 rows there are {{m: 2^8 = 256}} possible lamp rules.",
+    "deeper": "Combine the rows with gates and you can add two bits: sum and carry each get a table (cs.logic.half_adder).",
+    "next": ["cs.logic.half_adder", "cs.ml.perceptron"],
+    "mistake": "It feels as if testing a few combinations proves the rule. Only a complete table covers every case, and missing rows are exactly where a wrong rule hides."
+  },
+  {
+    "id": "eur.cs.binary_search",
+    "concept": "cs.algo.binary_search",
+    "title": "Halve the pile, and the search shrinks fast",
+    "scene": "You halved the sorted tape rack with each guess to find the faulty reel, while Gauss counted the shelves left.",
+    "intuition": "If the tapes are in order, one look at the middle tells you which half holds the reel. Throw the other half away and repeat. Each guess cuts the pile in half, so even a huge rack takes few looks.",
+    "terms": [
+      {"word": "binary search", "meaning": "Finding an item in sorted data by repeatedly halving the remaining range."},
+      {"word": "sorted order", "meaning": "Items arranged so that each one is not after the next by the chosen rule."}
+    ],
+    "formal": "Binary search works on a sorted sequence of n items. Each step compares the target with the middle item and discards half the remaining range. For a target known to be present it needs at most k comparisons, where k is the smallest integer with {{m: 2^k >= n}}, and reporting absence may take one more. It fails on unsorted data because the middle says nothing about the halves.",
+    "worked": "A rack of 64 tapes. One guess leaves 32, then 16, then 8, then 4, then 2, then 1. Six halvings suffice, and {{m: 2^6 = 64}}. A thousand tapes need ten, since {{m: 2^10 = 1024 > 1000}}.",
+    "deeper": "When the growth of a search is compared across sizes, the language is big-O (cs.complexity.big_o).",
+    "next": ["cs.algo.merge_sort", "cs.complexity.big_o"],
+    "mistake": "It feels as if halving works on any pile. Out of order, the middle item says nothing about where the reel is, and the halving argument collapses."
+  },
+  {
+    "id": "eur.cs.vending_machine",
+    "concept": "cs.auto.vending_machine",
+    "title": "A machine remembers which state it is in",
+    "scene": "You traced the canteen vending machine's sulking states, feeding a coin and pressing a button in the order it demanded until the cup dropped.",
+    "intuition": "The machine does not need to remember everything, only which situation it is in. A coin moves it from idle to ready; a button moves it from ready to pouring. The same button does nothing in the wrong situation.",
+    "terms": [
+      {"word": "state", "meaning": "The situation a machine is in, which decides how it reacts to the next input."},
+      {"word": "transition", "meaning": "A move from one state to another, caused by an input."}
+    ],
+    "formal": "A finite state machine is {{m: M = (Q, Sigma, delta, q_0, F)}}: a finite set of states Q, an input alphabet Sigma, a transition function {{m: delta: Q * Sigma -> Q}}, a start state {{m: q_0}}, and accepting states F. It has finitely many states and no other memory.",
+    "worked": "States: idle, ready, pouring, done. From idle, coin leads to ready, while button does nothing. From ready, button leads to pouring and the cup drops. Coin then button reaches done. Button then coin reaches ready but pours nothing, so no cup appears.",
+    "deeper": "Give a machine a tape it can read and write, and it becomes a Turing machine, the standard model of computation (cs.auto.turing_machine).",
+    "next": ["cs.auto.turing_machine", "cs.os.processes"],
+    "mistake": "It feels as if the machine is broken when the button does nothing. It is behaving correctly for its state; the button only acts once a coin has put it in ready."
+  },
+  {
+    "id": "eur.cs.linked_list",
+    "concept": "cs.ds.linked_list",
+    "title": "Follow the tag to the next machine",
+    "scene": "You followed cable tags from terminal to terminal along the server floor's chain to find the machine holding the backup.",
+    "intuition": "A chain stores each item with a note saying where the next one is. To reach the fifth, you start at the first and follow four notes. You cannot jump straight to the middle, but you can slip a new machine into the chain by changing two notes.",
+    "terms": [
+      {"word": "node", "meaning": "One item in a chain, holding a value and a link to the next item."},
+      {"word": "pointer", "meaning": "A stored reference that says where the next node is."}
+    ],
+    "formal": "A linked list is a sequence of nodes, each holding a value and a reference to the next node, with the last reference null. Reaching the k-th node takes k-1 follow-ups, so access is linear, {{m: O(n)}}. Inserting after a known node is constant time, {{m: O(1)}}, because only the links change.",
+    "worked": "Eight terminals in a chain, the backup on the sixth. Start at terminal 1 and follow five tags: 1 to 2, 2 to 3, 3 to 4, 4 to 5, 5 to 6. Five moves, not six, because reaching the first terminal is free. The eighth terminal would take seven.",
+    "deeper": "A tree links nodes without cycles, so each node has one parent and paths never loop (cs.ds.tree).",
+    "next": ["cs.ds.tree", "cs.ds.graph"],
+    "mistake": "It feels as if the chain should let you reach any terminal as quickly as a row of numbered crates. Without positions, a chain has to be walked from its start."
+  },
+  {
+    "id": "eur.cs.packet_postcard",
+    "concept": "cs.net.packet_postcard",
+    "title": "A long letter travels as numbered cards",
+    "scene": "You split the letter to the mainland into numbered postcards and stacked them for the store to post together.",
+    "intuition": "Big messages are cut into small pieces, each with a number and a destination. The pieces can travel separately, in any order, and the receiver puts them back by number. A small piece is easier to resend if one goes missing.",
+    "terms": [
+      {"word": "packet", "meaning": "A small piece of a message, sent with extra information for delivery."},
+      {"word": "header", "meaning": "The extra information on a packet, such as its number and destination."},
+      {"word": "reassembly", "meaning": "Putting the packets back in order by their numbers."}
+    ],
+    "formal": "A message of L bytes split into payloads of at most S bytes becomes the smallest number of packets p with {{m: p * S >= L}}. With a header of h bytes on each packet, the bytes sent total {{m: L + p * h}}. Sequence numbers let the receiver reassemble in order and spot a missing packet.",
+    "worked": "The letter was 2400 characters and each postcard held 200. Since {{m: 2400 / 200 = 12}}, there were 12 postcards, numbered 1 to 12. With an 8-character header on each, extra text is {{m: 12 * 8 = 96}} characters and the total posted is {{m: 2400 + 96 = 2496}}.",
+    "deeper": "Each packet also needs a destination address, which is the next idea (cs.net.addressing).",
+    "next": ["cs.net.addressing", "cs.net.tcp_reliability"],
+    "mistake": "It feels as if splitting a message makes it smaller. The same bytes travel, plus a header on every piece, so splitting adds overhead in exchange for flexibility."
+  },
+  {
+    "id": "eur.cs.frequency_analysis",
+    "concept": "cs.crypto.frequency_analysis",
+    "title": "The letter E gives the cipher away",
+    "scene": "You tallied the symbols in a stack of intercepted weather notes until the most frequent one stood out and the cipher fell open.",
+    "intuition": "In ordinary English, some letters appear far more often than others; E is the most common. A simple substitution moves each letter but leaves the pattern of how often it is used. So the most common mark usually stands for E.",
+    "terms": [
+      {"word": "frequency analysis", "meaning": "Breaking a cipher by counting how often each symbol occurs."},
+      {"word": "monoalphabetic substitution", "meaning": "A cipher that replaces each letter by one fixed other letter."}
+    ],
+    "formal": "A monoalphabetic substitution is a permutation of the alphabet, so it preserves symbol counts: if E is 12.7 percent of the plaintext, its ciphertext stand-in is 12.7 percent of the ciphertext. On long English text the most frequent ciphertext symbol is usually E, then T at 9.1 percent and A at 8.2 percent.",
+    "worked": "The intercepted notes held 1000 symbols. The mark X appeared 127 times: {{m: 127/1000 = 12.7%}}, matching E's share in English. The next mark appeared 91 times, {{m: 91/1000 = 9.1%}}, a good candidate for T. Two guesses about the most common letters often unlock much of the note.",
+    "deeper": "Modern ciphers avoid this by changing the encryption for every position, a path that leads to RSA (cs.crypto.rsa).",
+    "next": ["cs.crypto.rsa", "cs.crypto.one_time_pad"],
+    "mistake": "It feels as if counting letters only works for old ciphers. It works whenever the same letter always becomes the same symbol, and fails as soon as the encryption changes with position."
+  },
+  {
+    "id": "eur.cs.factorial_chain",
+    "concept": "cs.recur.factorial_chain",
+    "title": "Each new person multiplies the line-ups",
+    "scene": "You lined up volunteers for a group photo and found every ordering, then saw each new person multiply the choices.",
+    "intuition": "For the first place you can choose any of the people. Once that place is taken, the next has one fewer choice, and so on. The numbers multiply, which grows much faster than adding.",
+    "terms": [
+      {"word": "factorial", "meaning": "The product of all whole numbers from 1 to n, written n!."},
+      {"word": "permutation", "meaning": "One particular ordering of a set of items."}
+    ],
+    "formal": "The number of orderings of n distinct people is {{m: n! = n * (n-1) * ... * 2 * 1}}, with {{m: 0! = 1}}. The same count satisfies the recursion {{m: n! = n * (n-1)!}}: choose who stands first, then order the rest.",
+    "worked": "Four volunteers: {{m: 4! = 4 * 3 * 2 * 1 = 24}} line-ups. Add a fifth: each of the 24 orders can take the new person in 5 positions, so {{m: 5 * 24 = 120}}. Ten volunteers give {{m: 10! = 3628800}}, already millions.",
+    "deeper": "The Tower of Hanoi puzzle uses the same kind of recurrence, and its count is {{m: 2^n - 1}}, which is 7 moves for 3 disks (cs.recur.hanoi).",
+    "next": ["cs.recur.hanoi", "cs.algo.merge_sort"],
+    "mistake": "It feels as if adding one person adds a few line-ups. It multiplies every existing order by the new length, so the count explodes."
+  },
+  {
+    "id": "eur.cs.addressing",
+    "concept": "cs.net.addressing",
+    "title": "A code on the label steers the parcel",
+    "scene": "You wrote destination codes on the parcels in the shared mail cart so each box reached the annex, the reserve or the sea station.",
+    "intuition": "A destination needs a name that is unique: no two places may share one. A short code can name a few places; each extra bit doubles how many places you can name. The code itself means nothing until everyone agrees on the list.",
+    "terms": [
+      {"word": "address", "meaning": "A code that identifies one destination uniquely."},
+      {"word": "address space", "meaning": "The full set of codes available for naming destinations."}
+    ],
+    "formal": "With k bits there are {{m: 2^k}} distinct addresses. To name N destinations uniquely, the smallest usable k is the one with {{m: 2^k >= N}}. Addresses must be unique within their space; two places that share one address cannot be told apart.",
+    "worked": "Three destinations: {{m: 2^1 = 2}} codes are too few, and {{m: 2^2 = 4}} are enough. Codes 00, 01 and 10 cover the annex, reserve and sea station, leaving 11 spare. Eight destinations would need {{m: 2^3 = 8}} codes, exactly three bits.",
+    "deeper": "When packets carry addresses, the network must choose a path for each one, which is routing (cs.net.routing).",
+    "next": ["cs.net.routing", "cs.net.packet_postcard"],
+    "mistake": "It feels as if a longer code is always better. Codes only need to be long enough for the number of places; extra digits waste space and slow every lookup."
+  },
+  {
+    "id": "eur.cs.bitwise_masks",
+    "concept": "cs.bits.bitwise_masks",
+    "title": "A punch card picks the bits you want",
+    "scene": "You laid a punch card over the status byte and lit only the bits for the failing fans on the Turing Annex panel.",
+    "intuition": "A byte is eight on-off bits, and a fault is one bit set to 1. To keep some bits and hide the rest, you combine the byte with a pattern of holes. Where the pattern has a hole, the bit shows through; where it is solid, the bit is forced to 0.",
+    "terms": [
+      {"word": "bitmask", "meaning": "A pattern of bits used to select, set or clear chosen bits."},
+      {"word": "AND", "meaning": "A bitwise operation that keeps a bit only when both patterns have 1 there."}
+    ],
+    "formal": "For bits x and m: {{m: x AND m}} keeps bit i when {{m: m_i = 1}} and clears it when {{m: m_i = 0}}; {{m: x OR m}} sets the bits where {{m: m_i = 1}}. Bit i of x is 1 exactly when {{m: x mod 2^(i+1) >= 2^i}}, and its place value is {{m: 2^i}}.",
+    "worked": "The fault byte was 10110100, which is {{m: 128 + 32 + 16 + 4 = 180}}. Mask 00001111, value 15, keeps the low four bits: 10110100 AND 00001111 = 00000100, value 4. So only fan bit 2 was set among the low fans; the other three low bits were cleared.",
+    "deeper": "XOR and AND combine to add bits, which is how gates build an adder (cs.logic.half_adder).",
+    "next": ["cs.logic.half_adder", "cs.bits.floating_point"],
+    "mistake": "It feels as if AND destroys information. It does hide the masked bits, but the original byte is untouched; a mask computes a new value rather than editing the old one."
+  },
+  {
+    "id": "eur.cs.tree",
+    "concept": "cs.ds.tree",
+    "title": "Folders branch, and one path leads down",
+    "scene": "You climbed the archive server's folder tree from the root to a buried log, choosing a branch at each fork.",
+    "intuition": "A tree starts at one point and splits into branches, and no branch loops back. Every item has exactly one path from the top. That is what makes folders easy to search: at each fork you choose, and never revisit.",
+    "terms": [
+      {"word": "root", "meaning": "The single top node of a tree, with no parent."},
+      {"word": "leaf", "meaning": "A node with no children."},
+      {"word": "depth", "meaning": "The number of edges on the path from the root to a node."}
+    ],
+    "formal": "A rooted tree has one root, every other node has exactly one parent, and there are no cycles. A tree with n nodes has exactly n-1 edges, and there is a unique path between any two nodes. A binary tree of height h, counted in edges, has at most {{m: 2^(h+1) - 1}} nodes.",
+    "worked": "The archive has 4 levels below the root, and each folder holds at most 3 subfolders. The deepest level can hold {{m: 3^4 = 81}} folders. To reach one log you read a label at each fork: at most 4 choices, not 81 checks. The whole tree has {{m: 1 + 3 + 9 + 27 + 81 = 121}} nodes and so 120 edges.",
+    "deeper": "Walking a tree systematically is breadth-first or depth-first search, and the order you choose changes what you find first (cs.ds.bfs_dfs).",
+    "next": ["cs.ds.bfs_dfs", "cs.ds.graph"],
+    "mistake": "It feels as if a tree is just a graph with fewer lines. The missing loop is the point: one parent per node means one path, which is what makes the structure predictable."
+  },
+  {
+    "id": "eur.cs.graph",
+    "concept": "cs.ds.graph",
+    "title": "Floes and ropes make a web of neighbours",
+    "scene": "You tied rope between neighbouring ice floes and mapped which floes could be reached without jumping.",
+    "intuition": "A graph is dots with lines between them: places and the connections you can travel. Where you can go depends only on the connections, not on the distances on a map. Two dots in the same connected piece can reach each other; otherwise they cannot.",
+    "terms": [
+      {"word": "vertex", "meaning": "One dot or node in a graph."},
+      {"word": "edge", "meaning": "A connection between two vertices."},
+      {"word": "connected component", "meaning": "A group of vertices that can all reach one another by edges."}
+    ],
+    "formal": "A graph is {{m: G = (V, E)}} with vertices V and edges E. The degree of a vertex is the number of edges at it, and the sum of all degrees equals {{m: 2|E|}}, because every edge adds 1 at each end. A simple path visits distinct vertices joined by edges.",
+    "worked": "Six floes and seven ropes. Degrees: 3, 3, 2, 2, 2, 2. Sum {{m: 3+3+2+2+2+2 = 14}}, and {{m: 2 * 7 = 14}}, as the rule requires. The average degree is {{m: 14/6}}, about 2.33. Every floe can reach every other, so the web is one connected component.",
+    "deeper": "Systematically visiting neighbours from a start floe is BFS or DFS, the next step (cs.ds.bfs_dfs).",
+    "next": ["cs.ds.bfs_dfs", "cs.algo.dijkstra"],
+    "mistake": "It feels as if a floe with the most ropes is always the centre of the map. Degree counts local connections; a hub can still sit at the edge of the reachable web."
+  },
+  {
+    "id": "eur.cs.big_o",
+    "concept": "cs.complexity.big_o",
+    "title": "Doubling the pile shows who keeps up",
+    "scene": "You watched the two sorting arms race as the card pile doubled, one slowing gently and one collapsing, and predicted the winner.",
+    "intuition": "As the pile grows, an algorithm's work grows at some rate. Ignore the constant speed of the machine and look at the shape: a steady factor, or a factor that climbs with every doubling. The shape decides who survives a big pile.",
+    "terms": [
+      {"word": "asymptotic growth", "meaning": "How running time grows as the input grows very large."},
+      {"word": "constant factor", "meaning": "A fixed multiplier that does not change with the input size."}
+    ],
+    "formal": "{{m: f(n) = O(g(n))}} means there are constants {{m: c > 0}} and {{m: n_0}} with {{m: f(n) <= c * g(n)}} for all {{m: n >= n_0}}. Big-O is an upper bound, so {{m: n = O(n^2)}} is true; a tight description uses Theta. Constants are ignored because they do not change the eventual winner.",
+    "worked": "For 1000 cards, a merge sort does about {{m: n log_2 n = 1000 * 10 = 10,000}} steps, while a quadratic sort does {{m: n^2 = 1,000,000}}. The ratio is {{m: 1,000,000 / 10,000 = 100}}. Double to 2000: merge about {{m: 2000 * 11 = 22,000}}, quadratic {{m: 4,000,000}}, ratio about 182.",
+    "deeper": "Some problems have no known fast algorithm at all, which is the question behind P versus NP (cs.complexity.p_vs_np).",
+    "next": ["cs.complexity.p_vs_np", "cs.algo.merge_sort"],
+    "mistake": "It feels as if the faster arm on a small pile is the better algorithm. Small piles are decided by constants; big piles are decided by growth, and that is what big-O compares."
+  },
+  {
+    "id": "eur.cs.cellular_automata",
+    "concept": "cs.auto.cellular_automata",
+    "title": "Three local rules grow a whole pattern",
+    "scene": "You painted starting tiles on the greenhouse bench and watched moss spread by three neighbour rules until a stable pattern survived the night.",
+    "intuition": "Each tile looks only at its immediate neighbours and follows a fixed rule. All tiles update at the same time, over and over. No tile sees the whole bench, yet the whole bench develops a pattern.",
+    "terms": [
+      {"word": "cell", "meaning": "One tile whose state updates by a rule."},
+      {"word": "neighbourhood", "meaning": "The cells a given cell looks at, such as its eight surrounding cells."},
+      {"word": "synchronous update", "meaning": "All cells change at the same moment, each from the previous step's states."}
+    ],
+    "formal": "A cellular automaton is a grid of cells, each in one of finitely many states. At each step every cell computes its next state from the states of itself and its neighbours at the previous step: {{m: s(c, t+1) = f(s(n_1, t), ..., s(n_k, t))}}, where {{m: n_1, ..., n_k}} are its neighbours. The same rule runs at every cell.",
+    "worked": "Rule used on the bench: a live tile with 2 or 3 live neighbours stays alive, and a dead tile with exactly 3 live neighbours becomes alive. A live centre tile had 2 live neighbours, so it stayed live. A dead corner had 3 live neighbours, so it turned live. Every tile applied this at the same time.",
+    "deeper": "With a tape instead of a grid, the same idea of local state and fixed rules gives a Turing machine (cs.auto.turing_machine).",
+    "next": ["cs.auto.turing_machine", "cs.auto.l_systems"],
+    "mistake": "It feels as if the pattern must be written somewhere in advance. Only the local rule is stored; the large pattern is a consequence of repeating it, not a plan."
+  },
+  {
+    "id": "eur.cs.regex",
+    "concept": "cs.lang.regex",
+    "title": "One rule can flag a thousand log lines",
+    "scene": "You matched a rule against the wall of server log lines and flagged every failed login while the rest stayed dark.",
+    "intuition": "A pattern describes a whole family of strings at once. Some parts are fixed text, some stand for any letter, and some repeat. A matcher checks each line against the pattern and says yes or no.",
+    "terms": [
+      {"word": "regular expression", "meaning": "A pattern that describes a set of strings."},
+      {"word": "wildcard", "meaning": "A symbol that stands in for another character or a run of characters."},
+      {"word": "Kleene star", "meaning": "The operator that means zero or more repetitions of the part before it."}
+    ],
+    "formal": "Regular expressions over an alphabet are built from single symbols by union, concatenation and Kleene star. For example {{m: ab*c}} matches ac, abc and abbc, but not adc, because the star after b means zero or more b characters. A regex matches a string when the string can be produced by the pattern.",
+    "worked": "Line 1: login OK. Line 2: login FAIL user=kenji. Line 3: logout OK. The pattern login FAIL matches only line 2. The pattern FAIL .* also matches only line 2, since .* can absorb user=kenji. A bare OK matches lines 1 and 3, so 2 of the 3 lines would be flagged.",
+    "deeper": "Patterns are the first step of parsing, where the shape of a whole program is recognised (cs.lang.parsing).",
+    "next": ["cs.lang.parsing", "cs.lang.compiler"],
+    "mistake": "It feels as if the star means any characters, as in a file name search. In a regular expression .* means any run, while a bare star repeats the previous item, so the symbols are not interchangeable."
+  },
+  {
+    "id": "eur.cs.processes",
+    "concept": "cs.os.processes",
+    "title": "One processor, many jobs, taking turns",
+    "scene": "You switched the running job each time a lamp blinked on the old processor so that no waiting task starved.",
+    "intuition": "One processor can run only one job at a time, but it can switch quickly. Give each waiting job a short turn and rotate. Every job moves forward, and no job waits forever.",
+    "terms": [
+      {"word": "process", "meaning": "A running program together with its own state and memory."},
+      {"word": "scheduler", "meaning": "The part of the system that decides which process runs next."},
+      {"word": "time slice", "meaning": "The short interval a process is allowed to run before it may be switched out."}
+    ],
+    "formal": "With n ready processes and a time slice q, round-robin gives each process a turn every round. If all need the same total time t, the last one finishes after about {{m: n * t}} of work, and no process waits more than {{m: (n-1) * q}} between turns. Total time is bounded by the total work plus switching overhead.",
+    "worked": "Four jobs, each needing 3 ms, with 1 ms slices. Order A B C D, then repeat. A runs in [0,1), [4,5) and [8,9), finishing at 9 ms. Total work is {{m: 4 * 3 = 12}} ms, and the last job ends at 12. No job waits more than {{m: 3 * 1 = 3}} ms between turns.",
+    "deeper": "Jobs that hold resources while waiting for others can freeze each other, which is deadlock (cs.os.deadlock).",
+    "next": ["cs.os.deadlock", "cs.auto.turing_machine"],
+    "mistake": "It feels as if switching makes the processor faster. It adds overhead; the gain is fairness and responsiveness, not less total work."
+  },
+  {
+    "id": "eur.cs.perceptron",
+    "concept": "cs.ml.perceptron",
+    "title": "Weigh the senses, then cross the threshold",
+    "scene": "You tuned the gate creature's three sense weights until the Sine-hare passed and the Bounce-boar was refused.",
+    "intuition": "Give each sense a weight: how much it counts. Multiply each reading by its weight, add them up, and open the gate if the total reaches a threshold. Some senses can push the total up and others down.",
+    "terms": [
+      {"word": "weight", "meaning": "A number saying how much an input counts toward the decision."},
+      {"word": "threshold", "meaning": "The total needed to switch the output on."},
+      {"word": "linear classifier", "meaning": "A rule that decides by a weighted sum crossing a threshold."}
+    ],
+    "formal": "A perceptron computes {{m: y = 1}} if {{m: sum_i w_i * x_i + b >= 0}} and {{m: y = 0}} otherwise, where {{m: w_i}} are weights and b is a bias. Moving the threshold into b gives the same rule. It can separate only sets divided by a straight line or flat surface, so it cannot learn XOR.",
+    "worked": "Weights 1, 2 and 0 with threshold 2. The Sine-hare reads 1, 1, 0: {{m: 1*1 + 2*1 + 0*0 = 3 >= 2}}, so the gate opens. The Bounce-boar reads 1, 0, 0: {{m: 1*1 + 2*0 + 0*0 = 1 < 2}}, so the gate stays shut. Raising the threshold to 4 would refuse the hare, since 3 < 4.",
+    "deeper": "The weights are learned by stepping them in the direction that reduces error, which is gradient descent (cs.ml.gradient_descent).",
+    "next": ["cs.ml.gradient_descent", "cs.ml.backpropagation"],
+    "mistake": "It feels as if enough weighted senses can decide anything. One threshold draws one straight boundary, and no straight boundary can separate every yes from every no, as XOR shows."
+  },
+  {
+    "id": "eur.cs.half_adder",
+    "concept": "cs.logic.half_adder",
+    "title": "Two gates add two bits",
+    "scene": "You wired the circuit bench's lamps so the sum and carry lit correctly for every pair of switch settings.",
+    "intuition": "Adding two one-bit numbers gives results 0, 1, 1 or 2. The 2 needs a second bit, so the answer splits into a sum bit and a carry bit. XOR gives the sum; AND gives the carry.",
+    "terms": [
+      {"word": "half adder", "meaning": "A circuit that adds two bits into a sum bit and a carry bit."},
+      {"word": "carry", "meaning": "The extra bit when a sum reaches 2, passed to the next column."},
+      {"word": "XOR", "meaning": "Exclusive or: 1 when exactly one input is 1."}
+    ],
+    "formal": "For inputs A and B, the half adder outputs {{m: S = A XOR B}} and {{m: C = A AND B}}, so the value is {{m: 2C + S}}. XOR differs from OR only when both inputs are 1, where XOR gives 0 and OR gives 1.",
+    "worked": "Pairs: 0+0 gives S=0, C=0, value 0. 0+1 and 1+0 give S=1, C=0, value 1. 1+1 gives S=0, C=1, value {{m: 2*1 + 0 = 2}}, written 10. All four cases follow from the two gates, and no case is missing.",
+    "deeper": "Chaining half adders with a carry input gives a full adder, and a row of them adds whole numbers inside a small CPU (cs.logic.tiny_cpu).",
+    "next": ["cs.logic.tiny_cpu", "cs.bits.floating_point"],
+    "mistake": "It feels as if XOR and OR are the same because they agree on three of four cases. They differ exactly on 1+1, the case where a carry is needed."
+  },
+  {
+    "id": "eur.cs.merge_sort",
+    "concept": "cs.algo.merge_sort",
+    "title": "Merge two tidy piles into one",
+    "scene": "You merged two sorted stacks of punch cards, top card against top card, until the whole run was in order.",
+    "intuition": "Two piles already in order can be joined by repeatedly taking the smaller top card. To sort a big pile, split it until every piece has one card, then merge back up. Each card is touched once per level of splitting.",
+    "terms": [
+      {"word": "merge", "meaning": "Combining two sorted lists into one by repeatedly comparing their fronts."},
+      {"word": "divide and conquer", "meaning": "Solving a problem by splitting it, solving the parts, and combining the results."}
+    ],
+    "formal": "Merge sort splits n items into two halves, sorts each recursively, then merges in linear time. Splitting takes about {{m: log_2 n}} levels, and each level does {{m: O(n)}} work, giving {{m: O(n log n)}} time. It needs about n extra slots for merging.",
+    "worked": "Four cards 3, 1, 4, 2. Split into 3,1 and 4,2. Sort each pair with one comparison: 1,3 and 2,4. Merge: compare 1 and 2, take 1; compare 3 and 2, take 2; compare 3 and 4, take 3; then 4 remains. Total comparisons {{m: 2 + 3 = 5}}.",
+    "deeper": "Its growth is the benchmark for sorting, and big-O explains why it beats quadratic sorts on large piles (cs.complexity.big_o).",
+    "next": ["cs.complexity.big_o", "cs.ds.hash_table"],
+    "mistake": "It feels as if splitting adds work. Splitting is cheap and repeated about log n times; the real cost is the merging, which stays linear at every level."
+  }
+]

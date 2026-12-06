@@ -1,0 +1,1345 @@
+[
+  {
+    "kind": "device",
+    "teaches": "phys.grav.kepler",
+    "reinforces": [],
+    "difficulty": 4,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "semi_major": [
+        2.0,
+        6.0
+      ],
+      "eccentricity": [
+        0.05,
+        0.5
+      ],
+      "period_days": [
+        5,
+        60
+      ],
+      "target_reading": [
+        5.0,
+        50.0
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ]
+    },
+    "setup": "The orrery moon is meant to sit in a loop that is not quite round. The dials set its path and its year; the readout must show the year on the card.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The moon should be closer at one end of its lap than at the other.",
+      "Stretch the ring with the shape dial before you change how long the lap takes.",
+      "Set the shape first, then turn the year dial until the readout matches the card."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.orrery"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.grav.escape_velocity",
+    "reinforces": [
+      "phys.energy.conservation",
+      "phys.grav.orbit"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "launch_speed": [
+        1800,
+        4200
+      ],
+      "gravity": [
+        1.0,
+        9.81
+      ],
+      "radius": [
+        500000,
+        2000000
+      ],
+      "target_reading": [
+        2200,
+        3500
+      ],
+      "tolerance": [
+        40,
+        200
+      ]
+    },
+    "setup": "The sounding rocket keeps coming back over the ridge. The launch dial needs a speed that lets it leave for good.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A faster launch buys more climb before gravity wins.",
+      "Nudge the speed up in small steps and watch whether the rocket still turns around.",
+      "Keep raising the speed until the readout stops showing a return and sits at the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.sounding_rocket"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.osc.shm",
+    "reinforces": [
+      "phys.osc.hooke",
+      "phys.kin.acceleration"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "stiffness": [
+        2.0,
+        20.0
+      ],
+      "mass": [
+        0.1,
+        1.0
+      ],
+      "beat_rate": [
+        30,
+        120
+      ],
+      "target_reading": [
+        0.8,
+        2.5
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "The lab mass bounces out of time with the metronome. Dara wants each tick to catch the mass at the same point again.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A heavier mass takes longer to turn around; a stiffer spring turns it sooner.",
+      "Try moving the mass and the spring dials separately to see which one shifts the beat.",
+      "Balance the spring and the mass so the timed beat lands at the target reading."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.spring_mass_metronome"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.wave.superposition",
+    "reinforces": [
+      "phys.wave.ripples",
+      "phys.osc.shm"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "tap_height": [
+        2,
+        14
+      ],
+      "delay": [
+        0,
+        12
+      ],
+      "wave_speed": [
+        0.3,
+        1.5
+      ],
+      "target_reading": [
+        0.0,
+        1.0
+      ],
+      "tolerance": [
+        0.0,
+        0.2
+      ]
+    },
+    "setup": "Two taps send ripples down the trough from opposite ends. In the middle the water should lie flat, then the ripples should carry on.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A crest and a trough of the same height can leave the water level for a moment.",
+      "Watch how far apart the two taps are when they meet, then shift the delay.",
+      "Set the two heights to match and the delay so the middle readout falls inside the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.greenhouse_twin_taps"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.optics.refraction",
+    "reinforces": [
+      "phys.optics.reflection"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        15,
+        60
+      ],
+      "radius": [
+        1.0,
+        2.5
+      ]
+    },
+    "setup": "A beam from the camp lamp crosses a clear ice block and lands in the wrong spot. Follow the beam to the mark on the far snow.",
+    "goal": "explore_reach",
+    "hints": [
+      "Trace the bright line from the lamp to where it leaves the ice.",
+      "The beam turns where it goes from air into ice; follow that kink with your eyes.",
+      "Walk to the marked spot in the snow and stand inside the small circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.floe_ice_prism"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.elec.charge",
+    "reinforces": [
+      "phys.dyn.friction"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        2,
+        8
+      ],
+      "radius": [
+        0.3,
+        1.0
+      ]
+    },
+    "setup": "A scarf rubbed on a server cabinet is lifting paper scraps. A little metal tab nearby might explain where the jump came from.",
+    "goal": "explore_reach",
+    "hints": [
+      "Something moved from the scarf to the cabinet when they rubbed.",
+      "Look for the small tab beside the cabinet door and inspect it closely.",
+      "Stand within the tiny circle around the tab to take a closer look."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.turing_static_spark"
+  },
+  {
+    "kind": "creature",
+    "teaches": "phys.osc.resonance",
+    "reinforces": [
+      "phys.osc.shm"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Kepler Reserve",
+      "Pendulum Hall"
+    ],
+    "params": {
+      "antler_period": [
+        1.5,
+        3.5
+      ],
+      "tap_interval": [
+        0.5,
+        4.0
+      ],
+      "amplitude": [
+        0.1,
+        1.2
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "The Pendulum-elk swings its antlers in the wind but its arc stays small. Tobias says a tap at the right moment would help it along.",
+    "goal": "creature_law_match",
+    "hints": [
+      "Watch how long one full swing takes before you tap again.",
+      "A tap that lands at the same point of each swing adds to the motion.",
+      "Match the tap interval to the antlers' own beat and hold it there."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.creature.pendulum_elk_resonance"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.wave.standing",
+    "reinforces": [
+      "phys.wave.superposition",
+      "phys.osc.resonance"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        6,
+        25
+      ],
+      "radius": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "A trellis wire hums in the greenhouse. Sofia says one spot along it stays quiet and she needs someone to find it.",
+    "goal": "explore_reach",
+    "hints": [
+      "Slide a finger along the wire and listen for where the hum fades.",
+      "The quiet spots repeat at even gaps along the wire.",
+      "Follow the wire to the quiet spot and stand within the marked radius."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.greenhouse_wire_nodes"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.optics.lens",
+    "reinforces": [
+      "phys.optics.refraction"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "lens_position": [
+        1.0,
+        2.0
+      ],
+      "object_distance": [
+        50,
+        500
+      ],
+      "focal_length": [
+        0.8,
+        1.5
+      ],
+      "target_reading": [
+        1.0,
+        1.5
+      ],
+      "tolerance": [
+        0.002,
+        0.02
+      ]
+    },
+    "setup": "The far ridge is a blur in the Observatory telescope. The lens slide needs setting so the ridge snaps into focus.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A nearby object focuses farther behind the lens than a distant one.",
+      "Move the lens a little at a time and watch when the ridge edge goes sharp.",
+      "Set the lens slide until the focus readout falls within the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.observatory_telescope"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.optics.interference",
+    "reinforces": [
+      "phys.wave.superposition"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        2,
+        10
+      ],
+      "radius": [
+        0.3,
+        1.0
+      ]
+    },
+    "setup": "Two panes pressed together show coloured stripes that crawl as they tilt. A card beside the bench asks for a close look at the bands.",
+    "goal": "explore_reach",
+    "hints": [
+      "The stripes come from light bouncing between the two glass faces.",
+      "Tilt the panes a little and see whether the stripes crowd closer.",
+      "Step inside the small circle at the panes to inspect the bands up close."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.greenhouse_film_bands"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.thermo.entropy",
+    "reinforces": [
+      "phys.thermo.heat_flow",
+      "phys.thermo.conduction"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "distance": [
+        8,
+        30
+      ],
+      "radius": [
+        1.0,
+        2.5
+      ]
+    },
+    "setup": "A drop of dye has gone into the warm pool. The current has spread it through the water and someone wants the spot where it went in.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look for the place where the colour is strongest.",
+      "The swirl has carried the dye away from where it first landed.",
+      "Walk to the marked patch of pool and stand within the circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.carnot_dye_swirl"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.elec.ohm",
+    "reinforces": [
+      "phys.elec.charge"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "supply_voltage": [
+        6,
+        24
+      ],
+      "resistance": [
+        2,
+        24
+      ],
+      "current": [
+        0.2,
+        4.0
+      ],
+      "target_reading": [
+        0.8,
+        2.5
+      ],
+      "tolerance": [
+        0.02,
+        0.2
+      ]
+    },
+    "setup": "The Annex work order asks for one exact current through a test lamp. The bench has a voltage control and a tray of lamps to swap.",
+    "goal": "device_calibrate",
+    "hints": [
+      "More push from the supply drives more current; a higher resistance holds it back.",
+      "Swap lamps until the meter is close, then trim the voltage dial.",
+      "Bring the current readout inside the target band on the work order."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.annex_circuit_bench"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.mag.magnetism",
+    "reinforces": [
+      "phys.elec.charge",
+      "phys.kin.velocity"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "turns": [
+        50,
+        400
+      ],
+      "current": [
+        0.2,
+        4.0
+      ],
+      "needle_angle": [
+        0,
+        90
+      ],
+      "target_reading": [
+        30,
+        80
+      ],
+      "tolerance": [
+        2,
+        10
+      ]
+    },
+    "setup": "A compass beside a copper coil barely moves when the current is switched on. The bench needs a setting that turns the needle decisively.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A stronger current makes a stronger field around the coil.",
+      "Add turns on the coil as well as turning up the current.",
+      "Raise both controls until the needle angle reaches the target reading."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.observatory_coil_compass"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.wave.doppler",
+    "reinforces": [
+      "phys.wave.superposition",
+      "phys.kin.velocity"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        40,
+        180
+      ],
+      "radius": [
+        2,
+        6
+      ]
+    },
+    "setup": "The supply boat's horn drops in pitch as it passes the camp. Mika wants the mark on the ice where the change happened.",
+    "goal": "explore_reach",
+    "hints": [
+      "Listen to when the horn changes, not to when the boat turns.",
+      "The pitch falls just as the boat draws level with the camp.",
+      "Walk out to the marked spot on the ice and stand in the circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.floe_horn_pass"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.thermo.ideal_gas",
+    "reinforces": [
+      "phys.fluid.pressure",
+      "phys.thermo.temperature"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "flask_volume": [
+        1.0,
+        5.0
+      ],
+      "temperature": [
+        280,
+        380
+      ],
+      "gas_amount": [
+        0.05,
+        0.3
+      ],
+      "target_reading": [
+        110000,
+        180000
+      ],
+      "tolerance": [
+        500,
+        5000
+      ]
+    },
+    "setup": "A sealed flask over the pool has a gauge that must read a set pressure before the experiment can start.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Heating the gas makes the molecules strike the walls harder.",
+      "The flask cannot expand, so the pressure follows the temperature.",
+      "Turn the heater until the gauge reads inside the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.carnot_flask_gauge"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.fluid.drag",
+    "reinforces": [
+      "phys.fluid.flow",
+      "phys.dyn.newton_second"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Landing Cove",
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        10,
+        35
+      ],
+      "radius": [
+        0.8,
+        2.0
+      ]
+    },
+    "setup": "Paper cones dropped from the ferry mast settle into a steady fall. One has landed near a mark that someone left by the pier.",
+    "goal": "explore_reach",
+    "hints": [
+      "A cone stops speeding up when the air pushing up matches its weight.",
+      "Look for the cone that fell at a steady rate all the way down.",
+      "Walk to the landing mark and stand in the small circle beside it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.cone_drop_mast"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.elec.circuits",
+    "reinforces": [
+      "phys.elec.ohm"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "lamp_count": [
+        2,
+        6
+      ],
+      "resistance": [
+        2,
+        12
+      ],
+      "supply_voltage": [
+        6,
+        24
+      ],
+      "target_reading": [
+        1.0,
+        4.0
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ]
+    },
+    "setup": "The emergency lights keep going dark when one bulb is pulled. The Annex needs the wiring changed so the rest stay lit.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Think about whether the lamps share one loop or sit on separate branches.",
+      "A branch that breaks should leave the other branches carrying current.",
+      "Set the loop control and lamp values until the lit-lamp readout hits the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.annex_light_loops"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.mag.induction",
+    "reinforces": [
+      "phys.mag.magnetism",
+      "phys.elec.ohm"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "magnet_speed": [
+        0.1,
+        2.0
+      ],
+      "turns": [
+        100,
+        800
+      ],
+      "field_strength": [
+        0.05,
+        0.5
+      ],
+      "target_reading": [
+        0.5,
+        3.0
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ]
+    },
+    "setup": "A bar magnet and a coil sit on the bench. The needle moves only when the magnet is pushed, and the reading is too small to be useful.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A held-still magnet changes nothing through the coil.",
+      "Move it faster or add turns to make the change bigger.",
+      "Set the speed and turns until the induced reading reaches the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.induction_coil"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.thermo.boltzmann",
+    "reinforces": [
+      "phys.thermo.entropy",
+      "math.alg.logarithms"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        3,
+        12
+      ],
+      "radius": [
+        0.3,
+        1.0
+      ]
+    },
+    "setup": "Numbered pebbles in a tray have been shaken into a jumble. A marked stone at the edge of the shelf might be the one to inspect.",
+    "goal": "explore_reach",
+    "hints": [
+      "There are far more jumbled orders than tidy ones.",
+      "The small marked stone sits at the end of the tray, away from the numbers.",
+      "Step into the tiny circle by the marked stone to examine the tray."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.archive_pebble_tray"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.optics.maxwell",
+    "reinforces": [
+      "phys.mag.magnetism",
+      "phys.optics.interference"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "gap_spacing": [
+        0.5,
+        5.0
+      ],
+      "oscillation_rate": [
+        50,
+        200
+      ],
+      "receiver_distance": [
+        0.5,
+        4.0
+      ],
+      "target_reading": [
+        80,
+        150
+      ],
+      "tolerance": [
+        2,
+        12
+      ]
+    },
+    "setup": "The spark gap on the optics bench is firing but the radio beside it stays quiet. The gap and the receiver need lining up.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The radio answers one particular rate of sparking, not the loudest one.",
+      "Move the receiver around and adjust the gap until the crackle grows.",
+      "Tune the rate until the radio reading lands inside the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.spark_gap_radio"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.rel.time_dilation",
+    "reinforces": [
+      "phys.optics.maxwell",
+      "phys.kin.velocity"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "orbit_speed": [
+        2000,
+        6000
+      ],
+      "day_length": [
+        86000,
+        86600
+      ],
+      "drift": [
+        1,
+        60
+      ],
+      "target_reading": [
+        5,
+        45
+      ],
+      "tolerance": [
+        0.5,
+        4.0
+      ]
+    },
+    "setup": "The Annex clock and the satellite clock disagree after a day. The bench can magnify the drift so it can be read properly.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A clock moving fast relative to the ground ticks out of step with it.",
+      "Raise the orbital speed control and watch how the drift changes.",
+      "Set the magnification until the readout shows the expected daily drift."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.annex_gps_clocks"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.mag.lorentz",
+    "reinforces": [
+      "phys.mag.magnetism",
+      "phys.kin.velocity"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "field_strength": [
+        0.001,
+        0.02
+      ],
+      "beam_speed": [
+        10000000.0,
+        30000000.0
+      ],
+      "beam_current": [
+        0.1,
+        1.0
+      ],
+      "target_reading": [
+        0.01,
+        0.05
+      ],
+      "tolerance": [
+        0.001,
+        0.005
+      ]
+    },
+    "setup": "The bright spot on the old screen sits off to one side. A hand magnet can bend the beam onto the target mark.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The push from the magnet turns the beam without changing its speed.",
+      "A stronger field tightens the curve the spot follows.",
+      "Move the magnet and tune the field until the spot lands in the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.crt_beam_magnet"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.osc.coupled_modes",
+    "reinforces": [
+      "phys.osc.resonance",
+      "phys.osc.shm"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "spring_stiffness": [
+        0.05,
+        0.8
+      ],
+      "bob_mass": [
+        0.1,
+        0.5
+      ],
+      "length": [
+        0.5,
+        2.0
+      ],
+      "target_reading": [
+        8,
+        30
+      ],
+      "tolerance": [
+        0.5,
+        3.0
+      ]
+    },
+    "setup": "Two lab pendulums share a light spring. The swing should travel from one to the other in the time written on the card.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The two swing together slowly, or opposite each other quickly.",
+      "A stiffer spring passes the swing across sooner.",
+      "Set the spring and bobs until the swap-time readout matches the card."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.coupled_pendulums"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.rot.gyroscope",
+    "reinforces": [
+      "phys.rot.angular_momentum",
+      "phys.rot.torque"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "spin_rate": [
+        100,
+        500
+      ],
+      "pivot_distance": [
+        0.05,
+        0.2
+      ],
+      "rotor_mass": [
+        0.2,
+        1.0
+      ],
+      "target_reading": [
+        0.3,
+        2.0
+      ],
+      "tolerance": [
+        0.02,
+        0.2
+      ]
+    },
+    "setup": "Gauss's balance gyro tips over when pushed. Spun up properly, its axis should swing around the post instead of falling.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A faster spin makes the axis wander around the post more slowly.",
+      "Give the rotor a good spin before you let go of the support.",
+      "Raise the spin until the precession readout lands in the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.gauss_gyro"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.rel.mass_energy",
+    "reinforces": [
+      "phys.rel.time_dilation"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "lamp_power": [
+        2,
+        40
+      ],
+      "run_time": [
+        600,
+        7200
+      ],
+      "magnification": [
+        100000000000.0,
+        100000000000000.0
+      ],
+      "target_reading": [
+        1e-13,
+        1e-11
+      ],
+      "tolerance": [
+        1e-15,
+        1e-13
+      ]
+    },
+    "setup": "A sealed cell has run a lamp for an hour. On this display the tiny mass change is magnified enough to see.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Energy that leaves the cell takes a little mass with it.",
+      "A longer run or a brighter lamp makes the change larger.",
+      "Set the magnification until the mass-loss readout falls inside the target band."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.carnot_cell_scale"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.quantum.photoelectric",
+    "reinforces": [
+      "phys.optics.maxwell",
+      "phys.optics.interference"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "light_colour": [
+        380,
+        750
+      ],
+      "brightness": [
+        0.1,
+        5.0
+      ],
+      "threshold": [
+        400,
+        600
+      ],
+      "target_reading": [
+        0.5,
+        3.0
+      ],
+      "tolerance": [
+        0.05,
+        0.4
+      ]
+    },
+    "setup": "The lab door has a lamp and a photocell. Bright red light does nothing, but the right colour should open it.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Each colour carries a different amount of energy per packet of light.",
+      "Try a bluer lamp before you turn up the brightness.",
+      "Set the colour past the door's threshold and the readout will rise to the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.photocell_door"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.quantum.wave_particle",
+    "reinforces": [
+      "phys.quantum.photoelectric",
+      "phys.optics.interference"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        3,
+        15
+      ],
+      "radius": [
+        0.3,
+        1.0
+      ]
+    },
+    "setup": "Single electrons are striking a screen in the Archive one dot at a time. The striped pattern only appears after a long watch.",
+    "goal": "explore_reach",
+    "hints": [
+      "Each dot is one electron, but the bright bands are where many of them land.",
+      "The pattern forms on the far screen, not at the two thin slits.",
+      "Walk to the marked spot at the screen and stand in the tiny circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.archive_double_slit"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.grav.general_relativity",
+    "reinforces": [
+      "phys.rel.time_dilation",
+      "phys.rel.mass_energy"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Euler Observatory",
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        400,
+        2500
+      ],
+      "radius": [
+        2,
+        8
+      ]
+    },
+    "setup": "Two matched clocks were left at the dome and the shore. The one higher up has pulled ahead, and the marker is out on the ridge.",
+    "goal": "explore_reach",
+    "hints": [
+      "A clock deeper in gravity ticks a little slower than one above it.",
+      "The ridge marker is where the comparison display was left.",
+      "Walk out to the marker and stand within the marked circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.dome_shore_clocks"
+  },
+  {
+    "kind": "discovery",
+    "teaches": "phys.quantum.uncertainty",
+    "reinforces": [
+      "phys.quantum.wave_particle"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        9
+      ],
+      "radius": [
+        0.3,
+        1.0
+      ]
+    },
+    "setup": "A light beam in the Archive passes through a narrow slit. Squeezing it makes the spot on the far wall spread out.",
+    "goal": "explore_reach",
+    "hints": [
+      "A wave forced through a small opening fans out on the far side.",
+      "The narrowest slit gives the widest patch of light.",
+      "Stand in the tiny circle by the slit to look at the spread spot."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.discovery.archive_beam_squeeze"
+  },
+  {
+    "kind": "device",
+    "teaches": "phys.quantum.schrodinger",
+    "reinforces": [
+      "phys.quantum.uncertainty",
+      "phys.wave.standing"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "cavity_length": [
+        0.5,
+        3.0
+      ],
+      "mode_number": [
+        1,
+        4
+      ],
+      "band_position": [
+        0.0,
+        1.0
+      ],
+      "target_reading": [
+        0.2,
+        0.8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A trapped electron paints bands of hits on the cave wall. The cavity needs tuning until the bright band sits on the marked line.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Only waves that fit the box can stay in it.",
+      "Count how many bright bands appear, then adjust the box length.",
+      "Tune the cavity until the band position readout reaches the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.device.archive_wave_cavity"
+  },
+  {
+    "kind": "margin",
+    "teaches": "phys.dyn.least_action",
+    "reinforces": [
+      "phys.energy.conservation",
+      "phys.kin.projectile"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "drop": [
+        0.5,
+        3.0
+      ],
+      "span": [
+        1.5,
+        6.0
+      ],
+      "gravity": [
+        4.9,
+        9.81
+      ],
+      "tolerance": [
+        0.02,
+        0.2
+      ]
+    },
+    "setup": "Three bent wires join the same high shelf to the same low peg. A bead takes different times on each, and the quickest wire is not the shortest.",
+    "goal": "minima_reach",
+    "hints": [
+      "The bead gains speed as it drops, so an early steep fall can pay off.",
+      "Compare a straight wire with one that dips down first.",
+      "Sketch the curve that drops steeply, then flattens toward the peg."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.margin.brachistochrone_wires"
+  },
+  {
+    "kind": "explore",
+    "teaches": "phys.dyn.noether",
+    "reinforces": [
+      "phys.dyn.least_action",
+      "phys.energy.conservation"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        10,
+        60
+      ],
+      "radius": [
+        1,
+        4
+      ]
+    },
+    "setup": "The collision bench has been shifted along the cave and the run repeated. The same push and the same carts must give the same result.",
+    "goal": "explore_reach",
+    "hints": [
+      "The carts only care about the gap between them, not where the bench stands.",
+      "The new mark is further down the cave, past the old bench position.",
+      "Walk to the new bench mark and step inside the circle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    },
+    "id": "enc.explore.archive_translated_bench"
+  }
+]

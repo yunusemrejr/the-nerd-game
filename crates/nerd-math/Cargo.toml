@@ -1,0 +1,9 @@
+[package]
+name = "nerd-math"
+description = "The Nerd Game: nerd-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

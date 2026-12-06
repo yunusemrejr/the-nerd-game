@@ -17,6 +17,7 @@ function scene(w,h){
  const circle=(x,y,r,fill,stroke='none',sw=1)=>shapes.push({type:'circle',x,y,r,fill,stroke,sw});
  const rect=(x,y,a,b,fill,stroke='none',sw=1)=>poly([x,y,x+a,y,x+a,y+b,x,y+b],fill,stroke,sw);
  const word=(s,x,y,size,stroke=C.ink)=>{let p=x; for(const c of s){if(c===' '){p+=size*.65;continue} for(const seg of glyph[c]||[]){const pts=[];for(let i=0;i<seg.length;i+=2)pts.push(p+seg[i]*size/10,y+seg[i+1]*size/10);line(pts,stroke,size*.085)}p+=size*1.08;}};
+ const subWord=(s,x,y,size,stroke=C.soft)=>{let p=x; for(const c of s){if(c===' '){p+=size*.52;continue} const segs=lowerGlyph[c]||glyph[c]||[]; for(const seg of segs){const pts=[];for(let i=0;i<seg.length;i+=2)pts.push(p+seg[i]*size/10,y+seg[i+1]*size/10);shapes.push({type:'line',pts,fill:'none',stroke,sw:Math.max(1.4,size*.105)})} const narrow=(c==='i'||c==='l'||c==='I'||c==='.'||c===','||c==='·'); p+=size*(narrow?.58:.98);}};
  const icon=w===512&&h===512||w===64; const social=h===640; 
  rect(0,0,w,h,C.paper); for(let x=0;x<w;x+=8)line([x,0,x,h],C.grid,.45); for(let y=0;y<h;y+=8)line([0,y,w,y],C.grid,.45);
  if(icon){
@@ -59,8 +60,8 @@ function scene(w,h){
   for(let x=350;x<=1150;x+=80)line([640+(x-640)*.35,base-31,x,base-3],C.grid,.8);for(const d of [5,12,20,29])line([350,base-d,1215,base-d],C.grid,.7);
   const parab=[];for(let x=0;x<=300;x+=3)parab.push(903+x,base-24-0.003*(x*(300-x)));line(parab,C.red,4);
   const vx=1053,vy=base-91.5;circle(vx,vy,10,C.paper,C.verified,2);circle(vx,vy,6,'none',C.verified,1.5);circle(vx,vy,2.7,C.verified);line([vx-19,vy-2,vx+19,vy-2],C.red,1.6);
-  // Text is intentionally limited to the supplied subtitle.
-  shapes.push({type:'text',x:62,y:titleY+titleSize+39,text:'Kelvin Island · Math, Physics & CS in 3D',size:social?25:20,fill:C.soft});
+  // Pure vector geometric subtitle (no host <text> / font-family dependency).
+  subWord('Kelvin Island · Math, Physics & CS in 3D',62,titleY+titleSize+22,social?20:16,C.soft);
  }
  return shapes;
 }

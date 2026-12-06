@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libgtk-3-dev \
+            libwebkit2gtk-4.1-dev \
+            libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test workspace (without the native shell)
+        run: cargo test --workspace --exclude nerd-shell
+
+      - name: Test native shell
+        run: cargo test -p nerd-shell
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build web bundle
+        run: node tools/build-web.mjs
+
+      - name: Wasm smoke test
+        run: |
+          if [ -f tools/wasm-smoke.mjs ]; then
+            node tools/wasm-smoke.mjs
+          else
+            echo "tools/wasm-smoke.mjs is not present yet, skipping"
+          fi
+
+      - name: Content check
+        run: |
+          if [ -f tools/check-content.mjs ]; then
+            node tools/check-content.mjs
+          else
+            echo "tools/check-content.mjs is not present yet, skipping"
+          fi
+
+      - name: UI unit tests
+        run: |
+          if [ -f web/js/ui/mathml.test.mjs ]; then
+            node web/js/ui/mathml.test.mjs
+          else
+            echo "web/js/ui/mathml.test.mjs is not present yet, skipping"
+          fi
+
+  shell:
+    name: Native shell (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libgtk-3-dev \
+            libwebkit2gtk-4.1-dev \
+            libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build web bundle
+        run: node tools/build-web.mjs
+
+      - name: Build native shell
+        run: cargo build --release -p nerd-shell
+
+      - name: Selftest (Unix)
+        if: runner.os != 'Windows'
+        run: ./target/release/the-nerd-game --selftest
+
+      - name: Selftest (Windows)
+        if: runner.os == 'Windows'
+        run: .\target\release\the-nerd-game.exe --selftest

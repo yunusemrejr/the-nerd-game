@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#game,
+#ui-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-root {
+  pointer-events: none;
+  contain: layout style;
+}
+
+#ui-root button,
+#ui-root input,
+#ui-root select,
+#ui-root canvas {
+  pointer-events: auto;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--shade);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+
+button + button {
+  margin-left: 8px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.center {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.veil {
+  background: rgba(15, 27, 61, 0.65);
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.highlight {
+  background: var(--yellow);
+  padding: 0 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.display-heading svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+button .ng-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}

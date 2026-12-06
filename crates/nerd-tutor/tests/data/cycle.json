@@ -1,0 +1,18 @@
+[
+  {
+    "id": "math.logic.cycle_a",
+    "field": "math",
+    "sub": "logic",
+    "tier": 3,
+    "title": "Cycle A",
+    "prereq": ["math.logic.cycle_b"]
+  },
+  {
+    "id": "math.logic.cycle_b",
+    "field": "math",
+    "sub": "logic",
+    "tier": 3,
+    "title": "Cycle B",
+    "prereq": ["math.logic.cycle_a"]
+  }
+]

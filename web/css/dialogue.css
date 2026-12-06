@@ -1,0 +1,145 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dialogue-strip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(760px, calc(100% - 32px));
+  padding: 16px 20px 12px;
+  pointer-events: auto;
+}
+
+.dialogue-strip[hidden],
+.bubble[hidden] {
+  display: none;
+}
+
+.speaker {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.speaker-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.speaker-role {
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.dialogue-log {
+  min-height: 3.2em;
+  max-height: 28vh;
+  overflow: hidden;
+}
+
+.dialogue-line {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 240ms cubic-bezier(.2, .8, .2, 1), transform 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.dialogue-line.in {
+  opacity: 1;
+  transform: none;
+}
+
+.dialogue-line.old {
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.dialogue-line.typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--ink);
+  vertical-align: -0.15em;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: left;
+}
+
+.choice:focus-visible,
+.choice:hover {
+  background: var(--yellow);
+}
+
+/* Speech bubble above the NPC head; positioned by transform from label projection. */
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(280px, 60vw);
+  pointer-events: none;
+}
+
+.bubble-body {
+  position: relative;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.bubble-ghost {
+  visibility: hidden;
+}
+
+.bubble-typed {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+}
+
+.bubble-tail {
+  position: absolute;
+  left: calc(var(--tail-x, 24px) - 9px);
+  top: calc(100% - 3px);
+  overflow: visible;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bubble[data-placement="below"] .bubble-tail {
+  top: -9px;
+  transform: scaleY(-1);
+}

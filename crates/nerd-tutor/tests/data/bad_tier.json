@@ -1,0 +1,10 @@
+[
+  {
+    "id": "math.alg.too_high",
+    "field": "math",
+    "sub": "alg",
+    "tier": 10,
+    "title": "Too high",
+    "prereq": []
+  }
+]

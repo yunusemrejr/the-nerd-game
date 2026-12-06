@@ -1,0 +1,10 @@
+[
+  {
+    "id": "math.alg.orphan",
+    "field": "math",
+    "sub": "alg",
+    "tier": 1,
+    "title": "Orphan concept",
+    "prereq": ["math.alg.absent"]
+  }
+]

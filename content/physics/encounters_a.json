@@ -1,0 +1,1567 @@
+[
+  {
+    "id": "enc.explore.pier_grid",
+    "kind": "explore",
+    "teaches": "phys.kin.position",
+    "reinforces": [
+      "phys.kin.velocity"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        18,
+        46
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "east": [
+        8,
+        30
+      ],
+      "north": [
+        5,
+        26
+      ]
+    },
+    "setup": "Mika left a note at the ferry pier asking where the boathouse sits. Walk to the marked spot and pin both places on the grid.",
+    "goal": "explore_reach",
+    "hints": [
+      "Count the squares between the pier and your landmark, east first and north second.",
+      "The pier is your starting corner. Read how many squares across and how many up the note is pinned.",
+      "Walk to the grid square six across and four up from the pier, then stand inside its ring."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mika_landmarks",
+    "kind": "npc",
+    "teaches": "phys.kin.position",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "landmark_count": [
+        2,
+        6
+      ],
+      "grid_step": [
+        1,
+        5
+      ],
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika is sketching the cove and has lost the words beside her landmark marks. She asks how to say where each mark is.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask her what she would use as a starting corner for the map.",
+      "A mark needs the same two numbers every time, no matter who reads the map.",
+      "Tell her to give each mark its distance across from the pier and its distance up from the pier."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.sine_hare_speed",
+    "kind": "creature",
+    "teaches": "phys.kin.speed",
+    "reinforces": [
+      "phys.kin.position",
+      "phys.kin.velocity"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "post_distance": [
+        20,
+        40
+      ],
+      "bell_period": [
+        6,
+        15
+      ],
+      "tolerance": [
+        0.1,
+        0.4
+      ],
+      "cruise_speed": [
+        2,
+        8
+      ]
+    },
+    "setup": "A Sine-hare paces between two painted posts by the cove and a bell rings once per trip. Match the hare's path before it bounds away.",
+    "goal": "creature_law_match",
+    "hints": [
+      "Follow the hare between the posts and count how many bell ticks one trip takes.",
+      "The posts are a known distance apart. A shorter trip in the same number of ticks means a slower hare.",
+      "Trace a straight line between the posts paced at one length of the run per bell interval."
+    ],
+    "script": {
+      "intro": "dlg.creature.intro",
+      "success": "dlg.creature.win",
+      "fail": "dlg.creature.miss"
+    }
+  },
+  {
+    "id": "enc.device.pier_crane",
+    "kind": "device",
+    "teaches": "phys.grav.weight",
+    "reinforces": [
+      "phys.kin.speed"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "dial_a": [
+        0,
+        100
+      ],
+      "dial_b": [
+        0,
+        100
+      ],
+      "target_reading": [
+        20,
+        90
+      ],
+      "tolerance": [
+        1,
+        5
+      ],
+      "bucket_mass": [
+        2,
+        9
+      ],
+      "gravity": [
+        9.8,
+        9.8
+      ]
+    },
+    "setup": "The pier crane has a dial on its rope and two fish buckets waiting. Set the dials to the pull each bucket should show before the winch runs.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The fuller bucket should make the dial climb further than the empty one.",
+      "Twice as much fish needs twice the reading. Try setting the dials in proportion to what hangs below.",
+      "Dial in each bucket mass in kilograms times nine point eight, then compare the two readings."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_fish_bucket",
+    "kind": "npc",
+    "teaches": "phys.grav.weight",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "bucket_mass": [
+        2,
+        9
+      ],
+      "helper_mass": [
+        1,
+        4
+      ],
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias is lifting a fish bucket on a spring scale and cannot decide which bucket feels heavier. He asks what the scale is really showing.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask him whether the empty bucket still makes the spring stretch.",
+      "The scale reads the pull on the spring, not just the fish inside.",
+      "Tell him the heavier bucket stretches the spring further because gravity pulls more on more mass."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.floe_ice_block",
+    "kind": "explore",
+    "teaches": "phys.fluid.buoyancy",
+    "reinforces": [
+      "phys.grav.weight"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "snow_load": [
+        4,
+        26
+      ],
+      "ice_freeboard": [
+        0.2,
+        1.2
+      ]
+    },
+    "setup": "A flat ice block drifts offshore with a pile of snow beside it. Walk out and load it until it floats low but stays above the water.",
+    "goal": "explore_reach",
+    "hints": [
+      "Notice how the block sinks a little each time you add snow.",
+      "Stop loading while a lip of ice still shows above the surface.",
+      "Walk to the marked block and load it until only a thin rim of ice remains above the water."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.carnot_pools",
+    "kind": "explore",
+    "teaches": "phys.thermo.temperature",
+    "reinforces": [
+      "phys.kin.position"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "pool_temps": [
+        5,
+        75
+      ],
+      "order": [
+        0,
+        1
+      ]
+    },
+    "setup": "Three Carnot pools steam in the snow, and the thermometer case has gone missing. Walk the pool edges and rank them from coolest to hottest.",
+    "goal": "explore_reach",
+    "hints": [
+      "Dip a hand in each pool, then compare what your hand says with the reading at the rack.",
+      "Your hand compares pools, but only the rack gives numbers. Check each pool in turn.",
+      "Walk to each pool mark and note its number, then visit them in order from the smallest reading up."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.greenhouse_ripple_tank",
+    "kind": "device",
+    "teaches": "phys.wave.ripples",
+    "reinforces": [
+      "phys.kin.speed"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "dial_a": [
+        0.02,
+        0.4
+      ],
+      "dial_b": [
+        0,
+        6.28
+      ],
+      "target_reading": [
+        0.05,
+        0.3
+      ],
+      "tolerance": [
+        0.01,
+        0.06
+      ],
+      "ring_spacing": [
+        0.03,
+        0.12
+      ],
+      "wave_speed": [
+        0.2,
+        2
+      ]
+    },
+    "setup": "A cork floats in the greenhouse tank while a dripper makes rings across the surface. Set the controls so the rings keep the cork bobbing as you like.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch one ring reach the cork and see how far the next ring trails behind it.",
+      "Rings that are evenly spaced keep the cork bobbing at a steady beat.",
+      "Set the dripper spacing and beat to the pattern you measured from the rings crossing the cork."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.ferry_captain_current",
+    "kind": "npc",
+    "teaches": "phys.kin.velocity",
+    "reinforces": [
+      "phys.kin.speed"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "boat_speed": [
+        2,
+        6
+      ],
+      "current_speed": [
+        1,
+        5
+      ],
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The ferry captain points at the wake: the boat is heading straight out but sliding sideways. She asks which way it really travels.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask her what the water itself is doing underneath the bow.",
+      "The bow points one way and the current carries the hull another. Combine the two.",
+      "Tell her the boat goes where the two arrows end when placed tip to tail, not where the bow points."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.cove_crossing",
+    "kind": "explore",
+    "teaches": "phys.kin.velocity",
+    "reinforces": [
+      "phys.kin.position",
+      "phys.kin.speed"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "current_speed": [
+        1,
+        5
+      ]
+    },
+    "setup": "The little rowboat is tied at the pier and the current is running sideways across the cove. Row out and see where the boat ends up.",
+    "goal": "explore_reach",
+    "hints": [
+      "Point the bow across the cove, then watch how the water moves you sideways.",
+      "Aim a little upstream of the landing spot and let the current finish the trip.",
+      "Walk to the far landing mark with the boat aimed upstream of it, so the current carries you onto the mark."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mika_sled_race",
+    "kind": "npc",
+    "teaches": "phys.kin.acceleration",
+    "reinforces": [
+      "phys.kin.velocity"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "mark_gaps": [
+        0.5,
+        4
+      ],
+      "slope_time": [
+        2,
+        8
+      ],
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika has chalked a sled route down the village slope. She says the chalk marks are uneven and wants to know what that says about the run.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask her whether the sled covers more ground in the later seconds.",
+      "Equal time between marks means wide gaps signal a faster sled.",
+      "Tell her the growing gaps mean the sled is gaining speed as it runs."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.gauss_coast_test",
+    "kind": "device",
+    "teaches": "phys.dyn.inertia",
+    "reinforces": [
+      "phys.kin.velocity"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        0.5,
+        8
+      ],
+      "dial_b": [
+        0.1,
+        2
+      ],
+      "target_reading": [
+        1,
+        6
+      ],
+      "tolerance": [
+        0.1,
+        0.5
+      ],
+      "launch_speed": [
+        1,
+        4
+      ],
+      "surface_drag": [
+        0.1,
+        2
+      ]
+    },
+    "setup": "Gauss the drone will coast across the corridor on a single motor pulse. Set the glide distance on both floor panels before the test run.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A smooth floor should let Gauss travel farther before it stops.",
+      "Choose a long glide for the tile and a short one for the canteen rug.",
+      "Set the tile panel near its longest glide and the rug panel near its shortest."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.pier_vacuum_tube",
+    "kind": "discovery",
+    "teaches": "phys.grav.free_fall",
+    "reinforces": [
+      "phys.grav.weight"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        4,
+        14
+      ],
+      "radius": [
+        1,
+        2
+      ],
+      "tube_height": [
+        0.8,
+        2.2
+      ],
+      "drop_time": [
+        0.4,
+        0.8
+      ]
+    },
+    "setup": "A glass tube mounted by the pier holds a hammer and a feather behind a catch. Step up and release the catch to see which one lands first.",
+    "goal": "explore_reach",
+    "hints": [
+      "Stand close enough to the tube to work the catch on the side.",
+      "Both objects start at the same height inside the glass, and the air is pumped out.",
+      "Walk into the small ring at the tube and pull the catch; both objects should hit the base together."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.carnot_stone_bridge",
+    "kind": "explore",
+    "teaches": "phys.thermo.heat_flow",
+    "reinforces": [
+      "phys.thermo.temperature"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "distance": [
+        20,
+        55
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "hot_temp": [
+        45,
+        85
+      ],
+      "cold_temp": [
+        5,
+        25
+      ],
+      "stone_mass": [
+        1,
+        5
+      ]
+    },
+    "setup": "A hot stone sits between two Carnot pools with a note about matching their temperatures. Carry it along the stone bridge and check both pool edges.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start at the pool the steam rises from and follow the bridge to the quiet one.",
+      "Heat leaves the hot stone and warms the colder pool as you go.",
+      "Visit the steaming pool first, then walk to the still pool and read both thermometers."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.barrel_leak_rig",
+    "kind": "device",
+    "teaches": "phys.fluid.pressure",
+    "reinforces": [
+      "phys.grav.weight"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        0,
+        10
+      ],
+      "dial_b": [
+        0,
+        10
+      ],
+      "target_reading": [
+        3,
+        9
+      ],
+      "tolerance": [
+        0.1,
+        0.4
+      ],
+      "tap_depth": [
+        0.2,
+        1.5
+      ],
+      "jet_speed": [
+        2,
+        6
+      ]
+    },
+    "setup": "The canteen water barrel has three taps at different heights. Set each jet dial to the reach its tap should have before someone opens all three.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The lowest tap has the most water stacked above it.",
+      "A tap farther below the surface pushes a faster jet.",
+      "Give the lowest tap the strongest jet and the highest tap the weakest."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.canteen_winch",
+    "kind": "device",
+    "teaches": "phys.energy.work",
+    "reinforces": [
+      "phys.grav.weight"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        4,
+        30
+      ],
+      "dial_b": [
+        0,
+        20
+      ],
+      "target_reading": [
+        8,
+        28
+      ],
+      "tolerance": [
+        1,
+        4
+      ],
+      "crate_mass": [
+        10,
+        40
+      ],
+      "ramp_height": [
+        1,
+        6
+      ]
+    },
+    "setup": "A supply crate waits at the bottom of the canteen ramp with a hand winch beside it. Set the turns on both dials so the crate reaches the marked height.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Think about what happens to the turns when the crate goes twice as high.",
+      "A heavier crate needs more turns for the same height.",
+      "Double the height, double the turns; double the mass, double the turns again."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.pier_shadow_line",
+    "kind": "explore",
+    "teaches": "phys.optics.shadows",
+    "reinforces": [
+      "phys.kin.position"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        18,
+        45
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "pole_height": [
+        1,
+        3
+      ],
+      "sun_angle": [
+        15,
+        55
+      ]
+    },
+    "setup": "Low sun lays long shadows along the pier. Mika wants the next stake put where its shadow will land, and asks you to check the row first.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at how far each pole shadow reaches compared with the pole itself.",
+      "All the stakes are the same height, so their shadows should end the same distance away.",
+      "Walk the shadow row to its far end, then place the last stake one shadow-length past the previous tip."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.parabola_cannon",
+    "kind": "margin",
+    "teaches": "phys.kin.projectile",
+    "reinforces": [
+      "phys.kin.velocity",
+      "phys.kin.acceleration"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli",
+      "Landing Cove"
+    ],
+    "params": {
+      "gravity": [
+        4.9,
+        11
+      ],
+      "launch_speed": [
+        8,
+        18
+      ],
+      "target_dist": [
+        8,
+        24
+      ],
+      "fence_height": [
+        1,
+        4
+      ]
+    },
+    "setup": "The canteen snowball cannon keeps dropping short of the fence-line target. Draw the arc that clears the fence and lands on the mark.",
+    "goal": "obstacle_arc",
+    "hints": [
+      "Give the snowball enough sideways speed to reach the mark before gravity pulls it down.",
+      "A steeper start lifts the arc over the fence but can leave it short of the target.",
+      "Sketch one smooth arc that passes above the fence and comes down exactly on the mark."
+    ],
+    "script": {
+      "intro": "dlg.cannon.intro",
+      "success": "dlg.cannon.win",
+      "fail": "dlg.cannon.miss"
+    }
+  },
+  {
+    "id": "enc.device.cart_spring_bench",
+    "kind": "device",
+    "teaches": "phys.dyn.newton_second",
+    "reinforces": [
+      "phys.kin.acceleration",
+      "phys.dyn.inertia"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "dial_a": [
+        1,
+        8
+      ],
+      "dial_b": [
+        2,
+        12
+      ],
+      "target_reading": [
+        0.5,
+        6
+      ],
+      "tolerance": [
+        0.1,
+        0.5
+      ],
+      "cart_mass": [
+        1,
+        8
+      ],
+      "spring_force": [
+        2,
+        12
+      ]
+    },
+    "setup": "The lab cart rolls on a low-friction bench with a spring launcher. Set the pull on each dial so the cart starts as quickly as the card asks.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The same spring gives a lighter cart a quicker start.",
+      "More mass needs more pull for the same change in speed.",
+      "Set the pull in proportion to the mass on the cart for the card reading."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.floe_push_off",
+    "kind": "discovery",
+    "teaches": "phys.dyn.newton_third",
+    "reinforces": [
+      "phys.dyn.inertia"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        4,
+        16
+      ],
+      "radius": [
+        1,
+        2
+      ],
+      "crate_mass": [
+        20,
+        80
+      ],
+      "body_mass": [
+        40,
+        90
+      ]
+    },
+    "setup": "A crate sits on slick ice at the edge of the floe with a fresh scuff behind it. Walk over and shove the crate to feel what the ice does to you.",
+    "goal": "explore_reach",
+    "hints": [
+      "Find the patch of ice where the crate has been dragged.",
+      "The smoother the ice, the more freely both you and the crate slide apart.",
+      "Walk into the ring at the crate and push it away; notice that you slide the other way."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.floe_friction_lanes",
+    "kind": "explore",
+    "teaches": "phys.dyn.friction",
+    "reinforces": [
+      "phys.dyn.newton_second"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "lane_length": [
+        8,
+        30
+      ],
+      "roughness": [
+        0.05,
+        0.6
+      ]
+    },
+    "setup": "Two ice lanes run out over the floe, one scraped rough and one polished smooth. Walk both lanes and mark where a puck would stop on each.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare the surface underfoot on the two lanes.",
+      "The rough lane grips the puck and takes its speed away sooner.",
+      "Visit the rough lane first and the polished one second, marking the shorter stop on the rough ice."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.bounce_boar_haystack",
+    "kind": "creature",
+    "teaches": "phys.energy.kinetic",
+    "reinforces": [
+      "phys.kin.velocity",
+      "phys.energy.work"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "ramp_height": [
+        0.5,
+        3
+      ],
+      "boar_speed": [
+        2,
+        8
+      ],
+      "hay_scatter": [
+        1,
+        5
+      ],
+      "tolerance": [
+        0.1,
+        0.4
+      ]
+    },
+    "setup": "A Bounce-boar waits below a ramp of hay bales. Match its charge so the bales scatter; the ramp height is written on the ranger card.",
+    "goal": "creature_law_match",
+    "hints": [
+      "A faster boar should send the hay farther than a slower one.",
+      "The height it starts from sets how fast it arrives at the bales.",
+      "Trace a charge fast enough to scatter the stack, then raise the ramp to make it stick."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.observatory_hoist",
+    "kind": "device",
+    "teaches": "phys.energy.potential",
+    "reinforces": [
+      "phys.energy.work",
+      "phys.grav.free_fall"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "dial_a": [
+        1,
+        8
+      ],
+      "dial_b": [
+        0.5,
+        6
+      ],
+      "target_reading": [
+        1,
+        6
+      ],
+      "tolerance": [
+        0.1,
+        0.5
+      ],
+      "counterweight_height": [
+        1,
+        8
+      ],
+      "counterweight_mass": [
+        4,
+        20
+      ]
+    },
+    "setup": "The Observatory hoist lifts a crate when its counterweight falls. Set the height on each dial before the rope is released.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A counterweight dropped from higher up should lift the crate farther.",
+      "A heavier crate needs a higher counterweight to reach the same mark.",
+      "Raise the counterweight when the crate is heavier or must go higher."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.hooke_spring_bench",
+    "kind": "device",
+    "teaches": "phys.osc.hooke",
+    "reinforces": [
+      "phys.dyn.newton_second",
+      "phys.energy.work"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "dial_a": [
+        0.02,
+        0.4
+      ],
+      "dial_b": [
+        0.2,
+        3
+      ],
+      "target_reading": [
+        0.05,
+        0.35
+      ],
+      "tolerance": [
+        0.005,
+        0.03
+      ],
+      "hang_mass": [
+        0.2,
+        3
+      ],
+      "spring_constant": [
+        4,
+        40
+      ]
+    },
+    "setup": "A bench spring in the mechanics lab has a hook and a ruler. Set the stretch on each dial so the pointer lines up with the scale.",
+    "goal": "device_calibrate",
+    "hints": [
+      "One extra lab weight should stretch the spring by the same extra amount each time.",
+      "Double the hanging mass and the hook ought to sit twice as far down.",
+      "Set the stretch in proportion to the mass hung on the hook."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.canteen_hose_nozzle",
+    "kind": "device",
+    "teaches": "phys.fluid.flow",
+    "reinforces": [
+      "phys.fluid.pressure"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        0.2,
+        1
+      ],
+      "dial_b": [
+        1,
+        8
+      ],
+      "target_reading": [
+        0.5,
+        4
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ],
+      "nozzle_area": [
+        0.2,
+        1
+      ],
+      "flow_rate": [
+        0.5,
+        4
+      ]
+    },
+    "setup": "The canteen pump runs steadily into a hose with a squeeze nozzle. Set the jet speed on both dials while the bucket nearby fills.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Squeezing the nozzle makes the jet shoot farther, but the bucket should fill just as fast.",
+      "A smaller opening needs a faster jet to pass the same amount of water each second.",
+      "Set the jet speed higher when the nozzle opening is smaller, keeping the flow the same."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.kepler_sled_dip",
+    "kind": "explore",
+    "teaches": "phys.energy.conservation",
+    "reinforces": [
+      "phys.energy.kinetic",
+      "phys.energy.potential"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "ridge_height": [
+        2,
+        10
+      ],
+      "dip_depth": [
+        0.5,
+        5
+      ]
+    },
+    "setup": "A sled sits at the top of the reserve ridge above a shallow dip. Ride the marked route through the dip and check the speed card at the far end.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start high on the ridge so the sled has room to pick up speed.",
+      "The height you lose on the way down turns into speed in the dip.",
+      "Walk to the ridge mark, take the sled through the dip, and reach the speed card on the far side."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.canteen_crank_generator",
+    "kind": "device",
+    "teaches": "phys.energy.power",
+    "reinforces": [
+      "phys.energy.work"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        8,
+        30
+      ],
+      "dial_b": [
+        1,
+        9
+      ],
+      "target_reading": [
+        2,
+        12
+      ],
+      "tolerance": [
+        0.1,
+        0.6
+      ],
+      "bucket_mass": [
+        8,
+        30
+      ],
+      "lift_time": [
+        2,
+        20
+      ]
+    },
+    "setup": "Mika is cranking the canteen generator to lift a water bucket. Match the crank rate on the dials to the lamp brightness on the card.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A brighter lamp needs the energy delivered faster.",
+      "The same bucket lifted in half the time calls for twice the effort rate.",
+      "Set a faster crank for a brighter lamp or a heavier bucket."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.air_track_balls",
+    "kind": "device",
+    "teaches": "phys.dyn.momentum",
+    "reinforces": [
+      "phys.dyn.newton_third"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "dial_a": [
+        0.2,
+        2
+      ],
+      "dial_b": [
+        0.5,
+        4
+      ],
+      "target_reading": [
+        0.2,
+        5
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ],
+      "ball_mass": [
+        0.2,
+        2
+      ],
+      "ball_speed": [
+        0.5,
+        4
+      ]
+    },
+    "setup": "Two steel balls wait on the low-friction air track. Set each dial so the pair carries the motion written on the experiment card.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A heavier ball carries more motion at the same speed.",
+      "A light fast ball can match a heavy slow one.",
+      "Set the mass-speed product for each ball so their sum reaches the card reading."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.floe_sled_bump",
+    "kind": "explore",
+    "teaches": "phys.dyn.collisions",
+    "reinforces": [
+      "phys.dyn.momentum"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "sled_mass": [
+        20,
+        80
+      ],
+      "stone_load": [
+        5,
+        40
+      ]
+    },
+    "setup": "Two ice sleds rest bumper to bumper on the floe, one with a stack of stones beside it. Walk out and add stones to predict how the pair drifts after a bump.",
+    "goal": "explore_reach",
+    "hints": [
+      "Try loading the sled that is meant to keep moving forward.",
+      "The pair shares the push, so the loaded sled should change speed less.",
+      "Walk to the marked sled, load the stones, then send the other sled into it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.shutter_lever",
+    "kind": "device",
+    "teaches": "phys.rot.torque",
+    "reinforces": [
+      "phys.dyn.newton_second"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "dial_a": [
+        0.1,
+        1.2
+      ],
+      "dial_b": [
+        10,
+        90
+      ],
+      "target_reading": [
+        2,
+        90
+      ],
+      "tolerance": [
+        2,
+        10
+      ],
+      "handle_length": [
+        0.1,
+        1.2
+      ],
+      "push_force": [
+        10,
+        90
+      ]
+    },
+    "setup": "The canteen storm shutter is jammed and the handle has several holes. Slide the bar to a hole and set the push so the shutter swings at last.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A push farther from the hinge turns the shutter more easily.",
+      "Keep the same push and try the hole that gives the longest handle.",
+      "Set the longest handle length and a push aimed across the bar, not along it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.newton_cannon_dome",
+    "kind": "margin",
+    "teaches": "phys.grav.orbit",
+    "reinforces": [
+      "phys.grav.free_fall",
+      "phys.kin.projectile"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "gravity": [
+        4,
+        12
+      ],
+      "launch_speed": [
+        5,
+        20
+      ],
+      "orbit_radius": [
+        3,
+        12
+      ],
+      "tolerance": [
+        0.05,
+        0.3
+      ]
+    },
+    "setup": "The Observatory has a little cannon aimed across a scale model of the island. Draw the path that keeps a shot circling the globe instead of falling in.",
+    "goal": "orbit_stable",
+    "hints": [
+      "A faster shot travels farther before it drops toward the model.",
+      "The shot must keep missing the ground as the globe curves away.",
+      "Sketch a closed loop around the globe with the shot moving fast enough to stay up."
+    ],
+    "script": {
+      "intro": "dlg.orbit.intro",
+      "success": "dlg.orbit.win",
+      "fail": "dlg.orbit.miss"
+    }
+  },
+  {
+    "id": "enc.device.optics_mirror_bench",
+    "kind": "device",
+    "teaches": "phys.optics.reflection",
+    "reinforces": [
+      "phys.optics.shadows"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "dial_a": [
+        0,
+        45
+      ],
+      "dial_b": [
+        10,
+        70
+      ],
+      "target_reading": [
+        10,
+        70
+      ],
+      "tolerance": [
+        1,
+        5
+      ],
+      "mirror_angle": [
+        0,
+        45
+      ],
+      "beam_angle": [
+        10,
+        70
+      ]
+    },
+    "setup": "A lamp and a hinged mirror sit on the optics bench with a target around the corner. Turn the mirror dial until the beam lands on the target.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch where the beam goes when you tilt the mirror a little.",
+      "The beam leaves the mirror at the same angle it arrived, measured from the square edge.",
+      "Turn the mirror until the incoming and outgoing beams make equal angles with the line square to it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.carnot_rail_touch",
+    "kind": "discovery",
+    "teaches": "phys.thermo.conduction",
+    "reinforces": [
+      "phys.thermo.heat_flow"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "distance": [
+        4,
+        14
+      ],
+      "radius": [
+        1,
+        2
+      ],
+      "rail_temp": [
+        4,
+        20
+      ],
+      "touch_time": [
+        0.5,
+        3
+      ]
+    },
+    "setup": "A metal rail and a wooden rail leave the same hot pool side by side. Step up and try both to find out why one feels colder to the hand.",
+    "goal": "explore_reach",
+    "hints": [
+      "Both rails came out of the same water, so check what each one is made of.",
+      "Metal takes heat from your fingers faster than wood does.",
+      "Walk into the ring by the two rails, touch the metal first, then the wood."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.kepler_sling_release",
+    "kind": "explore",
+    "teaches": "phys.rot.circular_motion",
+    "reinforces": [
+      "phys.kin.acceleration"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "rope_length": [
+        1,
+        5
+      ],
+      "release_angle": [
+        0,
+        180
+      ]
+    },
+    "setup": "A bait pouch swings on a rope over the paddock and Tobias wants to know where it flies when it is let go. Walk the paddock and watch two releases.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the pouch at the moment the rope lets go.",
+      "It leaves along the line it was moving on, not straight away from the middle.",
+      "Stand at the marked spot under the far side of the swing and watch the pouch fly past on release."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.kepler_spin_seat",
+    "kind": "explore",
+    "teaches": "phys.rot.angular_momentum",
+    "reinforces": [
+      "phys.rot.torque",
+      "phys.dyn.momentum"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        2,
+        4
+      ],
+      "arm_length": [
+        0.3,
+        1.2
+      ],
+      "spin_rate": [
+        0.5,
+        4
+      ]
+    },
+    "setup": "The ranger has left two stone weights on the swivel seat with a note about counting turns. Take a spin and feel what happens when you pull them in.",
+    "goal": "explore_reach",
+    "hints": [
+      "Count how quickly the seat turns with your arms held out.",
+      "Bringing the weights closer to the middle changes how fast you spin.",
+      "Sit on the marked seat, spin up, then pull both weights in and count the faster turns."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  }
+]

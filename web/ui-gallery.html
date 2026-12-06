@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI gallery · The Nerd Game</title>
+<link rel="stylesheet" href="css/ui.css">
+<style>
+/* Gallery chrome only. The game UI inside the stage uses css/ui.css untouched. */
+body.gallery{display:grid;grid-template-columns:340px 1fr;height:100dvh;overflow:hidden}
+#gallery-rail{grid-column:1;grid-row:1}
+#stage{grid-column:2;grid-row:1}
+body.gallery.preview-only{display:block}
+.preview-only #stage{height:100dvh}
+.preview-only #gallery-rail{display:none}
+.gallery #game,.gallery #ui-root{position:absolute}
+
+#stage{position:relative;overflow:hidden;background:
+  linear-gradient(180deg,#0A1030 0%,#1C2A5E 28%,#4E63A0 46%,#8FA3D9 58%,#F3C9B8 68%,
+  #E9EEF5 68.6%,#C6D2E8 84%,#9FAFD8 100%)}
+/* Aurora ribbons: the scene palette's own colours, blurred into the dusk sky. */
+#stage::before{content:"";position:absolute;top:4%;left:-20%;width:140%;height:24%;
+  background:linear-gradient(100deg,transparent 12%,rgba(61,255,168,.4) 30%,rgba(122,92,255,.38) 52%,transparent 78%);
+  filter:blur(26px);animation:drift 46s linear infinite alternate}
+/* Drifting snow: one tiled dot field, moved by background-position. */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.85) 1.5px,transparent 2px),
+  radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px);
+  background-size:340px 340px,210px 210px;animation:fall 16s linear infinite}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes fall{from{background-position:0 -340px,120px -210px}to{background-position:34px 340px,150px 210px}}
+.cabin{position:absolute;left:7%;bottom:24%;width:130px;height:70px;background:#33406B;
+  clip-path:polygon(0 42%,50% 0,100% 42%,100% 100%,0 100%)}
+.cabin::before,.cabin::after{content:"";position:absolute;bottom:14px;width:16px;height:16px;background:#FFB04A;
+  box-shadow:0 0 18px 4px rgba(255,176,74,.5)}
+.cabin::before{left:26px}.cabin::after{left:78px}
+
+#gallery-rail{border-right:2px solid var(--ink);overflow-y:auto;padding:24px 16px;
+  background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:8px 8px}
+#gallery-rail .rail-title{margin-bottom:4px}
+#gallery-rail .rail-title svg{display:block;max-width:100%;height:auto}
+#gallery-rail>p{font-size:13px;color:var(--soft)}
+.rail-group h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  border-top:2px solid var(--ink);padding-top:12px;margin:20px 0 8px}
+.rail-group button{display:block;width:100%;margin:0 0 6px;text-align:left;font-size:16px}
+.rail-group button.now{background:var(--yellow)}
+.rail-group button.now::before{content:"▸ "}
+.keys{font-size:13px;color:var(--soft)}
+.keys b{color:var(--ink)}
+#bridge-log{margin-top:16px;border-top:2px solid var(--ink);padding-top:12px}
+#bridge-log ol{list-style:none;padding:0;margin:8px 0;font-size:12px;line-height:1.5;word-break:break-all}
+#bridge-log li{border-bottom:1px dashed var(--grid);padding:3px 0;color:var(--soft)}
+#bridge-log li b{color:var(--red)}
+#bridge-log li.in b{color:var(--blue)}
+@media(max-width:840px){body.gallery{grid-template-columns:1fr;grid-template-rows:minmax(340px,46vh) 1fr}
+  #stage{grid-column:1;grid-row:1}
+  #gallery-rail{grid-column:1;grid-row:2;border-right:0;border-top:2px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){#stage::before,#stage::after{animation:none}}
+</style>
+</head>
+<body class="gallery">
+<main id="stage" aria-label="Game screen preview">
+  <canvas id="game" aria-label="The Nerd Game world"></canvas>
+  <div class="cabin" aria-hidden="true"></div>
+  <div id="ui-root"></div>
+</main>
+<aside id="gallery-rail" aria-label="UI index">
+  <div id="rail-title" class="rail-title"></div>
+  <p>Every trigger sends real bridge messages (docs/BRIDGE.md) through the mock Rust side; the stage runs the real <code>initUI</code>.</p>
+  <div id="rail-groups"></div>
+  <p class="keys">Keys in the stage: <b>Enter / Space</b> starts from title · <b>E</b> interact · <b>N</b> notebook · <b>Esc</b> pause · <b>1–4</b> dialogue choice · <b>F3</b> stats.</p>
+  <div id="bridge-log"><h2 class="eyebrow">Bridge log</h2><ol id="log-list" aria-live="polite"></ol></div>
+</aside>
+<script type="module">
+import { createMockBridge } from './js/ui/mock-bridge.js';
+import { initUI } from './js/ui/ui.js';
+import { textSVG } from './js/ui/glyphs.js';
+
+const bridge = createMockBridge();
+const logList = document.getElementById('log-list');
+function log(dir, payload) {
+  const li = document.createElement('li');
+  li.className = dir;
+  const arrow = document.createElement('b');
+  arrow.textContent = dir === 'out' ? '→ ' : '← ';
+  let json = JSON.stringify(payload);
+  if (json.length > 160) json = json.slice(0, 157) + '…';
+  li.append(arrow, document.createTextNode(json));
+  logList.prepend(li);
+  while (logList.children.length > 14) logList.lastChild.remove();
+}
+
+const ui = initUI({
+  send(cmd) { log('out', cmd); bridge.send(cmd); },
+  onMessage(cb) { bridge.onMessage((m) => { log('in', m); cb(m); }); },
+  onLabels(cb) { bridge.onLabels((labels) => { cb(labels); }); },
+});
+
+document.getElementById('rail-title').append(textSVG('UI GALLERY', { size: 44, drawOn: true }));
+
+const groups = [
+  ['Title & loading', [
+    ['Title screen', () => ui.show('title')],
+    ['New game (boot + loading)', () => bridge.demo.boot()],
+    ['Loading step 1', () => bridge.demo.loading(1)],
+    ['Loading step 2', () => bridge.demo.loading(2)],
+    ['Loading step 3', () => bridge.demo.loading(3)],
+    ['Loading step 4', () => bridge.demo.loading(4)],
+  ]],
+  ['HUD', [
+    ['World + HUD + map + quest', () => bridge.demo.world()],
+    ['Interaction prompt', () => bridge.demo.prompt()],
+    ['Prompt cleared', () => bridge.demo.promptOff()],
+    ['Labels (speech bubble)', () => bridge.demo.labels()],
+    ['Back to HUD', () => ui.show('hud')],
+  ]],
+  ['Dialogue', [
+    ['Mika — choices', () => bridge.demo.dialogue()],
+    ['Mika — lattice beat', () => bridge.demo.dialogueChoices()],
+    ['Dialogue closed', () => bridge.demo.dialogueOff()],
+  ]],
+  ['The Margin', [
+    ['Margin — line fit', () => bridge.demo.margin('line')],
+    ['Margin — parabola fit', () => bridge.demo.margin('arc')],
+    ['Margin closed', () => bridge.demo.marginOff()],
+    ['Margin — circle fit', () => bridge.demo.margin('circle')],
+    ['Margin — sine fit', () => bridge.demo.margin('sine')],
+  ]],
+  ['Notebook', [
+    ['Cards + ladder', () => { bridge.demo.notebook(); ui.show('notebook'); }],
+    ['Empty notebook', () => { bridge.demo.notebookEmpty(); ui.show('notebook'); }],
+  ]],
+  ['Pause, settings, saves', [
+    ['Pause menu', () => ui.show('pause')],
+    ['Settings', () => ui.show('settings')],
+    ['Save slots', () => ui.show('slots-save')],
+    ['Continue slots', () => ui.show('slots-load')],
+    ['Saved list (slots 1–3)', () => bridge.demo.saved()],
+  ]],
+  ['Toast, error, hidden', [
+    ['Toast', () => bridge.demo.toast('Notebook saved.')],
+    ['Error screen', () => bridge.demo.error()],
+    ['Tab hidden', () => ui.show('hidden')],
+    ['Calibration device', () => bridge.demo.device()],
+  ]],
+];
+
+const rail = document.getElementById('rail-groups');
+for (const [name, items] of groups) {
+  const sec = document.createElement('section');
+  sec.className = 'rail-group';
+  const h = document.createElement('h2');
+  h.textContent = name;
+  sec.append(h);
+  for (const [label, fn] of items) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      rail.querySelectorAll('button.now').forEach((x) => x.classList.remove('now'));
+      b.classList.add('now');
+      fn();
+    });
+    sec.append(b);
+  }
+  rail.append(sec);
+}
+
+bridge.demo.boot();
+
+// ?open=N opens the Nth trigger after the boot sequence, for screenshots and deep links.
+const open = Number(new URLSearchParams(location.search).get('open'));
+if (new URLSearchParams(location.search).has('open') && Number.isInteger(open) && open >= 0) {
+  document.body.classList.add('preview-only');
+  setTimeout(() => rail.querySelectorAll('button')[open]?.click(), 3200);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "enc.explore.counting",
+    "kind": "explore",
+    "teaches": "math.arith.counting",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "The ferry crew needs a count of the crates already on the pier.",
+    "goal": "explore_reach",
+    "hints": [
+      "Mark each crate once.",
+      "Count only crates at the pier mark.",
+      "Point to each arrived crate and say the next number."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.number_line",
+    "kind": "explore",
+    "teaches": "math.arith.number_line",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "A crate is stranded at a numbered pier marker.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the marks on the pier.",
+      "Numbers increase in one direction and decrease in the other.",
+      "Start at zero and follow the marked numbers to the crate."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.shapes",
+    "kind": "explore",
+    "teaches": "math.geo.shapes",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "Cold air enters through a gap in the dock wall; an ice block may fit.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at each gap.",
+      "Compare the sides of the ice blocks with the gaps.",
+      "Find the block whose outline matches the gap."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.chance",
+    "kind": "explore",
+    "teaches": "math.prob.chance",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "Mika has a bag of colored stones and wonders which color is more likely to appear.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch several draws.",
+      "Compare how many stones of each color are in the bag.",
+      "A color with more stones has a better chance on a single draw."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.paths",
+    "kind": "explore",
+    "teaches": "math.graph.paths",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "Gauss needs a route across the linked floor tiles to its charger.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the connected tiles.",
+      "Follow links from Gauss toward the charger.",
+      "Draw through the connected tiles to the charging point."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.true_false",
+    "kind": "explore",
+    "teaches": "math.logic.true_false",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "The Annex door has two switches and lamps that show their states.",
+    "goal": "explore_reach",
+    "hints": [
+      "Check the lamps.",
+      "Each switch has two possible states.",
+      "Compare each switch position with its lamp before opening the door."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.place_value",
+    "kind": "device",
+    "teaches": "math.arith.place_value",
+    "reinforces": [
+      "math.arith.counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "controls": [
+        1,
+        2
+      ],
+      "tens_dial": [
+        0,
+        9
+      ],
+      "target_reading": [
+        27,
+        27
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ],
+      "ones_dial": [
+        0,
+        9
+      ]
+    },
+    "setup": "The crane needs 27 bolts; its stock counter has tens and ones dials.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Group the bolts.",
+      "Each full bundle holds ten bolts.",
+      "Use the tens control for bundles and the ones control for loose bolts."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.fractions",
+    "kind": "device",
+    "teaches": "math.arith.fractions",
+    "reinforces": [
+      "math.arith.counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "equal_pieces": [
+        1,
+        8
+      ],
+      "target_reading": [
+        4,
+        4
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Four canteen workers need equal shares of one flatbread.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look at the slices.",
+      "Everyone needs the same size piece.",
+      "Divide the bread into equal parts, one for each person."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.perimeter",
+    "kind": "device",
+    "teaches": "math.geo.perimeter",
+    "reinforces": [
+      "math.geo.shapes"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "rope_meters": [
+        0,
+        20
+      ],
+      "target_reading": [
+        10,
+        10
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "A rectangular paddock is 3 meters by 2 meters; the ranger needs enough rope for its boundary.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Follow the edge of the paddock.",
+      "Measure each side, not the ground inside.",
+      "Add the lengths of all the sides for the rope."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.area",
+    "kind": "device",
+    "teaches": "math.geo.area",
+    "reinforces": [
+      "math.geo.shapes",
+      "math.arith.counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "tile_count": [
+        0,
+        20
+      ],
+      "target_reading": [
+        6,
+        6
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "The observatory needs tiles for a floor 3 squares long and 2 squares wide.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look at the floor inside the outline.",
+      "Cover it with equal squares without gaps.",
+      "Count the rows and the squares in each row."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.patterns",
+    "kind": "device",
+    "teaches": "math.alg.patterns",
+    "reinforces": [
+      "math.arith.counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "next_seedlings": [
+        0,
+        12
+      ],
+      "target_reading": [
+        8,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Seed trays hold 2, 4, then 6 seedlings; the next tray needs a count.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look at how the trays change.",
+      "Compare each tray with the one before it.",
+      "Repeat the same change for the next tray."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.mean",
+    "kind": "device",
+    "teaches": "math.stat.mean",
+    "reinforces": [
+      "math.arith.counting",
+      "math.arith.number_line"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "mean_depth": [
+        0,
+        10
+      ],
+      "target_reading": [
+        4,
+        4
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Snow depths of 2, 4 and 6 units need a representative reading.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Compare the marker heights.",
+      "Move snow from taller piles to shorter ones without losing any.",
+      "Share the total evenly among all the markers."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.arrangements",
+    "kind": "device",
+    "teaches": "math.comb.arrangements",
+    "reinforces": [
+      "math.arith.counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "order_count": [
+        0,
+        10
+      ],
+      "target_reading": [
+        6,
+        6
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Three different mugs need arranging on a canteen shelf; the crew wants to know how many orders are possible.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Try a different mug first.",
+      "Keep track of the orders already made.",
+      "For each first mug, arrange the remaining mugs in both orders."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.and_or",
+    "kind": "device",
+    "teaches": "math.logic.and_or",
+    "reinforces": [
+      "math.logic.true_false"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        2
+      ],
+      "switch_a": [
+        0,
+        1
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ],
+      "switch_b": [
+        0,
+        1
+      ]
+    },
+    "setup": "The Annex lamp must light only when both switches are on.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Try each switch on its own.",
+      "One setting needs both switches; the other needs either.",
+      "Test both switches separately and together to set the lamp."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.variables",
+    "kind": "device",
+    "teaches": "math.alg.variables",
+    "reinforces": [
+      "math.alg.patterns",
+      "math.arith.place_value"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "unknown_load": [
+        0,
+        10
+      ],
+      "target_reading": [
+        5,
+        5
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "A balance has an unknown load and a known load of 5 units.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch both sides of the balance.",
+      "The blank weight stands for an amount you can change.",
+      "Adjust the unknown load until both sides are level."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.coordinates",
+    "kind": "margin",
+    "teaches": "math.alg.coordinates",
+    "reinforces": [
+      "math.arith.number_line",
+      "math.alg.patterns"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "obstacles": [],
+      "tolerance": [
+        0.1,
+        0.1
+      ]
+    },
+    "setup": "A crate waits at grid point (3, 2); Gauss starts at (0, 0). Trace a route through (3, 0) to the crate.",
+    "goal": "path_connect",
+    "hints": [
+      "Find the crate on the grid.",
+      "Read the first coordinate across and the second upward.",
+      "Go through (3, 0), then continue to (3, 2)."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.pythagoras",
+    "kind": "margin",
+    "teaches": "math.geo.pythagoras",
+    "reinforces": [
+      "math.geo.area",
+      "math.geo.perimeter"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "obstacles": [],
+      "tolerance": [
+        0.1,
+        0.1
+      ]
+    },
+    "setup": "Two observatory floor marks are 3 units across and 4 units apart vertically. Connect them by the shortest straight route.",
+    "goal": "path_connect",
+    "hints": [
+      "Compare routes between the two marks.",
+      "The horizontal and vertical distances form a right angle.",
+      "A straight diagonal is shortest; its length is five units."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.sample_space",
+    "kind": "device",
+    "teaches": "math.prob.sample_space",
+    "reinforces": [
+      "math.prob.chance",
+      "math.comb.arrangements"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "pair_count": [
+        0,
+        8
+      ],
+      "target_reading": [
+        4,
+        4
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Two spinners each have a red and a blue mark; the crew needs the number of possible ordered pairs.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Try each spinner.",
+      "Pair every mark on one spinner with every mark on the other.",
+      "List each possible pair once, including pairs with matching marks."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.combinations",
+    "kind": "device",
+    "teaches": "math.comb.combinations",
+    "reinforces": [
+      "math.comb.arrangements",
+      "math.arith.counting"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "pair_count": [
+        0,
+        8
+      ],
+      "target_reading": [
+        3,
+        3
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "A ranger has three different feed scoops and needs the number of distinct pairs.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Compare the feed pairs.",
+      "Changing the order does not make a new pair.",
+      "Choose two different scoops and count each pair only once."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.trees",
+    "kind": "margin",
+    "teaches": "math.graph.trees",
+    "reinforces": [
+      "math.graph.paths",
+      "math.alg.patterns"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "obstacles": [],
+      "tolerance": [
+        0.1,
+        0.1
+      ]
+    },
+    "setup": "Four Annex terminals need connecting so each is reachable and no cable forms a loop.",
+    "goal": "path_connect",
+    "hints": [
+      "Trace the connections between terminals.",
+      "Each terminal needs a connection, but no loop is needed.",
+      "Join each new terminal to the connected group with one cable."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.primes",
+    "kind": "device",
+    "teaches": "math.nt.primes",
+    "reinforces": [
+      "math.arith.counting",
+      "math.arith.place_value"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "prime_count": [
+        0,
+        5
+      ],
+      "target_reading": [
+        3,
+        3
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "The Archive needs the number of primes from 2 through 5.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Try making equal rows.",
+      "Look for a number that makes more than one rectangle.",
+      "Set aside numbers greater than one that only make a single row or a single column."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.sampling",
+    "kind": "device",
+    "teaches": "math.stat.sampling",
+    "reinforces": [
+      "math.stat.mean",
+      "math.prob.chance"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "controls": [
+        1,
+        1
+      ],
+      "sample_mean": [
+        0,
+        10
+      ],
+      "target_reading": [
+        4,
+        4
+      ],
+      "tolerance": [
+        0.01,
+        0.01
+      ]
+    },
+    "setup": "Three floes have snow depths of 2, 4 and 6 units; the researcher needs their sample mean.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Visit several floes.",
+      "Compare readings from different parts of the field.",
+      "Use readings spread across the field and compare their average with the map."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.linear_equations",
+    "kind": "discovery",
+    "teaches": "math.alg.linear_equations",
+    "reinforces": [
+      "math.alg.variables",
+      "math.arith.number_line"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "Dara’s lift is uneven; its counterweight has an unknown load.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the two sides of the lift.",
+      "Whatever changes on one side must be balanced on the other.",
+      "Adjust the unknown weight until the loads match."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.slope",
+    "kind": "discovery",
+    "teaches": "math.alg.slope",
+    "reinforces": [
+      "math.alg.coordinates",
+      "math.arith.fractions"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "The ferry ramp rises from the dock to the deck; its steepness matters to the crew.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the height and length of the ramp.",
+      "Compare how far the ramp rises with how far it runs.",
+      "Draw a straight ramp between the ground and the ferry edge."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.similar_triangles",
+    "kind": "discovery",
+    "teaches": "math.trig.similar_triangles",
+    "reinforces": [
+      "math.geo.pythagoras",
+      "math.arith.fractions"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "The dome casts a long shadow beside a smaller model; its height is hard to measure directly.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the model and its shadow.",
+      "The model and dome make matching shadow shapes under the same light.",
+      "Use the model height and the two shadow lengths to find the dome height."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.vectors",
+    "kind": "discovery",
+    "teaches": "math.linalg.vectors",
+    "reinforces": [
+      "math.alg.coordinates",
+      "math.geo.pythagoras"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "A crack blocks the sled route, and two arrows mark the detour.",
+    "goal": "explore_reach",
+    "hints": [
+      "Follow the sled marks.",
+      "Each arrow shows a distance and a direction.",
+      "Place the second arrow at the end of the first to find the combined move."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.modular_arithmetic",
+    "kind": "discovery",
+    "teaches": "math.nt.modular_arithmetic",
+    "reinforces": [
+      "math.arith.number_line",
+      "math.alg.patterns"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "An Archive dial returns to its first mark after the last.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the numbered dial.",
+      "After the last mark it returns to the first.",
+      "Count the steps around the dial, wrapping back at the end."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.counterexample",
+    "kind": "discovery",
+    "teaches": "math.proof.counterexample",
+    "reinforces": [
+      "math.nt.primes",
+      "math.logic.and_or"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "An Archive note claims every odd number is prime. One stone may disprove it.",
+    "goal": "explore_reach",
+    "hints": [
+      "Try a small odd number.",
+      "The claim must hold for every odd number to be true.",
+      "Find one odd number with more than two factors, such as nine."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.mobius_strip",
+    "kind": "discovery",
+    "teaches": "math.topo.mobius_strip",
+    "reinforces": [
+      "math.geo.shapes",
+      "math.geo.perimeter"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "A paper loop in the greenhouse has a curious half twist.",
+    "goal": "explore_reach",
+    "hints": [
+      "Follow the strip with your finger.",
+      "Keep tracing without lifting your finger.",
+      "A half twist before joining the ends lets one trace reach both apparent sides."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.self_similarity",
+    "kind": "discovery",
+    "teaches": "math.fractal.self_similarity",
+    "reinforces": [
+      "math.alg.patterns",
+      "math.geo.shapes"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        0.2,
+        0.5
+      ]
+    },
+    "setup": "A paper fern in the greenhouse has branches resembling the whole.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the whole paper fern.",
+      "Compare a branch with the whole shape.",
+      "Use smaller copies of the same branching shape for the next section."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.snow_spread",
+    "kind": "explore",
+    "teaches": "math.stat.std_dev",
+    "reinforces": [
+      "math.stat.mean"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "Two snow-depth displays have the same average but different spreads.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare both sets of markers.",
+      "The averages match, but the distances from the average may differ.",
+      "Bring the markers closer to or farther from their average to match the spread."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.quadratics",
+    "kind": "explore",
+    "teaches": "math.alg.quadratics",
+    "reinforces": [
+      "math.alg.linear_equations",
+      "math.geo.area"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "A cannon in Pendulum Hall must send a snowball over a bench.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the cannon arc.",
+      "The arc must rise above the bench and return to the target.",
+      "Draw a smooth arch that clears the bench and lands on the target."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.exponentials",
+    "kind": "explore",
+    "teaches": "math.alg.exponentials",
+    "reinforces": [
+      "math.alg.patterns",
+      "math.alg.variables"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "distance": [
+        2,
+        20
+      ],
+      "radius": [
+        1,
+        2
+      ]
+    },
+    "setup": "Reserve marker lights double at each step; the ranger wants to follow their growth.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the marker lights.",
+      "Each step uses the previous number of lights.",
+      "Double the number of lights at every step."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  }
+]

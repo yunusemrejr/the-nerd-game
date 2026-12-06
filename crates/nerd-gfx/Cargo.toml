@@ -1,0 +1,10 @@
+[package]
+name = "nerd-gfx"
+description = "The Nerd Game: nerd-gfx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+nerd-math = { path = "../nerd-math" }

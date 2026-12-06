@@ -1,0 +1,823 @@
+[
+  {
+    "id": "eur.math.counting",
+    "concept": "math.arith.counting",
+    "title": "Counting is one tag per thing",
+    "scene": "You stacked ferry crates and counted how many of them reached the pier mark.",
+    "intuition": "Every crate you count gets one number, and no crate is skipped or counted twice. The last number you say is the amount of crates. The crates themselves do not change; the number only describes the group.",
+    "terms": [
+      {
+        "word": "count",
+        "meaning": "The number of things in a group, found by matching each thing with one number in order."
+      },
+      {
+        "word": "number",
+        "meaning": "A word you say in a fixed order: one, two, three, and so on."
+      }
+    ],
+    "formal": "Counting a finite group of objects means pairing each object with exactly one of {{m: 1, 2, ..., n}}. When nothing is left over and none is used twice, the group has {{m: n}} objects. The order of counting does not change the result: you can count the crates from left to right or right to left and still land on {{m: n}}.",
+    "worked": "Suppose 7 crates push off the ferry and 5 of them reach the pier mark. You count the crates that arrived: 1, 2, 3, 4, 5. Five arrived, so 7 - 5 = 2 are still in the water. If you count the arriving crates in the opposite order you also say 5, because the same five crates are paired with the same five numbers.",
+    "deeper": "Grouping things into equal bundles is the next step, place value: writing tens and ones makes large counts easy to read.",
+    "next": [
+      "math.arith.place_value"
+    ],
+    "mistake": "It feels safe to count by pointing quickly and moving on, but a skipped or double-counted crate always gives the wrong last number. Counting again in a different order is the honest check."
+  },
+  {
+    "id": "eur.math.number_line",
+    "concept": "math.arith.number_line",
+    "title": "Numbers sit on a line, and you can walk both ways",
+    "scene": "You walked the numbered pier in both directions to find a stranded crate.",
+    "intuition": "Put the numbers on a straight line with equal gaps. Every step is one more or one less. Walking one way adds; walking the other way subtracts. Zero is just one more place on the line, not a wall.",
+    "terms": [
+      {
+        "word": "number line",
+        "meaning": "A straight line with marks spaced evenly apart, each mark showing a number."
+      },
+      {
+        "word": "negative number",
+        "meaning": "A number to the left of zero, standing for a position or an amount below a starting point."
+      }
+    ],
+    "formal": "On a number line, moving right by {{m: k}} steps adds {{m: k}}, and moving left by {{m: k}} steps subtracts {{m: k}}. The mark at position {{m: x}} is the number {{m: x}}, and the distance between the marks for {{m: a}} and {{m: b}} is {{m: |a - b|}}. Each step has the same length, so numbers to the left of {{m: 0}} are negative: {{m: -1, -2, -3, ...}}.",
+    "worked": "The pier mark for the crate is at step 2, but a gap starts at step 5, so the crate drifted 3 steps past the gap, to step 5 + 3 = 8. You started at step 0. Walk right 8 steps and you are at the crate. Walk back from 8 to 0: that is 8 steps left. Your total walk was 8 + 8 = 16 steps. Had the crate slipped 3 steps the other way, at 5 - 3 = 2, the two trips would be 2 + 2 = 4 steps.",
+    "deeper": "Putting two number lines at right angles makes a grid, coordinates, where a spot is fixed by how far right and how far up it sits.",
+    "next": [
+      "math.alg.coordinates",
+      "math.geo.area"
+    ],
+    "mistake": "It feels right that numbers stop at zero, because you rarely need less than nothing when carrying crates. But zero is not an edge: below zero are positions and debts just as real, and the steps keep their equal size."
+  },
+  {
+    "id": "eur.math.shapes",
+    "concept": "math.geo.shapes",
+    "title": "Shape is the outline that stays the same",
+    "scene": "You fitted ice blocks of different shapes into matching gaps in a dock wall.",
+    "intuition": "Turn a block, slide it or flip it, and it is still the same shape. What makes a gap work is the outline and its corners and sides. Two blocks fit the same hole when one can lie on the other exactly.",
+    "terms": [
+      {
+        "word": "polygon",
+        "meaning": "A flat closed shape made of straight sides that meet only at their ends."
+      },
+      {
+        "word": "congruent",
+        "meaning": "Two shapes are congruent when one can be moved, turned or flipped to lie exactly on the other."
+      }
+    ],
+    "formal": "A polygon is a closed flat shape whose sides are straight segments meeting only at their endpoints. Two polygons are congruent exactly when one can be carried onto the other by sliding, turning and flipping, without stretching. Their matching sides have equal lengths and their matching corners have equal angles. A square with side {{m: s}} placed in the same wall as another has equal side lengths and four right angles, so the two are congruent.",
+    "worked": "A gap in the wall is a rectangle 8 spans wide and 5 spans high. A block that is 5 wide and 8 high fits it: turn the block a quarter turn and its sides match the gap side for side. A block that is 8 by 5 but with rounded corners does not fit flush, because a corner is now missing.",
+    "deeper": "Once shapes can be compared, you can measure around them: perimeter is the length of a shape's outline.",
+    "next": [
+      "math.geo.perimeter",
+      "math.geo.area"
+    ],
+    "mistake": "It feels like a bigger block must fit a bigger hole, but a long thin block and a wide low one can have the same area and still fit nothing alike. Fit depends on the outline's exact shape, not on its size alone."
+  },
+  {
+    "id": "eur.math.chance",
+    "concept": "math.prob.chance",
+    "title": "Chance is how often, written as a share",
+    "scene": "You drew colored stones from Mika's covered bag and compared the draws.",
+    "intuition": "When you draw without looking, any stone in the bag is equally likely. So the chance of a color is its share of the stones. If the bag holds more red than blue, red comes up more often, but no single draw is certain.",
+    "terms": [
+      {
+        "word": "probability",
+        "meaning": "A number from 0 to 1 saying how likely an outcome is; 0 means never, 1 means always."
+      },
+      {
+        "word": "equally likely",
+        "meaning": "Each possible object or outcome has the same chance, as every stone in a well-mixed bag has."
+      }
+    ],
+    "formal": "For a well-mixed bag where each of {{m: n}} stones is equally likely on one draw, the probability of an event {{m: A}} is {{m: P(A) = (# stones in A)/n}}. Probabilities lie between 0 and 1, and the probabilities of all possible outcomes add to 1. If stones are put back after each draw, the chance stays the same on every draw.",
+    "worked": "Mika's bag holds 6 red and 4 blue stones, so 10 in all. The chance of red is {{m: 6/10 = 0.6}}, and of blue {{m: 4/10 = 0.4}}. Six red and four blue sum to ten, and 0.6 + 0.4 = 1. Draw 20 stones, putting each back: red appears about 20 * 0.6 = 12 times. The exact count wanders around 12, and the more draws you make, the closer the share creeps to 0.6.",
+    "deeper": "Listing every possible result, not just single draws but pairs or runs, is the sample space, the ground every later probability calculation stands on.",
+    "next": [
+      "math.prob.sample_space",
+      "math.stat.sampling"
+    ],
+    "mistake": "It feels like six red in ten means red is due after a run of blues. But with stones put back, each draw is fresh: the bag has no memory of the last one, so the chance of red stays 0.6."
+  },
+  {
+    "id": "eur.math.paths",
+    "concept": "math.graph.paths",
+    "title": "A network is places joined by links, and a path is a walk across it",
+    "scene": "You guided Gauss along connected floor tiles to a charging point.",
+    "intuition": "The tiles are spots; the joins between neighbours are walking links. A path is a list of links that starts where you are and ends at the charger, never jumping. If no chain of links gets you there, no clever route will.",
+    "terms": [
+      {
+        "word": "network",
+        "meaning": "A set of points, called nodes, together with links joining some pairs of them."
+      },
+      {
+        "word": "path",
+        "meaning": "A sequence of links where each one starts where the last one ended."
+      }
+    ],
+    "formal": "A network {{m: G = (V, E)}} has a set of nodes {{m: V}} and a set of links {{m: E}}, each joining two nodes. A path from {{m: a}} to {{m: b}} is a list of links {{m: (v_0, v_1), (v_1, v_2), ..., (v_(k-1), v_k)}} with {{m: v_0 = a}} and {{m: v_k = b}}. Two nodes are connected when some path joins them, and being connected splits the nodes into groups.",
+    "worked": "Six tiles are numbered: the charger is tile 1. Joined neighbours are 1-2, 1-3, 2-4, 3-4, 4-5. You stand on tile 5. Is the charger reachable? Take the links 5-4, 4-2, 2-1: that is three links from 5 to 1, and each link starts where the last stopped, so it is a valid path. A dead end also awaits on 3: from 3 only 1 and 4 can be reached, and both are already in the path, so no longer simple path continues through 3.",
+    "deeper": "Cut a network so it stays in one piece and has no loop left, and you get a tree, the leanest way to connect everything.",
+    "next": [
+      "math.graph.trees",
+      "math.alg.coordinates"
+    ],
+    "mistake": "It feels like a long path must exist if many tiles are near the charger. But nearness means little: a tile across a gap with no link is simply not connected, no matter how close it looks."
+  },
+  {
+    "id": "eur.math.true_false",
+    "concept": "math.logic.true_false",
+    "title": "A statement is true or false, and a switch stores which",
+    "scene": "You set two switches to open a door whose lamps showed their own states.",
+    "intuition": "Every switch has only two positions, so a lamp can only be on or off. That is all a logical statement needs: true or false. Two switches together carry two separate yes-or-no facts, and there are four ways to set them.",
+    "terms": [
+      {
+        "word": "truth value",
+        "meaning": "Whether a statement is true or false; in a circuit it is the switch's two positions."
+      },
+      {
+        "word": "condition",
+        "meaning": "A fact that is either true or false in a given situation, such as a switch being up."
+      }
+    ],
+    "formal": "A logical statement has exactly one of two truth values: true or false. With {{m: n}} switches, each either up (true) or down (false), there are {{m: 2^n}} possible settings. The two switches stand for two separate facts, and the door looks at their combination, not at either one alone.",
+    "worked": "The door has two switches, call them A and B. The settings are (false, false), (false, true), (true, false) and (true, true): 2^2 = 4. The door opens for exactly one of them, namely (true, true). Checking all four settings takes four trials, not two, because each switch doubles the cases to try.",
+    "deeper": "Combining two yes-or-no facts into a single answer, the door rule that needs both switches, is the and and or of logic.",
+    "next": [
+      "math.logic.and_or"
+    ],
+    "mistake": "It feels like turning one switch on must half-open the door. But each switch only supplies one of the two facts the door needs, and a combination is a new thing, not a halfway door."
+  },
+  {
+    "id": "eur.math.place_value",
+    "concept": "math.arith.place_value",
+    "title": "Where a digit sits tells you what it is worth",
+    "scene": "You bundled loose bolts into tens to stock the ferry crane.",
+    "intuition": "Jam a row of loose bolts into one bundle of ten, and you no longer need to count each bolt. The digit on the right counts loose ones, the digit beside it counts bundles. The same digit, written in a new place, means ten times more.",
+    "terms": [
+      {
+        "word": "place value",
+        "meaning": "The worth of a digit, fixed by which column it sits in: ones, tens, hundreds."
+      },
+      {
+        "word": "base ten",
+        "meaning": "A counting system where each column is worth ten times the column to its right."
+      }
+    ],
+    "formal": "In base ten, the number written {{m: d_k d_(k-1) ... d_1 d_0}} has the value {{m: sum_(i=0)^k d_i * 10^i}}, using only the ten digit symbols. Bundling ten ones makes one ten, ten tens make one hundred, and so on. A digit moved one place to the left is worth ten times as much.",
+    "worked": "The crane bay holds 247 loose bolts. Bundle them into tens: 24 bundles of ten with 7 left loose, because 24 * 10 + 7 = 240 + 7 = 247. The digit 2 sits in the hundreds place and stands for 200, not 2. Bundling again, the 24 tens make 2 crates of a hundred with 4 tens over, so 247 = 2 * 100 + 4 * 10 + 7.",
+    "deeper": "The same bundling idea underlies modular arithmetic, where a dial counts up and then wraps back to zero.",
+    "next": [
+      "math.nt.modular_arithmetic",
+      "math.nt.primes"
+    ],
+    "mistake": "It feels like the digit 2 in 247 means two. But its place decides its worth: as a hundreds digit it stands for 200, and mixing that up mistakes a big number for a small one."
+  },
+  {
+    "id": "eur.math.fractions",
+    "concept": "math.arith.fractions",
+    "title": "A fraction cuts one whole into equal parts",
+    "scene": "You shared a round flatbread among the canteen crew with equal cuts.",
+    "intuition": "A fraction is a share of something whole, cut into equal pieces. The bottom number says how many pieces the whole was cut into; the top number says how many you take. Equal cuts matter: a skimpy cut and a fat cut are not really equal parts.",
+    "terms": [
+      {
+        "word": "fraction",
+        "meaning": "A share of a whole written as a piece count over the number of equal pieces in the whole."
+      },
+      {
+        "word": "denominator",
+        "meaning": "The bottom number of a fraction: how many equal pieces the whole is cut into."
+      }
+    ],
+    "formal": "A fraction {{m: a/b}} with whole numbers where {{m: b}} is not zero means {{m: a}} parts of a whole that is cut into {{m: b}} equal parts. The same amount has many names: scaling top and bottom by the same whole number {{m: k > 0}} gives an equal fraction. Cutting each part into {{m: k}} pieces changes the count of pieces but not the amount.",
+    "worked": "The flatbread is cut into 8 equal wedges and the crew numbers 4. Each person gets 8/4 = 2 wedges, which is 2/8 of the bread, and 2/8 and 1/4 both equal 0.25, so each person has a quarter. If instead you cut 12 equal wedges, each person gets 12/4 = 3 wedges, that is 3/12 of the bread, and 3/12 also equals 0.25. The share is the same; only the cuts are finer.",
+    "deeper": "Two shares add into one share, which is the basic step behind linear equations, where an unknown share is found by keeping both sides equal.",
+    "next": [
+      "math.alg.linear_equations",
+      "math.alg.slope"
+    ],
+    "mistake": "It feels like more cuts mean smaller shares, but the share stays the same when everyone gets the extra cuts. Cutting 8 wedges into 16 gives each person 4 of 16, still a quarter."
+  },
+  {
+    "id": "eur.math.perimeter",
+    "concept": "math.geo.perimeter",
+    "title": "Perimeter is the distance around the edge",
+    "scene": "You laid rope around a paddock to measure its boundary.",
+    "intuition": "Walk the whole fence line once and measure how much rope it takes. That length is the perimeter. It depends only on the outline, not on what is inside.",
+    "terms": [
+      {
+        "word": "perimeter",
+        "meaning": "The total length of the boundary around a flat shape."
+      },
+      {
+        "word": "side",
+        "meaning": "One straight piece of a polygon's boundary."
+      }
+    ],
+    "formal": "The perimeter of a polygon is the sum of its side lengths. For a rectangle with length {{m: l}} and width {{m: w}} the perimeter is {{m: 2*(l + w)}}. Two different shapes can have the same perimeter, because perimeter measures the boundary, not the inside.",
+    "worked": "The paddock rope encloses a rectangle 12 spans long and 7 spans wide: 2 * (12 + 7) = 2 * 19 = 38 spans of rope. Try a square with the same 38 spans around it: each side is 38/4 = 9.5 spans. Slide the second shape's corners in, and the rope still measures 38, but the paddock inside shrinks.",
+    "deeper": "Fencing the paddock is one thing; measuring the pasture inside it is another, and that is area.",
+    "next": [
+      "math.geo.area",
+      "math.geo.pythagoras"
+    ],
+    "mistake": "It feels like a bigger paddock must have a bigger perimeter, but the rope only follows the edge. A long narrow paddock can enclose less than a square one while using more rope."
+  },
+  {
+    "id": "eur.math.area",
+    "concept": "math.geo.area",
+    "title": "Area is how many unit squares fit inside",
+    "scene": "You covered an observatory floor plan with equal square tiles.",
+    "intuition": "Take one square tile of set size. Area is how many such tiles it takes to cover a flat region with no overlap and no gaps. A region 6 tiles across and 4 tiles deep needs 24 tiles.",
+    "terms": [
+      {
+        "word": "area",
+        "meaning": "The amount of flat surface a region covers, counted in unit squares."
+      },
+      {
+        "word": "unit square",
+        "meaning": "A square one unit on each side; its area is 1 square unit."
+      }
+    ],
+    "formal": "A rectangle with side lengths {{m: l}} and {{m: w}} has area {{m: A = l*w}} square units, since it is tiled by {{m: l*w}} unit squares. Area adds up: if a region is cut into non-overlapping pieces, its area is the sum of the pieces' areas, which is why any region covered by unit squares has area equal to the number of squares used.",
+    "worked": "The floor plan is a rectangle 6 tiles wide and 4 tiles deep: 6 * 4 = 24 tiles cover it. A cut-out alcove takes a 2 by 1 block of tiles, so the plan covers 24 - 2 = 22 tiles. Turning the plan is fine too: 4 across and 6 deep is still 4 * 6 = 24.",
+    "deeper": "Right triangles are half of a rectangle, and the Pythagorean theorem turns that observation into a proof about the squares on a triangle's sides.",
+    "next": [
+      "math.geo.pythagoras",
+      "math.alg.quadratics"
+    ],
+    "mistake": "It feels like doubling the width doubles the area, which is true for one side only. Widen and deepen both by a factor 2 and the tile count rises fourfold, because the extra width needs tiles along every row."
+  },
+  {
+    "id": "eur.math.patterns",
+    "concept": "math.alg.patterns",
+    "title": "A rule decides each step from the one before",
+    "scene": "You extended a row of seed trays by repeating its growing pattern.",
+    "intuition": "Look at how each tray count grows from the one before. If the growth itself follows a rule, you can skip ahead without building every tray. The rule, not the trays, is the pattern.",
+    "terms": [
+      {
+        "word": "rule",
+        "meaning": "A recipe that says how to get the next item in a pattern from earlier items."
+      },
+      {
+        "word": "term",
+        "meaning": "One item in an ordered sequence, such as one tray count in a row."
+      }
+    ],
+    "formal": "A sequence is a list of numbers {{m: a_1, a_2, a_3, ...}} in a fixed order, numbered by positions. It is arithmetic when the difference between neighbours is constant: {{m: a_(n+1) = a_n + d}}. It is geometric when the ratio between neighbours is constant: {{m: a_(n+1) = r * a_n}}. The explicit forms are {{m: a_n = a_1 + (n-1)*d}} and {{m: a_n = a_1 * r^(n-1)}}.",
+    "worked": "The tray row starts with 3 trays and grows by 2 each step: 3, 5, 7, 9. Here {{m: d = 2}}. The 20th step needs {{m: a_20 = 3 + 19*2 = 41}} trays. Compare a geometric row that doubles: 3, 6, 12, 24; at 20 steps it needs {{m: 3*2^19 = 1,572,864}} trays, which shows the two kinds of pattern grow quite differently.",
+    "deeper": "Letting each tray's count be an unknown letter turns the rule into an equation to solve.",
+    "next": [
+      "math.alg.variables",
+      "math.alg.exponentials",
+      "math.fractal.self_similarity"
+    ],
+    "mistake": "It feels like two or three matching steps prove the rule. They do not: a row 3, 5, 7 could jump to 12 next, and only the stated rule, not a few examples, fixes the rest."
+  },
+  {
+    "id": "eur.math.mean",
+    "concept": "math.stat.mean",
+    "title": "The mean is the height where everything balances",
+    "scene": "You redistributed snow-depth markers until all sampling poles stood at the same height.",
+    "intuition": "Pour the snow from every pole into one heap and share it out evenly. The height each pole ends with is the mean. Poles with more snow lose some; poles with less gain some, and the mean balances the poles around it.",
+    "terms": [
+      {
+        "word": "mean",
+        "meaning": "The total shared equally among all parts: the sum of the values divided by how many there are."
+      },
+      {
+        "word": "average",
+        "meaning": "A single value standing in for a group; the mean is the one called the average."
+      }
+    ],
+    "formal": "The mean of values {{m: x_1, x_2, ..., x_n}} is {{m: x_bar = (sum_(i=1)^n x_i)/n = (x_1 + x_2 + ... + x_n)/n}}. It is the level at which the total is spread evenly: {{m: n * x_bar = sum_(i=1)^n x_i}}. The sum of the distances above the mean equals the sum of the distances below it.",
+    "worked": "Five poles stand at 10, 14, 9, 12 and 15 snow marks tall. The total is 10 + 14 + 9 + 12 + 15 = 60, so the mean is 60/5 = 12. Above 12: 14 and 15 give 2 + 3 = 5. Below 12: 10 and 9 give 2 + 3 = 5. The two sides balance, exactly as the redistributed poles would: 5 * 12 = 60.",
+    "deeper": "The mean is one number, but its balance point already asks how spread out the poles are, which is standard deviation.",
+    "next": [
+      "math.stat.std_dev",
+      "math.stat.sampling"
+    ],
+    "mistake": "It feels like the mean should match a typical pole, but one snowdrift of 30 marks can pull it up above four poles of 10, since the big value is shared across all five."
+  },
+  {
+    "id": "eur.math.arrangements",
+    "concept": "math.comb.arrangements",
+    "title": "Order matters, so each new mug multiplies the choices",
+    "scene": "You lined up different colored mugs in every possible order for a canteen shelf.",
+    "intuition": "Pick a mug for the first spot, then a different one for the second, and so on. Each spot you fill takes one mug from the pool and, for each earlier choice, opens a full branch of finishes. The count multiplies instead of adding.",
+    "terms": [
+      {
+        "word": "arrangement",
+        "meaning": "An order in which a set of items is listed, where a different order counts as different."
+      },
+      {
+        "word": "factorial",
+        "meaning": "The product of all whole numbers from 1 up to n, written n with an exclamation mark."
+      }
+    ],
+    "formal": "The number of ways to arrange {{m: n}} different items in a row is {{m: n! = n * (n-1) * ... * 2 * 1}}, and by convention {{m: 0! = 1}}. If only {{m: k}} of the items are placed in order, from {{m: n}} distinct items, the count is {{m: n*(n-1)*...*(n-k+1) = n!/(n-k)!}}. Distinct items only: repeats are a separate problem.",
+    "worked": "Four mugs, red, blue, green and gold, line up in every order. First spot: 4 choices. Second: 3 left. Third: 2. Fourth: 1. Total 4 * 3 * 2 * 1 = 24 arrangements, and 4! = 24. If the shelf holds only 2 mugs from the 4, the count is 4 * 3 = 12, since 4!/(4-2)! = 24/2 = 12.",
+    "deeper": "When order no longer matters, as in choosing pairs of scoops, the same products get divided to stop counting each choice more than once: combinations.",
+    "next": [
+      "math.comb.combinations",
+      "math.prob.sample_space"
+    ],
+    "mistake": "It feels like arranging more mugs is a modest change, but each extra mug multiplies the count by its number. Going from 4 to 6 mugs takes 24 to 720, thirty times more."
+  },
+  {
+    "id": "eur.math.and_or",
+    "concept": "math.logic.and_or",
+    "title": "And needs both; or needs at least one",
+    "scene": "You rewired two switches to make a lamp respond to both switches or either switch.",
+    "intuition": "Rewire switches in a chain and the current must get through every one: that is and. Rewire them on separate rails feeding the same lamp, and one switch alone is enough: that is or. Both depend only on whether each switch is up, never on which cable was plugged in first.",
+    "terms": [
+      {
+        "word": "and",
+        "meaning": "A combined statement that is true only when both parts are true."
+      },
+      {
+        "word": "or",
+        "meaning": "A combined statement that is true when at least one part is true."
+      }
+    ],
+    "formal": "The statement {{m: A and B}} is true exactly when both {{m: A}} and {{m: B}} are true. The statement {{m: A or B}} is true exactly when at least one of them is true. They differ only in the last case: with A false and B true, {{m: A and B}} is false, while {{m: A or B}} is true. Both operations are commutative and associative.",
+    "worked": "Two switches: A up (true), B down (false). And: both must be true, so the chained lamp stays dark. Or: one is true, so the rail lamp glows. Now set A down and B up: and stays dark, or still glows. Set both up: both glow. Set both down: both dark. Of the 4 settings, and glows 1 time and or glows 3 times, which matches 2^n counts.",
+    "deeper": "Any rule about switches can be written as a truth table, one row per setting, which becomes the blueprint for a circuit.",
+    "next": [
+      "math.graph.trees",
+      "math.stat.std_dev"
+    ],
+    "mistake": "It feels like or means one or the other but not both, as in everyday talk. In logic or includes the case where both are true: the lamp glows with both switches up."
+  },
+  {
+    "id": "eur.math.variables",
+    "concept": "math.alg.variables",
+    "title": "A letter holds a number you do not know yet",
+    "scene": "You slid a blank weight along a balance until it matched a known load.",
+    "intuition": "The blank weight is some unknown amount of sand. Give it a name, say x. When the balance levels, the left side equals the right side, and that fact pins down x. A variable is the name for the unknown until you find it.",
+    "terms": [
+      {
+        "word": "variable",
+        "meaning": "A letter standing for a number, fixed once the situation is settled."
+      },
+      {
+        "word": "expression",
+        "meaning": "Numbers and variables combined with operations, such as x + 5, whose value depends on x."
+      }
+    ],
+    "formal": "A variable is a symbol, such as {{m: x}}, standing for a number. An expression such as {{m: 3x + 2}} is formed from variables and numbers with the usual operations {{m: +, -, *, /}}. A value found by a balance or by adding up equal parts is the unique value that makes the two sides equal. Replacing {{m: x}} by its value and computing gives back the same number on both sides.",
+    "worked": "On the balance, the left pan holds the blank weight x and a 3 kg weight; the right pan holds two 5 kg weights, so x + 3 = 10. Slide x until it reads 7: check 7 + 3 = 10, so x = 7 kg. Try 5: 5 + 3 = 8, short of 10. Try 9: 9 + 3 = 12, over. Only 7 balances the pans.",
+    "deeper": "Giving the unknown a name is the first move of every equation; the next is a rule for solving them without the balance.",
+    "next": [
+      "math.alg.linear_equations",
+      "math.alg.coordinates"
+    ],
+    "mistake": "It feels like the letter stands for one particular number, so it should be fixed for every problem. In different problems the same letter can take different values; only the balance decides its value."
+  },
+  {
+    "id": "eur.math.coordinates",
+    "concept": "math.alg.coordinates",
+    "title": "Two numbers can point to one spot",
+    "scene": "You plotted ferry crates on a dock grid and sent Gauss to collect one.",
+    "intuition": "A grid has two numbered directions. Go along one axis and then the other, and the pair of steps lands you exactly on one crate. Swap the two numbers, and you stand somewhere else: the pair is an address, not a bag of two facts.",
+    "terms": [
+      {
+        "word": "coordinates",
+        "meaning": "A pair of numbers saying how far along each of two axes a point lies."
+      },
+      {
+        "word": "origin",
+        "meaning": "The starting point where both axes meet, the coordinates (0, 0)."
+      }
+    ],
+    "formal": "Two axes at right angles, crossing at the origin {{m: (0,0)}}, mark each point by a pair {{m: (x, y)}}: {{m: x}} steps along the horizontal axis, then {{m: y}} steps up the vertical axis. Points to the left or below the origin have negative coordinates. The distance between {{m: (x_1, y_1)}} and {{m: (x_2, y_2)}} is {{m: sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)}}.",
+    "worked": "Gauss stands at the origin. Crate 3 sits at (5, 4). Walk 5 steps right, then 4 steps up: you reach it. The walk is 5 + 4 = 9 steps. The straight-line distance is sqrt((5-0)^2 + (4-0)^2) = sqrt(25 + 16) = sqrt(41), about 6.4 steps, shorter than the walk. The crate at (4, 5) is a different spot, up 5 and right 4.",
+    "deeper": "Covering the grid with tiles of known area turns a counted distance into area, and a build with straight stairs on a grid leads to the Pythagorean theorem.",
+    "next": [
+      "math.linalg.vectors",
+      "math.geo.pythagoras"
+    ],
+    "mistake": "It feels like the two coordinates carry equal weight, so (5, 4) and (4, 5) look alike. But each names a different spot, and mixing the order of the pair sends Gauss to the wrong crate."
+  },
+  {
+    "id": "eur.math.pythagoras",
+    "concept": "math.geo.pythagoras",
+    "title": "The squares on the short sides add to the square on the long one",
+    "scene": "You rearranged square tiles on the sides of a right triangle on the dome floor.",
+    "intuition": "Draw a square on each side of a right triangle. The tiles covering the two shorter squares refill the big square on the longest side exactly. No tile is lost and none doubles up, so the areas add.",
+    "terms": [
+      {
+        "word": "hypotenuse",
+        "meaning": "The side opposite the right angle, the longest side of a right triangle."
+      },
+      {
+        "word": "right angle",
+        "meaning": "A square corner, 90 degrees, where two sides meet straight up and across."
+      }
+    ],
+    "formal": "In a right triangle with legs {{m: a}} and {{m: b}} and hypotenuse {{m: c}}, {{m: a^2 + b^2 = c^2}}. Every side length is positive, because a distance is never below zero. The converse also holds: if {{m: a^2 + b^2 = c^2}} for the sides of a triangle, the angle opposite {{m: c}} is a right angle.",
+    "worked": "The triangle has legs of 3 and 4 spans. The squares hold {{m: 3^2 = 9}} and {{m: 4^2 = 16}} tiles: 9 + 16 = 25. The square on the hypotenuse must hold 25 tiles, so {{m: c = sqrt(25) = 5}} spans. Check the inverse: 5^2 = 25 = 9 + 16. The 3-4-5 triangle is the smallest with whole-number sides.",
+    "deeper": "Triangle sides with the same shape at every size, similar triangles, are how you can measure a tower from its shadow.",
+    "next": [
+      "math.trig.similar_triangles",
+      "math.alg.slope",
+      "math.linalg.vectors"
+    ],
+    "mistake": "It feels like the sides themselves add, so 3 + 4 should give the longest side. But the relation is between squares: 3 + 4 = 7 is wrong, while 9 + 16 = 25 is right, and the longest side is 5."
+  },
+  {
+    "id": "eur.math.sample_space",
+    "concept": "math.prob.sample_space",
+    "title": "List every possible result, then count the ones you want",
+    "scene": "You laid out every possible pair of draws from two marked spinners.",
+    "intuition": "Before asking how likely something is, list every result that could come out, once each. Spinner one and spinner two are separate, so each mark on one pairs with each mark on the other. Counting your favourite results out of the whole list gives the chance.",
+    "terms": [
+      {
+        "word": "sample space",
+        "meaning": "The complete list of every possible result of a random action, with nothing repeated."
+      },
+      {
+        "word": "outcome",
+        "meaning": "One single possible result from that list."
+      }
+    ],
+    "formal": "The sample space {{m: S}} is the set of all possible outcomes of an action. The probability of an event {{m: A}}, a set of outcomes, is {{m: P(A) = (# outcomes in A)/(# outcomes in S)}} when all outcomes are equally likely. For two independent spinners with {{m: m}} and {{m: n}} equally likely marks, the sample space has {{m: m*n}} pairs.",
+    "worked": "Spinner one has marks A, B, C; spinner two has marks 1, 2. List the pairs: A1, A2, B1, B2, C1, C2. There are 3 * 2 = 6 pairs. The event 'spinner one shows B' holds 2 pairs, B1 and B2, so P = 2/6 = 1/3. The event 'not C and an even mark' holds A2 and B2, so P = 2/6 = 1/3. If the spinners are not fair, A1 need not be as likely as A2, and the counting no longer divides evenly.",
+    "deeper": "When each new result depends on one that came before, the counting gets subtler: conditional probability.",
+    "next": [
+      "math.prob.conditional_probability"
+    ],
+    "mistake": "It feels fine to list only the results you can think of, but a missing outcome silently shrinks the space. List all of them first, even the ones that seem unlikely."
+  },
+  {
+    "id": "eur.math.combinations",
+    "concept": "math.comb.combinations",
+    "title": "When order does not matter, divide the arrangements out",
+    "scene": "You chose pairs of different feed scoops without counting their order twice.",
+    "intuition": "Choosing a pair of scoops gives the same feed whether you name one scoop first. So count orders, then divide by how many orders each pair was counted in. A pair has 2 orders, so the count halves.",
+    "terms": [
+      {
+        "word": "combination",
+        "meaning": "A choice of items where only which items matters, not their order."
+      },
+      {
+        "word": "binomial coefficient",
+        "meaning": "The number of ways to choose k items from n, written n choose k."
+      }
+    ],
+    "formal": "The number of ways to choose {{m: k}} items from {{m: n}} distinct items, order ignored, is {{m: n!/(k!*(n-k)!)}}, also written C(n, k), with {{m: k}} not larger than {{m: n}}. It counts each set of {{m: k}} items once, since any order of those items is the same set. The number of ways to place them in order is {{m: n!/(n-k)!}}, and dividing by the {{m: k!}} orders gives the count.",
+    "worked": "There are 5 feed scoops. How many pairs of different scoops? Ordered picks: 5 * 4 = 20. Each pair is counted twice, as (scoop 1, scoop 2) and (scoop 2, scoop 1), so 20/2 = 10 pairs. By the formula, {{m: 5!/(2!*3!) = 120/(2*6) = 10}}, and 2! * 3! = 12 divides 120 ten times. Choosing 3 scoops instead: 5!/(3!*2!) = 10 too, symmetric in k.",
+    "deeper": "Counting choices in the sample space lets conditional probability handle a second draw without replacement.",
+    "next": [
+      "math.prob.sample_space",
+      "math.prob.conditional_probability"
+    ],
+    "mistake": "It feels like halving the ordered count is the whole story for any k. Each set of k items has k! orders, so the divisor grows with k: for pairs it is 2, for triples 6, and forgetting it overcounts."
+  },
+  {
+    "id": "eur.math.trees",
+    "concept": "math.graph.trees",
+    "title": "Connect everything with the fewest cables and no loops",
+    "scene": "You connected Annex terminals with cables so every terminal was reachable without a loop.",
+    "intuition": "Add one cable at a time as long as it joins two separate groups. Stop when everything is joined. You never need a cable that closes a loop, because a loop's last cable joins places already reachable around the other way. The result is a tree.",
+    "terms": [
+      {
+        "word": "tree",
+        "meaning": "A connected network with no loop, so there is exactly one route between any two points."
+      },
+      {
+        "word": "cycle",
+        "meaning": "A closed walk that returns to its start without reusing a link."
+      }
+    ],
+    "formal": "A tree is a connected network with no cycle. It has exactly one path between any two nodes. A tree with {{m: n}} nodes has exactly {{m: n-1}} links. Any connected network with {{m: n}} nodes and {{m: n-1}} links is a tree, and adding one more link creates a cycle. A spanning tree of a network keeps every node and some links, connected and loop-free.",
+    "worked": "The Annex has 7 terminals. A spanning tree uses 7 - 1 = 6 cables. Suppose the full network offers 9 cable runs. A spanning tree picks 6 of them, so 9 - 6 = 3 runs can be left out. Any spanning tree with 7 terminals has 6 links: add a 7th link and some cycle is forced, one independent loop for each extra cable.",
+    "deeper": "Trees connect with nothing to spare, and a search that explores choices without looping back stays a tree.",
+    "next": [
+      "math.stat.sampling",
+      "math.proof.counterexample"
+    ],
+    "mistake": "It feels like more cables always mean a safer network, but each extra cable around a tree closes a loop and uses one more than the minimum."
+  },
+  {
+    "id": "eur.math.primes",
+    "concept": "math.nt.primes",
+    "title": "Primes are numbers that cannot be split into equal smaller rows",
+    "scene": "You sorted numbered stones into equal rows and set aside those with only two positive divisors.",
+    "intuition": "Try to arrange a pile of stones into equal rows with more than one row and more than one stone per row. Most numbers can be arranged some way. A prime cannot be arranged at all: its only divisors are 1 and itself.",
+    "terms": [
+      {
+        "word": "prime",
+        "meaning": "A whole number greater than 1 whose only positive divisors are 1 and itself."
+      },
+      {
+        "word": "divisor",
+        "meaning": "A whole number that divides another with no remainder."
+      }
+    ],
+    "formal": "A whole number {{m: p > 1}} is prime when its only positive divisors are {{m: 1}} and {{m: p}}. Every whole number greater than 1 is either prime or factors uniquely into primes: {{m: 12 = 2^2 * 3}}. There are infinitely many primes. To check whether {{m: n}} is prime you must try divisors up to {{m: sqrt(n)}}, because each proper factor pairs with one below the square root.",
+    "worked": "Is 91 prime? Try prime divisors: 2 no (odd), 3 no (9 + 1 = 10, not a multiple of 3), 5 no, 7 yes: 91 = 7 * 13. So 91 is not prime. Its sqrt is about 9.5, and testing up to 9 already found the factor 7. Factoring confirmed: 7 * 13 = 91. For 89 the same check finds no factor up to 9, so 89 is prime.",
+    "deeper": "Spotting one number that breaks a claim about all numbers teaches you how a single counterexample defeats a proof.",
+    "next": [
+      "math.proof.counterexample",
+      "math.nt.modular_arithmetic"
+    ],
+    "mistake": "It feels like odd numbers are primes, because primes are almost all odd. But 9 = 3 * 3 and 15 = 3 * 5 are odd and not prime, while 2 is prime and even."
+  },
+  {
+    "id": "eur.math.sampling",
+    "concept": "math.stat.sampling",
+    "title": "A sample estimates the whole, with a margin for error",
+    "scene": "You measured snow at selected floes and compared the sample mean with the mapped field.",
+    "intuition": "Measuring every floe would take days, so you measure a chosen few and average them. The average is almost never the exact average of the whole field, but it wobbles around it. More floes and fair picks tighten the wobble; a sample picked for a reason biases it.",
+    "terms": [
+      {
+        "word": "sample",
+        "meaning": "A chosen part of a whole group, measured because the whole is too large to measure."
+      },
+      {
+        "word": "random sample",
+        "meaning": "A sample where each item of the whole has an equal chance of being picked."
+      }
+    ],
+    "formal": "Let {{m: mu}} be the population mean and suppose {{m: n}} floes are picked at random. The sample mean {{m: x_bar}} is an unbiased estimate of {{m: mu}}: averaged over all possible samples it equals {{m: mu}}. Its standard error is {{m: sigma/sqrt(n)}}, where {{m: sigma}} is the spread of the whole field. Doubling {{m: n}} shrinks the error by a factor {{m: sqrt(2)}}, not by 2. A sample chosen without equal chances can sit far from {{m: mu}} however large it is.",
+    "worked": "The field of several hundred floes has a mean of about 11 snow marks. You measure 9 random floes with a mean of 10.8 and a spread of about 3 marks. The standard error is {{m: 3/sqrt(9) = 1}}. So a field mean anywhere from about 9.8 to 11.8 is well within the wobble, and 11 is a plausible population mean. With 36 floes the error would halve to 3/6 = 0.5.",
+    "deeper": "Repeat the sample many times and its averages settle into a bell shape whose width shrinks like one over the square root of the sample size.",
+    "next": [
+      "math.stat.normal_distribution",
+      "math.prob.bayes"
+    ],
+    "mistake": "It feels like a bigger sample alone makes it accurate, so measuring the snowy floes near camp is fine. But a biased pick stays off even with many floes; fairness in choosing matters as much as size."
+  },
+  {
+    "id": "eur.math.linear_equations",
+    "concept": "math.alg.linear_equations",
+    "title": "Solve a balance by undoing its moves",
+    "scene": "You adjusted an unknown counterweight until both sides of Dara's lift balanced.",
+    "intuition": "The lift balances when the two sides are equal. Whatever you take from one side you must take from the other, and whatever you scale on one side you must scale on the other. Undoing the moves around the unknown leaves it alone, holding its value.",
+    "terms": [
+      {
+        "word": "linear equation",
+        "meaning": "An equation where the unknown appears only to the first power, like 3x + 2 = 17."
+      },
+      {
+        "word": "solution",
+        "meaning": "A value of the unknown that makes both sides equal."
+      }
+    ],
+    "formal": "A linear equation in one unknown has the form {{m: ax + b = c}} where {{m: a}} is not zero. Adding the same number to both sides, or multiplying both sides by the same nonzero number, keeps the equality and changes nothing about the solution. The unique solution is {{m: x = (c - b)/a}}. If {{m: a = 0}}, then either every {{m: x}} works (when {{m: b = c}}) or none does.",
+    "worked": "The lift equation is 3x + 4 = 19, where x is the counterweight in kilograms. Subtract 4 from both sides: 3x = 15. Divide both sides by 3: x = 5. Check: 3*5 + 4 = 15 + 4 = 19, which balances. If the lift instead read 0*x + 4 = 19, the check 4 = 19 fails for every x, so that lift has no solution.",
+    "deeper": "Curves of higher power, quadratics, arise the moment an unknown is multiplied by itself.",
+    "next": [
+      "math.alg.quadratics",
+      "math.alg.slope"
+    ],
+    "mistake": "It feels safe to move a number to the other side by changing its sign only, but that is the same as adding or subtracting it on both sides. Apply every move to both sides or the balance lies."
+  },
+  {
+    "id": "eur.math.slope",
+    "concept": "math.alg.slope",
+    "title": "Slope is rise over run",
+    "scene": "You changed a ramp's rise and run to roll a crate onto the ferry.",
+    "intuition": "A slope answers one question: for each step you go across, how much do you climb? A small climb for each step means an easy ramp. A big climb for a short step means a steep one.",
+    "terms": [
+      {
+        "word": "slope",
+        "meaning": "How steep a straight line is: the vertical change divided by the horizontal change."
+      },
+      {
+        "word": "rise over run",
+        "meaning": "Slope thought of as height gained per step along a line."
+      }
+    ],
+    "formal": "For a straight line through two different points {{m: (x_1, y_1)}} and {{m: (x_2, y_2)}}, the slope is {{m: m = (y_2 - y_1)/(x_2 - x_1)}}. With rise {{m: R}} and run {{m: L}}, the slope is {{m: m = R/L}}. Positive slope rises to the right, negative falls, zero is flat. A line with no run, running straight up, has no finite slope, because the run is zero.",
+    "worked": "A ramp must lift a crate 0.8 m onto the ferry deck. With 4 m of run, the slope is {{m: 0.8/4 = 0.2}}, rise of 0.2 m per 1 m across. Lengthen the run to 8 m: {{m: 0.8/8 = 0.1}}, half as steep. Shorten the run to 2 m: {{m: 0.8/2 = 0.4}}, twice the first. The rise is fixed, so the run alone sets the slope.",
+    "deeper": "A ruler held at the same slope measures far things by parallel triangles, similar triangles, letting you find a height from a shadow.",
+    "next": [
+      "math.trig.similar_triangles",
+      "math.alg.linear_equations",
+      "math.calc.derivative"
+    ],
+    "mistake": "It feels like a taller ramp is automatically steeper, but slope depends on rise and run together. Raising the end and lengthening the ramp together can keep the slope exactly the same."
+  },
+  {
+    "id": "eur.math.similar_triangles",
+    "concept": "math.trig.similar_triangles",
+    "title": "Same shape, any size: shadows measure towers",
+    "scene": "You used a small model and its shadow to estimate the height of the observatory dome.",
+    "intuition": "Sunlight reaches your model and the dome at the same angle. So the small shadow and the big shadow belong to triangles of the same shape, only scaled. Telling how many times longer the big shadow is tells you how many times taller the dome is.",
+    "terms": [
+      {
+        "word": "similar triangles",
+        "meaning": "Triangles whose corners match and whose sides are in the same ratio, at any size."
+      },
+      {
+        "word": "scale factor",
+        "meaning": "The number by which every side of one shape is multiplied to match another."
+      }
+    ],
+    "formal": "Two triangles are similar when their corresponding angles are equal. Then their corresponding sides are in the same ratio: {{m: a/a' = b/b' = c/c'}} for sides {{m: a, b, c}} and their matches {{m: a', b', c'}}. In practice, if the sun's angle is the same, a pole of height {{m: h}} with shadow {{m: s}} and a dome of height {{m: H}} with shadow {{m: S}} give {{m: H/h = S/s}}, so {{m: H = h * S/s}}.",
+    "worked": "The model is 1.5 m tall and casts a 2 m shadow; the dome casts a 60 m shadow. Similars give H = 1.5 * (60/2) = 1.5 * 30 = 45 m. Check with the ratio: model shadow/height = 2/1.5 = 4/3, dome ratio 60/45 = 4/3. Equal, so the triangles match. If the model were 2 m with the same 2 m shadow, H = 2 * 30 = 60 m.",
+    "deeper": "The ratio of a side to the hypotenuse depends only on the angle, which leads to sine and cosine on the unit circle.",
+    "next": [
+      "math.trig.unit_circle"
+    ],
+    "mistake": "It feels like the sun's angle must be measured separately for every object, but if both sit in the same light at the same moment, the angle is shared. Measure the model and the shadow, and the tall object comes for free."
+  },
+  {
+    "id": "eur.math.vectors",
+    "concept": "math.linalg.vectors",
+    "title": "A displacement has size and direction",
+    "scene": "You combined two drawn displacements to steer a sled around a crack in the ice.",
+    "intuition": "A vector is a step with a length and a direction. Two steps in a row make one bigger step from where you started to where you finish. The size of that step is not the sum of the two lengths unless they point the same way.",
+    "terms": [
+      {
+        "word": "vector",
+        "meaning": "A quantity with size and direction, drawn as an arrow."
+      },
+      {
+        "word": "components",
+        "meaning": "The parts of a vector along each axis, which can be added separately."
+      }
+    ],
+    "formal": "A vector in the plane is a pair {{m: vec(v) = (v_x, v_y)}}. Adding gives {{m: vec(a) + vec(b) = (a_x + b_x, a_y + b_y)}}, and scaling by {{m: c}} gives {{m: c*vec(v) = (c*v_x, c*v_y)}}. The length is {{m: |vec(v)| = sqrt(v_x^2 + v_y^2)}}. In general {{m: |vec(a) + vec(b)| <= |vec(a)| + |vec(b)|}}, with equality only when the arrows point the same way.",
+    "worked": "The sled must go 3 m east, then 4 m north to clear the crack. Add the components: (3, 0) + (0, 4) = (3, 4). The straight distance is {{m: sqrt(3^2 + 4^2) = sqrt(25) = 5}} m, not 3 + 4 = 7. If the 4 m step pointed east instead, the sum would be (7, 0), length 7, equal to the sum of the lengths.",
+    "deeper": "How much one vector points along another is the dot product, the tool behind work, projections and angles.",
+    "next": [
+      "math.linalg.dot_product",
+      "math.geo.pythagoras"
+    ],
+    "mistake": "It feels like walking 3 m and then 4 m means moving 7 m from the start, but walking along a square's sides is longer than cutting across it. Vectors add by their ends, not their lengths."
+  },
+  {
+    "id": "eur.math.modular_arithmetic",
+    "concept": "math.nt.modular_arithmetic",
+    "title": "On a dial, counting wraps back around",
+    "scene": "You turned a numbered archive dial through repeated steps and watched it wrap around.",
+    "intuition": "A dial with 12 marks has no mark past 11: after 12 comes back to 0. On such a dial only the remainder matters. Add 10 and then 5 on a 12-mark dial and you can drop any full turns around it.",
+    "terms": [
+      {
+        "word": "modulo",
+        "meaning": "Counting on a dial of a fixed size, where you keep the remainder after dividing by that size."
+      },
+      {
+        "word": "remainder",
+        "meaning": "What is left after taking away as many whole copies of the divisor as fit."
+      }
+    ],
+    "formal": "For a whole number {{m: n > 0}}, the numbers {{m: a}} and {{m: b}} are congruent modulo {{m: n}}, written {{m: a == b (mod n)}}, when their difference is a multiple of {{m: n}}. Equivalently, both leave the same remainder on division by {{m: n}}. Addition and multiplication respect this: if {{m: a == a'}} and {{m: b == b'}} modularly, then {{m: a + b == a' + b'}} and {{m: a*b == a'*b' (mod n)}}.",
+    "worked": "A 12-mark dial: add 10 and 5. 10 + 5 = 15, and 15 mod 12 = 3, since 15 = 1*12 + 3. Turning 10 steps and then 5 more also lands on mark 3. Multiply: 7 * 8 = 56, and 56 mod 12 = 8, because 56 = 4*12 + 8. Instead multiplying 7 by 8 on a dial of 12 gives 7, 2, 9, 4, 11, 6, 1, 8: the eighth step is mark 8.",
+    "deeper": "Repeated wrapping hides patterns in powers, which is how a single counterexample can break a claim in modular arithmetic and proofs.",
+    "next": [
+      "math.nt.euclidean_algorithm",
+      "math.proof.counterexample"
+    ],
+    "mistake": "It feels like wrapping loses information you need, but on a dial the full turns can never be seen. Two numbers that differ by a multiple of the dial size are the same mark, and that sameness is the whole point."
+  },
+  {
+    "id": "eur.math.counterexample",
+    "concept": "math.proof.counterexample",
+    "title": "One exception defeats a claim about all",
+    "scene": "You found one numbered stone that broke a claim about all odd numbers.",
+    "intuition": "A claim that begins with 'for all' is either true everywhere or false somewhere. One example where it fails is enough to make it false, no matter how many other examples passed. Finding that one stone is a complete answer, not a near miss.",
+    "terms": [
+      {
+        "word": "counterexample",
+        "meaning": "One example where a claim fails, enough to prove it false."
+      },
+      {
+        "word": "claim",
+        "meaning": "A statement said to be true, such as a rule about every odd number."
+      }
+    ],
+    "formal": "A universal claim has the form: for all {{m: x}} in a set, {{m: P(x)}} holds. Its negation is: there exists {{m: x}} in the set for which {{m: P(x)}} fails. So a single counterexample proves the claim false, while any number of examples where {{m: P}} holds can never prove it true. Claim: every odd number greater than 1 is prime. Take {{m: 9 = 3*3}}: odd, greater than 1, and not prime.",
+    "worked": "The claim says every odd number greater than 1 is prime. Test a few: 3 is prime, 5 is prime, 7 is prime, and they give no sign of trouble. Then take 9: odd, greater than 1, and 9 = 3 * 3, so it is not prime. That single stone breaks the claim. Similarly 15 = 3 * 5 and 25 = 5 * 5 are odd and not prime; one is already enough.",
+    "deeper": "The same logic can go the other way: assuming a claim fails and forcing a contradiction is another way to prove it true.",
+    "next": [
+      "math.proof.contradiction",
+      "math.nt.primes"
+    ],
+    "mistake": "It feels like a claim survives if a hundred examples pass, but examples only show where a claim holds. Until it fails there is no proof it never will, and the smallest failure settles it for good."
+  },
+  {
+    "id": "eur.math.mobius_strip",
+    "concept": "math.topo.mobius_strip",
+    "title": "Give a strip a half twist and it gets one side and one edge",
+    "scene": "You twisted a paper strip before joining its ends and traced along its single surface.",
+    "intuition": "Join a strip flat and it has an inside and an outside. Give one end a half twist first, and the two sides flow into each other: draw a line down the middle and you keep going until you are back where you started, having covered both. The edge is one unbroken loop too.",
+    "terms": [
+      {
+        "word": "Möbius strip",
+        "meaning": "A looped strip with a half twist, which has only one surface and one edge."
+      },
+      {
+        "word": "edge",
+        "meaning": "The boundary of a surface; a figure has as many edges as separate boundary lines."
+      }
+    ],
+    "formal": "A strip joined into a loop has two sides and two boundary edges. Joined after a half twist, it has one side and one boundary edge. That one edge is a single closed curve. The Möbius strip is not a mirror of itself: the reflection of a twisted strip is twisted the opposite way, and no rotation in space turns one into the other. Cutting it down the middle along the one edge-free loop, a loop at the centre line, yields a single longer band with two full twists.",
+    "worked": "Trace along the middle of the twisted strip with a pen. You pass the start, keep going, and only return to the pen's first mark after going all the way along the length twice, with the pen on both the front and the back. The traced line is one loop. Cutting there with scissors for its whole length gives one long band, not two: its length is about 2 times the strip's, and it now has two full twists.",
+    "deeper": "Counting holes in a shape, a number that does not change when you bend it, is the Euler characteristic, the stepping stone to topology.",
+    "next": [
+      "math.topo.euler_characteristic"
+    ],
+    "mistake": "It feels like every surface must have two sides, because every sheet you have held does. The half twist is what merges them, and without the twist a strip keeps its two sides."
+  },
+  {
+    "id": "eur.math.self_similarity",
+    "concept": "math.fractal.self_similarity",
+    "title": "A part has the shape of the whole",
+    "scene": "You assembled a branching paper fern from smaller copies of the same pattern.",
+    "intuition": "Zoom in on one branch of the fern and you see the whole fern again, only smaller. Each small piece repeats the master shape, and that copy contains yet smaller copies. This is what lets a simple rule grow a complicated picture.",
+    "terms": [
+      {
+        "word": "self-similar",
+        "meaning": "Made of smaller copies of the whole shape, at every level of detail."
+      },
+      {
+        "word": "fractal",
+        "meaning": "A shape built so that parts resemble the whole, often with detail at every scale."
+      }
+    ],
+    "formal": "A shape is self-similar when it can be split into smaller copies, each a scaled version of the whole. If it is made of {{m: N}} copies each shrunk by a factor {{m: s}}, then its copies-on-copies count at depth {{m: k}} is {{m: N^k}} and each copy is {{m: 1/s^k}} times the size of the whole. A curve made the same way would have total length {{m: (N/s)^k}}; the case {{m: N = s}} keeps a finite length, while {{m: N > s}} grows without bound.",
+    "worked": "A fern is built by replacing each stem with two smaller stems, each half the size of the one it grew from, then repeating. Step 0: one branch. Step 1: 2 branches, each half as long. Step 2: 4, each a quarter. Step 3: 8, each an eighth. After 10 steps the fern has 2^10 = 1024 branches, each 1/1024 as long. Here N = 2 and s = 2, so N/s = 1: copies double and each is halved, and the overall length stays 1.",
+    "deeper": "Measuring a self-similar shape with rulers of shrinking size shows a length that never settles, which the Hausdorff dimension turns into a number.",
+    "next": [
+      "math.topo.hausdorff_dimension",
+      "math.fractal.koch_curve"
+    ],
+    "mistake": "It feels like smaller copies must look less detailed than the whole, but here the small copies carry seeds of the same detail. Any fixed zoom level still shows branches and sub-branches, so the pattern never runs out."
+  },
+  {
+    "id": "eur.math.std_dev",
+    "concept": "math.stat.std_dev",
+    "title": "Standard deviation measures how far values scatter from the mean",
+    "scene": "You compared two sets of snow-depth markers with the same mean and adjusted their spread until their standard deviations matched.",
+    "intuition": "Two sets can have the same mean and still look different: one bunched tightly, one spread wide. To measure the spread, see how far each value wanders from the mean, then average those wanderings. Standard deviation is that typical wandering.",
+    "terms": [
+      {
+        "word": "standard deviation",
+        "meaning": "A typical distance of values from their mean, in the same units as the values."
+      },
+      {
+        "word": "variance",
+        "meaning": "The average of the squared distances from the mean; its square root is the standard deviation."
+      }
+    ],
+    "formal": "For values {{m: x_1, ..., x_n}} with mean {{m: x_bar}}, the variance is {{m: s^2 = (sum_(i=1)^n (x_i - x_bar)^2)/(n)}} for a whole group, or {{m: (n-1)}} in place of {{m: n}} for an estimate from a sample. The standard deviation is {{m: s = sqrt(s^2)}}. Distances are squared so ups and downs do not cancel; it is in the same units as the data, unlike the variance.",
+    "worked": "Set A: 8, 10, 12 has mean 10. Distances -2, 0, 2; squared: 4, 0, 4, sum 8. With 3 values, variance 8/3 is about 2.67 and standard deviation about 1.63. Set B: 4, 10, 16 also has mean 10. Distances -6, 0, 6; squared sum 36 + 0 + 36 = 72, variance 72/3 = 24, standard deviation about 4.90. Same mean 10, but B scatters about 3 times wider.",
+    "deeper": "For a bell-shaped spread, these distances split in a fixed way: about two thirds lie within one standard deviation of the mean.",
+    "next": [
+      "math.stat.normal_distribution",
+      "math.stat.sampling"
+    ],
+    "mistake": "It feels like a bigger standard deviation means a bigger average, but standard deviation only measures scatter. Two sets with the same mean can have very different spreads, as sets A and B above show."
+  },
+  {
+    "id": "eur.math.quadratics",
+    "concept": "math.alg.quadratics",
+    "title": "A squared term bends the path into a U",
+    "scene": "You changed the settings of a sketch cannon until its parabolic arc cleared a bench.",
+    "intuition": "A straight line keeps climbing. Add a term that grows like the square of the distance and the climb speeds up, or slows and turns back, giving a bent path. Adjusting the bend and the starting height aims the arc where you want it.",
+    "terms": [
+      {
+        "word": "quadratic",
+        "meaning": "A function whose highest power of the unknown is 2, such as the U-shaped arc of a path."
+      },
+      {
+        "word": "vertex",
+        "meaning": "The turning point of a quadratic: its highest or lowest point."
+      }
+    ],
+    "formal": "A quadratic function has the form {{m: y = a*x^2 + b*x + c}} where {{m: a}} is not zero, whose graph is a parabola. Its vertex sits at {{m: x = -b/(2a)}}. When {{m: a > 0}} the parabola opens upward, and when {{m: a < 0}} it opens downward. The roots, where {{m: y = 0}}, are given by {{m: x = (-b +- sqrt(b^2 - 4*a*c))/(2*a)}}. A projectile's height, with gravity pulling down constantly, is a quadratic in time.",
+    "worked": "The cannon throws from ground level with the height {{m: y = 4x - 0.5*x^2}} over the distance {{m: x}} to the bench. Set y = 0: {{m: x*(4 - 0.5x) = 0}}, so x = 0 or {{m: 4/0.5 = 8}} spans. The arc peaks at the vertex {{m: x = -4/(2*(-0.5)) = 4}}, where {{m: y = 16 - 8 = 8}} spans. A bench 3 spans tall at x = 3 needs {{m: y = 12 - 4.5 = 7.5}}, which clears it. At x = 9 the arc would be {{m: 36 - 40.5 = -4.5}}, far short of the ground.",
+    "deeper": "The steepness of the arc changes from point to point, and the derivative is the tool that reads that steepness.",
+    "next": [
+      "math.calc.derivative"
+    ],
+    "mistake": "It feels like the cannon should also clear a bench at x = 8.5, since it landed near 8, but the arc already meets the ground at x = 8 exactly, so anything beyond lies below the ground and hits the ground first."
+  },
+  {
+    "id": "eur.math.exponentials",
+    "concept": "math.alg.exponentials",
+    "title": "Doubling each step outruns any steady climb",
+    "scene": "You doubled a row of marker lights at each step to model a growing population.",
+    "intuition": "Add the same amount each step and the row grows evenly. Multiply by the same factor instead and each step doubles what came before, so the row looks slow at first and then explodes. The factor, not the starting row, sets the pace.",
+    "terms": [
+      {
+        "word": "exponential",
+        "meaning": "Growing by a constant factor each step, so each new value is a fixed multiple of the last."
+      },
+      {
+        "word": "growth factor",
+        "meaning": "The number each value is multiplied by to get the next."
+      }
+    ],
+    "formal": "Exponential growth follows {{m: N(t) = N_0 * b^t}}, where {{m: N_0}} is the starting count, {{m: b > 1}} is the growth factor per step and {{m: t}} counts whole steps. From one step to the next, {{m: N(t+1)/N(t) = b}}, a constant ratio. The count reaches {{m: K}} at {{m: t = log_b(K/N_0)}} steps, using logarithms. A steady climb adds a constant amount each step and grows only in proportion to time, so any exponential with {{m: b > 1}} passes it eventually.",
+    "worked": "Start with 1 lit marker and double each hour: 1, 2, 4, 8, 16 at hour 4. Steady climb: add 10 lights per hour, giving 11, 21 at hour 2, and 41 at hour 4, ahead at first. At hour 4, doubling gives 16 against 41. At hour 10 doubling gives 2^10 = 1024 against 1 + 10*10 = 101. When does doubling reach 1000? Between hour 9 (512) and hour 10 (1024).",
+    "deeper": "Taking the logarithm of an exponential undoes it, which is how you solve for the time when a count reaches a target.",
+    "next": [
+      "math.alg.logarithms"
+    ],
+    "mistake": "It feels like a steady climb always wins, and for a while it does, as 41 beats 16 at hour 4. But doubling keeps multiplying by 2, so its lead over a steady climb widens at every step, and past hour 7 the gap never closes."
+  }
+]

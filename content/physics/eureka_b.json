@@ -1,0 +1,898 @@
+[
+  {
+    "id": "eur.phys.kepler",
+    "concept": "phys.grav.kepler",
+    "title": "Orbits are stretched circles, and they sweep equal areas",
+    "scene": "You marked each moon on the orrery night after night and joined the dots into a closed loop.",
+    "intuition": "A moon can trace a circle or an ellipse. An elliptical path is a stretched circle with the planet off to one side, and it runs fastest at the near end. Draw a line from planet to moon: in equal times that line sweeps equal areas. The farther the moon, the longer the whole trip.",
+    "terms": [
+      {
+        "word": "ellipse",
+        "meaning": "A closed oval curve; the sum of the distances from any point on it to two fixed points is constant."
+      },
+      {
+        "word": "focus",
+        "meaning": "One of the two fixed points inside an ellipse, and the place where the orbiting body's partner sits."
+      },
+      {
+        "word": "semi-major axis",
+        "meaning": "Half the long width of the ellipse, written a; it sets the size of the orbit."
+      }
+    ],
+    "formal": "Kepler's three laws: (1) {{m: r = a(1 - e^2)/(1 + e cos theta)}}, an ellipse with the star at one focus, a the semi-major axis and e the eccentricity; (2) {{m: dA/dt = L/(2m)}} is constant, so the body moves faster at perihelion; (3) {{m: T^2 = 4 pi^2 a^3/(G M)}} for a body orbiting mass M. The third law uses M plus the orbiting mass; the formula shown assumes the latter is negligible. Other bodies perturb the orbit.",
+    "worked": "The orrery has two moons. Moon A orbits at a = 3.0 x 10^8 m in 15 days. Moon B has twice the semi-major axis. Law 3 gives (T_B/15)^2 = 2^3 = 8, so T_B = 15 x 2.83 = 42.4 days. On an ellipse with r_p = 8.0 x 10^7 m and r_a = 1.6 x 10^8 m, equal areas make the angular speed at the near end (r_a/r_p)^2 = 4 times larger.",
+    "deeper": "The same energy bookkeeping that bends the orbit decides the speed you need to leave it for good, which is escape velocity.",
+    "next": [
+      "phys.grav.escape_velocity",
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "A circle feels like the natural orbit, but it is only the special case e = 0. Most orbits are ellipses, and on an ellipse the moon is fastest at its nearest point."
+  },
+  {
+    "id": "eur.phys.escape_velocity",
+    "concept": "phys.grav.escape_velocity",
+    "title": "There is a speed you do not come back from",
+    "scene": "You fired the sounding rocket faster and faster until it stopped falling back and cleared the ridge.",
+    "intuition": "Throw a stone up and gravity slows it, stops it and brings it back. Throw it fast enough and it never comes back: its motion is spent climbing out of the gravity well. That cut-off speed depends on the planet's pull and size, not on the rocket's mass.",
+    "terms": [
+      {
+        "word": "escape speed",
+        "meaning": "The smallest speed at which an object can leave a body's gravity for good without further thrust."
+      },
+      {
+        "word": "gravitational potential energy",
+        "meaning": "Stored energy of position in a gravity field; it rises toward zero as two masses move infinitely far apart."
+      }
+    ],
+    "formal": "Total energy zero at infinity gives {{m: 1/2 m v_esc^2 - G M m/r = 0}}, so {{m: v_esc = sqrt(2 G M/r) = sqrt(2 g r)}}. It is independent of the object's mass and, without air or terrain, of direction. Earth: 11.2 km/s. The Moon: 2.38 km/s.",
+    "worked": "A small moon has GM = 4.0 x 10^12 m^3/s^2 and radius 1,000 km. v_esc = sqrt(2 x 4.0e12/1.0e6) = sqrt(8.0e6) = 2,828 m/s. At 2,500 m/s the rocket has 3.13 x 10^6 J per kg, less than the 4.0 x 10^6 J per kg it must climb, so it falls back. At 2,900 m/s it has 4.21 x 10^6 J per kg and leaves.",
+    "deeper": "Push the idea to its limit and you reach the event horizon of a black hole, where not even light escapes and general relativity takes over.",
+    "next": [
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "Escape speed is not the speed needed for orbit. A low circular orbit takes about 7.9 km/s at Earth, which is less, because it never has to climb to infinity."
+  },
+  {
+    "id": "eur.phys.shm",
+    "concept": "phys.osc.shm",
+    "title": "A spring keeps its own beat",
+    "scene": "You hung a lab mass on a spring, set it swinging, and marked its position on every metronome beat.",
+    "intuition": "Pull the mass down and let go: the spring pulls hardest when the mass is farthest, and that pull turns it around. The same trip repeats. The time for one full back-and-forth does not depend on how far you pull it. A stiffer spring is quicker; a heavier mass is slower.",
+    "terms": [
+      {
+        "word": "period",
+        "meaning": "The time for one complete back-and-forth cycle, measured in seconds."
+      },
+      {
+        "word": "amplitude",
+        "meaning": "The largest distance from the rest position during the swing."
+      },
+      {
+        "word": "restoring force",
+        "meaning": "A force that points back toward the equilibrium position."
+      }
+    ],
+    "formal": "For a mass m on a spring of stiffness k, {{m: m x'' = -k x}}, so {{m: x(t) = A cos(omega t + phi)}} with {{m: omega = sqrt(k/m)}} and {{m: T = 2 pi sqrt(m/k)}}. The period is independent of amplitude only for the ideal linear spring; real springs and large swings depart from it.",
+    "worked": "A 0.50 kg mass on a spring with k = 8.0 N/m: T = 2 pi sqrt(0.50/8.0) = 2 pi sqrt(0.0625) = 2 pi x 0.25 = 1.57 s. Set the metronome to about 38 beats per minute and each beat lands at the same point of the swing. Double the mass and T rises by sqrt(2), to 2.22 s.",
+    "deeper": "Add a small push at the right moment in each cycle and the swing grows; that is resonance, the next idea, and it is why timing matters more than force.",
+    "next": [
+      "phys.osc.resonance"
+    ],
+    "mistake": "Bigger swings feel slower because they cover more ground, but for a spring the larger distance and the larger force cancel exactly. A pendulum is different: wide swings do take longer."
+  },
+  {
+    "id": "eur.phys.superposition",
+    "concept": "phys.wave.superposition",
+    "title": "Two waves cross and leave unchanged",
+    "scene": "You tapped both ends of the long greenhouse trough and watched two crests cross and separate.",
+    "intuition": "Where two waves meet, their heights add. A crest meeting a trough can cancel to flat water for an instant, and then both move on as if nothing happened. The waves do not bounce off each other or wear each other down. They share the water for a moment and leave it as they found it.",
+    "terms": [
+      {
+        "word": "superposition",
+        "meaning": "The rule that the displacement at each point is the sum of the displacements of the individual waves."
+      },
+      {
+        "word": "interference",
+        "meaning": "The adding or cancelling that happens where two waves overlap."
+      }
+    ],
+    "formal": "For small waves {{m: y(x,t) = y_1(x,t) + y_2(x,t)}}, because the wave equation is linear. Crest on crest adds (constructive); a crest and trough partly or fully cancel (destructive). After crossing, each pulse keeps its original shape. At large amplitude the medium is nonlinear and the simple sum fails.",
+    "worked": "Two triangular pulses travel toward each other: one 1.0 cm high, the other 0.6 cm high. At the instant they overlap, the water rises 1.6 cm. Half a second later they have separated and the heights are 1.0 cm and 0.6 cm again. Had the second been a 1.0 cm trough, the overlap would be flat water, then both would reappear.",
+    "deeper": "Send a wave at a fixed end and its reflection returns inverted; adding it to the outgoing wave is how a standing wave forms, which is the next step.",
+    "next": [
+      "phys.wave.standing",
+      "phys.optics.interference"
+    ],
+    "mistake": "Cancelling waves look as if the energy vanished. It did not: at the flat moment the water is still moving, so the energy is in the motion, and it leaves with the pulses."
+  },
+  {
+    "id": "eur.phys.refraction",
+    "concept": "phys.optics.refraction",
+    "title": "Light kinks when it changes speed",
+    "scene": "You shone the lamp through a clear ice block and marked how the beam bent as you tilted it.",
+    "intuition": "Light travels slower in ice than in air. When a beam arrives at an angle, one side of it reaches the slow material first, so the whole beam turns toward that side. Straight in, it does not bend at all; the steeper the entry, the stronger the kink.",
+    "terms": [
+      {
+        "word": "refraction",
+        "meaning": "The change of direction of a wave when it crosses into a material where it moves at a different speed."
+      },
+      {
+        "word": "refractive index",
+        "meaning": "How much slower light is in a material than in vacuum, n = c/v."
+      },
+      {
+        "word": "normal",
+        "meaning": "The line at right angles to the surface at the point where the beam hits it."
+      }
+    ],
+    "formal": "At a smooth boundary {{m: n_1 sin theta_1 = n_2 sin theta_2}}, with angles measured from the normal and {{m: n = c/v}}. Going into a slower medium (larger n) bends the beam toward the normal. Going out of a slower medium, beyond the critical angle {{m: sin theta_c = n_2/n_1}}, the light is totally reflected.",
+    "worked": "Air has n = 1.00 and ice about n = 1.31. A beam hitting the ice at 40 degrees from the normal: sin(theta_2) = sin 40/1.31 = 0.643/1.31 = 0.491, so theta_2 = 29.4 degrees. Tilt the ice so the beam arrives at 20 degrees and it travels at 15.1 degrees inside the ice. Inside the ice light moves at 3.00e8/1.31 = 2.29e8 m/s.",
+    "deeper": "A curved surface bends each part of the beam by a different amount, and that is how a lens brings a distant ridge to a point.",
+    "next": [
+      "phys.optics.lens",
+      "phys.optics.interference"
+    ],
+    "mistake": "It looks as if the ice pushes the beam sideways. The bend happens because one edge of the wavefront slows before the other; aim straight along the normal and no bending occurs."
+  },
+  {
+    "id": "eur.phys.charge",
+    "concept": "phys.elec.charge",
+    "title": "Rubbing separates charge, and a spark is charge jumping",
+    "scene": "You rubbed the wool scarf on the server cabinet, lifted paper scraps, then drew a spark from the metal door handle.",
+    "intuition": "Everything is made of positive and negative charge, normally balanced. Rubbing two different materials moves some electrons from one to the other. Initially uncharged cloth and cabinet acquire opposite charges, and those charges pull on light things and jump to the metal handle with a crack.",
+    "terms": [
+      {
+        "word": "electric charge",
+        "meaning": "A property of matter, positive or negative, measured in coulombs."
+      },
+      {
+        "word": "elementary charge",
+        "meaning": "The size of one electron's charge, 1.602 x 10^-19 C."
+      },
+      {
+        "word": "electric force",
+        "meaning": "The push or pull between charges, stronger when they are closer and weaker when they are farther apart."
+      }
+    ],
+    "formal": "Charge is quantized and conserved: {{m: q = n e}} with {{m: e = 1.602 x 10^-19 C}}, and an isolated system's total charge never changes. Like charges repel, unlike attract, with force magnitude {{m: F = k q_1 q_2/r^2}} for positive charge magnitudes and {{m: k = 8.99 x 10^9 N m^2/C^2}}. Rubbing transfers electrons; if initially neutral and isolated, the two surfaces acquire equal and opposite charges.",
+    "worked": "The scarf picks up -1.0 nC, which is 1.0e-9/1.602e-19 = 6.2 x 10^9 extra electrons, and the cabinet is left with +1.0 nC. Bring the scarf 1.0 cm from a small +1.0 nC charge: F = 8.99e9 x (1.0e-9)^2/(0.010)^2 = 9.0 x 10^-5 N, enough to lift a paper scrap of about 9 mg.",
+    "deeper": "Charge in motion is current; that is the start of Ohm's law and of every circuit, the next idea.",
+    "next": [
+      "phys.elec.ohm",
+      "phys.mag.magnetism"
+    ],
+    "mistake": "Rubbing does not create charge. It separates it: the two materials end with equal and opposite amounts, and the total stays zero."
+  },
+  {
+    "id": "eur.phys.resonance",
+    "concept": "phys.osc.resonance",
+    "title": "The right beat makes a small push go far",
+    "scene": "You tapped the hanging log in time with the pendulum-elk's antlers until the arc grew huge.",
+    "intuition": "Every swinging thing has a beat of its own. Push it in time with that beat and each push adds a little, so the swing grows. Push at the wrong time and some pushes fight the motion, so little happens. With no friction the growth would go on without limit.",
+    "terms": [
+      {
+        "word": "resonance",
+        "meaning": "The large response of a system driven at a frequency close to its own natural frequency."
+      },
+      {
+        "word": "natural frequency",
+        "meaning": "The frequency at which a system swings when left alone after one push."
+      },
+      {
+        "word": "damping",
+        "meaning": "The effect of friction and other losses that removes energy from the swing and limits its size."
+      }
+    ],
+    "formal": "A driven oscillator {{m: x'' + 2 gamma x' + omega_0^2 x = (F_0/m) cos(omega t)}} settles to amplitude {{m: A = (F_0/m)/sqrt((omega_0^2 - omega^2)^2 + (2 gamma omega)^2)}}, largest near {{m: omega = omega_0}}. At resonance the amplitude grows until damping or nonlinearity stops it. The sharpness is set by {{m: Q = omega_0/(2 gamma)}}.",
+    "worked": "A 2.0 m pendulum has T = 2 pi sqrt(2.0/9.81) = 2.84 s. Taps every 2.84 s land at the same point of each swing and the arc grows; taps every 1.0 s sometimes help and sometimes hinder, so the arc stays small. A 1.0 m pendulum's own beat is 2.01 s, so the same taps miss it.",
+    "deeper": "Coupled oscillators share energy through their own beats, and standing waves are resonance in a fixed length; both follow from this.",
+    "next": [
+      "phys.osc.coupled_modes",
+      "phys.wave.standing"
+    ],
+    "mistake": "Resonance is not a matter of big pushes. Timing matters more than size: small pushes on the beat beat large pushes off it."
+  },
+  {
+    "id": "eur.phys.standing",
+    "concept": "phys.wave.standing",
+    "title": "Some waves hold still in place",
+    "scene": "You plucked the greenhouse trellis wire and slid a finger along it until the hum died at a quiet point.",
+    "intuition": "A wave on a wire reflects at the ends, and the outgoing and returning waves add. At certain frequencies they lock into a pattern that does not travel: still points called nodes, with wide swings between them. The wire can hold only the frequencies that fit a whole number of half-wavelengths.",
+    "terms": [
+      {
+        "word": "standing wave",
+        "meaning": "A wave pattern that oscillates in place, made by two equal waves travelling in opposite directions."
+      },
+      {
+        "word": "node",
+        "meaning": "A point of the standing wave that never moves."
+      },
+      {
+        "word": "harmonic",
+        "meaning": "One of the allowed standing patterns, labelled by the whole number n of half-wavelengths on the wire."
+      }
+    ],
+    "formal": "For a string of length L fixed at both ends, {{m: lambda_n = 2L/n}} and {{m: f_n = n v/(2L)}} for n = 1, 2, 3, ... The pattern is {{m: y(x,t) = 2A sin(kx) cos(omega t)}}, with nodes every half wavelength. Energy stays on the string; no energy passes the fixed ends.",
+    "worked": "A 1.5 m wire carries waves at v = 60 m/s. The fundamental is f_1 = 60/(2 x 1.5) = 20 Hz, wavelength 3.0 m, so only the ends are still. At 40 Hz the wavelength is 1.5 m and there is a node every 0.75 m; your finger finds quiet spots 0.75 m apart.",
+    "deeper": "A box confines waves in three dimensions the same way, which is why trapped electrons have discrete energy levels.",
+    "next": [
+      "phys.quantum.schrodinger"
+    ],
+    "mistake": "A standing wave is not a wave that stopped moving. Two waves still travel in opposite directions; their sum only looks still, and cut the wire and the pattern leaves with them."
+  },
+  {
+    "id": "eur.phys.lens",
+    "concept": "phys.optics.lens",
+    "title": "A curved lens brings the far ridge to a point",
+    "scene": "You slid the telescope's lens until the far ridge snapped into focus and marked the distance.",
+    "intuition": "A lens is a stack of prisms, thicker in the middle. Each ray bends by an amount that depends on where it crosses, and the rays meet at one point, the focus. Move the lens and the meeting point moves; for a distant object it sits one focal length behind the lens.",
+    "terms": [
+      {
+        "word": "focal length",
+        "meaning": "The distance from the lens to the point where parallel rays meet, written f."
+      },
+      {
+        "word": "image distance",
+        "meaning": "The distance from the lens to the sharp image, written d_i."
+      },
+      {
+        "word": "converging lens",
+        "meaning": "A lens that is thicker in the middle and bends parallel rays inward to a focus."
+      }
+    ],
+    "formal": "Thin lens equation {{m: 1/f = 1/d_o + 1/d_i}} with d_o in front and d_i behind taken positive, and magnification {{m: M = -d_i/d_o}}. Parallel rays from a distant object focus at {{m: d_i = f}}. The curvature sets f through {{m: 1/f = (n - 1)(1/R_1 - 1/R_2)}}.",
+    "worked": "The objective has f = 1.20 m and the ridge is 300 m away. 1/d_i = 1/1.20 - 1/300 = 0.8333 - 0.0033 = 0.8300, so d_i = 1.205 m. The image forms 4.8 mm behind the focal point, so slide the lens about 5 mm. A nearer object would push the focus farther back.",
+    "deeper": "Even a perfect lens cannot make a point image of a point source, because light is a wave; two nearby points blur into each other, which is the next idea.",
+    "next": [
+      "phys.optics.interference"
+    ],
+    "mistake": "A lens does not bend every ray by the same angle. Rays far from the centre bend more, and a simple spherical lens focuses them slightly short, which is why real cameras use several lenses."
+  },
+  {
+    "id": "eur.phys.interference",
+    "concept": "phys.optics.interference",
+    "title": "Two reflections make bright and dark stripes",
+    "scene": "You pressed two greenhouse panes together and tilted them until coloured bands crawled across the glass.",
+    "intuition": "Light reflecting from the top and bottom of a thin gap travels different distances. Where the two reflections arrive in step they add and the band is bright; where they arrive opposite they cancel and it is dark. The gap changes thickness across the panes, so the bands form lines.",
+    "terms": [
+      {
+        "word": "interference",
+        "meaning": "The adding or cancelling of two waves that arrive at the same place."
+      },
+      {
+        "word": "wavelength",
+        "meaning": "The distance between one crest and the next, which sets the colour of light."
+      },
+      {
+        "word": "phase",
+        "meaning": "Where a wave is in its cycle, crest, trough or between; two waves in phase add, opposite phase cancel."
+      }
+    ],
+    "formal": "For an air film of thickness t between glass, viewed near the normal, the path difference is {{m: 2t}}. The reflection at the far air-glass surface flips phase, so the film is dark when {{m: 2t = m lambda}} and bright when {{m: 2t = (m + 1/2) lambda}}. For a wedge of angle alpha the band spacing is {{m: Delta x = lambda/(2 alpha)}}. The light must stay coherent across the film.",
+    "worked": "With lambda = 590 nm and panes meeting at alpha = 0.0010 rad, the bands are lambda/(2 alpha) = 590e-9/0.0020 = 2.95e-4 m apart, about 0.30 mm. Tilt to 0.0020 rad and they are 0.15 mm apart. Where the gap deepens by half a wavelength the colour order starts again.",
+    "deeper": "The same addition of two paths through two slits gives the pattern that single electrons build one dot at a time.",
+    "next": [
+      "phys.quantum.wave_particle",
+      "phys.optics.maxwell"
+    ],
+    "mistake": "Dark bands are not shadows or dirt. Light reaches them from both surfaces and cancels; the missing reflected light is transmitted, so the energy is still there."
+  },
+  {
+    "id": "eur.phys.entropy",
+    "concept": "phys.thermo.entropy",
+    "title": "Heat spreads and does not gather by itself",
+    "scene": "You stirred a drop of dye into a Carnot pool and tried to un-stir it; the swirl never came back.",
+    "intuition": "A hot cup in a cool room warms the room and cools down. The reverse never happens on its own. Stirring mixes; unstirring would need every molecule to turn around together. There are vastly more mixed arrangements than sorted ones, so mixed is what you get.",
+    "terms": [
+      {
+        "word": "entropy",
+        "meaning": "A measure of how many arrangements match what you can see, and of the energy that can no longer be used."
+      },
+      {
+        "word": "second law",
+        "meaning": "The rule that the total entropy of an isolated system never decreases."
+      },
+      {
+        "word": "irreversible",
+        "meaning": "A process whose reverse would lower total entropy, so it cannot happen by itself."
+      }
+    ],
+    "formal": "Entropy is a state function with {{m: dS = delta Q_rev/T}}. For an isolated system {{m: Delta S >= 0}}, with equality only for reversible processes. Heat Q flowing from T_h to T_c raises entropy by {{m: Q(1/T_c - 1/T_h) > 0}}. The reverse flow conserves energy but lowers entropy, so it does not occur unaided.",
+    "worked": "Mix 1.0 kg of pressurized liquid water at 400 K with 1.0 kg at 300 K, assuming constant heat capacity and no heat loss, c = 4186 J/(kg K). They settle at 350 K. Delta S = 4186 x [ln(350/300) + ln(350/400)] = 4186 x (0.15415 - 0.13353) = 4186 x 0.02062 = +86 J/K. The reverse split would decrease the total entropy by 86 J/K and cannot occur unaided.",
+    "deeper": "Entropy is also a count of arrangements, S = k ln W, which turns the arrow of time into probability and is the next idea.",
+    "next": [
+      "phys.thermo.boltzmann"
+    ],
+    "mistake": "Entropy is not vague disorder, and it does not always rise everywhere. A fridge lowers the entropy inside by doing work and dumping more heat outside; only the total of an isolated system must not fall."
+  },
+  {
+    "id": "eur.phys.ohm",
+    "concept": "phys.elec.ohm",
+    "title": "Voltage pushes, resistance limits",
+    "scene": "You swapped lamps into the Annex circuit until the ammeter matched the work order.",
+    "intuition": "A battery pushes charge around a loop, and the lamp resists the flow. More push means more current; more resistance means less. For a component with fixed resistance the ratio of voltage to current stays fixed, which makes the work order solvable.",
+    "terms": [
+      {
+        "word": "voltage",
+        "meaning": "The energy the supply gives each unit of charge, measured in volts."
+      },
+      {
+        "word": "current",
+        "meaning": "The amount of charge passing a point each second, measured in amperes."
+      },
+      {
+        "word": "resistance",
+        "meaning": "How strongly a component opposes current, measured in ohms."
+      }
+    ],
+    "formal": "Ohm's law {{m: V = I R}}, with V in volts, I in amperes and R in ohms; power {{m: P = V I = I^2 R = V^2/R}}. It holds for metals at fixed temperature. A lamp filament heats up, its resistance rises, and V/I is not constant over a wide range.",
+    "worked": "The work order asks for 1.5 A from a 12 V supply, so R = 12/1.5 = 8.0 ohm. A 6.0 ohm lamp would draw 2.0 A, too much; a 12 ohm lamp only 1.0 A. The correct lamp dissipates P = 12 x 1.5 = 18 W.",
+    "deeper": "Several resistances in one loop need the series and parallel rules, which is the next step.",
+    "next": [
+      "phys.elec.circuits",
+      "phys.mag.induction"
+    ],
+    "mistake": "Ohm's law is not a law of nature for every device. A diode, a hot filament and a neon lamp all bend it; it is a good model for metals whose resistance stays put."
+  },
+  {
+    "id": "eur.phys.magnetism",
+    "concept": "phys.mag.magnetism",
+    "title": "A current turns a compass needle",
+    "scene": "You held a compass beside the coil and watched its needle swing when the current switched on.",
+    "intuition": "Charge at rest only pulls or pushes other charge. Charge moving in a wire also makes a magnetic field, which pushes sideways on other moving charge. Switch the current on and the field appears; switch it off and the field vanishes. A compass needle lines up with it.",
+    "terms": [
+      {
+        "word": "magnetic field",
+        "meaning": "The region around moving charge or a magnet where a moving charge feels a sideways force."
+      },
+      {
+        "word": "tesla",
+        "meaning": "The unit of magnetic field strength; Earth's field is about 0.00005 T."
+      },
+      {
+        "word": "right-hand rule",
+        "meaning": "Point the thumb of your right hand along the current and your fingers curl in the direction of the field."
+      }
+    ],
+    "formal": "A long straight wire carrying I has {{m: B = mu_0 I/(2 pi r)}} at distance r, circling the wire. A flat coil of N turns and radius R has {{m: B = mu_0 N I/(2R)}} at its centre. A charge moving at angle theta to the field feels {{m: F = q v B sin theta}}, sideways to both. {{m: mu_0 = 4 pi x 10^-7 T m/A}}.",
+    "worked": "A coil of 200 turns and radius 5.0 cm carries 2.0 A. B = (4 pi x 10^-7 x 200 x 2.0)/(2 x 0.050) = 5.0 x 10^-3 T, or 5.0 mT. Earth's field is about 0.05 mT, so the coil's field is a hundred times stronger and the needle swings right round.",
+    "deeper": "A magnetic field that changes in time pushes charge around a loop; that is induction, the next step, and it is how generators work.",
+    "next": [
+      "phys.mag.induction",
+      "phys.mag.lorentz"
+    ],
+    "mistake": "A magnet is not a separate kind of matter with a magic pull. Every magnetic field comes from moving charge or electron spin, including the field of a bar magnet."
+  },
+  {
+    "id": "eur.phys.doppler",
+    "concept": "phys.wave.doppler",
+    "title": "A passing horn drops in pitch",
+    "scene": "The supply boat sounded its horn as it passed the Floe Sea camp, and you marked where the pitch fell.",
+    "intuition": "A moving source chases its own waves. Ahead of it each crest is launched a little closer, so the wavelength is shorter and the pitch higher. Behind, the crests are stretched and the pitch lower. The drop happens as the boat passes, not because the horn changes.",
+    "terms": [
+      {
+        "word": "frequency",
+        "meaning": "The number of wave crests passing each second, heard as pitch."
+      },
+      {
+        "word": "wavelength",
+        "meaning": "The distance from one crest to the next."
+      },
+      {
+        "word": "doppler shift",
+        "meaning": "The change in observed frequency when source and listener move relative to each other."
+      }
+    ],
+    "formal": "With source speed v_s and listener speed v_l along the line, and sound speed v, {{m: f' = f (v + v_l)/(v - v_s)}} with the signs positive when they approach. For a stationary listener and a source approaching much slower than sound, {{m: Delta f/f}} is approximately {{m: v_s/v}}. Light uses the relativistic form {{m: f' = f sqrt((1 - beta)/(1 + beta))}} for a receding source, {{m: beta = v/c}}.",
+    "worked": "The horn sounds 400 Hz, the boat moves directly toward or away from a stationary listener at 10 m/s and sound travels at 340 m/s. Approaching: f' = 400 x 340/(340 - 10) = 412 Hz. Receding: f' = 400 x 340/(340 + 10) = 389 Hz. The head-on approach and retreat pitches differ by about 24 Hz.",
+    "deeper": "The same shift in starlight tells whether a galaxy approaches or recedes, and at high speed the light formula needs relativity.",
+    "next": [
+      "phys.rel.time_dilation",
+      "phys.optics.maxwell"
+    ],
+    "mistake": "The horn does not really change pitch. The air carries compressed crests ahead and stretched ones behind, while the source keeps its own frequency."
+  },
+  {
+    "id": "eur.phys.ideal_gas",
+    "concept": "phys.thermo.ideal_gas",
+    "title": "Heat a sealed gas and the pressure climbs",
+    "scene": "You sealed the flask over the Carnot pool, heated it, and watched the gauge climb while the volume stayed fixed.",
+    "intuition": "Gas pressure comes from molecules hitting the walls. Heat them and they move faster, hit harder and more often. In a sealed rigid flask the number of molecules and the volume cannot change, so the pressure has to rise with temperature.",
+    "terms": [
+      {
+        "word": "pressure",
+        "meaning": "Force per unit area, in pascals; for a gas it is the push of molecules on the walls."
+      },
+      {
+        "word": "absolute temperature",
+        "meaning": "Temperature measured in kelvin from absolute zero, the scale the gas laws use."
+      },
+      {
+        "word": "mole",
+        "meaning": "An amount of substance containing 6.022 x 10^23 particles."
+      }
+    ],
+    "formal": "{{m: P V = n R T}}, with R = 8.314 J/(mol K) and T in kelvin. At fixed V and n, {{m: P/T}} is constant. At fixed P, {{m: V/T}} is constant. The model treats molecules as points with no forces except brief collisions; real gases depart from it at high pressure and near condensation.",
+    "worked": "A 2.0 L flask holds 0.10 mol of ideal gas at 300 K; its pressure is absolute. P = 0.10 x 8.314 x 300/0.0020 = 1.25 x 10^5 Pa. Heat it to 350 K and P = 0.10 x 8.314 x 350/0.0020 = 1.45 x 10^5 Pa, a rise of 21 kPa.",
+    "deeper": "The molecular picture also says temperature is average kinetic energy, and its statistics gives the Boltzmann factor, which is the next step.",
+    "next": [
+      "phys.thermo.boltzmann"
+    ],
+    "mistake": "Doubling the Celsius temperature does not double the pressure. The law uses kelvin, so 300 K to 350 K raises pressure by 17 percent, not by 50."
+  },
+  {
+    "id": "eur.phys.drag",
+    "concept": "phys.fluid.drag",
+    "title": "Air sets a top speed for a falling thing",
+    "scene": "You dropped weighted paper cones from the ferry mast and timed how each settled into a steady fall speed.",
+    "intuition": "Gravity pulls down with a force set by mass. Air pushes back harder the faster you fall. Soon the two balance and the speed stops changing; that is terminal speed. A heavier cone needs a higher speed before the air is strong enough to hold it.",
+    "terms": [
+      {
+        "word": "drag",
+        "meaning": "The force a fluid exerts against a body moving through it, growing with speed."
+      },
+      {
+        "word": "terminal velocity",
+        "meaning": "The steady speed reached when drag balances the weight."
+      },
+      {
+        "word": "drag coefficient",
+        "meaning": "A number describing how streamlined a shape is; low means less drag."
+      }
+    ],
+    "formal": "At high speed {{m: F_d = 1/2 rho C_d A v^2}}. At terminal speed {{m: m g = 1/2 rho C_d A v_t^2}}, so {{m: v_t = sqrt(2 m g/(rho C_d A))}}. Doubling the speed quadruples the drag. At low speed, when the flow is smooth, drag is closer to linear in v.",
+    "worked": "A 50 g cone with area 0.010 m^2, C_d = 0.5, in air rho = 1.2 kg/m^3: v_t = sqrt(2 x 0.050 x 9.81/(1.2 x 0.5 x 0.010)) = sqrt(0.981/0.0060) = 12.8 m/s. A 100 g cone of the same shape reaches sqrt(2) times more, 18.1 m/s.",
+    "deeper": "At terminal speed the net force is zero but the cone still falls, and the energy goes into stirring the air; that is why a parachute works, and it leads to flow and turbulence.",
+    "next": [
+      "phys.fluid.flow"
+    ],
+    "mistake": "Heavier does not always mean faster falling. In a vacuum all objects fall together; in air, mass raises terminal speed only as the square root, and a wide light sheet can fall slower than a small heavy stone."
+  },
+  {
+    "id": "eur.phys.circuits",
+    "concept": "phys.elec.circuits",
+    "title": "One loop or two changes everything",
+    "scene": "You rewired the Annex emergency lights from one loop into two and watched which lamps stayed lit when you pulled a bulb.",
+    "intuition": "In one loop the same current passes through every lamp, so breaking the loop puts them all out. In two side-by-side branches the current splits, each lamp gets the full voltage, and one broken branch leaves the other lit. Series adds resistances; parallel gives the current extra paths.",
+    "terms": [
+      {
+        "word": "series",
+        "meaning": "A connection where components follow one another, so the same current passes through each."
+      },
+      {
+        "word": "parallel",
+        "meaning": "A connection where components sit across the same two points, so each gets the same voltage."
+      },
+      {
+        "word": "equivalent resistance",
+        "meaning": "The single resistance that would draw the same total current as the whole network."
+      }
+    ],
+    "formal": "Series: {{m: R_eq = R_1 + R_2 + ...}}; parallel: {{m: 1/R_eq = 1/R_1 + 1/R_2 + ...}}. In series the same current passes through each and the voltages add; in parallel each has the same voltage and the currents add. For n equal resistors R in parallel, {{m: R_eq = R/n}}. Kirchhoff's rules follow from charge and energy conservation.",
+    "worked": "Two 6.0 ohm lamps on 12 V. In series R = 12 ohm and I = 1.0 A through both, so each gets 6.0 V and 6.0 W. In parallel R = 3.0 ohm and total I = 4.0 A, so each gets 2.0 A and 24 W. Pull one in series and both go dark; pull one in parallel and the other stays lit.",
+    "deeper": "Real supplies and wires have their own resistance, which decides fuse ratings and why lights dim when a heater starts; the next idea is how a changing current meets a coil.",
+    "next": [
+      "phys.mag.induction"
+    ],
+    "mistake": "Parallel lamps are not brighter because more current is better. Each still sees the full 12 V, so each is as bright as a lamp alone, while the supply works harder and drains faster."
+  },
+  {
+    "id": "eur.phys.induction",
+    "concept": "phys.mag.induction",
+    "title": "A changing flux induces an emf",
+    "scene": "You pushed the bar magnet in and out of the coil and watched the needle swing only while it moved.",
+    "intuition": "A current makes a magnetic field. Turn that around: a field that changes through a loop pushes charge around it. Hold the magnet still and nothing changes, so no current flows, however strong the magnet. Move it faster and the push grows.",
+    "terms": [
+      {
+        "word": "magnetic flux",
+        "meaning": "The amount of magnetic field passing through a loop, B times area for a field square to it."
+      },
+      {
+        "word": "induced emf",
+        "meaning": "The voltage created in a loop by a changing magnetic flux."
+      },
+      {
+        "word": "Lenz's law",
+        "meaning": "The induced current flows in the direction that opposes the change that caused it."
+      }
+    ],
+    "formal": "Flux {{m: Phi = B A cos theta}}. Faraday's law {{m: emf = -N dPhi/dt}}; the minus sign is Lenz's law. A steady flux gives no induced emf. Neglecting self-induction, a closed loop of resistance R carries {{m: I = emf/R}}.",
+    "worked": "A 500-turn coil of area 2.0 x 10^-3 m^2 faces a field rising from 0 to 0.20 T in 0.10 s. emf = N Delta Phi/Delta t = 500 x (0.20 x 2.0e-3)/0.10 = 2.0 V. Hold the field steady and the emf is zero; reverse the change and the emf changes sign.",
+    "deeper": "A coil driven by alternating current makes a changing field on purpose, and Maxwell's equations turn that back into light.",
+    "next": [
+      "phys.optics.maxwell"
+    ],
+    "mistake": "A magnet held near a coil does nothing, however strong. The flux has to change, so the same magnet gives a bigger kick when you move it faster or turn it."
+  },
+  {
+    "id": "eur.phys.boltzmann",
+    "concept": "phys.thermo.boltzmann",
+    "title": "Entropy counts the ways things can be arranged",
+    "scene": "You shook the tray of numbered Archive pebbles and watched the sorted rows almost never return.",
+    "intuition": "There is one fully sorted arrangement of ten pebbles, and millions of jumbled ones. If shaking makes all orders equally likely, so you almost always see jumble, simply because there are so many ways to be jumbled. Entropy counts those ways on a scale chosen so that two systems together add their entropies.",
+    "terms": [
+      {
+        "word": "microstate",
+        "meaning": "One exact arrangement of all the parts of a system."
+      },
+      {
+        "word": "macrostate",
+        "meaning": "The coarse description you can see, such as sorted or jumbled."
+      },
+      {
+        "word": "Boltzmann constant",
+        "meaning": "The constant that converts a count of arrangements into entropy, 1.38 x 10^-23 J/K."
+      }
+    ],
+    "formal": "{{m: S = k_B ln W}}, where W is the number of microstates with the same macrostate and {{m: k_B = 1.380649 x 10^-23 J/K}}. Independent systems multiply their W, so their entropies add. For an isolated equilibrium system with equally likely accessible microstates, a macrostate's probability is proportional to W; larger W is more likely.",
+    "worked": "Ten pebbles have 10 factorial = 3,628,800 orders. Call the single order 1 to 10 sorted and all the rest jumbled: W = 3,628,799. The entropy difference is k_B ln(3,628,799) = 1.38e-23 x 15.1 = 2.1 x 10^-22 J/K. Small for ten pebbles, but a mole has 6 x 10^23 particles and the same counting gives large numbers.",
+    "deeper": "The same count is used for messages: information is entropy in bits, which is where the idea goes next.",
+    "next": [
+      "cs.info.entropy"
+    ],
+    "mistake": "Entropy is not a force that pushes things apart. Nothing drives a shaken tray toward jumble; jumble just has more ways to happen, and the same counting applies to molecules."
+  },
+  {
+    "id": "eur.phys.maxwell",
+    "concept": "phys.optics.maxwell",
+    "title": "Light is an electric and magnetic ripple",
+    "scene": "You tuned the spark gap until the radio crackled, then moved the receiver to map the wave.",
+    "intuition": "A changing electric field makes a magnetic field, and a changing magnetic field makes an electric field. A wave of both fields can travel through empty space at a speed set by two constants of electricity and magnetism. That speed is the speed of light, so light is one of these ripples.",
+    "terms": [
+      {
+        "word": "electromagnetic wave",
+        "meaning": "A ripple of electric and magnetic fields travelling through space."
+      },
+      {
+        "word": "speed of light",
+        "meaning": "The speed of these ripples in vacuum, 2.998 x 10^8 m/s."
+      },
+      {
+        "word": "polarization",
+        "meaning": "The direction in which the electric field of a light wave points."
+      }
+    ],
+    "formal": "In vacuum {{m: c = 1/sqrt(mu_0 epsilon_0) = 2.998 x 10^8 m/s}}. For a plane wave, {{m: E = c B}} and the fields perpendicular to each other and to the direction of travel. The wave obeys {{m: (1/c^2) d^2E/dt^2 = nabla^2 E}}, and {{m: c = f lambda}} links frequency and wavelength.",
+    "worked": "A 100 MHz signal has wavelength c/f = 2.998e8/1.0e8 = 3.0 m, so a plane wave has crests three metres apart; one metre is a third of a cycle. Its electric field of 1.0 V/m comes with B = E/c = 3.3 x 10^-9 T, far below Earth's 5 x 10^-5 T.",
+    "deeper": "Maxwell's c is the same for every observer, and that fact forces space and time to be relative, which is the next step.",
+    "next": [
+      "phys.rel.time_dilation",
+      "phys.quantum.photoelectric"
+    ],
+    "mistake": "Light does not need a medium to ripple in. The changing fields sustain each other, which is why light crosses the vacuum between the stars."
+  },
+  {
+    "id": "eur.phys.time_dilation",
+    "concept": "phys.rel.time_dilation",
+    "title": "Fast clocks run slow, and satellites prove it",
+    "scene": "You compared the Annex GPS clock with a bench clock after a day and found the satellite one had drifted.",
+    "intuition": "Speed is relative, but the speed of light is not: everyone measures the same value. To keep that true, a moving clock's ticks must be spaced farther apart as seen from the ground. The effect is tiny at everyday speeds and grows without limit near c.",
+    "terms": [
+      {
+        "word": "time dilation",
+        "meaning": "The slowing of a clock's ticks as measured by an observer moving relative to it."
+      },
+      {
+        "word": "Lorentz factor",
+        "meaning": "The factor gamma = 1/sqrt(1 - v^2/c^2) by which time stretches."
+      },
+      {
+        "word": "proper time",
+        "meaning": "The time measured by a clock that travels with the object."
+      }
+    ],
+    "formal": "{{m: Delta t = gamma Delta t_0}}, {{m: gamma = 1/sqrt(1 - v^2/c^2)}}. At low speed, {{m: gamma - 1}} is approximately {{m: v^2/(2 c^2)}}. A GPS satellite at 3.87 km/s loses 7.2 microseconds per day to this effect and gains 45.7 microseconds per day from weaker gravity, for a net gain of about 38.5 microseconds per day.",
+    "worked": "At v = 3.87 km/s, v^2/(2c^2) = (3.87e3)^2/(2 x 8.988e16) = 8.3 x 10^-11. In one day that is 8.3e-11 x 86,400 s = 7.2 microseconds slow. The gravity term adds 45.7 microseconds fast, so the satellite runs 38.5 microseconds fast per day. Left uncorrected, the ranging error grows by c x 38.5 microseconds = 11.5 km per day.",
+    "deeper": "The same factor appears in the twin paradox and in the energy of a fast particle, and it leads to mass-energy equivalence.",
+    "next": [
+      "phys.rel.mass_energy",
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "It is not an illusion of the clocks or a delay in the signal. The moving clock really records less time between the same two events, and both observers agree on the readings when the clocks meet again."
+  },
+  {
+    "id": "eur.phys.lorentz",
+    "concept": "phys.mag.lorentz",
+    "title": "A magnet bends a beam of electrons",
+    "scene": "You steered the electron beam in the old CRT with a hand magnet and watched the spot curve across the screen.",
+    "intuition": "A moving charge in a magnetic field feels a push at right angles to both its motion and the field. That push never speeds it up or slows it down; it only turns the path. With a uniform field perpendicular to its motion the electron goes round a circle, and the circle shrinks as the field grows.",
+    "terms": [
+      {
+        "word": "Lorentz force",
+        "meaning": "The force on a charge from electric and magnetic fields; the magnetic part is sideways to the motion."
+      },
+      {
+        "word": "centripetal force",
+        "meaning": "The inward force needed to keep something moving on a circle."
+      },
+      {
+        "word": "magnetic field",
+        "meaning": "The region where a moving charge feels a sideways force."
+      }
+    ],
+    "formal": "{{m: F_B = |q| v B sin theta}}, sideways to both v and B by the right-hand rule, plus the electric force {{m: q E}}. A magnetic field alone does no work, so speed stays constant. For v perpendicular to B the path is a circle of radius {{m: r = m v/(|q| B)}} with period {{m: T = 2 pi m/(|q| B)}}, independent of speed at non-relativistic energies.",
+    "worked": "Electrons accelerated through 1,000 V reach v = sqrt(2eV/m) = sqrt(2 x 1.602e-19 x 1000/9.109e-31) = 1.88 x 10^7 m/s. In B = 5.0 mT the radius is r = (9.109e-31 x 1.88e7)/(1.602e-19 x 5.0e-3) = 2.1 cm, a circle about 4.2 cm across.",
+    "deeper": "At speeds near c the circle grows faster than the simple formula says, and the same force law must be written relativistically.",
+    "next": [
+      "phys.rel.time_dilation"
+    ],
+    "mistake": "The magnet does not speed the electron up. The force is sideways, so the speed stays the same and only the direction changes; the screen lights because the electron hits it, not because it gained energy from the magnet."
+  },
+  {
+    "id": "eur.phys.coupled_modes",
+    "concept": "phys.osc.coupled_modes",
+    "title": "Two pendulums trade their swing",
+    "scene": "You linked two lab pendulums with a light spring and watched the swing pass back and forth.",
+    "intuition": "Two equal pendulums joined by a spring do not swing independently. Their motion splits into two simple patterns: together, which is slow, and opposite, which is fast. Start one and the mix makes the swing slide across to the other and back.",
+    "terms": [
+      {
+        "word": "normal mode",
+        "meaning": "A pattern in which all parts of a system oscillate at one frequency, keeping their relative sizes."
+      },
+      {
+        "word": "coupling",
+        "meaning": "A link that lets one oscillator affect another, here a spring."
+      },
+      {
+        "word": "beat",
+        "meaning": "The slow rise and fall of amplitude made by adding two nearly equal frequencies."
+      }
+    ],
+    "formal": "For small swings of equal pendulums coupled at their bobs by a horizontal spring, with {{m: omega_0^2 = g/L}}, the modes are {{m: omega_s^2 = omega_0^2}} and {{m: omega_f^2 = omega_0^2 + 2k/m}}. With one displaced and both released from rest, {{m: x_1 = A cos((omega_f - omega_s)t/2) cos((omega_f + omega_s)t/2)}}. The swing crosses over in {{m: pi/(omega_f - omega_s)}} and returns in {{m: 2 pi/(omega_f - omega_s)}}. Any motion is a sum of the two modes.",
+    "worked": "L = 1.0 m gives omega_0 = sqrt(9.81) = 3.13 rad/s. With m = 0.20 kg and k = 0.20 N/m, 2k/m = 2.0 s^-2, so omega_f = sqrt(9.81 + 2.0) = 3.44 rad/s. The gap is 0.304 rad/s: the swing crosses in pi/0.304 = 10.3 s and returns in 20.6 s. A stiffer spring trades it faster.",
+    "deeper": "Many coupled oscillators have many modes; in a crystal those modes are phonons, and their quantized energies carry heat.",
+    "next": [
+      "phys.wave.standing",
+      "phys.thermo.boltzmann"
+    ],
+    "mistake": "The spring does not choose which pendulum swings. Each mode is a fixed pattern; what you see is two modes running at slightly different rates and drifting in and out of step."
+  },
+  {
+    "id": "eur.phys.gyroscope",
+    "concept": "phys.rot.gyroscope",
+    "title": "A spinning top turns the fall sideways",
+    "scene": "You set the balance gyro spinning on its post and pushed it; the axis swung around instead of falling.",
+    "intuition": "A spinning object carries angular momentum along its axis. Gravity pulls down on the overhanging side, which would tip the axis, but that change must point sideways. So the axis moves sideways round a circle instead of falling: precession. Faster spin means slower precession.",
+    "terms": [
+      {
+        "word": "angular momentum",
+        "meaning": "The quantity of rotation, L = I omega, pointing along the spin axis."
+      },
+      {
+        "word": "torque",
+        "meaning": "The twisting effect of a force about a pivot, which changes angular momentum."
+      },
+      {
+        "word": "precession",
+        "meaning": "The slow circling of a spinning axis around a vertical direction."
+      }
+    ],
+    "formal": "{{m: vec(L) = I vec(omega)}} and {{m: vec(tau) = d vec(L)/dt}}. For a rapidly spinning symmetric top in steady slow precession, with centre a distance d from the pivot, {{m: Omega = m g d/(I omega)}} approximately. Faster spin gives slower precession. Releasing a top imperfectly adds a small wobble called nutation.",
+    "worked": "A rotor with I = 2.0 x 10^-3 kg m^2 spins at 300 rad/s, so L = 0.60 kg m^2/s. Its mass is 0.50 kg and its centre is 0.10 m from the pivot, giving torque 0.50 x 9.81 x 0.10 = 0.49 N m. Precession is Omega = 0.49/0.60 = 0.82 rad/s, one turn in 2 pi/0.82 = 7.7 s. Spin twice as fast and it halves.",
+    "deeper": "A spinning mass can even drag spacetime around it, a prediction of general relativity that orbiting gyroscopes have tested.",
+    "next": [
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "The top is not defying gravity or held up by the spin. Gravity still pulls; the torque turns the direction of the spin axis instead of tipping it down, and friction eventually wins."
+  },
+  {
+    "id": "eur.phys.mass_energy",
+    "concept": "phys.rel.mass_energy",
+    "title": "Mass is a store of energy",
+    "scene": "You weighed the sealed Carnot cell before and after it ran a lamp; a display exaggerated the tiny mass change.",
+    "intuition": "A glowing lamp radiates energy, and that energy came from the cell's fuel, battery or heat. In relativity any store of energy adds to the mass. When the energy leaves, the mass goes with it, by an amount far too small to weigh on a bench.",
+    "terms": [
+      {
+        "word": "rest energy",
+        "meaning": "The energy a body has simply because it has mass, E = mc^2."
+      },
+      {
+        "word": "mass-energy equivalence",
+        "meaning": "The rule that mass and energy are two measures of the same thing, linked by c^2."
+      }
+    ],
+    "formal": "{{m: E_0 = m c^2}} and {{m: E^2 = (p c)^2 + (m c^2)^2}}. A change of internal energy changes rest mass by {{m: Delta m = Delta E/c^2}}. For 1 J that is 1.1 x 10^-17 kg, far below any balance, so the display exaggerates the weight change. Some nuclear reactions change mass by about 0.1 percent, a measurable amount. A gram of mass equals 9.0 x 10^13 J, about 21 kilotons of TNT.",
+    "worked": "A 10 W lamp runs for one hour: E = 10 x 3600 = 3.6 x 10^4 J. The cell loses 3.6e4/8.99e16 = 4.0 x 10^-13 kg. Assume a fine balance reads to 0.1 mg = 1.0 x 10^-7 kg, about 250,000 times the mass change. Even a 1 kWh battery change is only 4.0 x 10^-11 kg; the effect is real but not weighable.",
+    "deeper": "Because energy has mass, the stress and energy of matter also curve spacetime, which is why relativity links gravity to the full energy content.",
+    "next": [
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "Mass does not turn into energy only in reactors. Every ordinary process does it: a hot cup is heavier than a cold one, and a stretched spring is heavier than a loose one, by unmeasurably small amounts."
+  },
+  {
+    "id": "eur.phys.photoelectric",
+    "concept": "phys.quantum.photoelectric",
+    "title": "Light above a threshold frees electrons",
+    "scene": "You shone coloured lamps at the lab photocell door and found only the bluer light opened it, however bright the red.",
+    "intuition": "Light arrives in lumps called photons, and each lump carries energy set by its colour. An electron needs a fixed minimum to escape the metal. One photon gives all its energy to one electron, so brighter red light sends more photons that are each still too weak, while dim blue light works at once.",
+    "terms": [
+      {
+        "word": "photon",
+        "meaning": "A single lump of light energy, with energy hf."
+      },
+      {
+        "word": "work function",
+        "meaning": "The minimum energy needed to remove an electron from a metal surface."
+      },
+      {
+        "word": "threshold frequency",
+        "meaning": "The lowest light frequency that can free electrons from a given metal."
+      }
+    ],
+    "formal": "{{m: E = h f}} with h = 6.626 x 10^-34 J s. Emission needs {{m: h f >= phi}}, and the fastest electron leaves with {{m: K_max = h f - phi}}. The stopping voltage obeys {{m: e V_s = K_max}}. Brighter light means more photons per second, so more electrons, not faster ones. The threshold wavelength is {{m: lambda_c = h c/phi}}.",
+    "worked": "Sodium has phi = 2.28 eV. With lambda = 400 nm the photon energy is 1240/400 = 3.10 eV, so K_max = 0.82 eV. At 700 nm it is 1240/700 = 1.77 eV, below 2.28 eV, so no electrons leave in the single-photon regime. The threshold is 1240/2.28 = 544 nm.",
+    "deeper": "The photon picture coexists with a wave picture, and single electrons fired at two slits build an interference pattern.",
+    "next": [
+      "phys.quantum.wave_particle"
+    ],
+    "mistake": "Brighter red light does not work eventually. Brightness adds more photons of the same energy, and none can pay the escape cost; only a shorter wavelength raises each photon's energy."
+  },
+  {
+    "id": "eur.phys.wave_particle",
+    "concept": "phys.quantum.wave_particle",
+    "title": "Electrons fired one at a time still make stripes",
+    "scene": "You fired single electrons at the double slit in the Archive and watched the dots pile into stripes over hours.",
+    "intuition": "Each electron arrives as one dot, so it looks like a particle. Which dot appears is governed by a wave that passes through both slits and interferes with itself. Send many and the dots fill the bright bands and avoid the dark ones. The pattern is built by repetition, not by electrons pushing each other.",
+    "terms": [
+      {
+        "word": "matter wave",
+        "meaning": "The wave associated with a particle, with wavelength h/p."
+      },
+      {
+        "word": "de Broglie wavelength",
+        "meaning": "The wavelength of a particle's matter wave, lambda = h/p."
+      },
+      {
+        "word": "fringe",
+        "meaning": "One bright or dark band of an interference pattern."
+      }
+    ],
+    "formal": "{{m: lambda = h/p}}. For far-field waves from two slits separated by d, bright fringes satisfy {{m: d sin theta = m lambda}}, and at small angles on a screen at distance L their spacing is {{m: Delta y = lambda L/d}}. Each electron lands at a random point; the probability density follows the interference pattern. No which-slit record exists when the stripes form.",
+    "worked": "Electrons accelerated through 100 V have p = sqrt(2meV) = 5.40 x 10^-24 kg m/s, so lambda = h/p = 1.23 x 10^-10 m. With slits 5.0 nm apart and a screen 1.0 m away, the fringe spacing is 1.23e-10 x 1.0/5.0e-9 = 0.0246 m, about 2.5 cm. Single hits look random; after thousands the stripes show.",
+    "deeper": "A wave of probability cannot say exactly where the next electron lands, and that limit is the uncertainty relation.",
+    "next": [
+      "phys.quantum.uncertainty"
+    ],
+    "mistake": "The electron does not split in half or pass through both slits as a particle. One electron arrives at one place; the wave that sets its odds passes through both slits. Record which slit it used and the stripes disappear."
+  },
+  {
+    "id": "eur.phys.general_relativity",
+    "concept": "phys.grav.general_relativity",
+    "title": "Clocks at different heights run at different rates",
+    "scene": "You compared two simulated clocks at the dome and shore; the display showed the peak clock running fast.",
+    "intuition": "A clock deeper in gravity runs slower. Light climbing out of a gravity well loses energy and its waves stretch, so fewer ticks fit into the same time. On human scales the effect is tiny: a kilometre of height changes a clock by about one part in 10^13.",
+    "terms": [
+      {
+        "word": "gravitational time dilation",
+        "meaning": "The slower ticking of a clock that sits deeper in a gravity field."
+      },
+      {
+        "word": "proper time",
+        "meaning": "The time a clock measures along its own path through spacetime."
+      },
+      {
+        "word": "geodesic",
+        "meaning": "The straightest possible path through curved spacetime, which a freely falling body follows."
+      }
+    ],
+    "formal": "For a stationary clock outside a nonrotating spherical mass, {{m: d tau = sqrt(1 - 2 G M/(r c^2)) dt}}, so in a weak field, between heights h apart, {{m: Delta t/t = g h/c^2}}. Over 1 km on Earth that is 1.1 x 10^-13, about 9 ns per day: real, but far beyond a quartz watch, so real quartz watches cannot resolve it. Pound and Rebka measured the shift over 22.5 m in 1959 with gamma rays; optical clocks now resolve a 1 cm height change. This tests time dilation, one part of the theory; the bending of paths was tested separately.",
+    "worked": "Take h = 1,000 m: g h/c^2 = 9.81 x 1000/8.99e16 = 1.09 x 10^-13. In one day the higher clock gains 1.09e-13 x 86,400 = 9.4 x 10^-9 s, under 10 ns. A quartz watch wanders by microseconds per day, a hundred times more, and drifts with temperature. The real test needs atomic clocks, not wristwatches.",
+    "deeper": "A freely falling path is the one that makes proper time stationary, the same action idea as the bead on the wires.",
+    "next": [
+      "phys.dyn.least_action"
+    ],
+    "mistake": "The effect is not light taking longer to travel upward, and not a force that slows the clock. The clock at rest deeper in gravity accumulates less proper time, and when the clocks meet again both agree on the readings."
+  },
+  {
+    "id": "eur.phys.uncertainty",
+    "concept": "phys.quantum.uncertainty",
+    "title": "Squeeze the beam and the spot spreads wider",
+    "scene": "You narrowed a light beam through the Archive slits and watched the spot on the wall spread wider.",
+    "intuition": "A wave squeezed into a small place is not a single pure wavelength; it is a mixture of directions. A particle's position and momentum are linked the same way. Pin down where it is and its momentum becomes less certain, so its future path fans out. This belongs to the wave, not to a clumsy instrument.",
+    "terms": [
+      {
+        "word": "uncertainty principle",
+        "meaning": "The rule that position and momentum spreads cannot both be made arbitrarily small."
+      },
+      {
+        "word": "momentum",
+        "meaning": "Mass times velocity for slow bodies; for light, h/lambda."
+      },
+      {
+        "word": "wave packet",
+        "meaning": "A localized wave made by adding many wavelengths, whose spread in position and in wavelength trade off."
+      }
+    ],
+    "formal": "{{m: Delta x Delta p_x >= hbar/2}}, with {{m: hbar = h/(2 pi) = 1.055 x 10^-34 J s}}. The spreads are standard deviations over many identically prepared runs. The bound belongs to the state itself, not only to the disturbance of a measurement, though measuring does disturb. A narrower wave packet has a wider spread of wavelengths and momenta.",
+    "worked": "A 500 nm beam passes a 100 micrometre slit: the fan half-angle is lambda/a = 5.0e-7/1.0e-4 = 5.0e-3 rad, and the spot on a wall 2.0 m away is about 2.0 cm wide. Narrow the slit to 10 micrometres and the fan is 5.0e-2 rad, so the spot is about 20 cm. A 1 g marble pinned to 10^-15 m has a minimum speed uncertainty of about 5 x 10^-17 m/s.",
+    "deeper": "The wave that fixes these odds is the wavefunction; the next step writes its equation and reads energy levels from it.",
+    "next": [
+      "phys.quantum.schrodinger"
+    ],
+    "mistake": "The uncertainty is not simply the microscope bumping the electron. Measuring does disturb it, but even a perfectly gentle preparation has both spreads, and their product has a floor of hbar/2."
+  },
+  {
+    "id": "eur.phys.schrodinger",
+    "concept": "phys.quantum.schrodinger",
+    "title": "The wave gives the odds of where the electron is",
+    "scene": "You mapped the bright and dark bands of the trapped electron's standing wave onto the cave wall, then checked where the hits landed.",
+    "intuition": "A trapped electron is not a dot running laps; it is a standing wave in its box. Where the wave is large, the electron is likely to be found; at a node it is never found. Only waves that fit the box are allowed, which is why the energies come in steps. Many hits draw the wave's shape.",
+    "terms": [
+      {
+        "word": "wavefunction",
+        "meaning": "The complex wave whose squared size gives the probability of each position."
+      },
+      {
+        "word": "probability density",
+        "meaning": "The chance per unit length of finding the particle, equal to the squared wavefunction."
+      },
+      {
+        "word": "energy level",
+        "meaning": "One of the allowed energies of a trapped quantum system."
+      }
+    ],
+    "formal": "{{m: i hbar d psi/dt = -(hbar^2/(2 m)) nabla^2 psi + V psi}}. The squared magnitude of psi is the probability density; its integral over all positions is 1. For an infinitely deep one-dimensional box of length L: {{m: E_n = n^2 pi^2 hbar^2/(2 m L^2)}} and {{m: psi_n = sqrt(2/L) sin(n pi x/L)}}. A single measurement gives one position; the density appears over many runs. The wall map is an enlarged model: real confinement is nanometres and each dot is one electron.",
+    "worked": "An electron in a 1.0 nm box has E_1 = h^2/(8 m L^2) = (6.63e-34)^2/(8 x 9.11e-31 x 1.0e-18) = 6.0 x 10^-20 J = 0.38 eV. The next level is four times as high, 1.5 eV. Stretched onto the 1 m cave wall, the lowest wave's one bright band is a billion times wider, but every electron still lands at a single point, and the band is the average of many hits.",
+    "deeper": "Summing the wave over every path, weighted by the action, is the path-integral view of quantum mechanics, the bridge to the least-action principle.",
+    "next": [
+      "phys.dyn.least_action"
+    ],
+    "mistake": "The wavefunction gives probabilities, not a record of a tiny dot following a known path; each measurement finds the whole electron at one place, and the band is what repeated measurements build."
+  },
+  {
+    "id": "eur.phys.least_action",
+    "concept": "phys.dyn.least_action",
+    "title": "The quickest path is not the shortest",
+    "scene": "You released a bead down three bent wires and found the bent path that delivered it first, though it was not the shortest.",
+    "intuition": "A bead sliding down a wire speeds up as it drops. A steep start buys speed early, and that speed can pay for a longer route later. Of all the shapes, the quickest is a curve called a cycloid. The deeper rule is that the true path makes a quantity called the action stand still.",
+    "terms": [
+      {
+        "word": "action",
+        "meaning": "The quantity S = integral of L dt along a path, whose stationary value picks the physical path."
+      },
+      {
+        "word": "lagrangian",
+        "meaning": "L = T - V, kinetic energy minus potential energy, the function the action is built from."
+      },
+      {
+        "word": "stationary",
+        "meaning": "A value that does not change when the path is wiggled slightly, which may be a minimum, maximum or saddle."
+      }
+    ],
+    "formal": "{{m: S = int_(t_1)^(t_2) L dt}} with {{m: L = T - V}}. The physical path has {{m: delta S = 0}} for small changes that keep the endpoints fixed. For a bead released from rest on a frictionless wire in uniform gravity, the quickest path between suitable endpoints is a cycloid {{m: x = R(theta - sin theta)}}, {{m: y = R(1 - cos theta)}}, taking {{m: t = theta sqrt(R/g)}}. This is one case of the principle, not a proof of it: for conservative systems it gives the same paths as Newton's laws, and stationary need not mean least.",
+    "worked": "From the start to a point 3.0 m across and 1.0 m below: the straight wire is 3.16 m long and takes sqrt(2L/a) = sqrt(2 x 3.16/3.10) = 1.43 s. The cycloid to the same point is 3.57 m long, longer, but drops steeply first; with theta = 4.05 rad and R = 0.62 m it takes t = 4.05 x sqrt(0.62/9.81) = 1.02 s, 29 percent quicker.",
+    "deeper": "Every continuous symmetry of the action keeps some quantity fixed, which is Noether's theorem, the next step.",
+    "next": [
+      "phys.dyn.noether"
+    ],
+    "mistake": "Nature does not try paths or run a calculation. The stationary action is a compact description that gives the same motion as Newton's laws; the bead simply follows the one path the forces allow. Calling it lazy is a metaphor, not a mechanism."
+  },
+  {
+    "id": "eur.phys.noether",
+    "concept": "phys.dyn.noether",
+    "title": "A symmetry keeps a quantity fixed",
+    "scene": "You shifted the collision bench a metre along the Archive cave and repeated the run, finding the same momentum rule held.",
+    "intuition": "Move the whole experiment a metre and nothing changes: the laws do not care where you are. That symmetry is not decoration; it is why momentum is conserved. A continuous symmetry of the action always leaves some quantity unchanged: shifts give momentum, turns give angular momentum, waits give energy.",
+    "terms": [
+      {
+        "word": "symmetry",
+        "meaning": "A change that leaves the physics unchanged, such as moving the whole setup to another place."
+      },
+      {
+        "word": "conservation law",
+        "meaning": "A rule that some quantity stays the same during a process, such as momentum or energy."
+      },
+      {
+        "word": "Noether's theorem",
+        "meaning": "The theorem that every continuous symmetry of the action gives a conserved quantity."
+      }
+    ],
+    "formal": "If the action is unchanged under {{m: q -> q + epsilon}}, then {{m: p = dL/dq'}} is conserved; under time shifts, {{m: E = p q' - L}} is conserved; under rotations, angular momentum is. Noether's theorem (1918) covers continuous symmetries of the action, including field theories. The bench shift tests one discrete case of the continuous translation symmetry; the theorem is what turns that symmetry into the conservation law, so the scene illustrates rather than proves it.",
+    "worked": "A 0.20 kg cart at 3.0 m/s hits a 0.30 kg cart at rest and they stick. Momentum before is 0.20 x 3.0 = 0.60 kg m/s; after, v = 0.60/0.50 = 1.2 m/s and p = 0.50 x 1.2 = 0.60 kg m/s. Shift the bench a metre and every position changes, but only the distance between the carts enters the force, so the result is the same. A height-dependent external force can change the total momentum of the carts.",
+    "deeper": "In general relativity the symmetry is local, and that is why energy is hard to define for a whole curved spacetime.",
+    "next": [
+      "phys.grav.general_relativity"
+    ],
+    "mistake": "Not every quantity is conserved. Momentum survives because empty space looks the same everywhere; put the carts on a slope and gravity changes their momentum along the slope."
+  }
+]

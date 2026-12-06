@@ -1,0 +1,839 @@
+[
+  {
+    "id": "eur.math.unit_circle",
+    "concept": "math.trig.unit_circle",
+    "title": "A circle turns position into two numbers",
+    "scene": "You tracked the Orbit-fox around the circular pen and watched its shadow land on the two axes.",
+    "intuition": "A point on the circle can be pinned by one number: how far around the fox is. Its shadows on the two axes give two ordinary numbers. Those two numbers always satisfy the same simple rule, because the fox stays the same distance from the centre.",
+    "terms": [
+      {
+        "word": "unit circle",
+        "meaning": "A circle of radius one centred at the origin, used to turn an angle into two coordinates."
+      },
+      {
+        "word": "cosine",
+        "meaning": "The horizontal coordinate of a point on the unit circle at a given angle."
+      },
+      {
+        "word": "sine",
+        "meaning": "The vertical coordinate of a point on the unit circle at a given angle."
+      }
+    ],
+    "formal": "For an angle {{m: theta}} measured anticlockwise from the positive {{m: x}}-axis, the point on the unit circle is {{m: (cos theta, sin theta)}}. It lies a distance {{m: 1}} from the origin, so {{m: cos^2 theta + sin^2 theta = 1}}. The cosine is the {{m: x}}-coordinate and the sine is the {{m: y}}-coordinate; both repeat every full turn of {{m: 2 pi}} radians.",
+    "worked": "At one stop the fox stands where {{m: x = 3/5}} on a unit-radius pen. The circle rule gives {{m: (3/5)^2 + y^2 = 1}}, so {{m: y^2 = 1 - 9/25 = 16/25}} and {{m: y = 4/5}} for the upper position. Check: {{m: 9/25 + 16/25 = 25/25 = 1}}. If the pen radius were 10 m instead of 1 m, the same point would sit at {{m: (6, 8)}} m, because both shadows scale by 10.",
+    "deeper": "Turning a circle into two coordinates lets us describe any repeating motion, which is the start of the sine and cosine waves used for sound.",
+    "next": [
+      "math.trig.similar_triangles",
+      "math.alg.coordinates"
+    ],
+    "mistake": "It feels natural to read the angle as a length, because the fox walks along a curved arc. Angles here are turn amounts, not distances; the same quarter turn gives the shadows {{m: (0, 1)}} whether the pen is tiny or huge."
+  },
+  {
+    "id": "eur.math.limits",
+    "concept": "math.calc.limits",
+    "title": "A limit is where a value settles as you close in",
+    "scene": "You slid a measuring point closer and closer to a marked point on the curved track.",
+    "intuition": "The marked point itself can be awkward to measure. So you measure nearby points, then nearer ones, and watch where the readings head. If the readings settle on one number no matter which side you approach from, that number is the limit. The limit is about what happens nearby, not necessarily what happens at the mark.",
+    "terms": [
+      {
+        "word": "limit",
+        "meaning": "The value a function approaches as its input gets arbitrarily close to a chosen point."
+      },
+      {
+        "word": "approach",
+        "meaning": "To take inputs closer and closer to a point without needing to reach it."
+      }
+    ],
+    "formal": "We write {{m: lim_(x->a) f(x) = L}} when {{m: f(x)}} can be made as close to {{m: L}} as we like by taking {{m: x}} sufficiently close to {{m: a}}, but not equal to {{m: a}}. The limit exists only if the value approached from the left and from the right is the same {{m: L}}. The value {{m: f(a)}} may be different, or undefined, without changing the limit.",
+    "worked": "On the track use {{m: f(x) = (x^2 - 9)/(x - 3)}} near {{m: x = 3}}. Direct substitution fails because the denominator is zero, but for {{m: x != 3}} we can factor: {{m: f(x) = (x-3)(x+3)/(x-3) = x + 3}}. At {{m: x = 3.01}} the reading is {{m: 6.01}}; at {{m: x = 2.99}} it is {{m: 5.99}}. Both sides close in on {{m: 6}}, so {{m: lim_(x->3) f(x) = 6}}, even though {{m: f(3)}} is undefined.",
+    "deeper": "Once limits are settled, narrowing two marks until they merge gives the derivative, the slope at a single instant.",
+    "next": [
+      "math.calc.derivative",
+      "math.alg.slope"
+    ],
+    "mistake": "It is tempting to think a limit must equal the function's value at the point. Here {{m: f(3)}} does not even exist, yet the readings settle on 6; the limit listens to nearby points, not the mark itself."
+  },
+  {
+    "id": "eur.math.dot_product",
+    "concept": "math.linalg.dot_product",
+    "title": "The dot product finds the useful part of a push",
+    "scene": "You projected the sled's displacement onto the marked route to measure your progress along it.",
+    "intuition": "Only the part of your travel that points along the route counts as progress. Sideways sliding may feel like movement, but it does not carry you toward the goal. The dot product multiplies out exactly that aligned part, and gives a number you can read as distance traveled along the route.",
+    "terms": [
+      {
+        "word": "dot product",
+        "meaning": "A number obtained by multiplying matching coordinates of two vectors and adding them."
+      },
+      {
+        "word": "projection",
+        "meaning": "The shadow of one vector on the line of another, showing how much points along that line."
+      }
+    ],
+    "formal": "For vectors {{m: vec(a) = (a_1, a_2)}} and {{m: vec(b) = (b_1, b_2)}}, the dot product is {{m: vec(a) * vec(b) = a_1 b_1 + a_2 b_2 = |a| |b| cos theta}}, where {{m: theta}} is the angle between them. If {{m: vec(u)}} is a unit vector along a route, the scalar projection of {{m: vec(d)}} onto that route is {{m: vec(d) * vec(u)}}. It is positive forward, negative backward and zero when the vectors are perpendicular.",
+    "worked": "The route runs due east, so {{m: vec(u) = (1, 0)}}. The sled moves {{m: vec(d) = (6, 8)}} m, 6 east and 8 north. Then {{m: vec(d) * vec(u) = 6*1 + 8*0 = 6}} m of progress along the route. The full trip is {{m: sqrt(6^2 + 8^2) = 10}} m, so 8 m of it went sideways. The check {{m: 6*6 + 8*8 = 100 = 10^2}} confirms the length.",
+    "deeper": "A dot product of zero means two directions are perpendicular, a test used everywhere from shadows to surface normals.",
+    "next": [
+      "math.linalg.vectors",
+      "math.linalg.matrices"
+    ],
+    "mistake": "It feels as though any movement should add to progress, but the 8 m north moved the sled no closer to an eastward goal. The dot product counts only the part that points the same way."
+  },
+  {
+    "id": "eur.math.conditional_probability",
+    "concept": "math.prob.conditional_probability",
+    "title": "Knowing the first result shrinks the world",
+    "scene": "You sorted the recorded spinner pairs by the first result and looked only at the remaining outcomes.",
+    "intuition": "Once the first spin is known, every pair with a different first number stops being possible. You are not imagining a new set of outcomes; you are looking at a smaller set of outcomes you already recorded. Probabilities are then counted inside that smaller set.",
+    "terms": [
+      {
+        "word": "conditional probability",
+        "meaning": "The chance of an event calculated after we know some other event has happened."
+      },
+      {
+        "word": "sample space",
+        "meaning": "The full list of outcomes that could happen in an experiment."
+      }
+    ],
+    "formal": "The conditional probability of {{m: B}} given {{m: A}} is {{m: P(B|A) = P(A and B) / P(A)}}, defined when {{m: P(A) > 0}}. On a finite sample space with equally likely outcomes this is the count of outcomes in both {{m: A}} and {{m: B}} divided by the count in {{m: A}}. In general {{m: P(B|A)}} need not equal {{m: P(A|B)}}: exchanging the condition changes the question.",
+    "worked": "Two fair three-sided spinners, numbered 1, 2, 3, give {{m: 3*3 = 9}} equally likely pairs. Let {{m: A}} be 'first spin is 2', which holds in 3 pairs: {{m: (2,1), (2,2), (2,3)}}. Let {{m: B}} be 'second spin is even', which among those holds only for {{m: (2,2)}}. So {{m: P(B|A) = 1/3}}. Without the condition {{m: P(B) = 3/9 = 1/3}} here by coincidence; with spinners of different sizes the two would differ.",
+    "deeper": "Reversing a conditional question is exactly what Bayes' rule handles, turning a test's accuracy into the chance of a condition.",
+    "next": [
+      "math.prob.bayes",
+      "math.prob.sample_space"
+    ],
+    "mistake": "People often swap the condition with the result, saying the chance of a first spin of 2 given an even second spin is also one third. That second set contains {{m: (1,2), (2,2), (3,2)}}, so the chance is one third only because both spinners are the same size."
+  },
+  {
+    "id": "eur.math.euclidean_algorithm",
+    "concept": "math.nt.euclidean_algorithm",
+    "title": "Cutting off rectangles finds the largest shared tile",
+    "scene": "You repeatedly cut the largest square tiles from the archive floor to find a common measure.",
+    "intuition": "If a square tiles both sides of a rectangle, it also tiles the leftover strip. So the largest square for the whole rectangle must be the largest one for the remainder. Repeating the cut shrinks the problem until the leftover is a square, and that square is the answer.",
+    "terms": [
+      {
+        "word": "greatest common divisor",
+        "meaning": "The largest whole number that divides two given whole numbers exactly."
+      },
+      {
+        "word": "remainder",
+        "meaning": "What is left after taking out whole equal groups, always smaller than the group size."
+      }
+    ],
+    "formal": "For positive integers {{m: a > b}}, {{m: gcd(a, b) = gcd(b, a mod b)}}. Repeating this replacement reduces the numbers until the remainder is {{m: 0}}; the last nonzero remainder is {{m: gcd(a, b)}}. The algorithm terminates because each remainder is strictly smaller than the previous divisor. That same number is the side length of the largest square tiling both {{m: a}} by {{m: b}} and any rectangle with those side lengths.",
+    "worked": "For a {{m: 24}}-by-{{m: 9}} floor: cut off two {{m: 9}}-by-{{m: 9}} squares, since {{m: 24 = 2*9 + 6}}, leaving {{m: 9}} by {{m: 6}}. Then {{m: 9 = 1*6 + 3}}, leaving {{m: 6}} by {{m: 3}}. Finally {{m: 6 = 2*3 + 0}}, so the last nonzero remainder is {{m: 3}}. Check: {{m: 24/3 = 8}} and {{m: 9/3 = 3}} are whole numbers, so a {{m: 3}}-by-{{m: 3}} tile works.",
+    "deeper": "This fast way to find shared divisors is also how a lock can invert a multiplication in modular arithmetic, which RSA later uses.",
+    "next": [
+      "math.nt.rsa",
+      "math.nt.modular_arithmetic"
+    ],
+    "mistake": "It feels smarter to list every divisor of both numbers, but that grows slow for big numbers. Cutting off squares reaches the same answer in a handful of steps because the numbers shrink every time."
+  },
+  {
+    "id": "eur.math.induction",
+    "concept": "math.proof.induction",
+    "title": "One rung and a ladder rule prove every rung",
+    "scene": "You built the first domino bridge and checked that each standing section could raise the next.",
+    "intuition": "You do not stack an infinite row of dominoes to know they will all fall. You knock the first, and you show that any domino falling knocks the next. Those two facts carry the effect all the way down. The same trick proves a statement for every counting number without checking each one.",
+    "terms": [
+      {
+        "word": "base case",
+        "meaning": "The first case, checked directly, that starts an induction."
+      },
+      {
+        "word": "inductive step",
+        "meaning": "The argument that if the statement holds for one number, it must hold for the next."
+      }
+    ],
+    "formal": "Let {{m: P(n)}} be a statement about the integer {{m: n >= 1}}. If {{m: P(1)}} is true, and if {{m: P(k)}} true implies {{m: P(k+1)}} true for every {{m: k >= 1}}, then {{m: P(n)}} is true for all {{m: n >= 1}}. The inductive step must use only {{m: P(k)}}, not a hidden assumption that {{m: P(k+1)}} already holds.",
+    "worked": "Claim: the sum of the first {{m: n}} odd numbers is {{m: n^2}}. Base case: for {{m: n = 1}}, the sum is {{m: 1 = 1^2}}. Step: suppose {{m: 1 + 3 + ... + (2k-1) = k^2}}. Adding the next odd number gives {{m: k^2 + (2k+1) = (k+1)^2}}, which is the claim for {{m: k+1}}. So it holds for every {{m: n}}: for {{m: n = 4}}, {{m: 1+3+5+7 = 16 = 4^2}}.",
+    "deeper": "Checking a base case and one forwarding rule is also how recursive programs argue that their loops or calls finish.",
+    "next": [
+      "math.proof.counterexample",
+      "math.proof.contradiction"
+    ],
+    "mistake": "Seeing a pattern in the first few cases feels convincing, but it proves nothing: a rule can match 1, 2 and 3 and fail at 4. Induction works only when the step from {{m: k}} to {{m: k+1}} is proved."
+  },
+  {
+    "id": "eur.math.complex_numbers",
+    "concept": "math.alg.complex_numbers",
+    "title": "Multiplying by i turns a quarter circle",
+    "scene": "You multiplied points on the lock's real and i-axis pad by i and watched each one rotate a quarter turn.",
+    "intuition": "The pad has two axes, so a point needs two numbers. Multiplying by {{m: i}} swaps their jobs and flips one sign, which is exactly what a quarter turn does. Apply it twice and a point lands on its opposite side, because two quarter turns make a half turn.",
+    "terms": [
+      {
+        "word": "complex number",
+        "meaning": "A number written {{m: a + b i}}, with a real part {{m: a}} and an imaginary part {{m: b}}."
+      },
+      {
+        "word": "imaginary unit",
+        "meaning": "The number {{m: i}} whose square is {{m: -1}}, used as the second axis of the pad."
+      }
+    ],
+    "formal": "A complex number is {{m: z = a + b i}} with {{m: i^2 = -1}}. Multiplication by {{m: i}} gives {{m: i(a + b i) = a i + b i^2 = -b + a i}}, mapping the point {{m: (a, b)}} to {{m: (-b, a)}}, a rotation by {{m: pi/2}} anticlockwise about the origin. Applying it twice gives {{m: i^2 z = -z}}, a half turn. The pad's axes are the real axis (horizontal) and the imaginary axis (vertical).",
+    "worked": "Take the point {{m: z = 3 + 4 i}}, on the pad at {{m: (3, 4)}}. Then {{m: i z = i(3 + 4 i) = 3 i + 4 i^2 = -4 + 3 i}}, so it moves to {{m: (-4, 3)}}. Check the distance from the centre: before it is {{m: sqrt(3^2 + 4^2) = 5}}, after it is {{m: sqrt((-4)^2 + 3^2) = 5}}, unchanged as a turn requires. A second multiplication gives {{m: -3 - 4 i}}, the opposite point.",
+    "deeper": "Rotations written as complex multiplication are the key to the Mandelbrot set, where repeated multiplication decides whether a point escapes.",
+    "next": [
+      "math.fractal.mandelbrot",
+      "math.alg.quadratics"
+    ],
+    "mistake": "The word 'imaginary' suggests these numbers are make-believe, but they are a real two-number coordinate system: the point {{m: (3, 4)}} on the pad is as concrete as any grid position."
+  },
+  {
+    "id": "eur.math.logarithms",
+    "concept": "math.alg.logarithms",
+    "title": "A logarithm counts the doublings",
+    "scene": "You counted how many doublings the pool sensor needed to reach its marked scale.",
+    "intuition": "Growth by doubling is awkward to undo by division, because the exponent is buried. A logarithm digs it out: it answers 'how many times must we multiply by the base to get this number?'. Each step up the scale adds one, even while the value itself doubles.",
+    "terms": [
+      {
+        "word": "logarithm",
+        "meaning": "The exponent to which a base must be raised to produce a given number."
+      },
+      {
+        "word": "base",
+        "meaning": "The number that is repeatedly multiplied in an exponential expression."
+      }
+    ],
+    "formal": "For {{m: b > 0}} and {{m: b != 1}}, {{m: log_b(x) = y}} means exactly {{m: b^y = x}} for {{m: x > 0}}. In particular {{m: log_2(2^k) = k}}, so a logarithm turns a power back into its exponent. It also turns products into sums: {{m: log_b(xy) = log_b(x) + log_b(y)}} for positive {{m: x}} and {{m: y}}. Logarithms are undefined for {{m: x <= 0}} over the real numbers.",
+    "worked": "The sensor starts at 5 units and the mark is at 160. Each doubling multiplies by 2, so after {{m: k}} steps the reading is {{m: 5 * 2^k}}. Solve {{m: 5 * 2^k = 160}}, giving {{m: 2^k = 32 = 2^5}}, so {{m: k = 5}} doublings. Check step by step: 5, 10, 20, 40, 80, 160. In logarithm form, {{m: log_2(160/5) = log_2(32) = 5}}.",
+    "deeper": "Logarithms shrink huge ranges into manageable ones, which is why they reappear when measuring fractal dimensions.",
+    "next": [
+      "math.alg.exponentials",
+      "math.topo.hausdorff_dimension"
+    ],
+    "mistake": "It feels as if a logarithm should halve a number, since it undoes doubling. It undoes the counting of doublings instead: {{m: log_2(32) = 5}}, not 16."
+  },
+  {
+    "id": "eur.math.derivative",
+    "concept": "math.calc.derivative",
+    "title": "The slope at a point is a limit of nearby slopes",
+    "scene": "You narrowed the two markers on the curved track until the secant line settled into a tangent.",
+    "intuition": "One slope between two widely spaced marks is only an average. Bring the marks together and the average slope approaches the steepness at a single instant. That limiting steepness is what the speedometer would read if you could freeze the moment.",
+    "terms": [
+      {
+        "word": "derivative",
+        "meaning": "The instantaneous rate of change of a function, found as a limit of slopes."
+      },
+      {
+        "word": "tangent",
+        "meaning": "The line that touches a curve at a point with the curve's slope there."
+      }
+    ],
+    "formal": "The derivative of {{m: f}} at {{m: x}} is {{m: f'(x) = lim_(h->0) (f(x+h) - f(x))/h}}, when that limit exists. The fraction is the slope of a secant through {{m: x}} and {{m: x+h}}; taking {{m: h}} to zero gives the slope of the tangent at {{m: x}}. For {{m: f(x) = x^2}}, expanding gives {{m: ((x+h)^2 - x^2)/h = 2x + h}}, so {{m: f'(x) = 2x}}. A derivative need not exist at every point: a sharp corner has no single tangent slope.",
+    "worked": "For {{m: f(x) = x^2}} at {{m: x = 3}}, the exact derivative is {{m: 2*3 = 6}}. With marks {{m: h = 0.01}} apart, the secant slope is {{m: (3.01^2 - 3^2)/0.01 = 6.01}}. At {{m: h = 0.001}} it is {{m: 6.001}}. Both close in on 6, confirming {{m: f'(3) = 6}}. The secant never equals 6 for nonzero {{m: h}}; it approaches it.",
+    "deeper": "Adding up many tiny changes measured by derivatives leads to the integral, which recovers a total from a rate.",
+    "next": [
+      "math.calc.integral",
+      "math.calc.limits"
+    ],
+    "mistake": "A secant slope between two marks is not the slope at a point; it is an average across the gap. Only the limit as the gap vanishes gives the derivative."
+  },
+  {
+    "id": "eur.math.integral",
+    "concept": "math.calc.integral",
+    "title": "An integral adds up thin strips of changing flow",
+    "scene": "You filled the pool with narrow measured strips under a changing flow graph.",
+    "intuition": "When the flow changes, a single rate cannot tell you the total water. Slice time into thin pieces, multiply each piece's width by its flow rate, and add the slices. Thinner slices follow the graph more closely, so the total settles on one number: the area under the graph.",
+    "terms": [
+      {
+        "word": "integral",
+        "meaning": "The total accumulated quantity found by adding thin slices of a changing rate."
+      },
+      {
+        "word": "definite integral",
+        "meaning": "An integral over a fixed interval, written with lower and upper limits."
+      }
+    ],
+    "formal": "The definite integral of {{m: f}} from {{m: a}} to {{m: b}} is {{m: int_a^b f(x) dx = lim_(n->inf) sum_(i=1)^n f(x_i) delta x}}, where the interval is split into {{m: n}} equal slices of width {{m: delta x = (b-a)/n}} and {{m: x_i}} lies in slice {{m: i}}. It equals the signed area between the graph and the {{m: x}}-axis. The fundamental theorem links it to derivatives: if {{m: F' = f}}, then {{m: int_a^b f(x) dx = F(b) - F(a)}}.",
+    "worked": "The flow into the pool is {{m: f(t) = 2t}} litres per minute for {{m: 0 <= t <= 3}} minutes. Split into three 1-minute strips: the rates at {{m: t = 1, 2, 3}} are 2, 4 and 6, giving {{m: 2*1 + 4*1 + 6*1 = 12}} litres, an overestimate. The exact total is {{m: int_0^3 2t dt = t^2}} from 0 to 3, that is {{m: 3^2 - 0 = 9}} litres. Check with the area of a triangle: base 3, height 6, area {{m: (1/2)*3*6 = 9}}.",
+    "deeper": "This way of adding tiny pieces also underlies Fourier series, where many simple waves add up to a complicated signal.",
+    "next": [
+      "math.calc.derivative",
+      "math.calc.fourier_l2"
+    ],
+    "mistake": "Using one coarse slice per minute overestimates a rising flow, because each rectangle uses the later, higher rate. The integral is the limit of infinitely thin slices, not any single coarse sum."
+  },
+  {
+    "id": "eur.math.matrices",
+    "concept": "math.linalg.matrices",
+    "title": "A matrix moves every point of a grid at once",
+    "scene": "You changed the two-by-two transformation and watched it stretch and shear the floor grid.",
+    "intuition": "A grid is fixed by where two arrows land: one along the horizontal, one along the vertical. Once those two arrows are placed, every other point has to follow. A matrix is just a compact record of those two destinations, applied to the whole grid in one rule.",
+    "terms": [
+      {
+        "word": "matrix",
+        "meaning": "A rectangular array of numbers that encodes a transformation of vectors."
+      },
+      {
+        "word": "linear transformation",
+        "meaning": "A rule that sends each vector to another, keeping straight lines straight and the origin fixed."
+      }
+    ],
+    "formal": "A {{m: 2}} by {{m: 2}} matrix {{m: M = [[a,b],[c,d]]}} sends the point {{m: (x, y)}} to {{m: (a x + b y, c x + d y)}}. Its first column {{m: (a, c)}} is the image of {{m: (1, 0)}} and its second column {{m: (b, d)}} is the image of {{m: (0, 1)}}. Because {{m: M(vec(u) + vec(v)) = M vec(u) + M vec(v)}} and {{m: M(k vec(u)) = k M vec(u)}}, straight lines stay straight and the origin stays put. The shear {{m: [[1,1],[0,1]]}} sends {{m: (x,y)}} to {{m: (x+y, y)}}.",
+    "worked": "Take {{m: M = [[2,1],[0,1]]}}, which doubles {{m: x}} and shears by {{m: y}}. The corner {{m: (1, 0)}} goes to {{m: (2*1 + 1*0, 0*1 + 1*0) = (2, 0)}}. The corner {{m: (0, 1)}} goes to {{m: (2*0 + 1*1, 0*0 + 1*1) = (1, 1)}}. The point {{m: (1, 1)}} then goes to {{m: (3, 1)}}, exactly the sum of those two images, so the grid cell becomes a parallelogram, not a bent shape.",
+    "deeper": "Some transformations leave certain arrows pointing along their own line; finding those arrows leads to eigenvectors.",
+    "next": [
+      "math.linalg.eigenvectors",
+      "math.linalg.determinant"
+    ],
+    "mistake": "People often think a matrix only moves the two basis arrows and leaves other points alone. Every point is moved by the same rule, so a square grid can turn into a tilted parallelogram as a whole."
+  },
+  {
+    "id": "eur.math.bayes",
+    "concept": "math.prob.bayes",
+    "title": "A surprising test result can still be unlikely",
+    "scene": "You sorted tagged animal sightings by test result and compared each marked group with the whole group.",
+    "intuition": "A good test tells you a lot about the test result, but not always as much about the animal. Rare conditions start from a small group, so even a good test flags many healthy animals by mistake. Bayes' rule weighs the test evidence against that starting group.",
+    "terms": [
+      {
+        "word": "prior",
+        "meaning": "The chance of a condition before seeing the new test result."
+      },
+      {
+        "word": "posterior",
+        "meaning": "The updated chance of the condition after seeing the test result."
+      }
+    ],
+    "formal": "Bayes' rule states {{m: P(A|B) = P(B|A) P(A) / P(B)}}. When {{m: B}} splits into the cases where {{m: A}} holds and where it does not, {{m: P(B) = P(B|A) P(A) + P(B|not A) P(not A)}}. Here {{m: P(A)}} is the prior and {{m: P(A|B)}} is the posterior. The rule follows from the definition of conditional probability and is exact, but the result is only as good as the numbers put into it.",
+    "worked": "A marker is 80% accurate for tagged animals ({{m: P(positive|tagged) = 0.8}}) and gives a false positive 10% of the time for untagged ones. If only 10% of animals are tagged, then out of 1000 animals, 100 are tagged and 80 test positive; 900 are untagged and 90 test positive. Of 170 positive results, 80 are truly tagged, so {{m: P(tagged|positive) = 80/170 = 8/17 ~ 0.47}}. Despite the decent test, fewer than half of positive results are real.",
+    "deeper": "Repeating this update as new measurements arrive gives Bayesian updating, where today's posterior becomes tomorrow's prior.",
+    "next": [
+      "math.stat.bayesian_updating",
+      "math.prob.conditional_probability"
+    ],
+       "mistake": "It feels right to read an 80% accurate test as an 80% chance of being tagged after a positive result. That ignores how rare tagged animals are; only 8 out of 17 positive results are genuine here."
+  },
+  {
+    "id": "eur.math.euler_characteristic",
+    "concept": "math.topo.euler_characteristic",
+    "title": "Vertices minus edges plus faces ignores the shape",
+    "scene": "You counted vertices, edges and faces on a closed polyhedral dome model.",
+    "intuition": "A dome can be dented or stretched and the three counts do not change, as long as you do not tear it or add a hole. Somehow the alternating sum of those counts lands on the same number for every sphere-like solid. That number is a fingerprint of the surface's overall shape, not of its size.",
+    "terms": [
+      {
+        "word": "vertex",
+        "meaning": "A corner of a solid where edges meet."
+      },
+      {
+        "word": "Euler characteristic",
+        "meaning": "The number obtained by subtracting edges from vertices and adding faces for a surface."
+      }
+    ],
+    "formal": "For any polyhedron whose surface is a sphere, {{m: V - E + F = 2}}, where {{m: V}} counts vertices, {{m: E}} counts edges and {{m: F}} counts faces. This is Euler's polyhedron formula. The value depends only on the topology of the surface: a closed surface with {{m: g}} handles has {{m: V - E + F = 2 - 2g}}. The formula holds only for surfaces that can be continuously deformed into a sphere (or a sphere with handles); it does not apply to polygons with missing faces.",
+    "worked": "A cube has {{m: V = 8}}, {{m: E = 12}} and {{m: F = 6}}, so {{m: 8 - 12 + 6 = 2}}. A tetrahedron has {{m: V = 4}}, {{m: E = 6}}, {{m: F = 4}}, giving {{m: 4 - 6 + 4 = 2}}. Stretch the cube into a long box: the counts stay {{m: 8}}, {{m: 12}}, {{m: 6}}, so the value stays 2. The count is about connections, not lengths or angles.",
+    "deeper": "When the surface has a tunnel, the same count drops; that integer classifies surfaces in topology.",
+    "next": [
+      "math.graph.trees",
+      "math.topo.mobius_strip"
+    ],
+    "mistake": "Because the count works for a solid cube, people expect any closed drawing to give 2. A surface with a torus handle gives 0, and a Möbius strip is a different case again; the formula's value tracks holes, not just closedness."
+  },
+  {
+    "id": "eur.math.koch_curve",
+    "concept": "math.fractal.koch_curve",
+    "title": "A boundary can grow forever while the shape stays inside",
+    "scene": "You replaced each segment of the snowflake outline with four smaller segments over several rounds.",
+    "intuition": "Each round swaps one segment for four that are each a third as long. The outline gets longer every time, yet it never leaves the patch of ground you started with. So a curve can have unbounded length while still enclosing a bounded area.",
+    "terms": [
+      {
+        "word": "Koch curve",
+        "meaning": "A fractal made by repeatedly replacing each segment with four segments one third as long."
+      },
+      {
+        "word": "iteration",
+        "meaning": "One round of applying the same rule to the result of the previous round."
+      }
+    ],
+    "formal": "Start with a segment of length {{m: L}}. Each round replaces every segment by four segments of length {{m: L/3}}, multiplying total length by {{m: 4/3}}. After {{m: n}} rounds the length is {{m: L (4/3)^n}}, which grows without bound as {{m: n -> inf}}. The curve stays within a fixed bounded region, so it has infinite length but finite area. Its Hausdorff dimension is {{m: log(4)/log(3) ~ 1.262}}, strictly between 1 and 2.",
+    "worked": "Begin with an equilateral triangle of side 3 m, so the outline is {{m: 3 * 3 = 9}} m. After one round each side becomes four segments of 1 m, so the outline is {{m: 12}} m. After two rounds it is {{m: 12 * 4/3 = 16}} m, matching {{m: 9 * (4/3)^2 = 9 * 16/9 = 16}}. Each new piece sticks out on the same bounded patch, so the length keeps rising without escaping.",
+    "deeper": "A Koch curve is self-similar at every scale, which raises the question of what dimension really means for such an object.",
+    "next": [
+      "math.topo.hausdorff_dimension",
+      "math.fractal.self_similarity"
+    ],
+    "mistake": "It feels impossible for a line inside a small patch to be infinitely long. The trick is that the rule adds detail at ever-finer scales, so length keeps multiplying while the outline never needs more space."
+  },
+  {
+    "id": "eur.math.series",
+    "concept": "math.calc.series",
+    "title": "Endless small strips can add to a finite total",
+    "scene": "You added ever smaller strips to the greenhouse plot and watched their total approach a boundary.",
+    "intuition": "Adding forever sounds like it must give an endless total, but if the strips shrink fast enough the sum can settle on a number. The totals you reach along the way get closer and closer to that number and then stop wandering. That settling total is what an infinite series means.",
+    "terms": [
+      {
+        "word": "series",
+        "meaning": "The sum of the terms of a sequence, written as an expression with a summation sign."
+      },
+      {
+        "word": "converge",
+        "meaning": "To approach a fixed finite value as more terms are added."
+      }
+    ],
+    "formal": "For a sequence {{m: a_i}}, the infinite series {{m: sum_(i=1)^inf a_i}} is the limit of the partial sums {{m: S_n = sum_(i=1)^n a_i}}, if that limit exists and is finite. A geometric series with {{m: |r| < 1}} satisfies {{m: sum_(i=0)^inf a r^i = a/(1-r)}}. If the partial sums do not approach a finite limit, the series diverges. Having terms tend to zero is necessary but not sufficient for convergence.",
+    "worked": "The plot gets strips of {{m: 1/2, 1/4, 1/8, ...}} of the remaining width. The partial sums are {{m: 1/2}}, then {{m: 3/4}}, then {{m: 7/8}}, then {{m: 15/16}}, closing in on 1. With {{m: a = 1/2}} and {{m: r = 1/2}}, the formula gives {{m: (1/2)/(1 - 1/2) = 1}}, so the endless additions fill exactly one plot. After 4 strips the gap is only {{m: 1/16}}.",
+    "deeper": "Series built from powers and sine waves reappear as Taylor series, which use many small polynomial terms to match a curve.",
+    "next": [
+      "math.calc.taylor_series",
+      "math.calc.limits"
+    ],
+    "mistake": "It feels that adding infinitely many positive pieces must give infinity. Only the rate of shrinking matters: here each strip is half the last, so the total stops at 1."
+  },
+  {
+    "id": "eur.math.determinant",
+    "concept": "math.linalg.determinant",
+    "title": "The determinant is the signed area multiplier",
+    "scene": "You transformed an oriented square on the Annex floor and compared its signed area with the original.",
+    "intuition": "A transformation stretches a unit square into a parallelogram. How much bigger the parallelogram is tells you how much the transformation scales every area. The sign adds one more piece of information: whether the transformation preserved the order of the corners or flipped it over.",
+    "terms": [
+      {
+        "word": "determinant",
+        "meaning": "A single number that gives the signed area scale factor of a matrix transformation."
+      },
+      {
+        "word": "orientation",
+        "meaning": "The handedness of an ordered pair of arrows, positive or reversed after a flip."
+      }
+    ],
+    "formal": "For {{m: M = [[a,b],[c,d]]}}, the determinant is {{m: det(M) = ad - bc}}. It equals the signed area of the parallelogram spanned by the columns {{m: (a, c)}} and {{m: (b, d)}}, starting from a unit square of signed area 1. Its absolute value {{m: |det(M)|}} is the factor by which all areas are scaled; {{m: det(M) > 0}} preserves orientation while {{m: det(M) < 0}} reverses it. {{m: det(M) = 0}} means the transformation flattens the plane onto a line and is not reversible.",
+    "worked": "For {{m: M = [[2,1],[1,3]]}}, {{m: det(M) = 2*3 - 1*1 = 5}}. A unit square becomes a parallelogram five times the area, with orientation preserved. For the swap {{m: [[0,1],[1,0]]}}, {{m: det = 0*0 - 1*1 = -1}}: the area stays the same but the corner order flips. If {{m: M = [[1,2],[2,4]]}}, {{m: det = 1*4 - 2*2 = 0}}, because the second row is twice the first and the transformed square collapses to a line.",
+    "deeper": "Directions the matrix merely stretches, rather than mixes, are its eigenvectors; the determinant test for zero also decides whether those directions can be found.",
+    "next": [
+      "math.linalg.eigenvectors",
+      "math.linalg.matrices"
+    ],
+    "mistake": "A negative determinant does not mean a negative physical area. It reports that the transformation flipped the plane, much like a mirror reversing the order of the corners."
+  },
+  {
+    "id": "eur.math.normal_distribution",
+    "concept": "math.stat.normal_distribution",
+    "title": "Many small pushes pile up into a bell",
+    "scene": "You fitted a bell-shaped model to a symmetric histogram of repeated simulated measurements.",
+    "intuition": "Measurements cluster around a centre and thin out evenly on both sides. That shape appears whenever a result is the sum of many small independent nudges. Two numbers describe it: where the peak sits and how wide the spread is.",
+    "terms": [
+      {
+        "word": "normal distribution",
+        "meaning": "A symmetric bell-shaped distribution described by a mean and a standard deviation."
+      },
+      {
+        "word": "standard deviation",
+        "meaning": "A measure of how far values typically sit from the mean."
+      }
+    ],
+    "formal": "A normal distribution with mean {{m: mu}} and standard deviation {{m: sigma > 0}} has density {{m: f(x) = (1/(sigma sqrt(2 pi))) exp(-(x - mu)^2/(2 sigma^2))}}. It is symmetric about {{m: mu}}, and about 68% of its probability lies within one standard deviation of the mean, about 95% within two. The total area under the density is 1. A bell-shaped histogram suggests but does not prove normality; the assumption must be checked against the data.",
+    "worked": "Suppose repeated sensor readings have mean {{m: mu = 20}} and standard deviation {{m: sigma = 5}}. About 68% of readings fall between {{m: 20 - 5 = 15}} and {{m: 20 + 5 = 25}}; about 95% fall between 10 and 30. A reading of 35 is {{m: (35 - 20)/5 = 3}} standard deviations above the mean, well outside the usual range. If a histogram were strongly lopsided or had two peaks, this single bell would be a poor fit.",
+    "deeper": "The central limit theorem explains why averages of many independent measurements so often land near a bell curve, even from non-bell-shaped sources.",
+    "next": [
+      "math.stat.central_limit_theorem",
+      "math.stat.std_dev"
+    ],
+    "mistake": "It is easy to treat the bell as guaranteed for any data. A skewed distribution or one with two peaks cannot be described by a mean and a standard deviation alone; the fit must be inspected."
+  },
+  {
+    "id": "eur.math.pigeonhole",
+    "concept": "math.comb.pigeonhole",
+    "title": "More parcels than lockers forces a shared locker",
+    "scene": "You placed more labeled parcels than lockers and found one locker that had to hold at least two.",
+    "intuition": "If every locker held at most one parcel, there would be room for only as many parcels as there are lockers. One extra parcel breaks that arrangement. You may not know which locker is shared, but you know one must be.",
+    "terms": [
+      {
+        "word": "pigeonhole principle",
+        "meaning": "The fact that placing more objects than containers forces some container to hold more than one."
+      },
+      {
+        "word": "at least",
+        "meaning": "A minimum guarantee, not an exact count."
+      }
+    ],
+    "formal": "If {{m: n}} objects are placed into {{m: m}} containers and {{m: n > m}}, then some container holds at least {{m: ceil(n/m)}} objects. More generally, if the average number per container exceeds {{m: k}}, some container holds more than {{m: k}}. The principle guarantees existence only; it does not identify which container or give an exact distribution.",
+    "worked": "There are 9 parcels and 8 lockers. If each locker held at most one, at most 8 parcels could be stored, so the ninth must share: some locker holds at least {{m: ceil(9/8) = 2}} parcels. With 17 parcels in 8 lockers, the guarantee rises to {{m: ceil(17/8) = 3}}, since {{m: 17/8 = 2.125}}. The principle says 'at least two', not 'exactly two'; one locker might hold four.",
+    "deeper": "Counting arguments like this can prove a result exists without constructing it, a tactic that recurs in combinatorics and proofs by contradiction.",
+    "next": [
+      "math.proof.contradiction",
+      "math.comb.combinations"
+    ],
+    "mistake": "The guarantee is easy to overstate: with 9 parcels in 8 lockers you know only that some locker holds at least two. You cannot conclude exactly one locker does, or that it holds exactly two."
+  },
+  {
+    "id": "eur.math.fermats_little_theorem",
+    "concept": "math.nt.fermats_little_theorem",
+    "title": "A prime dial always returns to one after p-1 steps",
+    "scene": "You cycled nonzero residues on the prime-numbered dial and compared their powers.",
+    "intuition": "On a dial with a prime number of marks, multiplying repeatedly by a number that is not zero shuffles the nonzero marks without ever landing on zero. After a full shuffle everything is back where it started, so any such number raised to one less than the dial size leaves remainder one.",
+    "terms": [
+      {
+        "word": "residue",
+        "meaning": "The remainder left after dividing a number by the dial size."
+      },
+      {
+        "word": "relatively prime",
+        "meaning": "Two numbers with no common factor greater than one."
+      }
+    ],
+    "formal": "If {{m: p}} is prime and {{m: a}} is an integer not divisible by {{m: p}}, then {{m: a^(p-1) == 1 (mod p)}}. Equivalently {{m: a^p == a (mod p)}}. The condition that {{m: p}} is prime matters: for a composite modulus the statement can fail. This theorem underlies the RSA cryptosystem, where exponents are chosen so that encryption and decryption undo each other.",
+    "worked": "On a dial of size 7, take {{m: a = 3}}. Then {{m: 3^2 = 9 == 2}}, {{m: 3^3 == 6}}, {{m: 3^4 == 4}}, {{m: 3^5 == 5}}, {{m: 3^6 == 1}} modulo 7. Six is {{m: p - 1}}, and the remainder is indeed 1. The prime condition is not decorative: on a dial of size 9, {{m: 2^3 = 8 != 1}} modulo 9, so the rule fails for a composite dial.",
+    "deeper": "Choosing exponents that undo each other modulo a product of primes gives RSA, where a public key locks a message and a private key opens it.",
+    "next": [
+      "math.nt.rsa",
+      "math.nt.primes"
+    ],
+    "mistake": "It feels as though the pattern should work for any dial, since the nonzero marks always shuffle. For a composite dial, multiplying can land on a mark that shares a factor with the dial size and break the cycle; primality is what prevents that."
+  },
+  {
+    "id": "eur.math.contradiction",
+    "concept": "math.proof.contradiction",
+    "title": "Assume the opposite until it breaks",
+    "scene": "You paired blocks from two odd-sized stacks until the assumption that their sum was odd fell apart.",
+    "intuition": "Sometimes the cleanest way to prove something is to pretend it is false and follow the consequences. If those consequences collide with a fact you already trust, the pretend world cannot exist. That leaves the original claim as the only option.",
+    "terms": [
+      {
+        "word": "proof by contradiction",
+        "meaning": "A proof that assumes a claim is false and derives an impossibility."
+      },
+      {
+        "word": "even integer",
+        "meaning": "A whole number that can be written as twice another whole number."
+      }
+    ],
+    "formal": "To prove a statement {{m: P}}, assume {{m: not P}} and derive a statement known to be false, such as {{m: Q and not Q}}. Since logic cannot allow a false consequence from true premises, the assumption {{m: not P}} must be wrong, so {{m: P}} holds. The method is valid only for classical logic and requires that every step after the assumption is sound; an error in the steps would 'prove' a false statement.",
+    "worked": "Claim: the sum of two odd whole numbers is even. Suppose odd {{m: m}} and odd {{m: n}} summed to an odd number. Write {{m: m = 2a+1}} and {{m: n = 2b+1}}, so {{m: m+n = 2(a+b+1)}}, which is even by definition. This contradicts the assumption that the sum is odd. As a check with real blocks, {{m: 3 + 5 = 8 = 2*4}}, so two odd stacks always pair up completely.",
+    "deeper": "Cantor's diagonal argument uses exactly this move: assume a list contains every infinite sequence, then build one it missed.",
+    "next": [
+      "math.proof.cantor_diagonal",
+      "math.proof.induction"
+    ],
+    "mistake": "A contradiction only follows if the assumption really forces the impossible result. Pairing blocks correctly here is the whole proof; a gap in those steps leaves the claim unproved, not merely unproven yet."
+  },
+  {
+    "id": "eur.math.taylor_series",
+    "concept": "math.calc.taylor_series",
+    "title": "A curve can be rebuilt from its behaviour at one point",
+    "scene": "You added successive local polynomial terms to match a curve near a marked point.",
+    "intuition": "Close to a marked point, a complicated curve looks like a straight line. Add a quadratic term and it follows the bend too; add a cubic and it tracks the twist. Each new term uses another derivative at that same point. The more terms you add, the wider the region where the polynomial is a good stand-in.",
+    "terms": [
+      {
+        "word": "Taylor series",
+        "meaning": "An infinite sum of polynomial terms built from a function's derivatives at one point."
+      },
+      {
+        "word": "polynomial",
+        "meaning": "An expression made of powers of a variable multiplied by constants."
+      }
+    ],
+    "formal": "If {{m: f}} has derivatives of all orders at {{m: a}}, its Taylor series about {{m: a}} is {{m: sum_(n=0)^inf (f^((n))(a)/n!) (x - a)^n}}. The partial sums are polynomials that match {{m: f}} and its first {{m: n}} derivatives at {{m: a}}. Convergence to {{m: f(x)}} is not automatic: some smooth functions differ from their Taylor series away from the centre, so the remainder must be checked. Near {{m: a}} the approximation is usually very accurate.",
+    "worked": "For {{m: f(x) = sin x}} about {{m: a = 0}}, the derivatives cycle: {{m: f(0) = 0}}, {{m: f'(0) = 1}}, {{m: f''(0) = 0}}, {{m: f'''(0) = -1}}. So {{m: sin x ~ x - x^3/6}} near 0. At {{m: x = 0.1}}, this gives {{m: 0.1 - 0.001/6 = 0.09983333}}, while the true {{m: sin(0.1) = 0.09983342}}; the error is about {{m: 8 * 10^-8}}. The next nonzero term would use {{m: -x^5/120}}.",
+    "deeper": "Fourier series take the opposite route, matching a whole interval with waves rather than matching one point with local powers.",
+    "next": [
+      "math.calc.fourier_l2",
+      "math.calc.series"
+    ],
+    "mistake": "Matching a function at one point does not guarantee a match anywhere else. The Taylor polynomial is a local approximation and can fail away from the centre, even for some smooth functions."
+  },
+  {
+    "id": "eur.math.eigenvectors",
+    "concept": "math.linalg.eigenvectors",
+    "title": "Some arrows keep their direction under a stretch",
+    "scene": "You stretched the floor grid and found arrows whose directions stayed on the same line.",
+    "intuition": "Most arrows get twisted to a new direction when the grid is stretched. A special few only get longer or shorter, staying on their own line. Those arrows reveal the transformation's natural directions, and the factor by which each stretches is its eigenvalue.",
+    "terms": [
+      {
+        "word": "eigenvector",
+        "meaning": "A nonzero arrow that a transformation sends to a multiple of itself."
+      },
+      {
+        "word": "eigenvalue",
+        "meaning": "The number by which an eigenvector is scaled when the transformation is applied."
+      }
+    ],
+    "formal": "A nonzero vector {{m: vec(v)}} is an eigenvector of a matrix {{m: M}} if {{m: M vec(v) = lambda vec(v)}} for some scalar {{m: lambda}}, called the eigenvalue. Rearranging gives {{m: (M - lambda I) vec(v) = vec(0)}}; a nonzero solution exists only when {{m: det(M - lambda I) = 0}}, the characteristic equation. Eigenvectors exist over the real numbers only for certain matrices; rotations other than full or half turns have no real eigenvectors. The vector must be nonzero, since the zero vector satisfies the equation for every {{m: lambda}} and tells us nothing.",
+    "worked": "For {{m: M = [[2,0],[0,1]]}}, stretching {{m: x}} by 2 and leaving {{m: y}} alone, the arrow {{m: (1, 0)}} becomes {{m: (2, 0) = 2(1, 0)}}, so it is an eigenvector with eigenvalue 2. The arrow {{m: (0, 1)}} stays {{m: (0, 1)}}, an eigenvector with eigenvalue 1. Check the characteristic equation: {{m: det([[2-lambda,0],[0,1-lambda]]) = (2-lambda)(1-lambda) = 0}}, giving {{m: lambda = 2}} or {{m: lambda = 1}}. A diagonal arrow like {{m: (1, 1)}} becomes {{m: (2, 1)}}, which is not a multiple of itself, so it is not an eigenvector.",
+    "deeper": "Every matrix can be broken into a rotation or reflection, a stretch along special directions, and another rotation; that is the singular value decomposition.",
+    "next": [
+      "math.linalg.singular_value_decomposition",
+      "math.linalg.determinant"
+    ],
+    "mistake": "It feels as if any arrow that keeps pointing 'roughly the same way' counts. The direction must be exactly unchanged: {{m: (1, 1)}} going to {{m: (2, 1)}} has turned, so it is not an eigenvector."
+  },
+  {
+    "id": "eur.math.central_limit_theorem",
+    "concept": "math.stat.central_limit_theorem",
+    "title": "Averages of many samples settle into a bell",
+    "scene": "You repeatedly sampled simulated measurements and compared their standardized averages with a bell curve.",
+    "intuition": "Individual measurements can come from any lopsided shape. But when you average many independent ones, the lopsidedness cancels out and the averages cluster into a familiar bell. The more measurements per average, the closer the match, provided no single measurement dominates the total.",
+    "terms": [
+      {
+        "word": "central limit theorem",
+        "meaning": "The result that standardized sums or averages of many independent random values approach a normal distribution."
+      },
+      {
+        "word": "independent",
+        "meaning": "One measurement's outcome does not change another's chances."
+      }
+    ],
+    "formal": "If {{m: X_1, ..., X_n}} are independent and identically distributed with mean {{m: mu}} and finite variance {{m: sigma^2}}, then as {{m: n -> inf}} the standardized average {{m: (bar X - mu)/(sigma/sqrt(n))}} converges in distribution to a standard normal. Equivalently {{m: bar X}} is approximately normal with mean {{m: mu}} and standard deviation {{m: sigma/sqrt(n)}}. The approximation needs a finite variance and independence; it can fail badly for heavy-tailed distributions and says nothing about a single measurement.",
+    "worked": "A fair die has mean {{m: (1+2+3+4+5+6)/6 = 3.5}} and variance {{m: 35/12 ~ 2.917}}, so {{m: sigma ~ 1.708}}. One roll is flat, not bell-shaped. Average 36 independent rolls: the average has mean 3.5 and standard deviation {{m: 1.708/sqrt(36) = 1.708/6 ~ 0.285}}. Roughly 95% of such averages should land within about two of those standard deviations, between {{m: 3.5 - 0.57 = 2.93}} and {{m: 4.07}}. The bell describes the averages, not one roll.",
+    "deeper": "That shrinking standard deviation with more samples is why larger samples give tighter estimates, the idea behind Bayesian updating of a range.",
+    "next": [
+      "math.stat.normal_distribution",
+      "math.stat.bayesian_updating"
+    ],
+    "mistake": "People often think the measurements themselves must be bell-shaped. A fair die is flat, yet averages of 36 rolls are nearly bell-shaped; the theorem is about averages or sums, not individual values."
+  },
+  {
+    "id": "eur.math.rsa",
+    "concept": "math.nt.rsa",
+    "title": "A public rule can lock a message that only you can open",
+    "scene": "You locked a small numbered message with a public exponent and opened it with the matching private exponent.",
+    "intuition": "Multiplying numbers around a huge clock is easy, but undoing it without a secret is hard if you do not know the clock's hidden factors. Two exponents can be chosen so that applying one after the other returns the original number. One exponent is published for anyone to lock a message; the other stays private to open it.",
+    "terms": [
+      {
+        "word": "public key",
+        "meaning": "The exponent and modulus everyone may use to lock a message."
+      },
+      {
+        "word": "private key",
+        "meaning": "The secret exponent that unlocks messages locked with its public partner."
+      },
+      {
+        "word": "modulus",
+        "meaning": "The number the clock wraps around at, written as the product of two large primes."
+      }
+    ],
+    "formal": "Choose distinct primes {{m: p, q}}, set {{m: n = p q}} and {{m: phi(n) = (p-1)(q-1)}}. Pick {{m: e}} with {{m: gcd(e, phi(n)) = 1}} and choose {{m: d}} so {{m: e d == 1 (mod phi(n))}}. Then encryption {{m: c = m^e mod n}} is reversed by decryption {{m: m = c^d mod n}} for any {{m: 0 <= m < n}}. Correctness follows from Fermat's little theorem and the Chinese remainder theorem. Security rests on the difficulty of factoring {{m: n}}; the scheme as shown here is too small to be secure and real RSA uses very large primes and careful padding.",
+    "worked": "Take {{m: p = 5}}, {{m: q = 11}}, so {{m: n = 55}} and {{m: phi = 4 * 10 = 40}}. Choose {{m: e = 3}} since {{m: gcd(3, 40) = 1}}, and {{m: d = 27}} because {{m: 3 * 27 = 81 == 1 (mod 40)}}. Lock message {{m: m = 7}}: {{m: 7^3 = 343 == 13 (mod 55)}}. Unlock: {{m: 13^27 mod 55 = 7}}, recovering the message. Anyone seeing 13 and {{m: e = 3}} still needs to factor 55 to find {{m: d}}.",
+    "deeper": "RSA hides a message using a hard arithmetic problem; Cantor's diagonal argument instead shows limits on what any formal system can prove.",
+    "next": [
+      "math.nt.fermats_little_theorem",
+      "math.nt.euclidean_algorithm"
+    ],
+    "mistake": "The tiny example is easy to break by trying factors, so it is a model, not a secure lock. Real security needs huge primes, proper padding and care beyond the arithmetic shown here."
+  },
+  {
+    "id": "eur.math.mandelbrot",
+    "concept": "math.fractal.mandelbrot",
+    "title": "One repeated rule paints an endless boundary",
+    "scene": "You iterated a complex-number rule for points on the screen and colored them by whether they escaped within a chosen step limit.",
+    "intuition": "Each point starts as a number on the pad. Square it, add the original point, and repeat. Some points run off to infinity; others stay trapped near the centre. The border between those two behaviours is so tangled that zooming in reveals more detail forever. The colour tells you how fast a point escaped.",
+    "terms": [
+      {
+        "word": "Mandelbrot set",
+        "meaning": "The set of complex numbers whose repeated squaring-and-adding sequence stays bounded."
+      },
+      {
+        "word": "escape",
+        "meaning": "To grow beyond a chosen size under repeated application of the rule."
+      }
+    ],
+    "formal": "For a complex parameter {{m: c}}, define {{m: z_0 = 0}} and {{m: z_(n+1) = z_n^2 + c}}. The Mandelbrot set is the set of {{m: c}} for which the sequence {{m: z_n}} stays bounded; in fact it is enough that {{m: |z_n| <= 2}} for every {{m: n}}. Points outside escape to infinity. The set is connected and has a fractal boundary of Hausdorff dimension 2. A rendered image is always an approximation: only finitely many points and finitely many iterations are tested, so fine detail near the boundary remains undecided at any fixed resolution.",
+    "worked": "Test {{m: c = 0}}: {{m: z_1 = 0}}, and every later value stays 0, so 0 is in the set. Test {{m: c = 1}}: {{m: z_1 = 1}}, {{m: z_2 = 1^2 + 1 = 2}}, {{m: z_3 = 2^2 + 1 = 5}}, which exceeds 2, so 1 escapes and is out. Test {{m: c = -1}}: {{m: z_1 = -1}}, {{m: z_2 = (-1)^2 - 1 = 0}}, then the values alternate between 0 and -1 forever, so -1 stays bounded. Ten steps may not decide a point near the border; more steps can change its colour.",
+    "deeper": "A boundary whose detail never runs out raises the question of what 'dimension' means for a set, answered in part by Hausdorff dimension.",
+    "next": [
+      "math.topo.hausdorff_dimension",
+      "math.fractal.koch_curve"
+    ],
+    "mistake": "It feels as if a point's colour is a permanent fact, but a fixed step limit can only guess. Points very close to the boundary may escape after more steps than the image tested, so a finer zoom or longer run can change the answer."
+  },
+  {
+    "id": "eur.math.cantor_diagonal",
+    "concept": "math.proof.cantor_diagonal",
+    "title": "Any list of infinite sequences misses one",
+    "scene": "You flipped diagonal digits in a proposed list of infinite binary sequences and built a sequence the list did not contain.",
+    "intuition": "Suppose someone claims to have listed every infinite string of zeros and ones. Take the first digit of the first string and flip it, then the second digit of the second string and flip it, and so on. The string you build differs from every listed string in at least one place. No matter how the list was made, one string is left out.",
+    "terms": [
+      {
+        "word": "diagonal argument",
+        "meaning": "A proof that changes the nth item's nth digit to construct something outside a claimed list."
+      },
+      {
+        "word": "uncountable",
+        "meaning": "Too numerous to be put in a list indexed by the counting numbers."
+      }
+    ],
+    "formal": "Assume the infinite binary sequences can be listed as {{m: s_1, s_2, s_3, ...}}. Define a sequence {{m: t}} whose {{m: n}}th digit is the flip of the {{m: n}}th digit of {{m: s_n}}: {{m: 0}} becomes {{m: 1}} and {{m: 1}} becomes {{m: 0}}. Then {{m: t != s_n}} for every {{m: n}}, because they differ at digit {{m: n}}, contradicting the claim that the list is complete. Hence the set of infinite binary sequences is uncountable. The argument requires genuinely infinite sequences; for finite-length strings the construction fails to leave the list's domain.",
+    "worked": "Given the start of a list: {{m: s_1 = 0 1 0 1 ...}}, {{m: s_2 = 1 1 0 0 ...}}, {{m: s_3 = 0 0 1 1 ...}}. Flip the diagonal digits {{m: s_1[1] = 0}}, {{m: s_2[2] = 1}}, {{m: s_3[3] = 1}}, giving {{m: t = 1 0 0 ...}}. Then {{m: t}} differs from {{m: s_1}} at position 1, from {{m: s_2}} at position 2, and from {{m: s_3}} at position 3. Since the same rule applies at every position, no line of the list matches {{m: t}} in all places.",
+    "deeper": "This discovery that some collections cannot be listed is one of the ideas behind Gödel's incompleteness results about formal systems.",
+    "next": [
+      "math.logic.incompleteness",
+      "math.proof.contradiction"
+    ],
+    "mistake": "The trap is to think the new sequence must appear later down the list. It cannot: for every line {{m: n}} the construction deliberately breaks the match at digit {{m: n}}, so no later line can equal it either."
+  },
+  {
+    "id": "eur.math.markov_stationary",
+    "concept": "math.prob.markov_stationary",
+    "title": "A shifting population can settle into fixed proportions",
+    "scene": "You adjusted the transition chances between paddocks until the simulated population's distribution stayed the same each step.",
+    "intuition": "Animals move between paddocks every step, yet the overall mix can stop changing. This happens when the number leaving each paddock equals the number arriving. The proportions are steady even though individual animals keep moving; the system is balanced, not frozen.",
+    "terms": [
+      {
+        "word": "stationary distribution",
+        "meaning": "A set of proportions that a random process keeps unchanged from one step to the next."
+      },
+      {
+        "word": "transition probability",
+        "meaning": "The chance of moving from one state to another in a single step."
+      }
+    ],
+    "formal": "Let {{m: P}} be a stochastic matrix whose entry {{m: P_(ij)}} is the chance of moving from state {{m: i}} to state {{m: j}}, with each row summing to 1. A row vector {{m: pi}} is a stationary distribution if {{m: pi P = pi}} and its entries are nonnegative and sum to 1. For a finite Markov chain a stationary distribution always exists; it is unique when the chain is irreducible, and convergence to it from any start requires aperiodicity as well. The equality means flow into each state balances flow out, not that transitions stop.",
+    "worked": "Two paddocks have transition matrix {{m: P = [[0.8, 0.2], [0.4, 0.6]]}}. Try {{m: pi = (2/3, 1/3)}}. Then {{m: pi P = (2/3 * 0.8 + 1/3 * 0.4, 2/3 * 0.2 + 1/3 * 0.6) = (0.5333 + 0.1333, 0.1333 + 0.2) = (2/3, 1/3)}}. The mix is unchanged. Check balance in the first paddock: {{m: (1/3) * 0.4}} arriving equals {{m: (2/3) * 0.2}} leaving, both {{m: 2/15}}.",
+    "deeper": "Bayesian updating also tracks a changing belief, but there the update is driven by new observations rather than fixed transition chances.",
+    "next": [
+      "math.linalg.matrices",
+      "math.stat.bayesian_updating"
+    ],
+    "mistake": "A stationary distribution does not mean every animal stays put. In the example 20% leave the first paddock each step; the overall proportions hold because equal numbers arrive."
+  },
+  {
+    "id": "eur.math.eulerian_paths",
+    "concept": "math.graph.eulerian_paths",
+    "title": "Some floor plans can be walked without retracing a corridor",
+    "scene": "You traced every corridor of an Annex plan exactly once and compared plans with different numbers of odd-degree junctions.",
+    "intuition": "Every time you pass through a junction you use two corridor ends, one to enter and one to leave. So a junction with an odd number of corridors must be one end of your walk. A closed walk has no ends, so it needs every junction to be even; an open walk can afford exactly two odd junctions.",
+    "terms": [
+      {
+        "word": "degree",
+        "meaning": "The number of edges meeting at a vertex of a graph."
+      },
+      {
+        "word": "Eulerian path",
+        "meaning": "A walk that uses every edge of a graph exactly once."
+      }
+    ],
+    "formal": "In a connected graph, an Eulerian circuit (a closed walk using every edge once) exists exactly when every vertex has even degree. An Eulerian path that starts and ends at different vertices exists exactly when there are precisely two vertices of odd degree, and then the path must start and end at those two vertices. If more than two vertices have odd degree, no such walk exists. Each time a walk enters and leaves an intermediate vertex it consumes two edges, which is why odd-degree vertices must be endpoints.",
+    "worked": "A square with a diagonal has degrees: two corners have degree 3 (odd) and two have degree 2 (even). With exactly two odd junctions, an Eulerian path exists but no closed circuit; it must start at one degree-3 corner and end at the other. Check one walk around the square: using the diagonal splits the outline, and the two odd corners are entered and left a different number of times, as endpoints require. A graph with four odd-degree vertices cannot be drawn in one stroke at all.",
+    "deeper": "Trees are graphs with no cycles, and counting odd-degree junctions there is the first step toward classifying which graphs have such walks.",
+    "next": [
+      "math.graph.trees",
+      "math.proof.induction"
+    ],
+    "mistake": "It feels that any connected plan can be traced in one go, because you can always choose a direction at each junction. Four or more odd-degree junctions make it impossible; you would be forced to retrace an edge."
+  },
+  {
+    "id": "eur.math.bayesian_updating",
+    "concept": "math.stat.bayesian_updating",
+    "title": "What you believe becomes what you start with next time",
+    "scene": "You updated a range of pool sensor estimates as simulated measurements arrived one at a time.",
+    "intuition": "Before any measurement you have a range of plausible values. A new reading shifts that range toward the values that explain it well. Then the next reading is judged against the updated range, not the original one. Belief is a running record, not a fresh guess each time.",
+    "terms": [
+      {
+        "word": "prior",
+        "meaning": "The range of plausible values before the current measurement."
+      },
+      {
+        "word": "posterior",
+        "meaning": "The updated range after combining the prior with the new measurement."
+      }
+    ],
+    "formal": "Bayes' rule for a parameter {{m: theta}} and data {{m: D}} is {{m: p(theta|D) = p(D|theta) p(theta) / p(D)}}, where {{m: p(theta)}} is the prior and {{m: p(theta|D)}} the posterior. With sequential data, reuse the previous posterior as the new prior; after independent observations this matches using all data at once. For a normal prior with variance {{m: sigma_0^2}} and measurement variance {{m: sigma_m^2}}, the posterior variance is {{m: 1/(1/sigma_0^2 + 1/sigma_m^2)}}, smaller than either input. A wrong likelihood or prior gives a misleading posterior.",
+    "worked": "An estimate starts at {{m: 20}} with prior variance {{m: 25}} (standard deviation 5). A measurement reads 30 with variance 5 (standard deviation about 2.24). The new mean is the precision-weighted average {{m: (20/25 + 30/5)/(1/25 + 1/5) = (0.8 + 6)/(0.04 + 0.2) = 6.8/0.24 ~ 28.3}}. The new variance is {{m: 1/0.24 ~ 4.17}}, smaller than 25, so the range tightened. A second measurement would use {{m: 28.3}} and {{m: 4.17}} as its starting point.",
+    "deeper": "More measurements shrink the range at a rate set by the central limit theorem, which is why careful experiments report uncertainty as well as an average.",
+    "next": [
+      "math.prob.bayes",
+      "math.stat.central_limit_theorem"
+    ],
+    "mistake": "Starting each measurement from the original guess feels fair, but it throws away information and can leave the range too wide. Proper updating carries forward everything learned so far."
+  },
+  {
+    "id": "eur.math.fourier_l2",
+    "concept": "math.calc.fourier_l2",
+    "title": "Waves can approximate a signal in the average",
+    "scene": "You added harmonics to a signal and watched its average squared approximation error shrink.",
+    "intuition": "A single smooth wave rarely matches a sharp-edged signal exactly. Add more waves at whole-number multiples of its frequency and the fit improves over the whole interval, even though it never matches perfectly at a jump. What gets smaller is the average squared gap, not the gap at every point.",
+    "terms": [
+      {
+        "word": "Fourier series",
+        "meaning": "A representation of a periodic signal as a sum of sine and cosine waves at integer multiples of a base frequency."
+      },
+      {
+        "word": "mean square error",
+        "meaning": "The average of the squared differences between a signal and its approximation over an interval."
+      }
+    ],
+    "formal": "For a square-integrable {{m: f}} on {{m: [-pi, pi]}}, the {{m: N}}th partial Fourier sum is {{m: S_N(x) = a_0/2 + sum_(n=1)^N (a_n cos(nx) + b_n sin(nx))}}, with {{m: a_n = (1/pi) int_(-pi)^pi f(x) cos(nx) dx}} and {{m: b_n = (1/pi) int_(-pi)^pi f(x) sin(nx) dx}}. Parseval's identity gives {{m: (1/pi) int_(-pi)^pi |f - S_N|^2 dx -> 0}} for square-integrable {{m: f}}. Convergence is in mean square, not at every point: at a jump the series tends to the midpoint of the two sides, and a fixed overshoot near the jump persists (Gibbs phenomenon). Pointwise convergence needs extra smoothness.",
+    "worked": "A square wave taking values {{m: +1}} and {{m: -1}} has mean-square value 1. Its first sine harmonic has amplitude {{m: 4/pi}}, whose average squared size is {{m: (4/pi)^2 / 2 ~ 0.811}}. The remaining error is {{m: 1 - 0.811 ~ 0.189}}, so one harmonic already removes about 81% of the signal's mean square. Adding the third and fifth harmonics reduces it further, but near each jump a small overshoot remains no matter how many are added.",
+    "deeper": "For fractals like the Mandelbrot set, ordinary smoothness assumptions fail, so choosing the right notion of approximation and dimension becomes essential.",
+    "next": [
+      "math.fractal.mandelbrot",
+      "math.calc.integral"
+    ],
+    "mistake": "It feels that enough waves should match a signal exactly at every point. At a jump the overshoot persists, and the guaranteed convergence is in the average squared sense; the word 'mean' in mean square is doing real work."
+  },
+  {
+    "id": "eur.math.singular_value_decomposition",
+    "concept": "math.linalg.singular_value_decomposition",
+    "title": "Every grid transformation is a turn, a stretch and a turn",
+    "scene": "You separated a floor transformation into a rotation or reflection, a stretch, and another rotation or reflection.",
+    "intuition": "A messy-looking stretch-and-shear can be taken apart into three simple moves. First turn the grid so its special directions line up with the axes. Stretch along those axes. Then turn it to the final position. The stretch amounts are the singular values, and they tell you how much the transformation can enlarge any vector.",
+    "terms": [
+      {
+        "word": "singular value decomposition",
+        "meaning": "A factorization of a matrix into two rotation-or-reflection matrices with a diagonal stretch between them."
+      },
+      {
+        "word": "singular value",
+        "meaning": "A nonnegative stretch factor on one of the matrix's special perpendicular directions."
+      }
+    ],
+    "formal": "Every real {{m: m}} by {{m: n}} matrix {{m: A}} can be written as {{m: A = U S V^T}}, where {{m: U}} and {{m: V}} have orthonormal columns and {{m: S}} is diagonal with nonnegative entries {{m: s_1 >= s_2 >= ... >= 0}} called singular values. For a square matrix, {{m: |det(A)| = s_1 s_2 ... s_n}}, and {{m: s_1}} is the largest factor by which {{m: A}} stretches any vector. The decomposition always exists, unlike eigenvectors over the reals, but it is not unique when singular values repeat or a direction is reversed. It is computed numerically, so rounding matters.",
+    "worked": "Take {{m: A = [[0, -3], [2, 0]]}}, which turns and stretches. Then {{m: A^T A = [[4, 0], [0, 9]]}}, so the singular values are {{m: sqrt(9) = 3}} and {{m: sqrt(4) = 2}}: one direction is stretched by 3, the other by 2. Check with the determinant: {{m: det(A) = 0*0 - (-3)*2 = 6}}, and {{m: |det(A)| = 6 = 3 * 2}}, matching the product of singular values. A vector of length 1 can grow by at most 3 under this transformation.",
+    "deeper": "When a matrix is not square or has no real eigenvectors, singular values still describe its stretching, which is why they are used in data reduction.",
+    "next": [
+      "math.linalg.eigenvectors",
+      "math.linalg.determinant"
+    ],
+    "mistake": "It feels natural to assume every transformation has eigenvectors to reveal its stretches. Rotations other than half turns have none over the reals, yet singular values still exist and still describe the stretch."
+  },
+  {
+    "id": "eur.math.hausdorff_dimension",
+    "concept": "math.topo.hausdorff_dimension",
+    "title": "A fractal can be more than a line but less than a surface",
+    "scene": "You covered a branching fractal model with shrinking patches and compared how the cover cost changed with dimension.",
+    "intuition": "Cover a line with small patches: halve the patch size and you need twice as many. Cover a filled square: halve the size and you need four times as many. A fractal falls between, needing a strange factor each time. Hausdorff dimension extracts that factor as a number, which can be fractional.",
+    "terms": [
+      {
+        "word": "Hausdorff dimension",
+        "meaning": "A dimension derived from how the cost of covering a set grows as the covering patches shrink."
+      },
+      {
+        "word": "self-similar",
+        "meaning": "Made of smaller copies of the same shape at different scales."
+      }
+    ],
+    "formal": "For a set {{m: E}}, the {{m: d}}-dimensional Hausdorff measure is {{m: H^d(E) = lim_(delta->0) inf sum_i (diam U_i)^d}} over covers by sets of diameter at most {{m: delta}}. The Hausdorff dimension is the critical value {{m: dim_H(E) = inf{d : H^d(E) = 0} = sup{d : H^d(E) = inf}}. For a self-similar set made of {{m: N}} copies scaled by {{m: r}} satisfying the open set condition, {{m: dim_H = log(N)/log(1/r)}}. It can be non-integer: the Koch curve has {{m: log(4)/log(3) ~ 1.262}}, while a line is 1 and a filled square is 2. The value is a limit, not a count from finitely many patches.",
+    "worked": "The Koch curve replaces one segment by {{m: N = 4}} segments scaled by {{m: r = 1/3}}. So {{m: dim_H = log(4)/log(3) ~ 1.262}}, between a line (1) and a filled area (2). Check the scaling: after {{m: n}} rounds the curve has {{m: 4^n}} pieces of length {{m: 3^-n}}. The total measure {{m: 4^n * (3^-n)^d = (4/3^d)^n}} stays steady when {{m: 4 = 3^d}}, giving {{m: d = log(4)/log(3)}}. A straight line with {{m: N = 2, r = 1/2}} gives {{m: log(2)/log(2) = 1}}.",
+    "deeper": "The Mandelbrot set's boundary has Hausdorff dimension 2 despite being a curve, showing how this measure differs from everyday dimension.",
+    "next": [
+      "math.fractal.koch_curve",
+      "math.fractal.mandelbrot"
+    ],
+    "mistake": "The dimension is a limit, not something a finite patch count can pin down. Small scales may suggest a value, but only the exact self-similar rule or a limiting argument settles it."
+  },
+  {
+    "id": "eur.math.incompleteness",
+    "concept": "math.logic.incompleteness",
+    "title": "A formal system cannot settle every question about itself",
+    "scene": "You built a coded statement that referred to its own provability and followed what a consistent formal system could establish about it.",
+    "intuition": "Give a system enough arithmetic to encode statements about its own proofs. Now a sentence can say 'this sentence is not provable here'. If the system proved it, the sentence would be false. If the system disproved it, it would be proving something the sentence says cannot be proved. So a consistent system must leave it undecided, and that is a genuine limit, not a gap waiting for a cleverer proof.",
+    "terms": [
+      {
+        "word": "formal system",
+        "meaning": "A fixed set of symbols, rules and axioms from which theorems are derived mechanically."
+      },
+      {
+        "word": "consistent",
+        "meaning": "Never proving both a statement and its opposite."
+      },
+      {
+        "word": "undecidable",
+        "meaning": "Neither provable nor disprovable within the given system."
+      }
+    ],
+    "formal": "Gödel's first incompleteness theorem: any consistent formal system that can express basic arithmetic and whose axioms are effectively enumerable is incomplete; there exist sentences in its language that are true in the standard model of arithmetic but neither provable nor refutable in the system. The second theorem adds that such a system cannot prove its own consistency, assuming it is consistent. It requires sufficient arithmetic strength and effective axiomatization; it does not say that truth is unattainable or that mathematics is inconsistent, and it does not apply to weaker systems.",
+    "worked": "Let {{m: G}} be a sentence that, under the encoding, says '{{m: G}} is not provable in this system'. If the system proves {{m: G}}, then {{m: G}} is provable, contradicting what {{m: G}} asserts, so the system must be inconsistent. If the system proves not-{{m: G}}, it proves that {{m: G}} is provable, which a consistent system cannot do when {{m: G}} is in fact unprovable. Hence neither is derived; {{m: G}} is undecidable inside the system yet true when read as a claim about its own proofs.",
+    "deeper": "This self-reference echoes Cantor's diagonal construction: both build an object that escapes any list or system that tries to contain it.",
+    "next": [
+      "math.proof.cantor_diagonal",
+      "math.proof.contradiction"
+    ],
+    "mistake": "The theorem is often read as saying nothing can ever be proved. It says only that a sufficiently strong, consistent system has true statements it cannot reach; ordinary mathematics inside that system remains perfectly valid."
+  }
+]

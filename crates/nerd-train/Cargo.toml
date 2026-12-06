@@ -1,0 +1,13 @@
+[package]
+name = "nerd-train"
+description = "The Nerd Game: nerd-train"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+nerd-math = { path = "../nerd-math" }
+nerd-json = { path = "../nerd-json" }
+nerd-brain = { path = "../nerd-brain" }
+nerd-tutor = { path = "../nerd-tutor" }

@@ -1,0 +1,12 @@
+[package]
+name = "nerd-margin"
+description = "The Nerd Game: nerd-margin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+nerd-math = { path = "../nerd-math" }
+nerd-gfx = { path = "../nerd-gfx" }
+nerd-json = { path = "../nerd-json" }

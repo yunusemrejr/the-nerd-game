@@ -1,0 +1,24 @@
+[
+  {
+    "id": "phys.kin.velocity",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 1,
+    "title": "Velocity",
+    "prereq": ["math.alg.linear"],
+    "tags": ["motion"],
+    "teachers": ["enc.npc.velocity"],
+    "eureka": "eur.phys.velocity"
+  },
+  {
+    "id": "phys.kin.projectile",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 2,
+    "title": "Projectile motion",
+    "prereq": ["math.alg.linear", "phys.kin.velocity"],
+    "tags": ["parabola", "gravity"],
+    "teachers": ["enc.margin.parabola_cannon", "enc.npc.snowball_range"],
+    "eureka": "eur.phys.projectile"
+  }
+]

@@ -1,0 +1,1384 @@
+[
+  {
+    "id": "phys.kin.position",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 0,
+    "title": "Position: where something is",
+    "prereq": [],
+    "tags": [
+      "coordinates",
+      "landmarks",
+      "map"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player paces from the ferry pier to the boathouse and pins both places onto the notebook's grid.",
+    "teachers": [
+      "enc.explore.pier_grid",
+      "enc.npc.mika_landmarks"
+    ],
+    "eureka": "eur.phys.position"
+  },
+  {
+    "id": "phys.kin.speed",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 0,
+    "title": "Speed is distance per time",
+    "prereq": [],
+    "tags": [
+      "distance",
+      "time",
+      "rate"
+    ],
+    "zone": "Landing Cove",
+    "scene": "A Sine-hare crosses the cove between two painted posts while the player counts the pier bell's ticks and works out its speed.",
+    "teachers": [
+      "enc.creature.sine_hare_speed"
+    ],
+    "eureka": "eur.phys.speed"
+  },
+  {
+    "id": "phys.grav.weight",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 0,
+    "title": "Weight is the pull of gravity",
+    "prereq": [],
+    "tags": [
+      "force",
+      "gravity",
+      "mass"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player hangs a bucket of fish from the pier crane, then a heavier bucket, and compares how hard the rope pulls.",
+    "teachers": [
+      "enc.device.pier_crane",
+      "enc.npc.tobias_fish_bucket"
+    ],
+    "eureka": "eur.phys.weight"
+  },
+  {
+    "id": "phys.fluid.buoyancy",
+    "field": "physics",
+    "sub": "fluid",
+    "tier": 0,
+    "title": "Floating depends on what is displaced",
+    "prereq": [],
+    "tags": [
+      "density",
+      "floating",
+      "displacement"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player piles snow onto a drifting ice block until it settles lower, finding the load at which it just keeps floating.",
+    "teachers": [
+      "enc.explore.floe_ice_block"
+    ],
+    "eureka": "eur.phys.buoyancy"
+  },
+  {
+    "id": "phys.thermo.temperature",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 0,
+    "title": "Temperature ranks hot and cold",
+    "prereq": [],
+    "tags": [
+      "heat",
+      "measurement",
+      "scale"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player dips a finger and then a thermometer into three Carnot pools and orders them by feel before checking the numbers.",
+    "teachers": [
+      "enc.explore.carnot_pools"
+    ],
+    "eureka": "eur.phys.temperature"
+  },
+  {
+    "id": "phys.wave.ripples",
+    "field": "physics",
+    "sub": "wave",
+    "tier": 0,
+    "title": "Waves carry a pattern, not water",
+    "prereq": [],
+    "tags": [
+      "wave",
+      "pattern",
+      "medium"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player drops a pebble into the greenhouse tank and watches a floating cork bob in place while the rings spread past it.",
+    "teachers": [
+      "enc.device.greenhouse_ripple_tank"
+    ],
+    "eureka": "eur.phys.ripples"
+  },
+  {
+    "id": "phys.kin.velocity",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 1,
+    "title": "Velocity has a direction",
+    "prereq": [
+      "phys.kin.position",
+      "phys.kin.speed",
+      "math.linalg.vectors"
+    ],
+    "tags": [
+      "vector",
+      "direction",
+      "current"
+    ],
+    "zone": "Landing Cove",
+    "scene": "A ferry drifts sideways in the current while steaming forward; the player draws both arrows and finds where the boat really goes.",
+    "teachers": [
+      "enc.npc.ferry_captain_current",
+      "enc.explore.cove_crossing"
+    ],
+    "eureka": "eur.phys.velocity"
+  },
+  {
+    "id": "phys.kin.acceleration",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 1,
+    "title": "Acceleration is changing velocity",
+    "prereq": [
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "acceleration",
+      "slope",
+      "rate"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "Mika races a sled down the village slope while the player marks its position each second and sees the gaps between marks grow.",
+    "teachers": [
+      "enc.npc.mika_sled_race"
+    ],
+    "eureka": "eur.phys.acceleration"
+  },
+  {
+    "id": "phys.dyn.inertia",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 1,
+    "title": "Things keep doing what they were doing",
+    "prereq": [
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "newton_first",
+      "motion",
+      "friction"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "Gauss the drone cuts its motors in the corridor and coasts; the player marks how far it glides on tile and then on the canteen rug.",
+    "teachers": [
+      "enc.device.gauss_coast_test"
+    ],
+    "eureka": "eur.phys.inertia"
+  },
+  {
+    "id": "phys.grav.free_fall",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 1,
+    "title": "In a vacuum, everything falls alike",
+    "prereq": [
+      "phys.grav.weight",
+      "phys.kin.acceleration"
+    ],
+    "tags": [
+      "gravity",
+      "acceleration",
+      "vacuum"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player drops a hammer and a feather inside the pier's glass vacuum tube and watches them strike the base together.",
+    "teachers": [
+      "enc.discovery.pier_vacuum_tube"
+    ],
+    "eureka": "eur.phys.free_fall"
+  },
+  {
+    "id": "phys.thermo.heat_flow",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 1,
+    "title": "Heat moves from hot to cold",
+    "prereq": [
+      "phys.thermo.temperature"
+    ],
+    "tags": [
+      "heat",
+      "equilibrium",
+      "flow"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player carries a hot stone between two Carnot pools and watches both pools edge toward the same temperature.",
+    "teachers": [
+      "enc.explore.carnot_stone_bridge"
+    ],
+    "eureka": "eur.phys.heat_flow"
+  },
+  {
+    "id": "phys.fluid.pressure",
+    "field": "physics",
+    "sub": "fluid",
+    "tier": 1,
+    "title": "Pressure pushes in every direction",
+    "prereq": [
+      "phys.grav.weight"
+    ],
+    "tags": [
+      "pressure",
+      "depth",
+      "fluid"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player opens three taps at different heights on the canteen water barrel and ranks how far each stream shoots.",
+    "teachers": [
+      "enc.device.barrel_leak_rig"
+    ],
+    "eureka": "eur.phys.pressure"
+  },
+  {
+    "id": "phys.energy.work",
+    "field": "physics",
+    "sub": "energy",
+    "tier": 1,
+    "title": "Work moves something against a force",
+    "prereq": [
+      "phys.grav.weight"
+    ],
+    "tags": [
+      "force",
+      "distance",
+      "work"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player hauls a supply crate up the Basecamp ramp with a hand winch and counts the turns needed for each step of height.",
+    "teachers": [
+      "enc.device.canteen_winch"
+    ],
+    "eureka": "eur.phys.work"
+  },
+  {
+    "id": "phys.optics.shadows",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 1,
+    "title": "Light travels in straight lines",
+    "prereq": [
+      "phys.kin.position"
+    ],
+    "tags": [
+      "light",
+      "shadow",
+      "rays"
+    ],
+    "zone": "Landing Cove",
+    "scene": "At low sun the player stakes poles along the pier and traces where each shadow lands, then predicts the next pole's shadow.",
+    "teachers": [
+      "enc.explore.pier_shadow_line"
+    ],
+    "eureka": "eur.phys.shadows"
+  },
+  {
+    "id": "phys.kin.projectile",
+    "field": "physics",
+    "sub": "kin",
+    "tier": 2,
+    "title": "A thrown thing draws an arc",
+    "prereq": [
+      "phys.kin.velocity",
+      "phys.kin.acceleration",
+      "math.alg.quadratics"
+    ],
+    "tags": [
+      "parabola",
+      "gravity",
+      "range"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player fires the canteen snowball cannon at a fence-line target, tilting the barrel until the arc lands on the mark.",
+    "teachers": [
+      "enc.margin.parabola_cannon"
+    ],
+    "eureka": "eur.phys.projectile"
+  },
+  {
+    "id": "phys.dyn.newton_second",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 2,
+    "title": "Push harder, accelerate more",
+    "prereq": [
+      "phys.kin.acceleration",
+      "phys.dyn.inertia"
+    ],
+    "tags": [
+      "force",
+      "mass",
+      "acceleration"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player loads a lab cart with weights and pulls it with the same spring, timing each heavier run.",
+    "teachers": [
+      "enc.device.cart_spring_bench"
+    ],
+    "eureka": "eur.phys.newton_second"
+  },
+  {
+    "id": "phys.dyn.newton_third",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 2,
+    "title": "Every push pushes back",
+    "prereq": [
+      "phys.dyn.inertia",
+      "phys.dyn.newton_second"
+    ],
+    "tags": [
+      "action_reaction",
+      "force",
+      "ice"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "Standing on slick sea ice, the player shoves a heavy crate away and slides backward just as hard.",
+    "teachers": [
+      "enc.discovery.floe_push_off"
+    ],
+    "eureka": "eur.phys.newton_third"
+  },
+  {
+    "id": "phys.dyn.friction",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 2,
+    "title": "Friction eats motion",
+    "prereq": [
+      "phys.dyn.newton_second"
+    ],
+    "tags": [
+      "friction",
+      "ice",
+      "stopping"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player sends a puck down two ice lanes, one scraped rough and one polished, and marks which puck stops first.",
+    "teachers": [
+      "enc.explore.floe_friction_lanes"
+    ],
+    "eureka": "eur.phys.friction"
+  },
+  {
+    "id": "phys.energy.kinetic",
+    "field": "physics",
+    "sub": "energy",
+    "tier": 2,
+    "title": "Motion carries energy",
+    "prereq": [
+      "phys.kin.velocity",
+      "phys.energy.work"
+    ],
+    "tags": [
+      "kinetic_energy",
+      "mass",
+      "speed"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "A Bounce-boar bowls into a stack of hay bales; the player raises the ramp to find the height that scatters them all.",
+    "teachers": [
+      "enc.creature.bounce_boar_haystack"
+    ],
+    "eureka": "eur.phys.kinetic"
+  },
+  {
+    "id": "phys.energy.potential",
+    "field": "physics",
+    "sub": "energy",
+    "tier": 2,
+    "title": "Height stores energy",
+    "prereq": [
+      "phys.energy.work",
+      "phys.grav.free_fall"
+    ],
+    "tags": [
+      "potential_energy",
+      "height",
+      "gravity"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player winds the Observatory hoist's counterweight to two different heights and compares how far each fall lifts a crate.",
+    "teachers": [
+      "enc.device.observatory_hoist"
+    ],
+    "eureka": "eur.phys.potential"
+  },
+  {
+    "id": "phys.osc.hooke",
+    "field": "physics",
+    "sub": "osc",
+    "tier": 2,
+    "title": "Springs pull back in proportion",
+    "prereq": [
+      "phys.dyn.newton_second",
+      "phys.energy.work"
+    ],
+    "tags": [
+      "spring",
+      "force",
+      "extension"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "In the mechanics lab the player hangs lab weights on a bench spring and marks where the hook settles for each weight.",
+    "teachers": [
+      "enc.device.hooke_spring_bench"
+    ],
+    "eureka": "eur.phys.hooke"
+  },
+  {
+    "id": "phys.fluid.flow",
+    "field": "physics",
+    "sub": "fluid",
+    "tier": 2,
+    "title": "Narrow pipes speed the flow",
+    "prereq": [
+      "phys.fluid.pressure"
+    ],
+    "tags": [
+      "flow",
+      "continuity",
+      "nozzle"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player squeezes the end of the canteen hose, fed by a steady pump, and watches the jet speed up and reach farther while the bucket below fills just as fast.",
+    "teachers": [
+      "enc.device.canteen_hose_nozzle"
+    ],
+    "eureka": "eur.phys.flow"
+  },
+  {
+    "id": "phys.energy.conservation",
+    "field": "physics",
+    "sub": "energy",
+    "tier": 3,
+    "title": "Energy changes form, not amount",
+    "prereq": [
+      "phys.energy.kinetic",
+      "phys.energy.potential"
+    ],
+    "tags": [
+      "conservation",
+      "energy",
+      "height"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player lets a sled run from the reserve ridge into a dip and checks that the height lost matches the speed gained.",
+    "teachers": [
+      "enc.explore.kepler_sled_dip"
+    ],
+    "eureka": "eur.phys.conservation"
+  },
+  {
+    "id": "phys.energy.power",
+    "field": "physics",
+    "sub": "energy",
+    "tier": 3,
+    "title": "Power is energy per second",
+    "prereq": [
+      "phys.energy.work",
+      "phys.energy.kinetic"
+    ],
+    "tags": [
+      "power",
+      "time",
+      "rate"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "Mika and the player crank the same canteen generator, and the player times each bucket lift while comparing lamp brightness.",
+    "teachers": [
+      "enc.device.canteen_crank_generator"
+    ],
+    "eureka": "eur.phys.power"
+  },
+  {
+    "id": "phys.dyn.momentum",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 3,
+    "title": "Momentum has size and direction",
+    "prereq": [
+      "phys.dyn.newton_third",
+      "phys.energy.kinetic"
+    ],
+    "tags": [
+      "momentum",
+      "mass",
+      "velocity"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player rolls two steel balls of different mass into each other on the lab track and marks where each one ends up.",
+    "teachers": [
+      "enc.device.air_track_balls"
+    ],
+    "eureka": "eur.phys.momentum"
+  },
+  {
+    "id": "phys.dyn.collisions",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 3,
+    "title": "Collisions conserve momentum",
+    "prereq": [
+      "phys.dyn.momentum"
+    ],
+    "tags": [
+      "collision",
+      "momentum",
+      "ice"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "Two ice sleds bump on the Floe Sea; the player loads one with stones and predicts how both drift after the bump.",
+    "teachers": [
+      "enc.explore.floe_sled_bump"
+    ],
+    "eureka": "eur.phys.collisions"
+  },
+  {
+    "id": "phys.rot.torque",
+    "field": "physics",
+    "sub": "rot",
+    "tier": 3,
+    "title": "A lever multiplies a push",
+    "prereq": [
+      "phys.dyn.newton_second"
+    ],
+    "tags": [
+      "torque",
+      "lever",
+      "rotation"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The canteen's heavy storm shutter jams; the player slides the handle bar to a longer hole until it swings.",
+    "teachers": [
+      "enc.device.shutter_lever"
+    ],
+    "eureka": "eur.phys.torque"
+  },
+  {
+    "id": "phys.grav.orbit",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 3,
+    "title": "An orbit is falling and missing",
+    "prereq": [
+      "phys.grav.free_fall",
+      "phys.dyn.newton_second",
+      "phys.kin.projectile"
+    ],
+    "tags": [
+      "orbit",
+      "gravity",
+      "centripetal"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "At the Observatory's scale model of the island, the player fires a toy cannon harder and harder until the shot keeps missing the globe, and sketches its loop.",
+    "teachers": [
+      "enc.margin.newton_cannon_dome"
+    ],
+    "eureka": "eur.phys.orbit"
+  },
+  {
+    "id": "phys.optics.reflection",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 3,
+    "title": "Light bounces at matching angles",
+    "prereq": [
+      "phys.optics.shadows"
+    ],
+    "tags": [
+      "reflection",
+      "angle",
+      "mirror"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player aims a lab lamp at a hinged mirror to hit a target around the corner and measures the angles off the bench.",
+    "teachers": [
+      "enc.device.optics_mirror_bench"
+    ],
+    "eureka": "eur.phys.reflection"
+  },
+  {
+    "id": "phys.thermo.conduction",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 3,
+    "title": "Heat crawls through matter",
+    "prereq": [
+      "phys.thermo.heat_flow"
+    ],
+    "tags": [
+      "conduction",
+      "metal",
+      "insulation"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player touches a metal rail and a wooden rail at the same pool, feels the metal colder, then checks that both show the same temperature.",
+    "teachers": [
+      "enc.discovery.carnot_rail_touch"
+    ],
+    "eureka": "eur.phys.conduction"
+  },
+  {
+    "id": "phys.rot.circular_motion",
+    "field": "physics",
+    "sub": "rot",
+    "tier": 4,
+    "title": "Turning needs a pull to the centre",
+    "prereq": [
+      "phys.kin.acceleration",
+      "phys.dyn.newton_second"
+    ],
+    "tags": [
+      "centripetal",
+      "circular",
+      "acceleration"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player swings a bait pouch on a rope over the paddock and lets go at different points to see where it flies.",
+    "teachers": [
+      "enc.explore.kepler_sling_release"
+    ],
+    "eureka": "eur.phys.circular_motion"
+  },
+  {
+    "id": "phys.rot.angular_momentum",
+    "field": "physics",
+    "sub": "rot",
+    "tier": 4,
+    "title": "Spin is conserved",
+    "prereq": [
+      "phys.rot.torque",
+      "phys.dyn.momentum"
+    ],
+    "tags": [
+      "angular_momentum",
+      "spin",
+      "conservation"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player spins on the ranger's swivel seat with two stone weights and pulls them in, counting how the turns speed up.",
+    "teachers": [
+      "enc.explore.kepler_spin_seat"
+    ],
+    "eureka": "eur.phys.angular_momentum"
+  },
+  {
+    "id": "phys.grav.kepler",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 4,
+    "title": "Orbits are ellipses with equal-area sweeps",
+    "prereq": [
+      "phys.grav.orbit",
+      "math.geo.area"
+    ],
+    "tags": [
+      "kepler",
+      "ellipse",
+      "orbit"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player marks the moons' positions on the Observatory orrery night after night and joins the dots into an ellipse.",
+    "teachers": [
+      "enc.device.orrery"
+    ],
+    "eureka": "eur.phys.kepler"
+  },
+  {
+    "id": "phys.grav.escape_velocity",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 4,
+    "title": "Fast enough to leave for good",
+    "prereq": [
+      "phys.energy.conservation",
+      "phys.grav.orbit"
+    ],
+    "tags": [
+      "escape",
+      "gravity",
+      "speed"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player fires the Observatory's sounding rocket at rising speeds until it stops falling back and clears the ridge.",
+    "teachers": [
+      "enc.device.sounding_rocket"
+    ],
+    "eureka": "eur.phys.escape_velocity"
+  },
+  {
+    "id": "phys.osc.shm",
+    "field": "physics",
+    "sub": "osc",
+    "tier": 4,
+    "title": "Back and forth on a schedule",
+    "prereq": [
+      "phys.osc.hooke",
+      "phys.kin.acceleration",
+      "math.trig.unit_circle"
+    ],
+    "tags": [
+      "oscillation",
+      "period",
+      "restoring"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player sets a lab mass on a spring swinging and marks its position each metronome beat, finding the pattern repeats.",
+    "teachers": [
+      "enc.device.spring_mass_metronome"
+    ],
+    "eureka": "eur.phys.shm"
+  },
+  {
+    "id": "phys.wave.superposition",
+    "field": "physics",
+    "sub": "wave",
+    "tier": 4,
+    "title": "Waves add where they meet",
+    "prereq": [
+      "phys.wave.ripples",
+      "phys.osc.shm"
+    ],
+    "tags": [
+      "superposition",
+      "interference",
+      "waves"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player taps both ends of a long greenhouse trough and watches two crests pass through each other and part unchanged.",
+    "teachers": [
+      "enc.device.greenhouse_twin_taps"
+    ],
+    "eureka": "eur.phys.superposition"
+  },
+  {
+    "id": "phys.optics.refraction",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 4,
+    "title": "Light bends when it changes speed",
+    "prereq": [
+      "phys.optics.reflection"
+    ],
+    "tags": [
+      "refraction",
+      "snell",
+      "ice"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player shines a lamp through a block of clear ice and marks how the beam kinks as the ice tilts.",
+    "teachers": [
+      "enc.explore.floe_ice_prism"
+    ],
+    "eureka": "eur.phys.refraction"
+  },
+  {
+    "id": "phys.elec.charge",
+    "field": "physics",
+    "sub": "elec",
+    "tier": 4,
+    "title": "Rubbing moves electric charge",
+    "prereq": [
+      "phys.dyn.friction"
+    ],
+    "tags": [
+      "charge",
+      "static",
+      "friction"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player rubs a wool scarf on a server cabinet and lifts paper scraps, then draws a spark from the metal door handle.",
+    "teachers": [
+      "enc.discovery.turing_static_spark"
+    ],
+    "eureka": "eur.phys.charge"
+  },
+  {
+    "id": "phys.osc.resonance",
+    "field": "physics",
+    "sub": "osc",
+    "tier": 5,
+    "title": "Push at the right beat",
+    "prereq": [
+      "phys.osc.shm"
+    ],
+    "tags": [
+      "resonance",
+      "driving",
+      "amplitude"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "A Pendulum-elk swings its antlers in the wind; the player taps a hanging log in time until the arc grows huge.",
+    "teachers": [
+      "enc.creature.pendulum_elk_resonance"
+    ],
+    "eureka": "eur.phys.resonance"
+  },
+  {
+    "id": "phys.wave.standing",
+    "field": "physics",
+    "sub": "wave",
+    "tier": 5,
+    "title": "Standing waves stay in place",
+    "prereq": [
+      "phys.wave.superposition",
+      "phys.osc.resonance",
+      "math.trig.unit_circle"
+    ],
+    "tags": [
+      "standing_wave",
+      "node",
+      "frequency"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player plucks a greenhouse trellis wire and slides a finger along it until the hum dies at a quiet node.",
+    "teachers": [
+      "enc.explore.greenhouse_wire_nodes"
+    ],
+    "eureka": "eur.phys.standing"
+  },
+  {
+    "id": "phys.optics.lens",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 5,
+    "title": "A curved lens bends light to a focus",
+    "prereq": [
+      "phys.optics.refraction",
+      "math.trig.similar_triangles"
+    ],
+    "tags": [
+      "lens",
+      "focus",
+      "image"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player slides the Observatory telescope's lens until the far ridge snaps into focus and marks the distance.",
+    "teachers": [
+      "enc.device.observatory_telescope"
+    ],
+    "eureka": "eur.phys.lens"
+  },
+  {
+    "id": "phys.optics.interference",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 5,
+    "title": "Two light paths make stripes",
+    "prereq": [
+      "phys.wave.superposition"
+    ],
+    "tags": [
+      "interference",
+      "thin_film",
+      "light"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player presses two greenhouse panes together and tilts them until coloured bands crawl across the glass.",
+    "teachers": [
+      "enc.discovery.greenhouse_film_bands"
+    ],
+    "eureka": "eur.phys.interference"
+  },
+  {
+    "id": "phys.thermo.entropy",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 5,
+    "title": "Heat spreads and does not gather",
+    "prereq": [
+      "phys.thermo.heat_flow",
+      "phys.thermo.conduction"
+    ],
+    "tags": [
+      "entropy",
+      "arrow_of_time",
+      "mixing"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player stirs a dye drop into a Carnot pool and tries to un-stir it, finding the swirl never comes back.",
+    "teachers": [
+      "enc.explore.carnot_dye_swirl"
+    ],
+    "eureka": "eur.phys.entropy"
+  },
+  {
+    "id": "phys.elec.ohm",
+    "field": "physics",
+    "sub": "elec",
+    "tier": 5,
+    "title": "Voltage drives current through resistance",
+    "prereq": [
+      "phys.elec.charge"
+    ],
+    "tags": [
+      "ohm",
+      "current",
+      "resistance"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player swaps lamps of different resistance into the Annex circuit until the ammeter matches the value on the work order.",
+    "teachers": [
+      "enc.device.annex_circuit_bench"
+    ],
+    "eureka": "eur.phys.ohm"
+  },
+  {
+    "id": "phys.mag.magnetism",
+    "field": "physics",
+    "sub": "mag",
+    "tier": 5,
+    "title": "Moving charge makes a magnetic field",
+    "prereq": [
+      "phys.elec.charge",
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "magnetism",
+      "current",
+      "field"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player holds a compass beside a coil and watches the needle swing when the current switches on.",
+    "teachers": [
+      "enc.device.observatory_coil_compass"
+    ],
+    "eureka": "eur.phys.magnetism"
+  },
+  {
+    "id": "phys.wave.doppler",
+    "field": "physics",
+    "sub": "wave",
+    "tier": 6,
+    "title": "Motion changes pitch",
+    "prereq": [
+      "phys.wave.superposition",
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "doppler",
+      "pitch",
+      "frequency"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "A supply boat sounds its horn while passing the Floe Sea camp; the player marks where the pitch drops as it goes by.",
+    "teachers": [
+      "enc.explore.floe_horn_pass"
+    ],
+    "eureka": "eur.phys.doppler"
+  },
+  {
+    "id": "phys.thermo.ideal_gas",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 6,
+    "title": "Pressure, volume and temperature move together",
+    "prereq": [
+      "phys.fluid.pressure",
+      "phys.thermo.temperature"
+    ],
+    "tags": [
+      "ideal_gas",
+      "pressure",
+      "temperature"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player seals a flask over a Carnot pool and heats it, watching the pressure gauge climb while the volume stays put.",
+    "teachers": [
+      "enc.device.carnot_flask_gauge"
+    ],
+    "eureka": "eur.phys.ideal_gas"
+  },
+  {
+    "id": "phys.fluid.drag",
+    "field": "physics",
+    "sub": "fluid",
+    "tier": 6,
+    "title": "Drag sets a top speed",
+    "prereq": [
+      "phys.fluid.flow",
+      "phys.dyn.newton_second"
+    ],
+    "tags": [
+      "drag",
+      "terminal_velocity",
+      "air"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player drops weighted paper cones from the ferry mast and times how each one settles into a steady fall speed.",
+    "teachers": [
+      "enc.discovery.cone_drop_mast"
+    ],
+    "eureka": "eur.phys.drag"
+  },
+  {
+    "id": "phys.elec.circuits",
+    "field": "physics",
+    "sub": "elec",
+    "tier": 6,
+    "title": "Loops in series and in parallel",
+    "prereq": [
+      "phys.elec.ohm"
+    ],
+    "tags": [
+      "circuit",
+      "series",
+      "parallel"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player rewires the Annex emergency lights from one loop into two and watches which lamps stay lit when a bulb is pulled.",
+    "teachers": [
+      "enc.device.annex_light_loops"
+    ],
+    "eureka": "eur.phys.circuits"
+  },
+  {
+    "id": "phys.mag.induction",
+    "field": "physics",
+    "sub": "mag",
+    "tier": 6,
+    "title": "A changing field drives a current",
+    "prereq": [
+      "phys.mag.magnetism",
+      "phys.elec.ohm"
+    ],
+    "tags": [
+      "induction",
+      "faraday",
+      "current"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player pushes a bar magnet in and out of a coil and watches the needle swing only while the magnet moves.",
+    "teachers": [
+      "enc.device.induction_coil"
+    ],
+    "eureka": "eur.phys.induction"
+  },
+  {
+    "id": "phys.thermo.boltzmann",
+    "field": "physics",
+    "sub": "thermo",
+    "tier": 6,
+    "title": "Entropy counts the arrangements",
+    "prereq": [
+      "phys.thermo.entropy",
+      "math.alg.logarithms"
+    ],
+    "tags": [
+      "entropy",
+      "probability",
+      "microstates"
+    ],
+    "zone": "The Archive",
+    "scene": "The player shakes a tray of numbered Archive pebbles and finds the sorted rows almost never return by chance.",
+    "teachers": [
+      "enc.discovery.archive_pebble_tray"
+    ],
+    "eureka": "eur.phys.boltzmann"
+  },
+  {
+    "id": "phys.optics.maxwell",
+    "field": "physics",
+    "sub": "optics",
+    "tier": 7,
+    "title": "Light is a ripple of electric and magnetic fields",
+    "prereq": [
+      "phys.mag.magnetism",
+      "phys.mag.induction",
+      "phys.optics.interference"
+    ],
+    "tags": [
+      "maxwell",
+      "electromagnetic",
+      "light"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player tunes a spark gap on the optics bench until a nearby radio crackles, then moves the receiver to map the wave.",
+    "teachers": [
+      "enc.device.spark_gap_radio"
+    ],
+    "eureka": "eur.phys.maxwell"
+  },
+  {
+    "id": "phys.rel.time_dilation",
+    "field": "physics",
+    "sub": "rel",
+    "tier": 7,
+    "title": "Fast clocks run slow",
+    "prereq": [
+      "phys.optics.maxwell",
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "relativity",
+      "time",
+      "clocks"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player compares the Annex's GPS clock with a bench clock after a day and finds the satellite one has drifted.",
+    "teachers": [
+      "enc.device.annex_gps_clocks"
+    ],
+    "eureka": "eur.phys.time_dilation"
+  },
+  {
+    "id": "phys.mag.lorentz",
+    "field": "physics",
+    "sub": "mag",
+    "tier": 7,
+    "title": "A moving charge feels a sideways push",
+    "prereq": [
+      "phys.mag.magnetism",
+      "phys.kin.velocity"
+    ],
+    "tags": [
+      "lorentz",
+      "force",
+      "charge"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player steers an electron beam in an old CRT with a hand magnet and watches the bright spot curve across the screen.",
+    "teachers": [
+      "enc.device.crt_beam_magnet"
+    ],
+    "eureka": "eur.phys.lorentz"
+  },
+  {
+    "id": "phys.osc.coupled_modes",
+    "field": "physics",
+    "sub": "osc",
+    "tier": 7,
+    "title": "Two swingers share one rhythm",
+    "prereq": [
+      "phys.osc.resonance",
+      "phys.osc.shm"
+    ],
+    "tags": [
+      "coupling",
+      "normal_modes",
+      "beats"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player links two lab pendulums with a light spring and watches the swing pass back and forth between them.",
+    "teachers": [
+      "enc.device.coupled_pendulums"
+    ],
+    "eureka": "eur.phys.coupled_modes"
+  },
+  {
+    "id": "phys.rot.gyroscope",
+    "field": "physics",
+    "sub": "rot",
+    "tier": 7,
+    "title": "A spinning top holds its direction",
+    "prereq": [
+      "phys.rot.angular_momentum",
+      "phys.rot.torque"
+    ],
+    "tags": [
+      "gyroscope",
+      "precession",
+      "angular_momentum"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player sets Gauss's balance gyro spinning on a post and pushes it; the axis swings around instead of falling.",
+    "teachers": [
+      "enc.device.gauss_gyro"
+    ],
+    "eureka": "eur.phys.gyroscope"
+  },
+  {
+    "id": "phys.rel.mass_energy",
+    "field": "physics",
+    "sub": "rel",
+    "tier": 8,
+    "title": "Mass is a store of energy",
+    "prereq": [
+      "phys.rel.time_dilation"
+    ],
+    "tags": [
+      "mass_energy",
+      "equivalence",
+      "rest_energy"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player runs a lamp from a sealed cell on a display that magnifies the mass change a trillion-fold, and sees the cell come out lighter by the energy that left.",
+    "teachers": [
+      "enc.device.carnot_cell_scale"
+    ],
+    "eureka": "eur.phys.mass_energy"
+  },
+  {
+    "id": "phys.quantum.photoelectric",
+    "field": "physics",
+    "sub": "quantum",
+    "tier": 8,
+    "title": "Light knocks electrons loose",
+    "prereq": [
+      "phys.optics.maxwell",
+      "phys.optics.interference"
+    ],
+    "tags": [
+      "photoelectric",
+      "photon",
+      "threshold"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player shines coloured lamps at a lab photocell door and finds only the bluer light opens it, however bright the red.",
+    "teachers": [
+      "enc.device.photocell_door"
+    ],
+    "eureka": "eur.phys.photoelectric"
+  },
+  {
+    "id": "phys.quantum.wave_particle",
+    "field": "physics",
+    "sub": "quantum",
+    "tier": 8,
+    "title": "Single particles still make stripes",
+    "prereq": [
+      "phys.quantum.photoelectric",
+      "phys.optics.interference"
+    ],
+    "tags": [
+      "duality",
+      "interference",
+      "electron"
+    ],
+    "zone": "The Archive",
+    "scene": "The player fires single electrons at a double slit in the Archive and watches the dots pile into stripes over hours.",
+    "teachers": [
+      "enc.discovery.archive_double_slit"
+    ],
+    "eureka": "eur.phys.wave_particle"
+  },
+  {
+    "id": "phys.grav.general_relativity",
+    "field": "physics",
+    "sub": "grav",
+    "tier": 8,
+    "title": "Gravity is curved spacetime",
+    "prereq": [
+      "phys.rel.time_dilation",
+      "phys.rel.mass_energy",
+      "phys.grav.kepler"
+    ],
+    "tags": [
+      "gravity",
+      "spacetime",
+      "clocks"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player syncs two simulated clocks, leaves one at the dome and one at the shore, and sees the peak clock run fast on a display that magnifies the gap.",
+    "teachers": [
+      "enc.explore.dome_shore_clocks"
+    ],
+    "eureka": "eur.phys.general_relativity"
+  },
+  {
+    "id": "phys.quantum.uncertainty",
+    "field": "physics",
+    "sub": "quantum",
+    "tier": 9,
+    "title": "You cannot know both exactly",
+    "prereq": [
+      "phys.quantum.wave_particle"
+    ],
+    "tags": [
+      "uncertainty",
+      "momentum",
+      "position"
+    ],
+    "zone": "The Archive",
+    "scene": "The player narrows a light beam through the Archive slits and watches the spot on the wall spread wider.",
+    "teachers": [
+      "enc.discovery.archive_beam_squeeze"
+    ],
+    "eureka": "eur.phys.uncertainty"
+  },
+  {
+    "id": "phys.quantum.schrodinger",
+    "field": "physics",
+    "sub": "quantum",
+    "tier": 9,
+    "title": "The wave gives the odds",
+    "prereq": [
+      "phys.quantum.uncertainty",
+      "phys.wave.standing",
+      "math.calc.derivative"
+    ],
+    "tags": [
+      "wavefunction",
+      "probability",
+      "standing_wave"
+    ],
+    "zone": "The Archive",
+    "scene": "The player maps the bright and dark bands of a trapped electron's standing wave onto the cave wall, then checks where the hits land.",
+    "teachers": [
+      "enc.device.archive_wave_cavity"
+    ],
+    "eureka": "eur.phys.schrodinger"
+  },
+  {
+    "id": "phys.dyn.least_action",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 9,
+    "title": "Nature prefers a stationary path",
+    "prereq": [
+      "phys.energy.conservation",
+      "phys.kin.projectile",
+      "math.calc.integral"
+    ],
+    "tags": [
+      "action",
+      "variational",
+      "brachistochrone"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player releases a bead down three bent wires and finds the bent path that delivers it first, though it is not the shortest.",
+    "teachers": [
+      "enc.margin.brachistochrone_wires"
+    ],
+    "eureka": "eur.phys.least_action"
+  },
+  {
+    "id": "phys.dyn.noether",
+    "field": "physics",
+    "sub": "dyn",
+    "tier": 9,
+    "title": "Every symmetry keeps something",
+    "prereq": [
+      "phys.dyn.least_action",
+      "phys.energy.conservation"
+    ],
+    "tags": [
+      "symmetry",
+      "conservation",
+      "noether"
+    ],
+    "zone": "The Archive",
+    "scene": "The player shifts the collision bench a metre along the Archive cave and repeats the run, finding the same momentum rule holds.",
+    "teachers": [
+      "enc.explore.archive_translated_bench"
+    ],
+    "eureka": "eur.phys.noether"
+  }
+]

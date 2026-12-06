@@ -1,0 +1,516 @@
+[
+  {
+    "id": "eur.cs.hash_table",
+    "concept": "cs.ds.hash_table",
+    "title": "A label sends you straight to the right hook",
+    "scene": "You hung a hundred locker keys in numbered buckets by their labels, then found a key without searching the whole wall.",
+    "intuition": "File each key under a number so you know where to look. You do not compare every key; you compute its place once. Two keys can land in the same place, so each bucket holds a short list. With enough buckets, the lists stay short on average.",
+    "terms": [
+      {"word": "hash function", "meaning": "A rule that turns a key into a bucket number."},
+      {"word": "bucket", "meaning": "The numbered place, holding a short list, where keys with the same hash wait."}
+    ],
+    "formal": "A hash function {{m: h: K -> {0, 1, ..., m-1}}}. Insert and lookup put the key in the list at {{m: h(k)}}. With n keys in m buckets and uniform hashing, a successful lookup checks about {{m: 1 + n/(2m)}} keys; the worst case is {{m: O(n)}}.",
+    "worked": "100 keys in 10 buckets: each bucket holds about 10. Key 47 goes to {{m: 47 mod 10 = 7}}. Finding a present key checks bucket 7 and about 5 keys in it, near 6 checks, against about 50 for a straight scan.",
+    "deeper": "The same trick, tuned so collisions are hard to find on purpose, becomes a fingerprint for data, cs.crypto.hash_function.",
+    "next": ["cs.crypto.hash_function"],
+    "mistake": "A hash feels like it removes collisions; every hash must collide, because there are more keys than buckets, and that is why each bucket keeps a list."
+  },
+  {
+    "id": "eur.cs.bfs_dfs",
+    "concept": "cs.ds.bfs_dfs",
+    "title": "Rings find the nearest first",
+    "scene": "You spread ropes outward in rings from the flare, then dived one narrow channel, and saw which search reached the distant floe first.",
+    "intuition": "One search looks at everything one crossing away, then everything two crossings away. It walks outward in rings, so the first time it reaches a floe is by a shortest route. The other search follows one channel as far as it can before backing up. On a long channel it can pass a near target and find a far one first.",
+    "terms": [
+      {"word": "breadth-first search (BFS)", "meaning": "A search that visits all neighbours of the start before going deeper."},
+      {"word": "depth-first search (DFS)", "meaning": "A search that follows one branch to its end before trying the next."}
+    ],
+    "formal": "BFS uses a queue and labels each reached vertex with its distance: {{m: d(v) = d(u) + 1}} for an edge {{m: u -> v}} first seen. On an unweighted graph it finds a path with the fewest edges. DFS uses a stack or recursion and visits a whole branch before the next; it does not guarantee a shortest path.",
+    "worked": "Six floes: S links A and B; A-C, C-D, D-X; B-X. BFS reaches X in two crossings through B; the channel S-A-C-D-X needs four. Its rings visit S, then A and B, then C and X, so X is found while the channel search is still deep in floes C and D.",
+    "deeper": "When crossings take different times instead of one each, rings are not enough; the cheapest frontier takes over, cs.algo.dijkstra.",
+    "next": ["cs.algo.dijkstra"],
+    "mistake": "Depth-first feels faster because it dives deep at once, but speed of arrival is not distance; only the ring search promises the fewest crossings."
+  },
+  {
+    "id": "eur.cs.hanoi",
+    "concept": "cs.recur.hanoi",
+    "title": "One disk at a time still moves the tower",
+    "scene": "You repeated the smallest legal move on the pegboard rig until the whole tower of disks crossed to the far peg.",
+    "intuition": "To move a tower of n disks, first move the top n minus 1 disks aside, move the largest once, then move those smaller disks back on top. Each smaller tower is the same problem, one disk shorter. The count doubles at every disk.",
+    "terms": [
+      {"word": "recurrence", "meaning": "A rule that expresses the answer for size n using the answer for a smaller size."},
+      {"word": "recursion", "meaning": "Solving a problem by solving a smaller copy of the same problem."}
+    ],
+    "formal": "Let {{m: M(n)}} be the fewest moves for n disks. Then {{m: M(0) = 0}} and {{m: M(n) = 2 M(n-1) + 1}}, so {{m: M(n) = 2^n - 1}}. Fewer moves cannot work: the largest disk must move once, and both smaller towers must be moved around it.",
+    "worked": "Three disks need {{m: 2^3 - 1 = 7}} moves: disk 1 A to C, disk 2 A to B, disk 1 C to B, disk 3 A to C, disk 1 B to A, disk 2 B to C, disk 1 A to C. Four disks need {{m: 2^4 - 1 = 15}}.",
+    "deeper": "The same smaller-problem-called-twice shape costs a lot of time until answers are stored and reused, cs.recur.memoisation.",
+    "next": ["cs.recur.memoisation", "cs.complexity.big_o"],
+    "mistake": "The moves look arbitrary, so people hunt for a shortcut; the doubling is forced, and 64 disks would need about 1.8 x 10^19 moves."
+  },
+  {
+    "id": "eur.cs.l_systems",
+    "concept": "cs.auto.l_systems",
+    "title": "One rule, drawn again at every scale",
+    "scene": "You rewrote the fern's branch rule until its silhouette matched Sofia's seedling in the warm dome.",
+    "intuition": "A set of rewrite rules is applied to every symbol at once. Start with one short word; each pass replaces symbols by longer words. If the rule draws a branch, and a branch of a branch, the same shape returns smaller. The plant is the rule, not a list of lines.",
+    "terms": [
+      {"word": "L-system", "meaning": "A set of symbols, a start word and parallel rewrite rules used to grow shapes."},
+      {"word": "rewriting rule", "meaning": "A rule that replaces one symbol by a longer word on every pass."}
+    ],
+    "formal": "An L-system is {{m: G = (V, omega, P)}}: alphabet V, axiom omega, and parallel rules {{m: P: V -> V^*}}. One step replaces every symbol simultaneously. A rule like {{m: F -> F[+F]F[-F]F}} turns each segment into five, so after k steps there are {{m: 5^k}} segments.",
+    "worked": "Start with one F. Pass 1 gives 5 F's, pass 2 gives 25, pass 3 gives {{m: 5^3 = 125}}. The turtle walks each F as a step and treats + and - as turns, so three passes draw a fern with 125 short segments.",
+    "deeper": "Repeating one rule at smaller scales is the definition of a fractal, math.fractal.self_similarity, where the same shape reappears inside itself.",
+    "next": ["math.fractal.self_similarity", "cs.auto.cellular_automata"],
+    "mistake": "It seems that more detail needs more rules; here detail comes from applying the same few rules more times."
+  },
+  {
+    "id": "eur.cs.routing",
+    "concept": "cs.net.routing",
+    "title": "Each pole only needs the next hop",
+    "scene": "You passed a test message from relay pole to pole across the floes, choosing at each step a hop that kept the signal alive.",
+    "intuition": "A router does not know the whole map of the network. It knows which neighbour to hand a packet to for a given destination. Each pole repeats that choice, and the packet walks the chain of hops. The chain must avoid dead ends and loops.",
+    "terms": [
+      {"word": "hop", "meaning": "One link from one relay node to the next."},
+      {"word": "routing table", "meaning": "A router's list mapping each destination to one next neighbour."}
+    ],
+    "formal": "A network is a graph of nodes and links. Each router stores a next-hop entry per destination: {{m: dest -> neighbour}}. A packet follows {{m: v_0 -> v_1 -> ... -> v_k}} until the destination. Loop-free forwarding is guaranteed when each next hop moves the packet closer; a hop-count metric counts every link as 1.",
+    "worked": "Signal starts at 16 units and halves per hop. A 4-hop route ends at {{m: 16 / 2^4 = 1}} unit, above a 0.5 threshold. A 6-hop route ends at {{m: 16 / 2^6 = 0.25}}, below it, so the longer route fails even though it reaches the same pole.",
+    "deeper": "When hops cost different times rather than one each, the next hop must lie on the cheapest total route, cs.algo.dijkstra.",
+    "next": ["cs.algo.dijkstra", "cs.net.tcp_reliability"],
+    "mistake": "The nearest pole feels like the right next hop, but nearness is not progress; the hop must lie on a route to the destination."
+  },
+  {
+    "id": "eur.cs.rasterisation",
+    "concept": "cs.graphics.rasterisation",
+    "title": "A straight line becomes one lamp per column",
+    "scene": "You stepped the plotter pen right or diagonally across the lamp grid until the line had no gaps.",
+    "intuition": "A screen has lamps at whole positions, so a sloped line cannot pass through every point it crosses. For each column you light the lamp nearest the true line. Because the line rises less than one row per column, the chosen row changes by at most one, and the lamps touch corner to corner.",
+    "terms": [
+      {"word": "rasterisation", "meaning": "Turning a smooth shape into the nearest whole lamps on a grid."},
+      {"word": "Bresenham's line algorithm", "meaning": "A way to choose the same lamps using only integer addition."}
+    ],
+    "formal": "For a line from {{m: (x_0, y_0)}} to {{m: (x_0 + dx, y_0 + dy)}} with {{m: 0 <= dy <= dx}}, column i lights row {{m: y_i = y_0 + round(i * dy / dx)}}. Since {{m: |y_(i+1) - y_i| <= 1}}, consecutive lamps are edge- or corner-adjacent, so the line has no gaps. Bresenham computes the same choice with integer additions only.",
+    "worked": "From (0,0) to (10,4), the slope is 0.4. Rows chosen at x = 0 to 10 are 0,0,1,1,2,2,2,3,3,4,4: eleven lamps, one per column. Each step changes the row by 0 or 1, so no column is empty and no two lit lamps are more than a corner apart.",
+    "deeper": "A grid of lit lamps is a picture; tracing the light that reaches each lamp, rather than painting it, is cs.graphics.ray_tracing, and the positions are math.alg.coordinates.",
+    "next": ["cs.graphics.ray_tracing", "math.alg.coordinates"],
+    "mistake": "Rounding feels like it should leave gaps; the rounding is chosen per column, so the staircase is connected."
+  },
+  {
+    "id": "eur.cs.nand_universal",
+    "concept": "cs.logic.nand_universal",
+    "title": "One chip can build every gate",
+    "scene": "With only NAND chips in the shop, you assembled AND, OR and NOT until the locked drawer clicked open.",
+    "intuition": "NAND gives 0 only when both inputs are 1. Feed a signal to both inputs and you have NOT. Feed two signals to a NAND, then feed that result to both inputs of another NAND and you have AND. Combine inverted inputs and NAND for OR. Any circuit can be rebuilt from this one part.",
+    "terms": [
+      {"word": "NAND gate", "meaning": "A gate that outputs 0 only when both its inputs are 1."},
+      {"word": "functional completeness", "meaning": "The property that a set of gates can build every Boolean function."}
+    ],
+    "formal": "NAND is {{m: not (a and b)}}. NOT: {{m: NAND(a,a)}}. AND: {{m: NAND(NAND(a,b), NAND(a,b))}}. OR: {{m: NAND(NAND(a,a), NAND(b,b))}}. NAND is functionally complete: every Boolean function has a circuit built only from NAND gates.",
+    "worked": "For a = 1, b = 1: NAND(1,1) = 0, then NAND(0,0) = 1, so AND gives 1. For a = 0: NAND(0,0) = 1, so NOT gives 1. For OR with a = 0, b = 0: NAND(1,1) = 0. NOT takes 1 NAND, AND takes 2, OR takes 3.",
+    "deeper": "Once one gate can make every function, gates can be arranged into a machine that follows instructions, cs.logic.tiny_cpu.",
+    "next": ["cs.logic.tiny_cpu", "cs.logic.half_adder"],
+    "mistake": "NAND sounds like a crippled gate, so it feels unable to be general; its single 0 case is enough to encode every truth table."
+  },
+  {
+    "id": "eur.cs.dijkstra",
+    "concept": "cs.algo.dijkstra",
+    "title": "Always settle the cheapest floe next",
+    "scene": "You labelled each floe with the fastest arrival time across the sled web until the station's time was set.",
+    "intuition": "Start with time 0 at the start. The nearest unsettled floe must already have its final time, because every other route to it would pass through a floe that is farther away. Settle it, then improve the labels of its neighbours. Repeat until the destination is settled.",
+    "terms": [
+      {"word": "shortest path", "meaning": "The route between two nodes whose edge weights add to the smallest total."},
+      {"word": "relaxation", "meaning": "Lowering a neighbour's temporary label when a cheaper route to it is found."}
+    ],
+    "formal": "With non-negative edge weights, keep {{m: d(v)}} as the best known distance and a set of unsettled vertices. Repeatedly remove the unsettled u with the smallest {{m: d(u)}}, then for each edge {{m: u -> v}} set {{m: d(v) = min(d(v), d(u) + w(u,v))}}. Negative weights break this guarantee; Bellman-Ford is needed there.",
+    "worked": "Crossing times: S-A 4, S-B 2, B-A 1, A-T 5, B-T 7. Labels: S 0, B 2, A min(4, 2+1) = 3, T min(3+5, 2+7) = 8. The fastest route is S-B-A-T at {{m: 2+1+5 = 8}}, not S-A-T at 9.",
+    "deeper": "A map of settled distances is exactly what a router needs to pick next hops, cs.net.routing, and a heap keeps this frontier cheap.",
+    "next": ["cs.net.routing", "cs.complexity.big_o"],
+    "mistake": "The nearest floe feels like a safe first stop, but the cheapest arrival can come through a farther floe; a label is settled only when no cheaper route can still appear."
+  },
+  {
+    "id": "eur.cs.memoisation",
+    "concept": "cs.recur.memoisation",
+    "title": "Keep the finished answer, skip the work",
+    "scene": "You pinned finished prep notes on the kitchen board so repeated dishes skipped the chopping.",
+    "intuition": "A recursive recipe often asks the same smaller question many times. The first time, write the answer on the board under its arguments. The next time the question appears, read the board instead of computing again. You trade a little memory for a lot of repeated work.",
+    "terms": [
+      {"word": "memoisation", "meaning": "Saving each computed result so a repeat call returns the saved answer."},
+      {"word": "cache", "meaning": "A store of answers kept for fast reuse."}
+    ],
+    "formal": "Wrap a function f so that before computing {{m: f(x)}} it checks a table keyed by x. If the value is present, return it; otherwise compute, store, return. Each distinct argument is computed once, so time falls to the number of distinct subproblems times the work per subproblem; space is the number of stored answers.",
+    "worked": "Naive Fibonacci calls: {{m: C(0)=C(1)=1}}, {{m: C(n)=1+C(n-1)+C(n-2)}}. For n = 6 that is 25 calls. With a table, each value 0 to 6 is computed once: 7 computations, and every later call is a lookup.",
+    "deeper": "Storing partial answers for a problem built from overlapping pieces is dynamic programming; the number of subproblems sets its cost, cs.complexity.big_o.",
+    "next": ["cs.complexity.big_o", "cs.lang.compiler"],
+    "mistake": "Remembering feels like it only adds work, but the table pays for itself the second time the same question returns; a question never repeated gains nothing."
+  },
+  {
+    "id": "eur.cs.parsing",
+    "concept": "cs.lang.parsing",
+    "title": "Brackets stack into a tree",
+    "scene": "You stacked the command tape's bracket pieces into a tree until every opening bracket found its close.",
+    "intuition": "A sentence with brackets has a nested shape, not just a left-to-right order. The innermost bracket is a small expression; wrap it and it becomes part of a bigger one. Matching a close to the most recent open is exactly a stack. The finished nesting is a tree, and the tree says what is done first.",
+    "terms": [
+      {"word": "parse tree", "meaning": "A tree that shows how a sequence of symbols nests into a structure."},
+      {"word": "stack", "meaning": "A store that adds and removes at one end, last in first out."}
+    ],
+    "formal": "For a grammar {{m: E -> n | (E op E)}}, a stack parser pushes on '(' and pops on ')'. A bracket string is balanced iff the total balance is 0 and every prefix has balance at least 0. The parsed expression is a tree whose root is the last operator applied; evaluation walks the tree bottom-up.",
+    "worked": "Take (3 + (4 * 2)). The inner bracket gives 4 * 2 = 8, so the outer gives 3 + 8 = 11. Balance of (()()) runs 1, 2, 1, 2, 1, 0: never negative and ends at 0, so the brackets match. A final balance of 1 would leave one bracket open.",
+    "deeper": "Once meaning lives in a tree, a program can be translated into another form while preserving it, cs.lang.compiler.",
+    "next": ["cs.lang.compiler", "cs.lang.lambda_calculus"],
+    "mistake": "Counting opens and closes feels sufficient, but )) (( has equal counts and still cannot be read; order matters."
+  },
+  {
+    "id": "eur.cs.huffman",
+    "concept": "cs.info.huffman",
+    "title": "Common puffs get the shortest whistle",
+    "scene": "You built shorter whistles for the springs' common pressure patterns until the nightly report fit on one page.",
+    "intuition": "Give the most frequent symbol the shortest code, and the rarest the longest. To keep codes readable, no code may be the start of another. Build the code by repeatedly joining the two least frequent symbols into one group. The join tree gives every symbol a path of 0s and 1s.",
+    "terms": [
+      {"word": "prefix code", "meaning": "A code where no codeword is the beginning of another."},
+      {"word": "Huffman tree", "meaning": "The tree of merges whose branches give the codewords."}
+    ],
+    "formal": "Repeatedly merge the two lowest-probability nodes; the merge's probability is their sum. Read 0 for a left branch and 1 for a right branch to get each code. The result is a prefix-free code with minimum expected length among prefix codes {{m: L = sum_i p_i l_i}}, where {{m: l_i}} is the length of codeword i. The Huffman code satisfies {{m: H <= L < H + 1}}.",
+    "worked": "Symbols A 0.5, B 0.25, C 0.15, D 0.10. Merge C+D = 0.25, then B+0.25 = 0.5, then 0.5+0.5 = 1. Codes: A 0, B 10, C 110, D 111. Average length {{m: 0.5*1 + 0.25*2 + 0.15*3 + 0.10*3 = 1.75}} bits, against 2 bits for four fixed-length codes.",
+    "deeper": "The average length cannot fall below the source's entropy, cs.info.entropy, which measures the surprise per symbol.",
+    "next": ["cs.info.entropy", "cs.info.error_correcting"],
+    "mistake": "Shorter codes for common symbols feel like they must be ambiguous; the prefix rule is what keeps them uniquely decodable."
+  },
+  {
+    "id": "eur.cs.deadlock",
+    "concept": "cs.os.deadlock",
+    "title": "Two waits can freeze a kitchen",
+    "scene": "You broke the cooks' standoff by making one set down a pan before asking for the other.",
+    "intuition": "A freeze needs four things at once: a resource only one user can hold, a holder that keeps waiting for more, no one forced to let go, and a circle of waits. Remove any one and the freeze cannot happen. Making everyone pick up pans in the same order removes the circle.",
+    "terms": [
+      {"word": "deadlock", "meaning": "A state where processes wait forever on resources held by each other."},
+      {"word": "circular wait", "meaning": "A cycle in which each holder waits for a resource held by the next."}
+    ],
+    "formal": "Deadlock requires all four Coffman conditions: mutual exclusion, hold and wait, no preemption, circular wait. With one instance per resource, a cycle in the wait-for graph {{m: P_1 -> P_2 -> ... -> P_1}} is necessary and sufficient. Ordering resources and acquiring them in increasing order prevents cycles.",
+    "worked": "Cook 1 holds pan 1 and wants pan 2; cook 2 holds pan 2 and wants pan 1. The wait-for graph is 1 -> 2 -> 1, a cycle, so both wait forever. If both must take the lower-numbered pan first, one cook gets both pans and the cycle is impossible.",
+    "deeper": "Detecting the cycle and restarting a process is another cure, and it extends the process model you met earlier, cs.os.processes.",
+    "next": ["cs.os.processes"],
+    "mistake": "Each cook acting reasonably feels safe, but reasonable local waiting can still form a global circle; nobody has to misbehave for a deadlock."
+  },
+  {
+    "id": "eur.cs.tcp_reliability",
+    "concept": "cs.net.tcp_reliability",
+    "title": "Numbers and receipts make a lossy post reliable",
+    "scene": "You numbered the postcards dropped in the sleet and resent the missing ones until the station confirmed the whole letter.",
+    "intuition": "The network can lose, duplicate or reorder postcards. Give every packet a sequence number so the receiver knows what it has. The receiver sends back an acknowledgement for what arrived. A missing number times out and is sent again, and duplicates are dropped by their number.",
+    "terms": [
+      {"word": "sequence number", "meaning": "A number on each packet that gives its place in the stream."},
+      {"word": "acknowledgement", "meaning": "A reply from the receiver saying which packets have arrived."}
+    ],
+    "formal": "The sender assigns {{m: seq = 0, 1, 2, ...}} to each unit of data (TCP counts bytes) and keeps unacknowledged data. The receiver acknowledges the next expected sequence number; a timeout or repeated acknowledgement triggers retransmission. Ordering by sequence number and discarding duplicates gives in-order, exactly-once delivery over an unreliable channel. Checksums catch bit errors in transit.",
+    "worked": "Five packets 1 to 5; packet 3 is lost. The receiver acknowledges 1 and 2 and keeps reporting 3 as the next expected number. After the 200 ms timeout the sender resends 3, the buffered 4 and 5 fill in, and the letter finishes 200 ms after a clean run.",
+    "deeper": "When even a resent packet can arrive damaged, extra check bits can repair it without another round trip, cs.info.error_correcting.",
+    "next": ["cs.info.error_correcting", "cs.net.routing"],
+    "mistake": "A receipt for packet 4 feels like proof that 4 arrived; in-order delivery needs every number below it, so the receiver still waits for 3."
+  },
+  {
+    "id": "eur.cs.floating_point",
+    "concept": "cs.bits.floating_point",
+    "title": "Sliding the point buys range, never free precision",
+    "scene": "You slid the point in the eight-bit gauge slot until the tiny aurora reading and the large snowfall total were stored without overflow.",
+    "intuition": "A fixed point puts the point in one place, so tiny and huge values cannot share a small slot. A floating point stores a sign, an exponent and a fraction. The exponent moves the point, so the same eight bits reach small and large values. The price is that each value keeps only a few significant bits.",
+    "terms": [
+      {"word": "exponent", "meaning": "The stored power of two that sets how far the point moves."},
+      {"word": "mantissa", "meaning": "The fraction bits that hold the significant digits of the value."}
+    ],
+    "formal": "A value is {{m: (-1)^s * (1 + f) * 2^(e - bias)}}, with fraction {{m: f = F/2^4}} for four fraction bits. With 1 sign, 3 exponent bits and bias 3, the smallest ordinary value is {{m: 0.125}} and the largest is {{m: 1.9375 * 2^4 = 31}}. IEEE 754 adds zero, subnormals, infinities and NaN, and fixes the field sizes for real hardware.",
+    "worked": "{{m: 25.0 = 1.5625 * 2^4}} is stored with sign 0, exponent field 7 and fraction 1001. {{m: 0.5 = 1.0 * 2^(-1)}} is stored with sign 0, exponent field 2 and fraction 0000. At 25.0 the next storable value is 26.0, a step of 1; at 0.5 the step is 0.03125. Eight bits hold both sizes, but not every value between.",
+    "deeper": "Many rendering and training steps inherit this rounding, which is why pictures and gradients can drift, cs.ml.gradient_descent and cs.graphics.ray_tracing.",
+    "next": ["cs.ml.gradient_descent", "cs.graphics.ray_tracing"],
+    "mistake": "A float looks like an exact real number; it is a rounded value with a gap that grows with the exponent, so equal-looking arithmetic can differ in the last bits."
+  },
+  {
+    "id": "eur.cs.tiny_cpu",
+    "concept": "cs.logic.tiny_cpu",
+    "title": "A few instruction cards make a machine",
+    "scene": "You loaded add, jump and halt cards into the old processor's drum until it computed the annex door code.",
+    "intuition": "A processor repeats one cycle: fetch the next instruction, decode it, do it, move on. Registers are tiny named slots that hold the numbers being worked on. A jump changes which instruction comes next, and that is what turns a straight list into a loop. Halt stops the drum.",
+    "terms": [
+      {"word": "register", "meaning": "A small named slot inside the processor that holds one number."},
+      {"word": "program counter", "meaning": "The slot that holds the address of the next instruction."}
+    ],
+    "formal": "A CPU has registers, an arithmetic unit, a program counter and a clock. Each cycle fetches the instruction at the program counter, decodes it, executes it, and updates the counter; a jump writes a new counter value. With conditional jumps and enough memory, such a machine is Turing-complete. This toy, with fixed registers and no memory, is not.",
+    "worked": "Set r1 = 0, r2 = 6, r3 = 3. Loop: r1 = r1 + r2; r3 = r3 - 1; if r3 != 0 jump to Loop; halt. The passes give r1 = 6, 12, 18 and r3 = 2, 1, 0, so the door code is 18, the same as {{m: 6 * 3}}.",
+    "deeper": "Add an unbounded tape and the same fetch-execute idea becomes the general model of computation, cs.auto.turing_machine.",
+    "next": ["cs.auto.turing_machine", "cs.lang.compiler"],
+    "mistake": "The processor feels like it understands the program; it only follows the counter, and loops exist because a jump can move that counter backwards."
+  },
+  {
+    "id": "eur.cs.turing_machine",
+    "concept": "cs.auto.turing_machine",
+    "title": "A tape, a head and a table of rules",
+    "scene": "You wrote rules that made the tape head count the marks and stop on the right square.",
+    "intuition": "The machine reads one square, writes one square, moves one step left or right, and changes state. A rule says what to do for each state and symbol. The tape is the memory, and it can be as long as needed. That small loop, repeated, can carry out any step-by-step procedure.",
+    "terms": [
+      {"word": "state", "meaning": "The machine's current situation, which decides which rule applies."},
+      {"word": "transition rule", "meaning": "A rule saying what to write, which way to move and which state to enter."}
+    ],
+    "formal": "A Turing machine is {{m: (Q, Gamma, b, Sigma, delta, q_0, F)}}: states, tape alphabet, blank, input alphabet, transition function {{m: delta: Q x Gamma -> Q x Gamma x {L, R}}}, start state and accepting states. It halts when no rule applies or an accepting state is reached. The Church-Turing thesis says every effectively computable function is computable by such a machine.",
+    "worked": "Tape 111 with the head on the first mark. Rule: in state q0, on 1 move right and stay q0; on blank write 1, move right, go to q1. The head passes three marks and writes a fourth, so the tape reads 1111 and the machine halts after four steps. The same rule adds one to any unary number.",
+    "deeper": "A universal machine of this kind can simulate any other machine, which makes one general-purpose computer possible and creates limits such as cs.auto.halting_problem.",
+    "next": ["cs.auto.halting_problem", "cs.lang.lambda_calculus", "cs.complexity.p_vs_np"],
+    "mistake": "The tape looks too simple to be general; its power comes from unbounded length and a rule for every situation, not from a rich instruction set."
+  },
+  {
+    "id": "eur.cs.rsa",
+    "concept": "cs.crypto.rsa",
+    "title": "A lock everyone can snap shut, one key opens",
+    "scene": "You sent a secret to Leyla by snapping shut the padlock she left open on the noticeboard.",
+    "intuition": "A public key is a lock that anyone may use. A private key is the only thing that opens it. The two are built from one number that is easy to multiply but very hard to factor back. So the lock can be published while the opening stays secret.",
+    "terms": [
+      {"word": "public key", "meaning": "The published number anyone may use to lock a message for you."},
+      {"word": "modular exponentiation", "meaning": "Raising a number to a power and keeping only the remainder after division."}
+    ],
+    "formal": "Choose primes p and q, set {{m: n = p q}} and {{m: phi(n) = (p-1)(q-1)}}. Pick e with {{m: gcd(e, phi(n)) = 1}}, and d with {{m: e d = 1 mod phi(n)}}. Encrypt {{m: c = m^e mod n}}; decrypt {{m: m = c^d mod n}}. This works because {{m: m^(e d) = m mod n}} by Euler's theorem when m is coprime to n, and by the Chinese remainder theorem otherwise. Security rests on factoring n being hard.",
+    "worked": "p = 5, q = 11, so n = 55 and phi = 40. Choose e = 3 and d = 27, since {{m: 3 * 27 = 81 = 2 * 40 + 1}}. Message 7: {{m: 7^3 = 343 = 6 * 55 + 13}}, so c = 13. Decrypt: {{m: 13^27 mod 55 = 7}}. A real key uses n of 2048 bits or more.",
+    "deeper": "The same private key can stamp a message so anyone with the public key can check it, cs.crypto.digital_signature.",
+    "next": ["cs.crypto.digital_signature", "cs.crypto.hash_function"],
+    "mistake": "It feels like publishing e gives away the secret; recovering d needs phi(n), and finding phi(n) is as hard as factoring n."
+  },
+  {
+    "id": "eur.cs.overfitting",
+    "concept": "cs.ml.overfitting",
+    "title": "Fitting every quirk fails the twin",
+    "scene": "You removed the odd training hops until the predictor generalised from one Sine-hare to its twin.",
+    "intuition": "A flexible model can pass through every training point and still be wrong between them. It learned the noise, not the rule. Simpler models and cleaner data force it to follow the pattern that repeats. The test is performance on data it never saw.",
+    "terms": [
+      {"word": "training error", "meaning": "The average mistake on the examples the model learned from."},
+      {"word": "generalisation", "meaning": "Doing well on new examples drawn from the same situation."}
+    ],
+    "formal": "Overfitting is low error on the training set with high error on unseen data from the same distribution. With n points at distinct x values, a polynomial of degree n-1 can pass through all of them, whatever the noise. Remedies: more data, a simpler model, regularisation, and validation on held-out data. Some test error is always possible; no model is guaranteed on a different distribution.",
+    "worked": "Four hops at x = 0, 1, 2, 3 read 1, 2, 4, 4. The cubic {{m: -0.5 x^3 + 2 x^2 - 0.5 x + 1}} matches all four, so training error is 0. At x = 4 it predicts {{m: -32 + 32 - 2 + 1 = -1}}, while the repeating step rule gives 5. Dropping the noisy hop at x = 2 leaves a straight line.",
+    "deeper": "When the model is a network, the same error signal is sent back layer by layer to fix the weights, cs.ml.backpropagation.",
+    "next": ["cs.ml.backpropagation", "cs.ml.gradient_descent"],
+    "mistake": "Zero training error looks like a perfect learner; it can mean the model memorised the answers, and the twin is the honest test."
+  },
+  {
+    "id": "eur.cs.hash_function",
+    "concept": "cs.crypto.hash_function",
+    "title": "A fingerprint that changes when one digit does",
+    "scene": "You ground a short fingerprint of the crate's manifest and watched it change wildly when one digit changed.",
+    "intuition": "A cryptographic hash reads any amount of data and returns a fixed short digest. Change one input bit and the digest should look unrelated. The same input always gives the same digest. You cannot work backwards from the digest, and finding two inputs with one digest should be impractical.",
+    "terms": [
+      {"word": "digest", "meaning": "The fixed-size fingerprint a hash returns for some data."},
+      {"word": "collision resistance", "meaning": "The difficulty of finding two different inputs with the same digest."}
+    ],
+    "formal": "A cryptographic hash {{m: h: {0,1}^* -> {0,1}^k}} is deterministic and fast. Security properties: preimage resistance (given h(x), hard to find x), second-preimage resistance (given x, hard to find y != x with h(y) = h(x)), and collision resistance (hard to find any x != y with h(x) = h(y)). Collisions exist by the pigeonhole principle; they must only be hard to find.",
+    "worked": "A toy bucket hash: add the digits and multiply by 31, mod 97. Manifest 472 gives sum 13, {{m: 13 * 31 = 403 = 4 * 97 + 15}}. Change it to 473: sum 14, {{m: 14 * 31 = 434 = 4 * 97 + 46}}. The digests 15 and 46 look unrelated. This toy is for buckets, not security; SHA-256 gives 256-bit digests.",
+    "deeper": "A digest alone proves nothing about who made a file; signing it with a private key, so anyone can check the result, turns it into a signature, cs.crypto.digital_signature.",
+    "next": ["cs.crypto.digital_signature", "cs.info.error_correcting"],
+    "mistake": "A matching fingerprint feels like proof the file is unchanged; an attacker can change the file and its fingerprint together, so integrity against an adversary needs a secret or a signature."
+  },
+  {
+    "id": "eur.cs.digital_signature",
+    "concept": "cs.crypto.digital_signature",
+    "title": "Stamp with your private key, anyone can check",
+    "scene": "You stamped the telescope order with a signature every colleague could check and none could forge.",
+    "intuition": "Encryption hides a message for one reader; a signature proves who wrote it. The signer uses the private key, and anyone with the public key checks the result. Hashing the message first makes the stamp short and ties it to every bit. Changing the message breaks the check.",
+    "terms": [
+      {"word": "digital signature", "meaning": "A value only the private-key holder can make and anyone can verify."},
+      {"word": "verification", "meaning": "Checking a signature against the message and the public key."}
+    ],
+    "formal": "With RSA keys, sign the hash: {{m: s = H(m)^d mod n}}. A verifier computes {{m: s^e mod n}} and accepts if it equals {{m: H(m)}}. Only the holder of d can produce s, and any change to m changes H(m) except with negligible probability. A scheme must resist forgery even when an attacker chooses messages to be signed; practical schemes add padding such as PSS.",
+    "worked": "Toy keys n = 55, e = 3, d = 27 and hash value 7. Sign: {{m: s = 7^27 mod 55 = 28}}. Check: {{m: 28^3 = 21952 = 399 * 55 + 7}}, which matches the hash 7. If the hash were 8, the same s would not verify. Real keys are 2048 bits or more.",
+    "deeper": "RSA gives the lock and the hash gives a short digest; revisiting both shows how a certificate signs one key with another, cs.crypto.rsa and cs.crypto.hash_function.",
+    "next": ["cs.crypto.rsa", "cs.crypto.hash_function"],
+    "mistake": "A signature feels like encryption run backwards, so people sign the whole message; a hash makes the operation short and lets the signature stay fixed-size."
+  },
+  {
+    "id": "eur.cs.ray_tracing",
+    "concept": "cs.graphics.ray_tracing",
+    "title": "Follow one ray back from the eye",
+    "scene": "You followed one projector ray through the steam and the glass dome's reflections until the picture landed on the right pane.",
+    "intuition": "A camera pixel sees light that arrived along one direction. Trace that direction backwards from the eye until it hits a surface. At the hit, work out the colour from the light and the surface angle, and send a reflected ray if the surface is shiny. Repeat a few bounces, then stop.",
+    "terms": [
+      {"word": "ray", "meaning": "A half-line from an origin in one direction, written as origin plus distance times direction."},
+      {"word": "reflection vector", "meaning": "The direction a ray takes after bouncing off a surface."}
+    ],
+    "formal": "A ray is {{m: P(t) = O + t D, t >= 0}}. Find the nearest surface hit, then shade with diffuse light {{m: max(0, N * L)}} plus reflected rays, where L points at the light and N is the surface normal. The reflected direction is {{m: R = D - 2 (D * N) N}}. Stop at a maximum depth or when the ray leaves the scene.",
+    "worked": "A ray travels down and right with direction (0.6, -0.8) into a flat mirror whose normal is (0, 1). Then {{m: D * N = -0.8}}, so {{m: R = (0.6, -0.8) - 2(-0.8)(0, 1) = (0.6, 0.8)}}. The reflected ray goes up and right at the same angle, so the next hit is on the dome above the mirror.",
+    "deeper": "Light also bends when it changes speed, so a ray tracer that wants glass needs the next optics idea, phys.optics.refraction.",
+    "next": ["phys.optics.refraction", "phys.optics.reflection"],
+    "mistake": "Tracing from the light feels more natural, but most light never reaches the eye; tracing backwards from the eye finds the few paths that matter."
+  },
+  {
+    "id": "eur.cs.gradient_descent",
+    "concept": "cs.ml.gradient_descent",
+    "title": "Step downhill on the error slope",
+    "scene": "You nudged the creature's weights down the snowy error slope until its tracks matched the real ones.",
+    "intuition": "The error is a height over all possible weights, and the slope at your current weight says which way is downhill. Take a small step opposite the slope. Recompute and repeat. The step size decides whether you settle quickly, overshoot, or wander.",
+    "terms": [
+      {"word": "gradient", "meaning": "The direction and steepness of the fastest increase of a quantity."},
+      {"word": "learning rate", "meaning": "The size of each downhill step."}
+    ],
+    "formal": "For loss {{m: L(w)}}, update {{m: w <- w - eta * nabla L(w)}}. For a quadratic {{m: L(w) = (w - 3)^2}} the gradient is {{m: 2(w - 3)}}. With step size eta the gap to 3 shrinks by the factor {{m: |1 - 2 eta|}} each update, so it converges for {{m: 0 < eta < 1}}; at eta = 1 it oscillates forever, and above 1 it diverges. Non-convex losses can stop at local minima or saddle points.",
+    "worked": "Minimise {{m: (w - 3)^2}} from w = 0 with eta = 0.1. Updates: 0 -> 0.6 -> 1.08 -> 1.464 -> 1.7712. Each step closes 20 percent of the gap to 3: the gaps are 3, 2.4, 1.92, 1.536 and 1.2288.",
+    "deeper": "A network has many weights, so the slope must be shared out layer by layer; that is cs.ml.backpropagation.",
+    "next": ["cs.ml.backpropagation", "cs.ml.overfitting"],
+    "mistake": "Downhill feels like it must reach the lowest point; with several valleys it reaches the bottom of one, which may not be the global lowest."
+  },
+  {
+    "id": "eur.cs.one_time_pad",
+    "concept": "cs.crypto.one_time_pad",
+    "title": "A key used once leaves no pattern",
+    "scene": "You reused one page of the pad and watched the pattern leak, then tore a fresh page for the next note.",
+    "intuition": "Combine each message bit with a key bit using XOR. If the key is truly random and never reused, every ciphertext is equally likely for every message. No frequency pattern survives to be counted. The same key on a second message cancels out, and the two messages leak their difference.",
+    "terms": [
+      {"word": "XOR", "meaning": "A bit operation giving 1 when the two bits differ and 0 when they match."},
+      {"word": "perfect secrecy", "meaning": "The ciphertext gives no information about which message was sent."}
+    ],
+    "formal": "Encrypt {{m: c = m XOR k}}; decrypt {{m: m = c XOR k}}. If k is uniform, independent of m and as long as m, then for every m and every c there is exactly one key k, so {{m: P(M = m | C = c) = P(M = m)}}: perfect secrecy. Reusing k gives {{m: c_1 XOR c_2 = m_1 XOR m_2}}, because the key cancels. The key must be truly random and delivered securely.",
+    "worked": "Message 0110, key 1101, ciphertext {{m: 0110 XOR 1101 = 1011}}. Decrypt: {{m: 1011 XOR 1101 = 0110}}. Reuse the key for message 0011: ciphertext 1110. Now {{m: 1011 XOR 1110 = 0101}}, which equals {{m: 0110 XOR 0011}}, so the key is gone and the messages' relation remains.",
+    "deeper": "Perfect secrecy costs a truly random key as long as every message, shared in advance; entropy, cs.info.entropy, explains why the key needs full randomness.",
+    "next": ["cs.info.entropy"],
+    "mistake": "A long random-looking key feels reusable; reuse turns two ciphertexts into a puzzle about the two messages, and patterns return."
+  },
+  {
+    "id": "eur.cs.entropy",
+    "concept": "cs.info.entropy",
+    "title": "The predictable spring says less",
+    "scene": "You guessed each spring's next puff until the surprising spring proved it carried more information.",
+    "intuition": "Information is surprise. If the next puff is almost certain, hearing it tells you little. If both outcomes are equally likely, each puff is one full bit of surprise. Entropy averages that surprise over the whole distribution.",
+    "terms": [
+      {"word": "bit", "meaning": "The unit of information, the amount in one fair yes-or-no answer."},
+      {"word": "entropy", "meaning": "The average surprise, or uncertainty, of a source."}
+    ],
+    "formal": "For a source with outcome probabilities {{m: p_i}}, {{m: H = -sum_i p_i log_2 p_i}} bits. It is largest, {{m: log_2 n}}, for n equally likely outcomes, and 0 when one outcome is certain. It is a lower bound on the average number of yes/no questions needed, and no prefix code can beat it on average; the Huffman code comes within 1 bit.",
+    "worked": "A fair coin: {{m: H = -(0.5 log_2 0.5 + 0.5 log_2 0.5) = 1}} bit. A bent coin with p = 0.9: {{m: H = -(0.9 log_2 0.9 + 0.1 log_2 0.1) = 0.137 + 0.332 = 0.469}} bits. The predictable spring carries about half a bit per puff.",
+    "deeper": "Entropy is the floor on compression, and the shortest program that recreates a string is a different, uncomputable measure, cs.complexity.kolmogorov.",
+    "next": ["cs.complexity.kolmogorov"],
+    "mistake": "A rare message feels more informative, and it is, but entropy is the long-run average; one surprising puff does not change the source's rate."
+  },
+  {
+    "id": "eur.cs.p_vs_np",
+    "concept": "cs.complexity.p_vs_np",
+    "title": "Checking an answer can be easier than finding one",
+    "scene": "You raced checking a key you held against trying every drawer for another.",
+    "intuition": "Some problems are easy to check once an answer is offered. Finding that answer may still mean a huge search. One class collects problems solved quickly from scratch; another collects problems whose yes-answer can be checked quickly. Whether the two classes are the same is open.",
+    "terms": [
+      {"word": "P", "meaning": "The problems a computer can solve from scratch in polynomial time."},
+      {"word": "NP", "meaning": "The problems whose yes-answers have a short certificate that can be checked quickly."},
+      {"word": "certificate", "meaning": "A proposed answer whose correctness can be checked without searching."}
+    ],
+    "formal": "P is the class of decision problems solvable in polynomial time. NP is the class solvable in polynomial time by a nondeterministic machine, equivalently problems where a yes-answer has a polynomial-size certificate checkable in polynomial time. {{m: P <= NP}}. Whether {{m: P = NP}} is unknown; no proof either way exists, though most researchers expect them to differ.",
+    "worked": "Pick a subset of 20 numbers that sums to a target. There are {{m: 2^20 = 1,048,576}} subsets, so trying all costs about a million checks. If someone hands you one subset, adding its numbers takes at most 20 steps. Checking is easy; finding is the hard direction, and no polynomial method is known.",
+    "deeper": "A related hardness assumption protects public-key locks: if factoring became easy, RSA would fall, cs.crypto.rsa.",
+    "next": ["cs.crypto.rsa", "cs.complexity.kolmogorov"],
+    "mistake": "NP is often read as not polynomial; it means nondeterministic polynomial, the class of quickly checkable answers."
+  },
+  {
+    "id": "eur.cs.error_correcting",
+    "concept": "cs.info.error_correcting",
+    "title": "Check bits find and fix a flipped bit",
+    "scene": "You added check bits until static's flipped postcard bit could be spotted and repaired without resending.",
+    "intuition": "Add extra bits whose values depend on the data. When a bit flips, some checks stop matching. The pattern of failing checks points at the damaged position. With enough distance between valid codewords, one flip can be corrected, but only within that distance.",
+    "terms": [
+      {"word": "check bit", "meaning": "An extra bit whose value is set from a group of data bits."},
+      {"word": "Hamming distance", "meaning": "The number of positions in which two bit strings differ."}
+    ],
+    "formal": "A code with minimum distance {{m: d_min}} between any two codewords can detect up to {{m: d_min - 1}} errors and correct up to {{m: (d_min - 1)/2}} errors, rounded down. Hamming(7,4) adds 3 check bits to 4 data bits; {{m: d_min = 3}}, so it corrects 1 error and detects 2. Errors beyond that limit can be mistaken for a different valid codeword.",
+    "worked": "Data 1011 goes in positions 3, 5, 6, 7. Check bits: p1 = 1 XOR 0 XOR 1 = 0; p2 = 1 XOR 1 XOR 1 = 1; p4 = 0 XOR 1 XOR 1 = 0. Codeword 0110011. Flip position 5: 0110111. The syndrome checks give 1, 0, 1, binary 101 = 5, so position 5 is flipped back.",
+    "deeper": "The extra bits are redundancy, and entropy measures how much a message needs; a repair without a round trip also saves the reliable-delivery retry, cs.info.entropy and cs.net.tcp_reliability.",
+    "next": ["cs.info.entropy", "cs.net.tcp_reliability"],
+    "mistake": "Check bits feel like they can repair any damage; beyond the code's distance, two errors can look exactly like a single different error, and the repair makes it worse."
+  },
+  {
+    "id": "eur.cs.compiler",
+    "concept": "cs.lang.compiler",
+    "title": "Translate the tree, keep the meaning",
+    "scene": "You translated a page of nested commands into the drum's few instruction cards, keeping meaning intact as the brackets unfolded.",
+    "intuition": "A compiler reads a program and writes another program that does the same job in a form the machine can run. It first finds the structure, then walks that structure and emits simple instructions. Every translation step must preserve what the program computes.",
+    "terms": [
+      {"word": "compiler", "meaning": "A program that translates source code into another executable form."},
+      {"word": "intermediate representation", "meaning": "A simple internal program form used between reading and emitting code."}
+    ],
+    "formal": "Stages: lexing, parsing to a syntax tree, semantic analysis (types, names), lowering to an intermediate representation, optimisation, and code generation. Correctness means the output program has the same observable behaviour as the source: for every input, the same output and the same termination. Optimisations must preserve that behaviour.",
+    "worked": "Source (a + b) * c with a = 2, b = 3, c = 4. Three-address code: t1 = a + b; t2 = t1 * c. At run time t1 = 5 and t2 = 20. A stack code push a; push b; add; push c; mul gives the same 20. Both translations keep the tree's order, so the meaning survives.",
+    "deeper": "When functions themselves are values, translation becomes substitution, and the same computing power appears in a smaller language, cs.lang.lambda_calculus.",
+    "next": ["cs.lang.lambda_calculus", "cs.auto.turing_machine"],
+    "mistake": "Compiling feels like a lossy rewrite; the target may look nothing like the source, but it must compute exactly the same function."
+  },
+  {
+    "id": "eur.cs.backpropagation",
+    "concept": "cs.ml.backpropagation",
+    "title": "Send the blame backwards through the layers",
+    "scene": "You traced the creature's wrong turn backward through its little network and blamed each layer in proportion.",
+    "intuition": "The output error shows how wrong the last weight is. For an earlier layer, its share of the blame is the later blame multiplied by how strongly it fed the next layer. The chain rule does that multiplication at every step. One backward pass gives every weight its gradient.",
+    "terms": [
+      {"word": "chain rule", "meaning": "The rule for the slope of a composition of functions."},
+      {"word": "gradient", "meaning": "The slope of the loss with respect to each weight."}
+    ],
+    "formal": "For activations {{m: a_i}} and pre-activations {{m: z_i}}, define {{m: delta_l = (W_(l+1))^T delta_(l+1) * sigma'(z_l)}}, elementwise, with the last layer {{m: delta_L = nabla_a L * sigma'(z_L)}}. Then {{m: dL/dW_l = delta_l (a_(l-1))^T}}. Each layer's gradient is the next layer's error passed back through the weights.",
+    "worked": "One input x = 2, weight w = 1, bias b = 0, target y = 7. Output z = 2, loss {{m: (z - y)^2 = 25}}. Gradients: {{m: dL/dw = 2(z - y)x = -20}}, {{m: dL/db = -10}}. With eta = 0.01: w becomes 1.2 and b becomes 0.1, so z becomes 2.5 and the gap to the target falls to 4.5.",
+    "deeper": "Deep stacks multiply many small factors, so gradients can vanish or explode, and each step is rounded in finite precision, cs.bits.floating_point.",
+    "next": ["cs.ml.overfitting", "cs.bits.floating_point"],
+    "mistake": "Backpropagation feels like it searches for the best weights; it only computes the slope at the current ones, and the downhill steps are gradient descent."
+  },
+  {
+    "id": "eur.cs.quantum_bits",
+    "concept": "cs.bits.quantum_bits",
+    "title": "A qubit holds odds, not two answers",
+    "scene": "You gave a cave lamp odds for lit and dark, measured it to get one outcome, then set two lamps to share one result across the hall.",
+    "intuition": "A qubit is described by two amplitudes, one for 0 and one for 1. The squares of those amplitudes are the probabilities of the two outcomes. Before you measure, the qubit has no definite value; measuring gives one bit and changes the state. Two qubits can be entangled, so one measurement predicts the other, but no message travels faster than light.",
+    "terms": [
+      {"word": "superposition", "meaning": "A state described by amplitudes for more than one outcome at once."},
+      {"word": "measurement", "meaning": "The act that yields one outcome with the amplitudes' squared probabilities."},
+      {"word": "entanglement", "meaning": "A shared state whose parts give correlated results, not independent ones."}
+    ],
+    "formal": "A qubit state is a unit vector {{m: vec(alpha, beta)}} with {{m: |alpha|^2 + |beta|^2 = 1}}. Measuring gives 0 with probability {{m: |alpha|^2}} and 1 with {{m: |beta|^2}}, and the state becomes the outcome. In a Bell pair measured in the same basis, the two bits are equal with probability 1, while each single bit is 0 or 1 with probability 1/2. Signs and phases let amplitudes interfere; a qubit is not secretly already 0 or 1.",
+    "worked": "Set each qubit to alpha = beta = 1/sqrt(2), so each measures 0 or 1 with probability {{m: 1/2}}. Untangled, the pair gives equal bits half the time: 00 and 11 each have probability 1/4, and 01 and 10 have 1/4 each. Entangled in a Bell pair, only 00 and 11 occur, so one look predicts the other, yet the single measured bit is still random.",
+    "deeper": "Entangled bits let two parties agree on a random key and notice eavesdropping, which is the one-time pad's hardest problem, cs.crypto.one_time_pad.",
+    "next": ["cs.crypto.one_time_pad", "cs.complexity.p_vs_np"],
+    "mistake": "Both at once sounds like the qubit holds two usable answers; measurement returns one bit, and the useful effects come from interference and correlation, not from reading both."
+  },
+  {
+    "id": "eur.cs.kolmogorov",
+    "concept": "cs.complexity.kolmogorov",
+    "title": "The shortest program that redraws the wall",
+    "scene": "You measured each cave drawing by the shortest instruction that would redraw it, one simple stamp and one random scatter.",
+    "intuition": "Some strings can be described briefly: repeat this stamp five hundred times. A random string has no such description; the shortest way to name it is to list it. Kolmogorov complexity is the length of the shortest program that outputs the string. Most strings are incompressible, and no program can compute this measure for every string.",
+    "terms": [
+      {"word": "Kolmogorov complexity", "meaning": "The length of the shortest program that outputs a given string."},
+      {"word": "incompressible string", "meaning": "A string with no description shorter than the string itself, apart from a fixed overhead."}
+    ],
+    "formal": "Fix a universal machine U. {{m: K_U(x) = min{|p| : U(p) = x}}}, the length of the shortest program p that prints x. Changing U changes K by at most a constant, so it is machine-independent up to that constant. K is not computable: no algorithm returns K(x) for every x. For each length n, fewer than {{m: 2^(n-c)}} of the {{m: 2^n}} strings have {{m: K(x) < n - c}}, so almost all are incompressible. Any program you find is an upper bound, not proof of the minimum.",
+    "worked": "A 1000-bit wall that repeats AB 500 times has a short program: print AB, repeat 500 times, perhaps 40 bits. A random 1000-bit wall needs its own 1000 bits listed, because the count of shorter descriptions is far too small to cover all {{m: 2^1000}} walls. The repeating wall has a program of about 40 bits, so its K is at most about 40; the random one has K about 1000.",
+    "deeper": "Randomness and compression are two views of the same limit, and the uncomputability here mirrors the halting problem, cs.auto.halting_problem.",
+    "next": ["cs.auto.halting_problem", "cs.complexity.p_vs_np"],
+    "mistake": "The player's shortest instruction feels like the true measure; it is only an upper bound, and for most strings nobody can prove a shorter program does not exist."
+  },
+  {
+    "id": "eur.cs.lambda_calculus",
+    "concept": "cs.lang.lambda_calculus",
+    "title": "A function is a value you can pass",
+    "scene": "You fed a function card to the hand-cranked rule machine and got a new card back until arithmetic appeared from substitution.",
+    "intuition": "The lambda calculus has only three things: variables, functions written with a lambda, and application. A function applied to an argument is evaluated by substituting the argument into the body. Numbers are not built in; they are encoded as repeated application. That small language computes the same functions as a Turing machine.",
+    "terms": [
+      {"word": "lambda abstraction", "meaning": "A function written by naming its parameter and body, as lambda x. M."},
+      {"word": "beta reduction", "meaning": "Computing an application by substituting the argument for the parameter."}
+    ],
+    "formal": "Terms: {{m: M ::= x | lambda x. M | M N}}. The only computation rule is beta reduction: {{m: (lambda x. M) N -> M[x := N]}}, with capture-avoiding substitution. Church numerals: {{m: 0 = lambda f. lambda x. x}}, {{m: 1 = lambda f. lambda x. f x}}, {{m: succ = lambda n. lambda f. lambda x. f (n f x)}}. The untyped calculus can diverge; the Y combinator builds fixed points.",
+    "worked": "Apply succ to 1: {{m: succ 1 -> lambda f. lambda x. f (1 f x)}}. Since {{m: 1 f x = f x}}, the body becomes {{m: f (f x)}}, which is the numeral 2. Addition is {{m: lambda m. lambda n. lambda f. lambda x. m f (n f x)}}, so 2 + 1 reduces to 3 by the same substitution.",
+    "deeper": "Because it computes the same class as a tape machine, it shares the same limits, including programs that never stop, cs.auto.halting_problem.",
+    "next": ["cs.auto.halting_problem", "cs.lang.compiler"],
+    "mistake": "Functions feel like named subroutines, not data; here a function is a value that can be an argument, a result or a number."
+  },
+  {
+    "id": "eur.cs.halting_problem",
+    "concept": "cs.auto.halting_problem",
+    "title": "No program can predict every program",
+    "scene": "You built a machine that did the opposite of the cave oracle's verdict until the prediction broke.",
+    "intuition": "Suppose a perfect oracle could tell, for any program and input, whether it stops. Build a machine that asks the oracle about itself and then does the opposite. If the oracle says it stops, it loops; if it says it loops, it stops. Either answer contradicts the oracle, so no such oracle exists.",
+    "terms": [
+      {"word": "undecidable", "meaning": "A question no single program can answer correctly for every input."},
+      {"word": "diagonal argument", "meaning": "A proof that builds an object differing from every item on a list."}
+    ],
+    "formal": "There is no Turing machine H such that {{m: H(<M>, w) = 1}} if M halts on w and 0 otherwise. Proof: assume H exists and build D, which on input {{m: <M>}} halts iff {{m: H(<M>, <M>) = 0}}. Then {{m: D(<D>)}} halts iff {{m: H(<D>, <D>) = 0}} iff D does not halt on {{m: <D>}}, a contradiction. The halting set is undecidable; many other problems reduce from it.",
+    "worked": "Run the contradiction in cases. Case 1: the oracle says D(<D>) stops. D's rule then makes it loop, so the oracle was wrong. Case 2: the oracle says D(<D>) loops. D's rule then makes it stop, so the oracle was wrong. No verdict survives, so no correct oracle can exist. This is Cantor's diagonal move, applied to programs instead of numbers.",
+    "deeper": "The same diagonal idea bounds what any program can compress or prove, cs.complexity.kolmogorov, and separates the impossible from the merely hard, cs.complexity.p_vs_np.",
+    "next": ["cs.complexity.kolmogorov", "cs.complexity.p_vs_np"],
+    "mistake": "It feels like a smarter checker would settle it; the proof rules out any checker at all, not just today's tools, while specific programs can still be proved to stop."
+  }
+]

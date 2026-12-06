@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "enc.explore.unit_circle",
+    "kind": "explore",
+    "teaches": "math.trig.unit_circle",
+    "reinforces": [
+      "math.trig.similar_triangles",
+      "math.alg.coordinates"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "An Orbit-fox circles its pen while two shadows slide along marked rails. Follow the fox and compare the shadows.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch a full circuit.",
+      "Compare each shadow with the distance to the centre.",
+      "At the top the horizontal shadow is zero and the vertical shadow is one radius."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.limits",
+    "kind": "explore",
+    "teaches": "math.calc.limits",
+    "reinforces": [
+      "math.alg.slope",
+      "math.arith.fractions"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A measuring point slides toward a gap in the Observatory track. Nearby readings might reveal where the track is headed.",
+    "goal": "explore_reach",
+    "hints": [
+      "Approach the gap from both sides.",
+      "Compare readings closer and closer to the mark.",
+      "The shared value approached on both sides is the reading to record."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.dot_product",
+    "kind": "explore",
+    "teaches": "math.linalg.dot_product",
+    "reinforces": [
+      "math.linalg.vectors",
+      "math.geo.pythagoras"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A sled slips sideways on the Floe Sea. The route markers show how much of its trip actually went forward.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare the trip with the marked direction.",
+      "Ignore movement across the route.",
+      "Read the length of the trip projected onto the forward route."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.conditional_probability",
+    "kind": "explore",
+    "teaches": "math.prob.conditional_probability",
+    "reinforces": [
+      "math.prob.sample_space",
+      "math.arith.fractions"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika has a tray of recorded spinner pairs. Sort the pairs with the same first result before counting the second.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start with the recorded pairs.",
+      "Keep only pairs with the requested first result.",
+      "Count matching second results among the kept pairs, not the whole tray."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.euclidean_algorithm",
+    "kind": "explore",
+    "teaches": "math.nt.euclidean_algorithm",
+    "reinforces": [
+      "math.nt.modular_arithmetic",
+      "math.geo.area"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "An Archive floor needs square tiles that fit both sides exactly. The leftover strip suggests a smaller tile.",
+    "goal": "explore_reach",
+    "hints": [
+      "Remove the largest squares that fit.",
+      "Repeat on the remaining rectangle.",
+      "The last square side before nothing remains is the shared measure."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.induction",
+    "kind": "explore",
+    "teaches": "math.proof.induction",
+    "reinforces": [
+      "math.alg.patterns",
+      "math.proof.counterexample"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla is building a domino bridge through the Archive. She needs the first section to stand and each section to raise the next.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start at the near end.",
+      "Check the first section and one general link.",
+      "Show the first stands and any standing section raises its successor."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.complex_lock",
+    "kind": "device",
+    "teaches": "math.alg.complex_numbers",
+    "reinforces": [
+      "math.alg.quadratics"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "The Annex lock turns points on a two-axis pad one quarter turn at a time. Set the pad so the marked point reaches its slot.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch what one turn does to the two coordinates.",
+      "The horizontal and vertical distances swap places.",
+      "A quarter turn sends a point across to the opposite horizontal side and up by its old horizontal distance."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.logarithms",
+    "kind": "device",
+    "teaches": "math.alg.logarithms",
+    "reinforces": [
+      "math.alg.exponentials",
+      "math.alg.linear_equations"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "The pool sensor doubles its reading at every step. Set the step count so its display reaches the mark.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Start at the initial reading.",
+      "Double it repeatedly and count the steps.",
+      "Stop when the displayed reading reaches the marked value."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.derivative",
+    "kind": "device",
+    "teaches": "math.calc.derivative",
+    "reinforces": [
+      "math.calc.limits",
+      "math.alg.slope"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "Two markers sit on a curved track at the Observatory. Narrow their gap to find the track steepness at the fixed mark.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look at the line through both markers.",
+      "Move the free marker closer to the fixed one.",
+      "Use the slope the joining line approaches as the gap shrinks."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.integral",
+    "kind": "device",
+    "teaches": "math.calc.integral",
+    "reinforces": [
+      "math.calc.limits",
+      "math.geo.area"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A pool gauge records a changing flow. Set the strip width and total so the narrow strips account for the water delivered.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Break the time span into equal pieces.",
+      "For each piece multiply its width by the shown flow.",
+      "Add the strip amounts and compare finer strips to settle on a total."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.matrices",
+    "kind": "device",
+    "teaches": "math.linalg.matrices",
+    "reinforces": [
+      "math.linalg.vectors",
+      "math.alg.coordinates"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "The Annex floor grid has two control arrows. Adjust their endpoints until the whole grid matches the marked outline.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Move one arrow at a time.",
+      "Each arrow determines where one grid direction goes.",
+      "Set both arrow endpoints to the two marked corners."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.bayes",
+    "kind": "device",
+    "teaches": "math.prob.bayes",
+    "reinforces": [
+      "math.prob.conditional_probability",
+      "math.prob.sample_space"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A reserve monitor flags tagged and untagged animals. Set the reading to the share of flagged animals that really carry tags.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look only at flagged animals.",
+      "Separate true flags from false flags.",
+      "Divide tagged flags by all flags, including false ones."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.euler_characteristic",
+    "kind": "device",
+    "teaches": "math.topo.euler_characteristic",
+    "reinforces": [
+      "math.graph.trees",
+      "math.geo.shapes"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A dome model has a counter for its corners, edges and faces. Set the reading that stays the same when the model is stretched.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Count the three kinds of parts.",
+      "Subtract the edges from the corners.",
+      "Add the faces to that difference; this closed sphere-like model gives two."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.koch_curve",
+    "kind": "device",
+    "teaches": "math.fractal.koch_curve",
+    "reinforces": [
+      "math.fractal.self_similarity",
+      "math.geo.perimeter"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A greenhouse snowflake outline needs another round of smaller points. Set the number and size of pieces on each old segment.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Look at the first replacement.",
+      "Each old segment becomes four equal pieces.",
+      "Make each new piece one third of the old segment."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.series",
+    "kind": "margin",
+    "teaches": "math.calc.series",
+    "reinforces": [
+      "math.calc.limits",
+      "math.alg.exponentials"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "initial_value": [
+        0.4,
+        0.6
+      ],
+      "rate": [
+        0.5,
+        0.5
+      ],
+      "cap": [
+        0.9,
+        1.1
+      ],
+      "tolerance": [
+        0.02,
+        0.05
+      ]
+    },
+    "setup": "A greenhouse plot fills with strips, each half the width of the one before. Sketch the rising total as it approaches the boundary.",
+    "goal": "growth_cap",
+    "hints": [
+      "Watch the remaining gap after each strip.",
+      "Each new strip halves the gap.",
+      "Draw a rising curve that approaches the boundary without crossing it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.determinant",
+    "kind": "device",
+    "teaches": "math.linalg.determinant",
+    "reinforces": [
+      "math.linalg.matrices",
+      "math.geo.area"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "An Annex floor square stretches and flips under two controls. Set the signed area reading to match the transformed square.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Compare the old and new areas.",
+      "Check whether the corner order is reversed.",
+      "Use the area multiplier, with a negative sign if the order flips."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.pigeonhole",
+    "kind": "explore",
+    "teaches": "math.comb.pigeonhole",
+    "reinforces": [
+      "math.comb.combinations",
+      "math.arith.counting"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "More parcels than lockers wait at the canteen. Follow their labels to find a locker that must be shared.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare the two counts.",
+      "Imagine placing one parcel in each locker.",
+      "The extra parcel must share a locker with at least one other."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.fermats_little_theorem",
+    "kind": "device",
+    "teaches": "math.nt.fermats_little_theorem",
+    "reinforces": [
+      "math.nt.euclidean_algorithm",
+      "math.nt.primes"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "An Archive dial has a prime number of marks. Its display repeatedly multiplies a nonzero starting mark and wraps around.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Follow the displayed remainders.",
+      "Count multiplications up to one fewer than the number of marks.",
+      "For a starting number not divisible by the prime, that power returns to one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.contradiction",
+    "kind": "npc",
+    "teaches": "math.proof.contradiction",
+    "reinforces": [
+      "math.proof.counterexample",
+      "math.proof.induction"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla suspects two odd stacks could combine into an odd stack. Pair their blocks with her and follow what happens.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Each odd stack has one block left over.",
+      "Put the two leftover blocks together.",
+      "All blocks pair up, contradicting the claim that the combined stack is odd."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.taylor_series",
+    "kind": "discovery",
+    "teaches": "math.calc.taylor_series",
+    "reinforces": [
+      "math.calc.series",
+      "math.calc.derivative"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "distance": [
+        0.1,
+        2
+      ],
+      "radius": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "A small note beside an Observatory curve shows successive traces. Step close to the note and compare how each trace follows the marked point.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare the traces near the mark.",
+      "First match height and steepness, then the bend.",
+      "Adding local terms matches more of the curve near the marked point."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.eigenvectors",
+    "kind": "discovery",
+    "teaches": "math.linalg.eigenvectors",
+    "reinforces": [
+      "math.linalg.matrices",
+      "math.linalg.determinant"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        0.1,
+        2
+      ],
+      "radius": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "A floor-grid model lies beside an Annex note. Step close and watch which arrows remain on their original lines as the grid stretches.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the arrows rather than the corners.",
+      "Most arrows change direction.",
+      "Choose a nonzero arrow that stays on the same line, even if it reverses."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.central_limit_theorem",
+    "kind": "discovery",
+    "teaches": "math.stat.central_limit_theorem",
+    "reinforces": [
+      "math.stat.normal_distribution",
+      "math.stat.sampling"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        0.1,
+        2
+      ],
+      "radius": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "A field notebook lies by the floe markers. Step close and compare single simulated readings with averages of independent groups.",
+    "goal": "explore_reach",
+    "hints": [
+      "Look at the single readings first.",
+      "Make many averages using equal-sized independent groups.",
+      "Compare the shape of the averages with the single-reading shape as group size grows."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.rsa",
+    "kind": "discovery",
+    "teaches": "math.nt.rsa",
+    "reinforces": [
+      "math.nt.fermats_little_theorem",
+      "math.nt.euclidean_algorithm"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        0.1,
+        2
+      ],
+      "radius": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "A numbered message and a pair of dial instructions sit in an Annex display. Step close and try the public lock followed by its matching private key.",
+    "goal": "explore_reach",
+    "hints": [
+      "Try the public instruction on the message.",
+      "The private instruction acts on the locked number.",
+      "The matching private instruction returns the original message in this small example."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.mandelbrot",
+    "kind": "discovery",
+    "teaches": "math.fractal.mandelbrot",
+    "reinforces": [
+      "math.fractal.self_similarity",
+      "math.alg.quadratics"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        0.1,
+        2
+      ],
+      "radius": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "A greenhouse screen and a note sit by the door. Step close and watch points change colour as the same calculation repeats.",
+    "goal": "explore_reach",
+    "hints": [
+      "Try a point near the centre.",
+      "Start at zero and repeat the displayed rule for the chosen point.",
+      "A point crossing the escape boundary is out; a finite run cannot settle every other point."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.cantor_diagonal",
+    "kind": "explore",
+    "teaches": "math.proof.cantor_diagonal",
+    "reinforces": [
+      "math.proof.contradiction",
+      "math.proof.induction"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A list of endless rows of zeroes and ones fills an Archive wall. Leyla wants a new row that differs from every listed row.",
+    "goal": "explore_reach",
+    "hints": [
+      "Take one digit from each successive row.",
+      "Use the first digit of the first row, the second of the second, and so on.",
+      "Flip each selected digit to make a row different from every listed row."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.markov_stationary",
+    "kind": "device",
+    "teaches": "math.prob.markov_stationary",
+    "reinforces": [
+      "math.linalg.matrices",
+      "math.prob.conditional_probability"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A reserve display tracks animals moving between two paddocks. Adjust the movement chances until the displayed proportions stay fixed.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Animals can move while the totals stay steady.",
+      "Compare the numbers moving each way.",
+      "Balance the expected arrivals and departures for each paddock."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.eulerian_paths",
+    "kind": "device",
+    "teaches": "math.graph.eulerian_paths",
+    "reinforces": [
+      "math.graph.trees",
+      "math.proof.induction"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "Gauss needs to inspect every Annex corridor once. Set the route panel to a plan with suitable starting and ending junctions.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Count the corridors meeting at each junction.",
+      "Passing through uses one corridor in and one out.",
+      "For a connected plan, use the two odd junctions as ends, or start anywhere if all are even."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.bayesian_updating",
+    "kind": "device",
+    "teaches": "math.stat.bayesian_updating",
+    "reinforces": [
+      "math.prob.bayes",
+      "math.stat.normal_distribution"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "A pool sensor reports one reading after another. Adjust the estimate after each reading without discarding the earlier ones.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Begin with the current estimate and its uncertainty.",
+      "Weigh each new reading against what is already known.",
+      "Use the updated estimate as the starting point for the next reading."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.fourier_l2",
+    "kind": "explore",
+    "teaches": "math.calc.fourier_l2",
+    "reinforces": [
+      "math.calc.series",
+      "math.trig.unit_circle"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A greenhouse signal display combines several waves. Follow the traces and compare their average squared gaps from the target.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start with the slowest wave.",
+      "Add waves at whole multiples of its rate.",
+      "Watch the average squared gap shrink; a sharp jump may still show an overshoot."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.singular_value_decomposition",
+    "kind": "explore",
+    "teaches": "math.linalg.singular_value_decomposition",
+    "reinforces": [
+      "math.linalg.eigenvectors",
+      "math.linalg.matrices"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "An Annex floor model shows a distorted grid. Follow its three controls to separate the movement into simpler stages.",
+    "goal": "explore_reach",
+    "hints": [
+      "Watch the two marked perpendicular directions.",
+      "Turn or reflect them, then stretch each direction.",
+      "Use another turn or reflection to place the stretched grid on the final outline."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.hausdorff_dimension",
+    "kind": "explore",
+    "teaches": "math.topo.hausdorff_dimension",
+    "reinforces": [
+      "math.fractal.koch_curve",
+      "math.calc.limits"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        2,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A greenhouse model has a branching outline and patches of several sizes. Follow the covers as the patches shrink.",
+    "goal": "explore_reach",
+    "hints": [
+      "Compare the number of patches at different sizes.",
+      "Smaller patches need more pieces to cover the outline.",
+      "For this repeating model compare four copies at one third scale; the limiting value lies between one and two."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.incompleteness",
+    "kind": "device",
+    "teaches": "math.logic.incompleteness",
+    "reinforces": [
+      "math.proof.cantor_diagonal",
+      "math.proof.induction"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "controls": [
+        1,
+        3
+      ],
+      "setting": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        8
+      ],
+      "tolerance": [
+        0.01,
+        0.1
+      ]
+    },
+    "setup": "An Archive panel encodes statements about its own proof rules. Build the marked self-referring sentence and follow the proof attempts.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The symbols can describe statements and proofs.",
+      "The constructed sentence refers to whether it can be proved here.",
+      "For a suitably strong consistent system, a carefully constructed sentence exposes a limit to what it can settle."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.normal_distribution",
+    "kind": "device",
+    "teaches": "math.stat.normal_distribution",
+    "reinforces": [
+      "math.stat.mean",
+      "math.stat.std_dev"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "center": [
+        10,
+        40
+      ],
+      "spread": [
+        2,
+        8
+      ],
+      "bin_count": [
+        9,
+        15
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "A floe sensor logs the same ice thickness again and again, and the readings pile up in a symmetric heap. Move the marker and the width dial until the bell outline sits on the heap.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Slide the marker to the tallest part of the heap first.",
+      "The width dial decides how fast the outline falls away on both sides.",
+      "Set the marker to the average reading and the width so most readings sit within one dial step on either side."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  }
+]

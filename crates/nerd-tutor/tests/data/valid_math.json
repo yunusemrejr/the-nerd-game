@@ -1,0 +1,24 @@
+[
+  {
+    "id": "math.arith.add",
+    "field": "math",
+    "sub": "arith",
+    "tier": 0,
+    "title": "Addition",
+    "prereq": [],
+    "tags": ["number", "operation"],
+    "teachers": ["enc.margin.add"],
+    "eureka": "eur.math.add"
+  },
+  {
+    "id": "math.alg.linear",
+    "field": "math",
+    "sub": "alg",
+    "tier": 1,
+    "title": "Linear equations",
+    "prereq": ["math.arith.add"],
+    "tags": ["equation"],
+    "teachers": ["enc.npc.linear"],
+    "eureka": "eur.math.linear"
+  }
+]

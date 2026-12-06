@@ -9,9 +9,10 @@ use std::fs;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::Path;
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use crate::assets::{self, Bytes, Source};
 use crate::paths;
@@ -23,6 +24,52 @@ const MAX_HEAD_BYTES: usize = 32 * 1024;
 const DEFAULT_PORT_START: u16 = 47821;
 const DEFAULT_PORT_END: u16 = 47840;
 const READ_TIMEOUT: Duration = Duration::from_secs(10);
+const MAX_CONNECTIONS: usize = 64;
+#[cfg(not(test))]
+const CONNECTION_DEADLINE: Duration = Duration::from_secs(10);
+#[cfg(test)]
+const CONNECTION_DEADLINE: Duration = Duration::from_secs(1);
+static PORT_TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
+
+struct ConnectionGuard(Arc<AtomicUsize>);
+
+impl Drop for ConnectionGuard {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
+struct DeadlineStream {
+    stream: TcpStream,
+    deadline: Instant,
+}
+
+impl DeadlineStream {
+    fn remaining(&self) -> io::Result<Duration> {
+        self.deadline
+            .checked_duration_since(Instant::now())
+            .filter(|duration| !duration.is_zero())
+            .ok_or_else(|| io::Error::new(io::ErrorKind::TimedOut, "connection deadline exceeded"))
+    }
+}
+
+impl Read for DeadlineStream {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        self.stream.set_read_timeout(Some(self.remaining()?))?;
+        self.stream.read(buf)
+    }
+}
+
+impl Write for DeadlineStream {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        self.stream.set_write_timeout(Some(self.remaining()?))?;
+        self.stream.write(buf)
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        self.remaining()?;
+        self.stream.flush()
+    }
+}
 
 pub struct Server {
     port: u16,
@@ -85,20 +132,47 @@ fn bind_listener(data_dir: &Path, explicit_port: Option<u16>) -> io::Result<(Tcp
 fn write_port_file(data_dir: &Path, port: u16) -> io::Result<()> {
     fs::create_dir_all(data_dir)?;
     let target = paths::port_file(data_dir);
-    let temp = target.with_extension("tmp");
-    fs::write(&temp, format!("{port}\n"))?;
-    fs::rename(&temp, &target)
+    let id = PORT_TEMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+    let temp = data_dir.join(format!(".port.{port}.{}.{}.tmp", std::process::id(), id));
+    let mut file = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&temp)?;
+    let result = (|| {
+        writeln!(file, "{port}")?;
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&temp, &target)
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(&temp);
+    }
+    result
 }
 
 fn accept_loop(listener: TcpListener, source: Arc<Source>, saves: SaveStore, port: u16) {
+    let active = Arc::new(AtomicUsize::new(0));
     for incoming in listener.incoming() {
         match incoming {
             Ok(stream) => {
+                let deadline = Instant::now() + CONNECTION_DEADLINE;
+                if active
+                    .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
+                        (n < MAX_CONNECTIONS).then_some(n + 1)
+                    })
+                    .is_err()
+                {
+                    continue;
+                }
+                let guard = ConnectionGuard(Arc::clone(&active));
                 let source = Arc::clone(&source);
                 let saves = saves.clone();
                 let spawned = thread::Builder::new()
                     .name("nerd-http-conn".to_string())
-                    .spawn(move || handle_connection(stream, &source, &saves, port));
+                    .spawn(move || {
+                        let _guard = guard;
+                        handle_connection(stream, &source, &saves, port, deadline)
+                    });
                 if let Err(err) = spawned {
                     eprintln!("the-nerd-game: cannot start a connection thread: {err}");
                 }
@@ -111,14 +185,18 @@ fn accept_loop(listener: TcpListener, source: Arc<Source>, saves: SaveStore, por
     }
 }
 
-fn handle_connection(stream: TcpStream, source: &Source, saves: &SaveStore, port: u16) {
+fn handle_connection(
+    stream: TcpStream,
+    source: &Source,
+    saves: &SaveStore,
+    port: u16,
+    deadline: Instant,
+) {
     let peer = stream
         .peer_addr()
         .map(|addr| addr.to_string())
         .unwrap_or_else(|_| "unknown peer".to_string());
-    let _ = stream.set_read_timeout(Some(READ_TIMEOUT));
-    let _ = stream.set_write_timeout(Some(READ_TIMEOUT));
-    let mut reader = BufReader::new(stream);
+    let mut reader = BufReader::new(DeadlineStream { stream, deadline });
     let response = match serve(&mut reader, source, saves, port) {
         Ok(response) => response,
         Err(reject) => reject.into_response(),
@@ -134,12 +212,13 @@ fn handle_connection(stream: TcpStream, source: &Source, saves: &SaveStore, port
 
 /// Closing a socket that still holds unread request bytes makes the OS send a reset, which can
 /// destroy a rejection the client has not read yet. Finish the reply, then drain a bounded amount.
-fn close_gracefully(mut reader: BufReader<TcpStream>) {
+fn close_gracefully(mut reader: BufReader<DeadlineStream>) {
     const DRAIN_LIMIT: usize = 256 * 1024;
-    let _ = reader.get_mut().shutdown(std::net::Shutdown::Write);
-    let _ = reader
-        .get_mut()
-        .set_read_timeout(Some(Duration::from_millis(200)));
+    let _ = reader.get_mut().stream.shutdown(std::net::Shutdown::Write);
+    reader.get_mut().deadline = reader
+        .get_ref()
+        .deadline
+        .min(Instant::now() + Duration::from_millis(200));
     let mut sink = [0u8; 8192];
     let mut drained = 0;
     while drained < DRAIN_LIMIT {
@@ -230,7 +309,7 @@ struct Response {
 }
 
 fn serve(
-    reader: &mut BufReader<TcpStream>,
+    reader: &mut BufReader<DeadlineStream>,
     source: &Source,
     saves: &SaveStore,
     port: u16,
@@ -291,7 +370,7 @@ fn serve(
 }
 
 fn serve_save(
-    reader: &mut BufReader<TcpStream>,
+    reader: &mut BufReader<DeadlineStream>,
     head: &RequestHead,
     saves: &SaveStore,
     path: &str,
@@ -610,7 +689,7 @@ fn has_content_hash(name: &str) -> bool {
     false
 }
 
-fn write_response(stream: &mut TcpStream, response: &Response) -> io::Result<()> {
+fn write_response(stream: &mut DeadlineStream, response: &Response) -> io::Result<()> {
     let mut head = String::with_capacity(320);
     head.push_str(&format!(
         "HTTP/1.1 {} {}\r\n",
@@ -901,6 +980,97 @@ mod tests {
     use super::{
         cache_control, decode_target, has_content_hash, host_allowed, parse_head, RequestHead,
     };
+
+    fn test_server(name: &str) -> (super::Server, std::path::PathBuf) {
+        let dir =
+            std::env::temp_dir().join(format!("nerd-shell-server-{}-{name}", std::process::id()));
+        let saves = super::SaveStore::new(dir.join("saves")).unwrap();
+        let server = super::Server::start(
+            super::Source::Table(vec![super::assets::SELFTEST_INDEX_ASSET]),
+            saves,
+            &dir,
+            Some(0),
+        )
+        .unwrap();
+        (server, dir)
+    }
+
+    #[test]
+    fn connection_limit_releases_slots() {
+        use std::io::{Read, Write};
+        use std::net::TcpStream;
+        use std::time::Duration;
+        let (server, dir) = test_server("limit");
+        let address = ("127.0.0.1", server.port());
+        let mut held = Vec::new();
+        for _ in 0..super::MAX_CONNECTIONS {
+            let mut stream = TcpStream::connect(address).unwrap();
+            stream.write_all(b"G").unwrap();
+            held.push(stream);
+        }
+        let mut extra = TcpStream::connect(address).unwrap();
+        extra
+            .set_read_timeout(Some(Duration::from_millis(800)))
+            .unwrap();
+        let mut buf = [0; 1];
+        match extra.read(&mut buf) {
+            Ok(0) => {}
+            Err(err)
+                if matches!(
+                    err.kind(),
+                    std::io::ErrorKind::ConnectionReset | std::io::ErrorKind::ConnectionAborted
+                ) => {}
+            other => panic!("connection was not refused: {other:?}"),
+        }
+        drop(held);
+        std::thread::sleep(Duration::from_millis(150));
+        let reply = super::request(
+            server.port(),
+            "GET",
+            "/",
+            &format!("127.0.0.1:{}", server.port()),
+            &[],
+            b"",
+            None,
+        )
+        .unwrap();
+        assert_eq!(reply.status, 200);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn slow_client_hits_absolute_deadline() {
+        use std::io::{Read, Write};
+        use std::net::TcpStream;
+        use std::time::{Duration, Instant};
+        let (server, dir) = test_server("deadline");
+        let mut stream = TcpStream::connect(("127.0.0.1", server.port())).unwrap();
+        stream
+            .set_read_timeout(Some(Duration::from_secs(2)))
+            .unwrap();
+        let start = Instant::now();
+        for _ in 0..8 {
+            if stream.write_all(b"G").is_err() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(150));
+        }
+        let mut buf = [0; 1];
+        let result = stream.read(&mut buf);
+        match result {
+            Ok(0) => {}
+            Err(err)
+                if matches!(
+                    err.kind(),
+                    std::io::ErrorKind::ConnectionReset
+                        | std::io::ErrorKind::ConnectionAborted
+                        | std::io::ErrorKind::BrokenPipe
+                ) => {}
+            other => panic!("slow connection was not closed: {other:?}"),
+        }
+        assert!(start.elapsed() < Duration::from_secs(2));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 
     fn parse(raw: &str) -> Result<RequestHead, super::Reject> {
         parse_head(raw)

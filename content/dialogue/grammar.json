@@ -1,0 +1,491 @@
+{
+  "greet": [
+    {
+      "text": "Morning, Yunoko. {weather_obs}",
+      "tags": [
+        "resident",
+        "warm",
+        "weather"
+      ],
+      "weight": 2
+    },
+    {
+      "text": "There you are. I was headed for {zone_ref}.",
+      "tags": [
+        "resident",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hello! {creature_obs}",
+      "tags": [
+        "resident",
+        "excited",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "explain": [
+    {
+      "text": "{math_wonder}",
+      "tags": [
+        "resident",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "{phys_wonder}",
+      "tags": [
+        "resident",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "{cs_wonder}",
+      "tags": [
+        "resident",
+        "precise",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Your notebook can bring a sketch to life on the Lattice. Watch!",
+      "tags": [
+        "resident",
+        "precise",
+        "margin"
+      ],
+      "weight": 1
+    }
+  ],
+  "ask": [
+    {
+      "text": "Yunoko, could you bring your notebook to {zone_ref}?",
+      "tags": [
+        "resident",
+        "warm",
+        "margin"
+      ],
+      "weight": 2
+    },
+    {
+      "text": "The mechanism keeps sticking. Could you take a look?",
+      "tags": [
+        "resident",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Can you help me get this running before the snow gets in?",
+      "tags": [
+        "resident",
+        "worried",
+        "weather"
+      ],
+      "weight": 1
+    }
+  ],
+  "joke": [
+    {
+      "text": "My estimate was close, if you ignore the decimal point.",
+      "tags": [
+        "resident",
+        "playful",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The kettle has a better schedule than I do.",
+      "tags": [
+        "resident",
+        "dry",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I came for the research and stayed because of the ice.",
+      "tags": [
+        "resident",
+        "dry",
+        "weather"
+      ],
+      "weight": 1
+    }
+  ],
+  "hint": [
+    {
+      "text": "Try tracing the shape you saw in the snow.",
+      "tags": [
+        "resident",
+        "warm",
+        "margin"
+      ],
+      "weight": 2
+    },
+    {
+      "text": "Watch where it turns before you draw.",
+      "tags": [
+        "resident",
+        "precise",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "A smaller step might show where it goes astray.",
+      "tags": [
+        "resident",
+        "curious",
+        "cs"
+      ],
+      "weight": 1
+    }
+  ],
+  "gossip": [
+    {
+      "text": "Someone left a cup of tea by the observatory door. Still warm, too.",
+      "tags": [
+        "resident",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I heard a fox has picked a favourite spot in the Reserve.",
+      "tags": [
+        "resident",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "{floor_remark}",
+      "tags": [
+        "resident",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "worry": [
+    {
+      "text": "The wind is picking up. I hope everyone made it indoors.",
+      "tags": [
+        "resident",
+        "worried",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "That cable is humming again. I should tell someone.",
+      "tags": [
+        "resident",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The herd is restless today. Let us give them room.",
+      "tags": [
+        "resident",
+        "worried",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "farewell": [
+    {
+      "text": "See you later, Yunoko. Watch your step out there.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I should get back to {zone_ref}. Take care.",
+      "tags": [
+        "resident",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Stay dry. Gauss is watching the floor.",
+      "tags": [
+        "resident",
+        "playful",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "weather_obs": [
+    {
+      "text": "Snow is collecting on the railings.",
+      "tags": [
+        "resident",
+        "curious",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Sleet keeps finding the gap in my collar.",
+      "tags": [
+        "resident",
+        "grumpy",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Rain has made the path slippery.",
+      "tags": [
+        "resident",
+        "worried",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The aurora was out last night.",
+      "tags": [
+        "resident",
+        "warm",
+        "weather"
+      ],
+      "weight": 1
+    }
+  ],
+  "zone_ref": [
+    {
+      "text": "Landing Cove",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Basecamp Bernoulli",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Pendulum Hall",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Turing Annex",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Euler Observatory",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Kepler Reserve",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Fourier Greenhouses",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Carnot Springs",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The Archive",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The Floe Sea",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "creature_obs": [
+    {
+      "text": "A Sine-hare left a wavy trail.",
+      "tags": [
+        "resident",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "An Orbit-fox keeps circling its cache.",
+      "tags": [
+        "resident",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "A Pendulum-elk is swaying its antlers.",
+      "tags": [
+        "resident",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "A Bounce-boar bounced off the fence.",
+      "tags": [
+        "resident",
+        "playful",
+        "creatures"
+      ],
+      "weight": 1
+    }
+  ],
+  "math_wonder": [
+    {
+      "text": "A single counterexample can change the whole picture.",
+      "tags": [
+        "resident",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The footprints get farther apart with each step.",
+      "tags": [
+        "resident",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    }
+  ],
+  "phys_wonder": [
+    {
+      "text": "The swing climbs higher when the pushes arrive at the right time.",
+      "tags": [
+        "resident",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The snowball keeps moving after it leaves my hand.",
+      "tags": [
+        "resident",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    }
+  ],
+  "cs_wonder": [
+    {
+      "text": "A small change in the instructions sent the drone in circles.",
+      "tags": [
+        "resident",
+        "curious",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Sorting the tools first saves me searching for each one.",
+      "tags": [
+        "resident",
+        "precise",
+        "cs"
+      ],
+      "weight": 1
+    }
+  ],
+  "floor_remark": [
+    {
+      "text": "Gauss has declared the entryway a wet-boot emergency.",
+      "tags": [
+        "resident",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "There is a mop by the door for a reason.",
+      "tags": [
+        "resident",
+        "grumpy",
+        "island"
+      ],
+      "weight": 1
+    }
+  ]
+}

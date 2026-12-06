@@ -1,0 +1,13 @@
+[
+  {
+    "id": "cs.algo.binary_search",
+    "field": "cs",
+    "sub": "algo",
+    "tier": 2,
+    "title": "Binary search",
+    "prereq": ["math.arith.add"],
+    "tags": ["search", "halving"],
+    "teachers": ["enc.device.array_door"],
+    "eureka": "eur.cs.binary_search"
+  }
+]

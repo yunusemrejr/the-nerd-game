@@ -1,0 +1,101 @@
+@media (max-width: 600px) {
+  .overlay {
+    padding: 8px;
+  }
+
+  .dialog {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phone HUD: compass on top, quest as one line beside a small dial, the zone
+     banner under the quest, the prompt as a pill at the bottom. */
+  .compass {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    translate: none;
+    width: auto;
+  }
+
+  .quest {
+    top: 78px;
+    left: 8px;
+    width: calc(100% - 116px);
+  }
+
+  .map {
+    top: 78px;
+    right: 8px;
+  }
+
+  .map-canvas {
+    width: 92px;
+    height: 92px;
+  }
+
+  .zone {
+    top: 142px;
+    left: 8px;
+    translate: none;
+    max-width: calc(100% - 116px);
+    padding: 4px 12px;
+  }
+
+  .toasts {
+    top: 190px;
+    left: 8px;
+    right: 8px;
+    max-width: none;
+    align-items: center;
+  }
+
+  .prompt {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    max-width: calc(100% - 16px);
+  }
+
+  .controls,
+  .stats {
+    display: none;
+  }
+
+  .dialogue-strip {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    translate: none;
+    width: auto;
+    max-height: 62dvh;
+    overflow: auto;
+    padding: 16px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .dialogue-line {
+    font-size: 18px;
+  }
+
+  .choices {
+    flex-direction: column;
+  }
+
+  .choice {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .title-curve .draw {
+    stroke-dashoffset: 0;
+  }
+}

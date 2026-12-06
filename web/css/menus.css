@@ -1,0 +1,43 @@
+.title-panel {
+  width: min(560px, 100%);
+  padding: 32px;
+}
+
+.title-panel h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.title-panel nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.title-panel nav button {
+  margin: 0;
+}
+
+.title-panel .display-heading {
+  margin-bottom: 24px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.settings-grid label {
+  display: grid;
+  gap: 4px;
+}
+
+.settings-grid output { font-weight: 700; }
+.device-control { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 16px 0; }
+.device-control input { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+.device-gauge { position: relative; height: 20px; border: 2px solid var(--ink); background: var(--shade); }
+.device-target { position: absolute; inset-block: 0; background: var(--grid); }
+.device-marker { position: absolute; top: -4px; bottom: -4px; width: 4px; background: var(--ink); }
+.device-marker.in-tolerance { background: var(--green); }
+@media (max-width: 700px) { .settings-grid { grid-template-columns: 1fr; } }

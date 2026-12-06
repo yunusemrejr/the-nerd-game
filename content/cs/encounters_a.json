@@ -1,0 +1,2266 @@
+[
+  {
+    "id": "enc.explore.pier_tally",
+    "kind": "explore",
+    "teaches": "cs.bits.binary_counting",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        18,
+        40
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "Mika counted twenty-two crates on the ferry, but the pier's tally board is dark. Walk the row to the last stack and read the lamp stamps at each marker before the manifest is signed.",
+    "goal": "explore_reach",
+    "hints": [
+      "Walk to the far marker; the board only means something with the whole row in view.",
+      "A lit lamp counts, a dark one does not, and each place is worth double the one to its right.",
+      "Four lamps at the end of the row can show the count, and sixteen plus four plus two is twenty-two."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mika_crates",
+    "kind": "npc",
+    "teaches": "cs.bits.binary_counting",
+    "reinforces": [
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika has four lamp stamps to record twenty-two crates on the ferry manifest and keeps writing the wrong tally. She asks Yunoko how four lamps can count so high.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask her what a single lamp can say.",
+      "Two lamps give four tallies, and every extra lamp doubles that again.",
+      "Let her label the lamps sixteen, eight, four and two, then light the ones that add to twenty-two."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.pedal_door",
+    "kind": "device",
+    "teaches": "cs.logic.and_or",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "red_pedal": [
+        0,
+        1
+      ],
+      "blue_pedal": [
+        0,
+        1
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The workshop door only opens when both floor pedals are pressed, and a passing cart keeps nudging one free. Yunoko holds the pedals while Dara watches the door lamp.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch the door lamp as each pedal goes down.",
+      "The door wants both pedals held at the same time.",
+      "Press the red pedal, keep it down, then press the blue one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.switch_sketch",
+    "kind": "margin",
+    "teaches": "cs.logic.and_or",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        4
+      ],
+      "obstacles": [
+        1,
+        2
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Dara has chalked the two pedals and the door on the workshop floor and asks for one route that touches both pedals before the door. The benches leave a gap in the way.",
+    "goal": "path_connect",
+    "hints": [
+      "Your line has to pass through both chalk pedal marks.",
+      "A single smooth arc can take in both marks and land on the door.",
+      "Start at the red pedal, swing low past the blue one, and finish at the door mark."
+    ],
+    "script": {
+      "intro": "dlg.archive.intro",
+      "success": "dlg.archive.win",
+      "fail": "dlg.archive.miss"
+    }
+  },
+  {
+    "id": "enc.npc.cook_steps",
+    "kind": "npc",
+    "teaches": "cs.algo.recipe",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The canteen cook has the soup cards spread across a table and cannot remember which step comes first. She asks Yunoko to talk her through the order before the lunch bell.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Start with the step that can be done before anything else.",
+      "Broth cannot be poured before the pot is on the stove.",
+      "Put the pot on, add the stock, bring it to a simmer, then pour."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.soup_robot",
+    "kind": "device",
+    "teaches": "cs.algo.recipe",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "step_dial": [
+        0,
+        5
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The canteen soup robot has one dial that picks which card it runs next, and the last cook left it in the middle. Set the steps in an order that ends with a full bowl, not a wet floor.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch which bowl reading changes after each step.",
+      "The robot can only stir once the pot is under the ladle.",
+      "Run the pot, then the stock, then the simmer, then the pour."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.dara_crates",
+    "kind": "npc",
+    "teaches": "cs.ds.line_of_crates",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Dara works the ferry crane and cannot see the crate labels from the cab. She needs Yunoko to call positions by number as she lifts, not the names painted on the crates.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The row already has numbers painted on its places.",
+      "Call the place number, not the label on the crate.",
+      "The third place is number two when counting starts at zero."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.pier_row",
+    "kind": "explore",
+    "teaches": "cs.ds.line_of_crates",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        15,
+        30
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "A supply list names crates by position, but the pier row has been shuffled. Walk from the first place to the marked crate at the far end and call each number as you pass.",
+    "goal": "explore_reach",
+    "hints": [
+      "Begin at the shore end of the row.",
+      "Positions run in one direction; do not turn back.",
+      "The last marked place is the seventh crate from the start."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.flag_line",
+    "kind": "device",
+    "teaches": "cs.info.signal_yes_no",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "flag_height": [
+        0,
+        10
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The rope from the hot pools carries one flag to the ranger hut, and the wind keeps it half up. Tobias needs one clear answer about the steam, so set the line until the hut reads yes.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A half-raised flag reads as neither answer.",
+      "One flag can only say yes or no.",
+      "Raise it fully for yes, or leave it down for no; do not stop halfway."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_steam",
+    "kind": "npc",
+    "teaches": "cs.info.signal_yes_no",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Carnot Springs",
+      "Kepler Reserve"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias watches the flag line from the hut and cannot tell whether the pools are safe. He asks Yunoko how many different answers that one line could ever send.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Count the states one flag can be in.",
+      "A second flag doubles the number of answers.",
+      "One flag gives two answers, two flags four, three flags eight."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.tile_wall",
+    "kind": "device",
+    "teaches": "cs.graphics.pixels",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "tile_x": [
+        0,
+        15
+      ],
+      "tile_y": [
+        0,
+        15
+      ],
+      "target_reading": [
+        6,
+        9
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "The data hall display wall has a dozen burnt tiles and the annex fox sign is missing an ear. Set the working tiles until the sign reads whole again.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Each tile is one dot of the picture.",
+      "A picture is only a grid; fill the tiles inside the ear outline.",
+      "Light tiles at columns nine to eleven, rows two to four."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.burnt_display",
+    "kind": "discovery",
+    "teaches": "cs.graphics.pixels",
+    "reinforces": [],
+    "difficulty": 0,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        10,
+        22
+      ],
+      "radius": [
+        1.5,
+        2.5
+      ]
+    },
+    "setup": "Behind a server rack Yunoko finds a small cracked display still glowing in one corner, with a note that says one dot at a time. Step up to it and study the burnt pattern.",
+    "goal": "explore_reach",
+    "hints": [
+      "Step up to the display and study the single glowing tile.",
+      "The glow is one dot; the picture is many dots in a grid.",
+      "The burnt gaps show where single tiles failed, not a broken picture."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.eight_switches",
+    "kind": "device",
+    "teaches": "cs.bits.byte_colours",
+    "reinforces": [
+      "cs.bits.binary_counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "switch_value": [
+        0,
+        255
+      ],
+      "target_reading": [
+        215,
+        230
+      ],
+      "tolerance": [
+        0,
+        2
+      ]
+    },
+    "setup": "Kenji's mug is a very particular orange, and the display lamp beside it takes eight switches whose labels wore off years ago. Set the lamp to match the mug.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Each of the eight switches doubles the value of the one before it.",
+      "Start from 128 and add switches until the lamp warms toward orange.",
+      "The mug orange sits near 224, so light 128, 64 and 32 and leave the lower ones dark."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_mug",
+    "kind": "npc",
+    "teaches": "cs.bits.byte_colours",
+    "reinforces": [
+      "cs.bits.binary_counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji holds his orange mug beside the switch panel and asks how eight plain switches could name a colour. He has already counted to 255 and wants to know why that is the top.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Count how many settings eight on-off switches can make together.",
+      "Doubling a count eight times gives the top setting.",
+      "Two to the eighth is 256 settings, so the highest is 255."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.inverted_bell",
+    "kind": "device",
+    "teaches": "cs.logic.not_switch",
+    "reinforces": [
+      "cs.logic.and_or"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "lever": [
+        0,
+        1
+      ],
+      "relay_contact": [
+        0,
+        1
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The circuit shop alarm must stay quiet while the lever is held and ring when it is released. Dara has the relay open and the bell wired to the wrong contact.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch the bell as you move the lever, not the coil.",
+      "The bell needs the contact that stays joined while the coil rests.",
+      "Swap the bell wire to the resting contact."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.relay_sketch",
+    "kind": "margin",
+    "teaches": "cs.logic.not_switch",
+    "reinforces": [
+      "cs.logic.and_or"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        4
+      ],
+      "obstacles": [
+        1,
+        2
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Dara has chalked the lever, the relay and the bell on the bench and asks for one wire route that flips the bell's answer. Draw it from the lever through the relay to the bell.",
+    "goal": "path_connect",
+    "hints": [
+      "The route must touch the lever and the relay before the bell.",
+      "A wire that runs straight past the relay misses the flip.",
+      "Loop down through the lower relay contact, then up to the bell."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mika_key",
+    "kind": "npc",
+    "teaches": "cs.algo.linear_search",
+    "reinforces": [],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika lost her dorm key somewhere in the storeroom and is opening drawers at random. She asks Yunoko to settle on a way that will find it before the evening bell.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Pick one end and move through the drawers without skipping.",
+      "Check every drawer once; the key is in one of them.",
+      "If there are twelve drawers, the worst case is twelve checks."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.store_drawers",
+    "kind": "explore",
+    "teaches": "cs.algo.linear_search",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        12,
+        28
+      ],
+      "radius": [
+        1.5,
+        3
+      ]
+    },
+    "setup": "Mika's key fell out somewhere along the storeroom aisle. Walk the aisle from the door to the last drawer, checking each one in order, then stop at the marked drawer.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start at the door end and keep moving forward.",
+      "Open each drawer as you pass; do not jump ahead.",
+      "The key waits in the last marked drawer, so count your stops."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.canteen_queue",
+    "kind": "npc",
+    "teaches": "cs.ds.stack_queue",
+    "reinforces": [
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The canteen hatch has a queue and a pile of trays beside it, and Mika keeps serving the wrong person first. She asks Yunoko why the pile and the queue behave so differently.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Watch which tray comes off the pile first.",
+      "The pile serves the newest; the queue serves the oldest.",
+      "Last in first out for the pile; first in first out for the queue."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.tray_stack",
+    "kind": "margin",
+    "teaches": "cs.ds.stack_queue",
+    "reinforces": [
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "waypoints": [
+        4,
+        7
+      ],
+      "obstacles": [
+        2,
+        5
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "The trays must leave the spring pile in the order the cooks stacked them, and a trolley route is chalked across the floor. Draw a path through the tray marks that follows the pile's order.",
+    "goal": "path_connect",
+    "hints": [
+      "The pile releases its top tray first, not its bottom.",
+      "Visit the last tray placed first and work backwards.",
+      "Start at the newest mark, pass the middle, and end at the one laid first."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.nested_supply",
+    "kind": "discovery",
+    "teaches": "cs.recur.nested_boxes",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        8,
+        18
+      ],
+      "radius": [
+        1.5,
+        2.5
+      ]
+    },
+    "setup": "A supply crate by the dorm door is heavier than its label says. Walk over and open it: inside is a smaller box with the same label, and a smaller one still.",
+    "goal": "explore_reach",
+    "hints": [
+      "Open the crate and look at what the inner label says.",
+      "Each box holds a smaller copy of the same delivery.",
+      "Keep opening until a box holds only a note, then stop."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.dara_boxes",
+    "kind": "npc",
+    "teaches": "cs.recur.nested_boxes",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Dara has a stack of supply boxes nested inside one another and no idea how many there are. She wants a way to unpack the job that does not end in a guessing game.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Opening the outer box and opening the next are the same job.",
+      "Do the same action on a smaller box each time.",
+      "Stop when a box has no smaller one inside."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.gate_counter",
+    "kind": "explore",
+    "teaches": "cs.complexity.step_count",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "distance": [
+        20,
+        45
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "Two routes lead to the ferry, and the pier gate clicks once for every lever pull. Walk the longer route to the marked post and listen to the counter as you go.",
+    "goal": "explore_reach",
+    "hints": [
+      "Follow the route to its marked end without shortcuts.",
+      "Every pull is one click; count the clicks, not the view.",
+      "Compare the two totals once you reach the post."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.turnstile",
+    "kind": "device",
+    "teaches": "cs.complexity.step_count",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Landing Cove"
+    ],
+    "params": {
+      "lever_pulls": [
+        0,
+        40
+      ],
+      "stride_count": [
+        0,
+        40
+      ],
+      "target_reading": [
+        21,
+        21
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "The pier turnstile counts every lever pull and every stride. Set the two dials to the counts of the shorter route so the gate opens for the ferry queue.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Give each small action a cost of one.",
+      "Add the pulls and the strides; do not leave any out.",
+      "The shorter route uses twelve pulls and nine strides."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.cipher_dial",
+    "kind": "device",
+    "teaches": "cs.crypto.caesar_wheel",
+    "reinforces": [
+      "cs.bits.binary_counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "dial_shift": [
+        0,
+        25
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A brass dial on the observatory locker has been turned from its mark, and Leyla's note reads as nonsense. Turn the dial until the message becomes a shopping list.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The same turn is applied to every letter.",
+      "Try small shifts first; the alphabet wraps at the end.",
+      "A shift of three turns the note back into words."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_note",
+    "kind": "npc",
+    "teaches": "cs.crypto.caesar_wheel",
+    "reinforces": [
+      "cs.bits.binary_counting"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla has a note that looks like gibberish and a brass wheel with letters around it. She asks Yunoko why moving every letter by the same amount might hide a message.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Move one letter and see what it becomes.",
+      "The same move applies to all of them, and the alphabet wraps around.",
+      "Only twenty-six different shifts are possible, so a patient reader can try them all."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.cook_rush",
+    "kind": "npc",
+    "teaches": "cs.os.chore_order",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Breakfast is late and the cook has five chores with different deadlines. She asks Yunoko which one to start while the bread is still warm.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Look at which chore must finish soonest.",
+      "A late chore first can make an early one miss its time.",
+      "Start with the toast, then the eggs, then the dishes."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.chore_cards",
+    "kind": "margin",
+    "teaches": "cs.os.chore_order",
+    "reinforces": [
+      "cs.algo.recipe"
+    ],
+    "difficulty": 1,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "waypoints": [
+        4,
+        8
+      ],
+      "obstacles": [
+        1,
+        4
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "The chore cards are pinned around the canteen kitchen with their finish times. Draw the order the cook should follow so no card is left waiting past its mark.",
+    "goal": "path_connect",
+    "hints": [
+      "The route should visit the earliest deadline first.",
+      "Order matters more than distance between the cards.",
+      "Pass the toast, then the eggs, then the bread, then the dishes."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.test_bench",
+    "kind": "device",
+    "teaches": "cs.logic.truth_table",
+    "reinforces": [
+      "cs.logic.and_or",
+      "cs.logic.not_switch"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "switch_a": [
+        0,
+        1
+      ],
+      "switch_b": [
+        0,
+        1
+      ],
+      "switch_c": [
+        0,
+        1
+      ],
+      "target_reading": [
+        8,
+        8
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The circuit shop test bench reports the lamp for whatever three switches are set right now. Dara wants a record of every combination before trusting the lamp's lost rule.",
+    "goal": "device_calibrate",
+    "hints": [
+      "There are eight combinations for three switches.",
+      "Do not skip the cases where the lamp stays dark.",
+      "Go through all eight rows, dark ones included."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.pattern_grid",
+    "kind": "margin",
+    "teaches": "cs.logic.truth_table",
+    "reinforces": [
+      "cs.logic.and_or",
+      "cs.logic.not_switch"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "labelled_points": [
+        6,
+        8
+      ],
+      "margin": [
+        0.1,
+        0.3
+      ]
+    },
+    "setup": "The lamp's eight cases are chalked as a grid of dots on the shop floor, the lit ones ringed. Draw one straight line that keeps the lit cases on one side and the dark ones on the other.",
+    "goal": "linear_classify",
+    "hints": [
+      "Look at where the lit dots sit as a group.",
+      "A straight line can separate them if you angle it between the groups.",
+      "Draw the line just above the lit row, sloping down to the right."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.tape_rack",
+    "kind": "device",
+    "teaches": "cs.algo.binary_search",
+    "reinforces": [
+      "cs.algo.linear_search"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "low_shelf": [
+        0,
+        63
+      ],
+      "high_shelf": [
+        0,
+        63
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The tape rack is sorted, and one reel makes the reader stutter. Kenji wants the faulty reel found without walking every shelf, so set the two ends of the shelf you still trust.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Pick the middle tape of the remaining shelf.",
+      "Each look should throw away half the shelf.",
+      "After six halvings, a shelf of sixty-four is down to one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.gauss_shelves",
+    "kind": "npc",
+    "teaches": "cs.algo.binary_search",
+    "reinforces": [
+      "cs.algo.linear_search"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Gauss counts the tapes from the far end and grumbles that Kenji checks them one by one. He asks Yunoko why looking at the middle first is worth more than starting at the front.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "What happens to the shelf after one middle look?",
+      "The sorted order tells you which half can be dropped.",
+      "Each look throws away half the shelf, so sixty-four tapes take six looks."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.soup_vendor",
+    "kind": "device",
+    "teaches": "cs.auto.vending_machine",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.logic.not_switch"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "coin": [
+        0,
+        1
+      ],
+      "button": [
+        0,
+        1
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The canteen vending machine pours soup only after a coin and then a button, and it sulks if they come in the wrong order. Set the two inputs so the cup drops.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch the little lamp between actions.",
+      "The machine remembers whether it has taken a coin.",
+      "Drop the coin first, then press the button."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mika_vendor",
+    "kind": "npc",
+    "teaches": "cs.auto.vending_machine",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.logic.not_switch"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Mika pressed the soup button before paying and the machine went dark. She wants to know why the same buttons work in one order and not the other.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "What does the machine have to remember between presses?",
+      "It only needs to know which situation it is in.",
+      "Idle, paid, pouring: a button means something different in each."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.terminal_chain",
+    "kind": "explore",
+    "teaches": "cs.ds.linked_list",
+    "reinforces": [
+      "cs.ds.line_of_crates",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        25,
+        55
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "The server floor terminals are cabled in a chain, each tag naming the next machine. Walk the chain from the first terminal to the marked machine holding the backup.",
+    "goal": "explore_reach",
+    "hints": [
+      "Read each cable tag before moving on.",
+      "You cannot skip a terminal; each tag only names the next.",
+      "The backup is the fifth machine, four tags from the start."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.cable_tags",
+    "kind": "device",
+    "teaches": "cs.ds.linked_list",
+    "reinforces": [
+      "cs.ds.line_of_crates",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "previous_link": [
+        0,
+        15
+      ],
+      "next_link": [
+        0,
+        15
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A new terminal must go into the cable chain without unplugging the rest. Dara has two tags to edit: the one pointing in and the one pointing out.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Only the two neighbouring tags need to change.",
+      "The new terminal takes the old next address and gives its own to the one before.",
+      "Point the previous tag at the new machine, and the new tag at the old next one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.post_office",
+    "kind": "npc",
+    "teaches": "cs.net.packet_postcard",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "A long letter to the mainland will not fit through the post slot. The clerk asks Yunoko how to send it in pieces that the far end can put back together.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Cut the letter into small cards.",
+      "Number them so the receiver knows the order.",
+      "A missing card is easier to resend than a whole letter."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.postcard_bundle",
+    "kind": "discovery",
+    "teaches": "cs.net.packet_postcard",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "distance": [
+        8,
+        18
+      ],
+      "radius": [
+        1.5,
+        2.5
+      ]
+    },
+    "setup": "A bundle of numbered postcards lies on the bench, each with one line of a letter and a stamp. Step closer and read them in order; the last card says who sent it.",
+    "goal": "explore_reach",
+    "hints": [
+      "Walk to the bench and pick up the bundle.",
+      "The numbers on the cards are the order, not the postmarks.",
+      "Lay them out by number and the sentence appears."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_intercepts",
+    "kind": "npc",
+    "teaches": "cs.crypto.frequency_analysis",
+    "reinforces": [
+      "cs.crypto.caesar_wheel"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla has a stack of intercepted weather notes and one symbol appears far too often. She asks Yunoko what that repetition might mean.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Count how often each mark appears.",
+      "Ordinary English leans on a few letters far more than the rest.",
+      "The most common mark usually stands for E."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.symbol_tally",
+    "kind": "margin",
+    "teaches": "cs.crypto.frequency_analysis",
+    "reinforces": [
+      "cs.crypto.caesar_wheel"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "labelled_points": [
+        8,
+        16
+      ],
+      "margin": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Leyla has tallied every symbol in the notes on the observatory wall. Draw a line that keeps the handful of common symbols apart from the long tail below them.",
+    "goal": "linear_classify",
+    "hints": [
+      "Look at the height of the tallest marks.",
+      "A small group sits well above the rest.",
+      "Draw the line below the top four tallies."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.npc.photo_lineup",
+    "kind": "npc",
+    "teaches": "cs.recur.factorial_chain",
+    "reinforces": [
+      "cs.recur.nested_boxes"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The dorm photo is tomorrow and Mika keeps rearranging five people, sure she has missed a line-up. She asks Yunoko how many orders there can be.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "For the first place, how many people can choose to stand there?",
+      "After one place is taken, the next has one fewer choice.",
+      "Five people give five times four times three times two times one orders."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.ordering_cards",
+    "kind": "margin",
+    "teaches": "cs.recur.factorial_chain",
+    "reinforces": [
+      "cs.recur.nested_boxes"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "waypoints": [
+        4,
+        7
+      ],
+      "obstacles": [
+        1,
+        4
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Five name cards are pinned around the common room and each ordering is a different walk between them. Draw one route that visits every card exactly once.",
+    "goal": "path_connect",
+    "hints": [
+      "Your path should touch each card once, no more.",
+      "A different walk for each arrangement; start anywhere.",
+      "Try a smooth arc through all five, then a second that crosses itself once."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.npc.mail_cart",
+    "kind": "npc",
+    "teaches": "cs.net.addressing",
+    "reinforces": [
+      "cs.bits.binary_counting",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Parcels for the annex, the reserve and the sea station share one cart, and the new helper keeps guessing wrong. The clerk asks Yunoko how a label can name a place exactly.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "A name has to belong to one place only.",
+      "Two parcels with the same code cannot be sorted apart.",
+      "Agree on the list first; the code itself means nothing."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.label_printer",
+    "kind": "device",
+    "teaches": "cs.net.addressing",
+    "reinforces": [
+      "cs.bits.binary_counting",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 2,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "label_bits": [
+        1,
+        8
+      ],
+      "target_reading": [
+        9,
+        16
+      ],
+      "tolerance": [
+        0,
+        7
+      ]
+    },
+    "setup": "The label printer stamps destination codes of a fixed width. Set that width so the cart can name its nine destinations without two places sharing a code.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Count the distinct codes a given width allows.",
+      "Each extra place in the code doubles the number of codes.",
+      "Three places give eight codes; four give sixteen, enough for nine."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.punch_mask",
+    "kind": "device",
+    "teaches": "cs.bits.bitwise_masks",
+    "reinforces": [
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "status_byte": [
+        255,
+        255
+      ],
+      "mask": [
+        0,
+        255
+      ],
+      "target_reading": [
+        6,
+        6
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A row of status lamps shows eight fan faults together, but the wall only reports the lamps the punch card lets through. Punch holes so only the two failing fans light.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Where the punch card has a hole, the fault lamp shows through.",
+      "A solid spot on the card forces the lamp dark no matter the fault.",
+      "Punch holes for the first and second lamps, and cover the rest."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.status_panel",
+    "kind": "explore",
+    "teaches": "cs.bits.bitwise_masks",
+    "reinforces": [
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        20,
+        40
+      ],
+      "radius": [
+        2,
+        3
+      ]
+    },
+    "setup": "The fan fault panel sits at the far end of the server floor. Walk to it and read the lit lamps so the workshop knows which two fans are out.",
+    "goal": "explore_reach",
+    "hints": [
+      "Walk to the panel and count only the lamps that are lit.",
+      "A lit lamp is a one, a dark one a zero.",
+      "Two low lamps are lit, which reads as six."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.folder_tree",
+    "kind": "explore",
+    "teaches": "cs.ds.tree",
+    "reinforces": [
+      "cs.ds.linked_list"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        20,
+        50
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "The archive server folders branch like a frozen tree, and a log is buried at the end of one branch. Walk from the first cabinet, choosing a branch at each fork, to the marked folder.",
+    "goal": "explore_reach",
+    "hints": [
+      "Start at the first cabinet and read each branch label.",
+      "At each fork pick one way; there is only one path to any folder.",
+      "Take the left branch twice, then the right one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_folders",
+    "kind": "npc",
+    "teaches": "cs.ds.tree",
+    "reinforces": [
+      "cs.ds.linked_list"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji cannot find a log and keeps climbing back to the root. He asks Yunoko why folders never need a loop to reach everything.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Notice that every folder has one way in.",
+      "Branches split but never join back.",
+      "One path from the root reaches each folder, so choose at each fork and never revisit."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.floe_map",
+    "kind": "explore",
+    "teaches": "cs.ds.graph",
+    "reinforces": [
+      "cs.ds.linked_list",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        30,
+        70
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "Ice floes drift in a loose web, and ropes mark which neighbours are close enough to cross. Walk from the near floe to the marked far floe using only roped neighbours.",
+    "goal": "explore_reach",
+    "hints": [
+      "Step only onto a floe tied to the one you are on.",
+      "The route does not need to be short, only connected.",
+      "Follow the rope chain east, then north, then east again."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.orbit_fox_path",
+    "kind": "creature",
+    "teaches": "cs.ds.graph",
+    "reinforces": [
+      "cs.ds.linked_list",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Kepler Reserve",
+      "The Floe Sea"
+    ],
+    "params": {
+      "radius": [
+        2,
+        6
+      ],
+      "speed": [
+        0.5,
+        2.0
+      ],
+      "tolerance": [
+        0.1,
+        0.4
+      ]
+    },
+    "setup": "An Orbit-fox patrols a ring of floes, circling its cache without ever leaving the ring. Sketch the loop its feet trace across the ice.",
+    "goal": "creature_law_match",
+    "hints": [
+      "Watch a full circuit before drawing.",
+      "The shape closes on itself around the cache.",
+      "A circle centred on the cache, with the fox's ring as its rim."
+    ],
+    "script": {
+      "intro": "dlg.orbit.intro",
+      "success": "dlg.orbit.win",
+      "fail": "dlg.orbit.miss"
+    }
+  },
+  {
+    "id": "enc.device.sorting_arms",
+    "kind": "device",
+    "teaches": "cs.complexity.big_o",
+    "reinforces": [
+      "cs.complexity.step_count",
+      "cs.algo.binary_search"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "pile_size": [
+        64,
+        512
+      ],
+      "work_factor": [
+        1,
+        10
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "Two sorting arms race on the server floor, and one is already collapsing as the pile doubles. Set the work budget so the steady arm finishes before the pile grows again.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Double the pile and watch the work, not the clock.",
+      "A steady factor keeps up; a climbing factor does not.",
+      "The arm that halves the pile each pass still wins at 512 cards."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_race",
+    "kind": "npc",
+    "teaches": "cs.complexity.big_o",
+    "reinforces": [
+      "cs.complexity.step_count",
+      "cs.algo.binary_search"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji bets on the sorting arm that looks faster today. He asks Yunoko which one will still finish when the pile is ten times bigger.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ignore the constant speed of each machine.",
+      "Look at how the work grows as the pile doubles.",
+      "The arm whose work grows gently keeps up; the one that collapses does not."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.moss_tiles",
+    "kind": "discovery",
+    "teaches": "cs.auto.cellular_automata",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        6,
+        14
+      ],
+      "radius": [
+        1.5,
+        2.5
+      ]
+    },
+    "setup": "On a warm bench Sofia has left a tray of tiles where moss grew overnight in a strict pattern. Walk to the tray and look at how each tile copies its neighbours.",
+    "goal": "explore_reach",
+    "hints": [
+      "Step up to the tray and compare each tile with the ones beside it.",
+      "No tile sees the bench; each follows only its neighbours.",
+      "The pattern repeats because the same rule runs everywhere."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.sofia_moss",
+    "kind": "npc",
+    "teaches": "cs.auto.cellular_automata",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Sofia is delighted that moss covered her bench in one night and wants to know how a pattern that neat could appear without a plan. She asks Yunoko to talk it through.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask what one tile can see.",
+      "Each tile copies a simple rule from its neighbours.",
+      "All tiles update at once, so the rule runs everywhere."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.log_scanner",
+    "kind": "device",
+    "teaches": "cs.lang.regex",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.logic.truth_table"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "pattern_length": [
+        3,
+        8
+      ],
+      "wildcard_count": [
+        0,
+        3
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The server log is a wall of lines and only the failed logins should light. Kenji wants one pattern that flags every failure without catching the rest.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Find the fixed text every failed line shares.",
+      "A wildcard stands for any letter; a repeat stands for zero or more.",
+      "Match failed, then any letters, then the word login."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_logs",
+    "kind": "npc",
+    "teaches": "cs.lang.regex",
+    "reinforces": [
+      "cs.algo.recipe",
+      "cs.logic.truth_table"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji has been reading the log line by line since morning. He asks Yunoko how a single short rule could stand in for a thousand lines.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Look for the part that never changes.",
+      "The changing part can be covered by a wildcard.",
+      "A star after a letter means zero or more of it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.job_switchboard",
+    "kind": "device",
+    "teaches": "cs.os.processes",
+    "reinforces": [
+      "cs.os.chore_order",
+      "cs.complexity.step_count"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "time_slice": [
+        1,
+        8
+      ],
+      "ready_jobs": [
+        2,
+        6
+      ],
+      "target_reading": [
+        0,
+        0
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "One old processor serves six jobs and a lamp blinks for each turn. Set the slice so every job gets a turn and none waits through the whole round.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Watch the lamp: each blink is one job's turn.",
+      "Rotate through the jobs instead of finishing one at a time.",
+      "A short turn, around two ticks, lets all six move each round."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.server_floor",
+    "kind": "explore",
+    "teaches": "cs.os.processes",
+    "reinforces": [
+      "cs.os.chore_order",
+      "cs.complexity.step_count"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        20,
+        45
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "The old processor's job lamps are at the far end of the server floor. Walk to the panel and watch one full round of blinks before reporting which job waits longest.",
+    "goal": "explore_reach",
+    "hints": [
+      "Walk to the job panel and stay for a whole round.",
+      "Count the blinks each job gets.",
+      "The job that never lights is the one being starved."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.sine_hare_gate",
+    "kind": "creature",
+    "teaches": "cs.ml.perceptron",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "amplitude": [
+        0.2,
+        1.0
+      ],
+      "frequency": [
+        0.5,
+        2.0
+      ],
+      "phase": [
+        0.0,
+        6.28
+      ],
+      "tolerance": [
+        0.1,
+        0.4
+      ]
+    },
+    "setup": "The reserve gate only opens for a creature whose hop it recognises, and the Sine-hare waits outside while the gate has forgotten its curve. Trace the hop so the gate lets it through.",
+    "goal": "creature_law_match",
+    "hints": [
+      "Watch a full hop before drawing.",
+      "The hop rises and falls in an even wave.",
+      "A smooth wave with the same height and spacing as the hare's path."
+    ],
+    "script": {
+      "intro": "dlg.creature.intro",
+      "success": "dlg.creature.win",
+      "fail": "dlg.creature.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_weights",
+    "kind": "npc",
+    "teaches": "cs.ml.perceptron",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.ds.line_of_crates"
+    ],
+    "difficulty": 3,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias has propped open the reserve gate because the hare cannot get in. He asks Yunoko how a gate could weigh a few senses and decide yes or no.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Give each sense a weight for how much it counts.",
+      "Add the weighted readings and compare the total with a set limit.",
+      "Some senses push the total up, others push it down."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.adder_bench",
+    "kind": "device",
+    "teaches": "cs.logic.half_adder",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "switch_a": [
+        0,
+        1
+      ],
+      "switch_b": [
+        0,
+        1
+      ],
+      "target_reading": [
+        4,
+        4
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The circuit bench has two switches and two lamps for adding two on-off numbers. Wire the lamps so the sum and the carry read correctly for every pair.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Add the pair: zero, one, one, or two.",
+      "The two needs its own bit, the carry.",
+      "Sum is one when the switches differ; carry is one when both are on."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.carry_sketch",
+    "kind": "margin",
+    "teaches": "cs.logic.half_adder",
+    "reinforces": [
+      "cs.logic.truth_table",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        4
+      ],
+      "obstacles": [
+        1,
+        2
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Two switch marks and two lamp marks are chalked on the bench, and the carry lamp must light only when both switches are on. Draw the carry route through both switch marks.",
+    "goal": "path_connect",
+    "hints": [
+      "The carry lamp needs a path from both switches.",
+      "A route through one switch alone is not enough.",
+      "Start at the left switch, pass the right one, and finish at the carry lamp."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.card_merge",
+    "kind": "device",
+    "teaches": "cs.algo.merge_sort",
+    "reinforces": [
+      "cs.algo.binary_search",
+      "cs.recur.factorial_chain"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "left_top": [
+        1,
+        9
+      ],
+      "right_top": [
+        1,
+        9
+      ],
+      "target_reading": [
+        1,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "Two tidy stacks of punch cards must become one ordered stack. Set the next card to lift so the merged run stays in order.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Compare the two top cards only.",
+      "Take the smaller top card each time.",
+      "When the left top is four and the right top is seven, take four."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.dara_cards",
+    "kind": "npc",
+    "teaches": "cs.algo.merge_sort",
+    "reinforces": [
+      "cs.algo.binary_search",
+      "cs.recur.factorial_chain"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Dara is sorting a run of punch cards by hand and losing track halfway. She asks Yunoko for a way that turns two tidy piles into one without reshuffling.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Split the run until each pile holds one card.",
+      "Then join two ordered piles by taking the smaller top card.",
+      "Repeat the join back up; each card is touched once per level."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  }
+]

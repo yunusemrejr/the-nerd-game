@@ -1,7 +1,7 @@
 //! Save slots on disk, written atomically and independently of webview storage.
 
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::UNIX_EPOCH;
@@ -60,27 +60,52 @@ impl SaveStore {
         let temp = self
             .root
             .join(format!(".{slot}.{}.{}.tmp", std::process::id(), id));
+        let mut file = fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temp)?;
         let result = (|| {
-            let mut file = fs::File::create(&temp)?;
             file.write_all(body)?;
             file.sync_all()?;
+            drop(file);
             fs::rename(&temp, self.path(slot))
         })();
-        if result.is_err() {
+        if let Err(err) = result {
             let _ = fs::remove_file(&temp);
+            return Err(err);
         }
-        result
+        #[cfg(unix)]
+        fs::File::open(&self.root)?.sync_all()?;
+        Ok(())
     }
 
     pub fn get(&self, slot: &str) -> std::io::Result<Option<Vec<u8>>> {
         if !valid_slot(slot) {
             return Ok(None);
         }
-        match fs::read(self.path(slot)) {
-            Ok(data) => Ok(Some(data)),
-            Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(err) => Err(err),
+        let path = self.path(slot);
+        let metadata = match fs::symlink_metadata(&path) {
+            Ok(metadata) => metadata,
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(err) => return Err(err),
+        };
+        if !metadata.file_type().is_file() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "save is not a regular file",
+            ));
         }
+        let mut data = Vec::new();
+        fs::File::open(path)?
+            .take(MAX_SAVE_BYTES as u64 + 1)
+            .read_to_end(&mut data)?;
+        if data.len() > MAX_SAVE_BYTES {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "save is larger than 2 MiB",
+            ));
+        }
+        Ok(Some(data))
     }
 
     pub fn delete(&self, slot: &str) -> std::io::Result<bool> {
@@ -190,6 +215,40 @@ mod tests {
         assert!(store.put("big", &vec![b'0'; MAX_SAVE_BYTES + 1]).is_err());
         assert!(!store.path("big").exists());
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn rejects_symlinked_slot() {
+        let dir = scratch_dir("symlink");
+        let store = SaveStore::new(dir.clone()).unwrap();
+        fs::write(dir.join("target"), b"secret").unwrap();
+        std::os::unix::fs::symlink(dir.join("target"), store.path("slot")).unwrap();
+        assert!(store.get("slot").is_err());
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn rejects_oversized_file() {
+        let dir = scratch_dir("oversized-file");
+        let store = SaveStore::new(dir.clone()).unwrap();
+        fs::write(store.path("slot"), vec![0; MAX_SAVE_BYTES + 1]).unwrap();
+        assert!(store.get("slot").is_err());
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn concurrent_writes_leave_one_complete_file() {
+        let dir = scratch_dir("concurrent");
+        let store = SaveStore::new(dir.clone()).unwrap();
+        let other = store.clone();
+        let thread = std::thread::spawn(move || other.put("slot", b"first").unwrap());
+        store.put("slot", b"second").unwrap();
+        thread.join().unwrap();
+        let value = store.get("slot").unwrap().unwrap();
+        assert!(value == b"first" || value == b"second");
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

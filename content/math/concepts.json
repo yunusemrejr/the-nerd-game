@@ -1,0 +1,1358 @@
+[
+  {
+    "id": "math.arith.counting",
+    "field": "math",
+    "sub": "arith",
+    "tier": 0,
+    "title": "Counting",
+    "prereq": [],
+    "tags": [
+      "counting"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player stacks ferry crates and counts how many reach the pier mark.",
+    "teachers": [
+      "enc.explore.counting"
+    ],
+    "eureka": "eur.math.counting"
+  },
+  {
+    "id": "math.arith.number_line",
+    "field": "math",
+    "sub": "arith",
+    "tier": 0,
+    "title": "The number line",
+    "prereq": [],
+    "tags": [
+      "number",
+      "line"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player walks a numbered pier in both directions to find a stranded crate.",
+    "teachers": [
+      "enc.explore.number_line"
+    ],
+    "eureka": "eur.math.number_line"
+  },
+  {
+    "id": "math.geo.shapes",
+    "field": "math",
+    "sub": "geo",
+    "tier": 0,
+    "title": "Shapes",
+    "prereq": [],
+    "tags": [
+      "shapes"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player fits differently shaped ice blocks into gaps in a dock wall.",
+    "teachers": [
+      "enc.explore.shapes"
+    ],
+    "eureka": "eur.math.shapes"
+  },
+  {
+    "id": "math.prob.chance",
+    "field": "math",
+    "sub": "prob",
+    "tier": 0,
+    "title": "Chance",
+    "prereq": [],
+    "tags": [
+      "chance"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player draws colored stones from Mika's covered bag and compares the draws.",
+    "teachers": [
+      "enc.explore.chance"
+    ],
+    "eureka": "eur.math.chance"
+  },
+  {
+    "id": "math.graph.paths",
+    "field": "math",
+    "sub": "graph",
+    "tier": 0,
+    "title": "Paths through a network",
+    "prereq": [],
+    "tags": [
+      "paths",
+      "through",
+      "network"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player guides Gauss along connected floor tiles to a charging point.",
+    "teachers": [
+      "enc.explore.paths"
+    ],
+    "eureka": "eur.math.paths"
+  },
+  {
+    "id": "math.logic.true_false",
+    "field": "math",
+    "sub": "logic",
+    "tier": 0,
+    "title": "True and false",
+    "prereq": [],
+    "tags": [
+      "true",
+      "false"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player sets two switches to open a door whose lamps show their states.",
+    "teachers": [
+      "enc.explore.true_false"
+    ],
+    "eureka": "eur.math.true_false"
+  },
+  {
+    "id": "math.arith.place_value",
+    "field": "math",
+    "sub": "arith",
+    "tier": 1,
+    "title": "Place value",
+    "prereq": [
+      "math.arith.counting"
+    ],
+    "tags": [
+      "place",
+      "value"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player bundles loose bolts into tens to stock the ferry crane.",
+    "teachers": [
+      "enc.device.place_value"
+    ],
+    "eureka": "eur.math.place_value"
+  },
+  {
+    "id": "math.arith.fractions",
+    "field": "math",
+    "sub": "arith",
+    "tier": 1,
+    "title": "Fractions",
+    "prereq": [
+      "math.arith.counting"
+    ],
+    "tags": [
+      "fractions"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player shares a round flatbread among the canteen crew using equal cuts.",
+    "teachers": [
+      "enc.device.fractions"
+    ],
+    "eureka": "eur.math.fractions"
+  },
+  {
+    "id": "math.geo.perimeter",
+    "field": "math",
+    "sub": "geo",
+    "tier": 1,
+    "title": "Perimeter",
+    "prereq": [
+      "math.geo.shapes"
+    ],
+    "tags": [
+      "perimeter"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player lays rope around a paddock to measure its boundary.",
+    "teachers": [
+      "enc.device.perimeter"
+    ],
+    "eureka": "eur.math.perimeter"
+  },
+  {
+    "id": "math.geo.area",
+    "field": "math",
+    "sub": "geo",
+    "tier": 1,
+    "title": "Area",
+    "prereq": [
+      "math.geo.shapes",
+      "math.arith.counting"
+    ],
+    "tags": [
+      "area"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player covers an observatory floor plan with equal square tiles.",
+    "teachers": [
+      "enc.device.area"
+    ],
+    "eureka": "eur.math.area"
+  },
+  {
+    "id": "math.alg.patterns",
+    "field": "math",
+    "sub": "alg",
+    "tier": 1,
+    "title": "Patterns and rules",
+    "prereq": [
+      "math.arith.counting"
+    ],
+    "tags": [
+      "patterns",
+      "rules"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player extends a row of seed trays by repeating its growing pattern.",
+    "teachers": [
+      "enc.device.patterns"
+    ],
+    "eureka": "eur.math.patterns"
+  },
+  {
+    "id": "math.stat.mean",
+    "field": "math",
+    "sub": "stat",
+    "tier": 1,
+    "title": "Mean as a balance point",
+    "prereq": [
+      "math.arith.counting",
+      "math.arith.number_line"
+    ],
+    "tags": [
+      "mean",
+      "balance",
+      "point"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player redistributes snow-depth markers until all sampling poles stand at the same height.",
+    "teachers": [
+      "enc.device.mean"
+    ],
+    "eureka": "eur.math.mean"
+  },
+  {
+    "id": "math.comb.arrangements",
+    "field": "math",
+    "sub": "comb",
+    "tier": 1,
+    "title": "Arrangements",
+    "prereq": [
+      "math.arith.counting"
+    ],
+    "tags": [
+      "arrangements"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player lines up different colored mugs in every possible order for a canteen shelf.",
+    "teachers": [
+      "enc.device.arrangements"
+    ],
+    "eureka": "eur.math.arrangements"
+  },
+  {
+    "id": "math.logic.and_or",
+    "field": "math",
+    "sub": "logic",
+    "tier": 1,
+    "title": "And and or",
+    "prereq": [
+      "math.logic.true_false"
+    ],
+    "tags": [
+      "and_or"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player rewires two switches to make a lamp respond to both switches or either switch.",
+    "teachers": [
+      "enc.device.and_or"
+    ],
+    "eureka": "eur.math.and_or"
+  },
+  {
+    "id": "math.alg.variables",
+    "field": "math",
+    "sub": "alg",
+    "tier": 2,
+    "title": "Variables",
+    "prereq": [
+      "math.alg.patterns",
+      "math.arith.place_value"
+    ],
+    "tags": [
+      "variables"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player slides a blank weight along a balance until it matches a known load.",
+    "teachers": [
+      "enc.device.variables"
+    ],
+    "eureka": "eur.math.variables"
+  },
+  {
+    "id": "math.alg.coordinates",
+    "field": "math",
+    "sub": "alg",
+    "tier": 2,
+    "title": "Coordinates",
+    "prereq": [
+      "math.arith.number_line",
+      "math.alg.patterns"
+    ],
+    "tags": [
+      "coordinates"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player plots ferry crates on a dock grid and sends Gauss to collect one.",
+    "teachers": [
+      "enc.margin.coordinates"
+    ],
+    "eureka": "eur.math.coordinates"
+  },
+  {
+    "id": "math.geo.pythagoras",
+    "field": "math",
+    "sub": "geo",
+    "tier": 2,
+    "title": "The Pythagorean theorem",
+    "prereq": [
+      "math.geo.area",
+      "math.geo.perimeter"
+    ],
+    "tags": [
+      "pythagorean",
+      "theorem"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player rearranges square tiles on the sides of a right triangle on the dome floor.",
+    "teachers": [
+      "enc.margin.pythagoras"
+    ],
+    "eureka": "eur.math.pythagoras"
+  },
+  {
+    "id": "math.prob.sample_space",
+    "field": "math",
+    "sub": "prob",
+    "tier": 2,
+    "title": "Possible outcomes",
+    "prereq": [
+      "math.prob.chance",
+      "math.comb.arrangements"
+    ],
+    "tags": [
+      "possible",
+      "outcomes"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player lays out every possible pair of draws from two marked spinners.",
+    "teachers": [
+      "enc.device.sample_space"
+    ],
+    "eureka": "eur.math.sample_space"
+  },
+  {
+    "id": "math.comb.combinations",
+    "field": "math",
+    "sub": "comb",
+    "tier": 2,
+    "title": "Combinations",
+    "prereq": [
+      "math.comb.arrangements",
+      "math.arith.counting"
+    ],
+    "tags": [
+      "combinations"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player chooses pairs of different feed scoops for the ranger without counting their order twice.",
+    "teachers": [
+      "enc.device.combinations"
+    ],
+    "eureka": "eur.math.combinations"
+  },
+  {
+    "id": "math.graph.trees",
+    "field": "math",
+    "sub": "graph",
+    "tier": 2,
+    "title": "Trees",
+    "prereq": [
+      "math.graph.paths",
+      "math.alg.patterns"
+    ],
+    "tags": [
+      "trees"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player connects Annex terminals with cables so every terminal is reachable without a loop.",
+    "teachers": [
+      "enc.margin.trees"
+    ],
+    "eureka": "eur.math.trees"
+  },
+  {
+    "id": "math.nt.primes",
+    "field": "math",
+    "sub": "nt",
+    "tier": 2,
+    "title": "Prime numbers",
+    "prereq": [
+      "math.arith.counting",
+      "math.arith.place_value"
+    ],
+    "tags": [
+      "prime",
+      "numbers"
+    ],
+    "zone": "The Archive",
+    "scene": "The player sorts numbered stones into equal rows and sets aside those with only two positive divisors.",
+    "teachers": [
+      "enc.device.primes"
+    ],
+    "eureka": "eur.math.primes"
+  },
+  {
+    "id": "math.stat.sampling",
+    "field": "math",
+    "sub": "stat",
+    "tier": 2,
+    "title": "Sampling",
+    "prereq": [
+      "math.stat.mean",
+      "math.prob.chance"
+    ],
+    "tags": [
+      "sampling"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player measures snow at selected floes and compares the sample mean with the mapped field.",
+    "teachers": [
+      "enc.device.sampling"
+    ],
+    "eureka": "eur.math.sampling"
+  },
+  {
+    "id": "math.alg.linear_equations",
+    "field": "math",
+    "sub": "alg",
+    "tier": 3,
+    "title": "Linear equations",
+    "prereq": [
+      "math.alg.variables",
+      "math.arith.number_line"
+    ],
+    "tags": [
+      "linear",
+      "equations"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player adjusts an unknown counterweight until both sides of Dara's lift balance.",
+    "teachers": [
+      "enc.discovery.linear_equations"
+    ],
+    "eureka": "eur.math.linear_equations"
+  },
+  {
+    "id": "math.alg.slope",
+    "field": "math",
+    "sub": "alg",
+    "tier": 3,
+    "title": "Slope",
+    "prereq": [
+      "math.alg.coordinates",
+      "math.arith.fractions"
+    ],
+    "tags": [
+      "slope"
+    ],
+    "zone": "Landing Cove",
+    "scene": "The player changes a ramp's rise and run to roll a crate onto the ferry.",
+    "teachers": [
+      "enc.discovery.slope"
+    ],
+    "eureka": "eur.math.slope"
+  },
+  {
+    "id": "math.trig.similar_triangles",
+    "field": "math",
+    "sub": "trig",
+    "tier": 3,
+    "title": "Similar triangles",
+    "prereq": [
+      "math.geo.pythagoras",
+      "math.arith.fractions"
+    ],
+    "tags": [
+      "similar",
+      "triangles"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player uses a small model and its shadow to estimate the height of the observatory dome.",
+    "teachers": [
+      "enc.discovery.similar_triangles"
+    ],
+    "eureka": "eur.math.similar_triangles"
+  },
+  {
+    "id": "math.linalg.vectors",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 3,
+    "title": "Vectors",
+    "prereq": [
+      "math.alg.coordinates",
+      "math.geo.pythagoras"
+    ],
+    "tags": [
+      "vectors"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player combines two drawn displacements to steer a sled around a crack in the ice.",
+    "teachers": [
+      "enc.discovery.vectors"
+    ],
+    "eureka": "eur.math.vectors"
+  },
+  {
+    "id": "math.nt.modular_arithmetic",
+    "field": "math",
+    "sub": "nt",
+    "tier": 3,
+    "title": "Modular arithmetic",
+    "prereq": [
+      "math.arith.number_line",
+      "math.alg.patterns"
+    ],
+    "tags": [
+      "modular",
+      "arithmetic"
+    ],
+    "zone": "The Archive",
+    "scene": "The player turns a numbered archive dial through repeated steps and watches it wrap around.",
+    "teachers": [
+      "enc.discovery.modular_arithmetic"
+    ],
+    "eureka": "eur.math.modular_arithmetic"
+  },
+  {
+    "id": "math.proof.counterexample",
+    "field": "math",
+    "sub": "proof",
+    "tier": 3,
+    "title": "Counterexamples",
+    "prereq": [
+      "math.nt.primes",
+      "math.logic.and_or"
+    ],
+    "tags": [
+      "counterexamples"
+    ],
+    "zone": "The Archive",
+    "scene": "The player finds one numbered stone that breaks a claim about all odd numbers.",
+    "teachers": [
+      "enc.discovery.counterexample"
+    ],
+    "eureka": "eur.math.counterexample"
+  },
+  {
+    "id": "math.topo.mobius_strip",
+    "field": "math",
+    "sub": "topo",
+    "tier": 3,
+    "title": "The Möbius strip",
+    "prereq": [
+      "math.geo.shapes",
+      "math.geo.perimeter"
+    ],
+    "tags": [
+      "mbius",
+      "strip"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player twists a paper strip before joining its ends and traces along its single surface.",
+    "teachers": [
+      "enc.discovery.mobius_strip"
+    ],
+    "eureka": "eur.math.mobius_strip"
+  },
+  {
+    "id": "math.fractal.self_similarity",
+    "field": "math",
+    "sub": "fractal",
+    "tier": 3,
+    "title": "Self-similarity",
+    "prereq": [
+      "math.alg.patterns",
+      "math.geo.shapes"
+    ],
+    "tags": [
+      "selfsimilarity"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player assembles a branching paper fern from smaller copies of the same pattern.",
+    "teachers": [
+      "enc.discovery.self_similarity"
+    ],
+    "eureka": "eur.math.self_similarity"
+  },
+  {
+    "id": "math.stat.std_dev",
+    "field": "math",
+    "sub": "stat",
+    "tier": 3,
+    "title": "Standard deviation",
+    "prereq": [
+      "math.stat.mean"
+    ],
+    "tags": [
+      "standard_deviation",
+      "spread"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player compares two sets of snow-depth markers with the same mean and adjusts their spread until their standard deviations match.",
+    "teachers": [
+      "enc.explore.snow_spread"
+    ],
+    "eureka": "eur.math.std_dev"
+  },
+  {
+    "id": "math.alg.quadratics",
+    "field": "math",
+    "sub": "alg",
+    "tier": 4,
+    "title": "Quadratic functions",
+    "prereq": [
+      "math.alg.linear_equations",
+      "math.geo.area"
+    ],
+    "tags": [
+      "quadratic",
+      "functions"
+    ],
+    "zone": "Pendulum Hall",
+    "scene": "The player changes the settings of a sketch cannon until its parabolic arc clears a bench.",
+    "teachers": [
+      "enc.explore.quadratics"
+    ],
+    "eureka": "eur.math.quadratics"
+  },
+  {
+    "id": "math.alg.exponentials",
+    "field": "math",
+    "sub": "alg",
+    "tier": 4,
+    "title": "Exponential growth",
+    "prereq": [
+      "math.alg.patterns",
+      "math.alg.variables"
+    ],
+    "tags": [
+      "exponential",
+      "growth"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player doubles a row of marker lights at each step to model a growing population.",
+    "teachers": [
+      "enc.explore.exponentials"
+    ],
+    "eureka": "eur.math.exponentials"
+  },
+  {
+    "id": "math.trig.unit_circle",
+    "field": "math",
+    "sub": "trig",
+    "tier": 4,
+    "title": "Sine and cosine on a circle",
+    "prereq": [
+      "math.trig.similar_triangles",
+      "math.alg.coordinates"
+    ],
+    "tags": [
+      "sine",
+      "cosine",
+      "circle"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player tracks an Orbit-fox around a circular pen and projects its position onto two axes.",
+    "teachers": [
+      "enc.explore.unit_circle"
+    ],
+    "eureka": "eur.math.unit_circle"
+  },
+  {
+    "id": "math.calc.limits",
+    "field": "math",
+    "sub": "calc",
+    "tier": 4,
+    "title": "Limits",
+    "prereq": [
+      "math.alg.slope",
+      "math.arith.fractions"
+    ],
+    "tags": [
+      "limits"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player moves a measuring point closer and closer to a marked point on a curved track.",
+    "teachers": [
+      "enc.explore.limits"
+    ],
+    "eureka": "eur.math.limits"
+  },
+  {
+    "id": "math.linalg.dot_product",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 4,
+    "title": "Dot product",
+    "prereq": [
+      "math.linalg.vectors",
+      "math.geo.pythagoras"
+    ],
+    "tags": [
+      "product"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player projects a sled's displacement onto a marked route to measure progress along it.",
+    "teachers": [
+      "enc.explore.dot_product"
+    ],
+    "eureka": "eur.math.dot_product"
+  },
+  {
+    "id": "math.prob.conditional_probability",
+    "field": "math",
+    "sub": "prob",
+    "tier": 4,
+    "title": "Conditional probability",
+    "prereq": [
+      "math.prob.sample_space",
+      "math.arith.fractions"
+    ],
+    "tags": [
+      "conditional",
+      "probability"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player sorts recorded spinner pairs by the first result and compares the remaining outcomes.",
+    "teachers": [
+      "enc.explore.conditional_probability"
+    ],
+    "eureka": "eur.math.conditional_probability"
+  },
+  {
+    "id": "math.nt.euclidean_algorithm",
+    "field": "math",
+    "sub": "nt",
+    "tier": 4,
+    "title": "Euclid's algorithm",
+    "prereq": [
+      "math.nt.modular_arithmetic",
+      "math.geo.area"
+    ],
+    "tags": [
+      "euclids",
+      "algorithm"
+    ],
+    "zone": "The Archive",
+    "scene": "The player repeatedly cuts the largest square tiles from a rectangular archive floor to find a common measure.",
+    "teachers": [
+      "enc.explore.euclidean_algorithm"
+    ],
+    "eureka": "eur.math.euclidean_algorithm"
+  },
+  {
+    "id": "math.proof.induction",
+    "field": "math",
+    "sub": "proof",
+    "tier": 4,
+    "title": "Mathematical induction",
+    "prereq": [
+      "math.alg.patterns",
+      "math.proof.counterexample"
+    ],
+    "tags": [
+      "mathematical",
+      "induction"
+    ],
+    "zone": "The Archive",
+    "scene": "The player builds a first domino bridge and checks that each standing section can raise the next.",
+    "teachers": [
+      "enc.explore.induction"
+    ],
+    "eureka": "eur.math.induction"
+  },
+  {
+    "id": "math.alg.complex_numbers",
+    "field": "math",
+    "sub": "alg",
+    "tier": 4,
+    "title": "Complex numbers",
+    "prereq": [
+      "math.alg.quadratics"
+    ],
+    "tags": [
+      "complex",
+      "rotation",
+      "imaginary"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player turns a door lock by multiplying points on its real and i-axis pad by i and watches each point rotate a quarter turn.",
+    "teachers": [
+      "enc.device.complex_lock"
+    ],
+    "eureka": "eur.math.complex_numbers"
+  },
+  {
+    "id": "math.alg.logarithms",
+    "field": "math",
+    "sub": "alg",
+    "tier": 5,
+    "title": "Logarithms",
+    "prereq": [
+      "math.alg.exponentials",
+      "math.alg.linear_equations"
+    ],
+    "tags": [
+      "logarithms"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player finds how many doublings a pool sensor needs to reach a marked scale.",
+    "teachers": [
+      "enc.device.logarithms"
+    ],
+    "eureka": "eur.math.logarithms"
+  },
+  {
+    "id": "math.calc.derivative",
+    "field": "math",
+    "sub": "calc",
+    "tier": 5,
+    "title": "Derivative as instantaneous slope",
+    "prereq": [
+      "math.calc.limits",
+      "math.alg.slope"
+    ],
+    "tags": [
+      "derivative",
+      "instantaneous",
+      "slope"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player narrows two markers on a curved track and watches the secant line approach a tangent.",
+    "teachers": [
+      "enc.device.derivative"
+    ],
+    "eureka": "eur.math.derivative"
+  },
+  {
+    "id": "math.calc.integral",
+    "field": "math",
+    "sub": "calc",
+    "tier": 5,
+    "title": "Integral as accumulated area",
+    "prereq": [
+      "math.calc.limits",
+      "math.geo.area"
+    ],
+    "tags": [
+      "integral",
+      "accumulated",
+      "area"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player fills a pool with narrow measured strips under a changing flow graph.",
+    "teachers": [
+      "enc.device.integral"
+    ],
+    "eureka": "eur.math.integral"
+  },
+  {
+    "id": "math.linalg.matrices",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 5,
+    "title": "Matrices as transformations",
+    "prereq": [
+      "math.linalg.vectors",
+      "math.alg.coordinates"
+    ],
+    "tags": [
+      "matrices",
+      "transformations"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player changes a two by two transformation and watches it stretch and shear a floor grid.",
+    "teachers": [
+      "enc.device.matrices"
+    ],
+    "eureka": "eur.math.matrices"
+  },
+  {
+    "id": "math.prob.bayes",
+    "field": "math",
+    "sub": "prob",
+    "tier": 5,
+    "title": "Bayes' rule",
+    "prereq": [
+      "math.prob.conditional_probability",
+      "math.prob.sample_space"
+    ],
+    "tags": [
+      "bayes",
+      "rule"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player sorts tagged animal sightings by test result and compares marked groups with the full group.",
+    "teachers": [
+      "enc.device.bayes"
+    ],
+    "eureka": "eur.math.bayes"
+  },
+  {
+    "id": "math.topo.euler_characteristic",
+    "field": "math",
+    "sub": "topo",
+    "tier": 5,
+    "title": "Euler characteristic",
+    "prereq": [
+      "math.graph.trees",
+      "math.geo.shapes"
+    ],
+    "tags": [
+      "euler",
+      "characteristic"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player counts vertices, edges and faces on a closed polyhedral dome model.",
+    "teachers": [
+      "enc.device.euler_characteristic"
+    ],
+    "eureka": "eur.math.euler_characteristic"
+  },
+  {
+    "id": "math.fractal.koch_curve",
+    "field": "math",
+    "sub": "fractal",
+    "tier": 5,
+    "title": "Koch curve",
+    "prereq": [
+      "math.fractal.self_similarity",
+      "math.geo.perimeter"
+    ],
+    "tags": [
+      "koch",
+      "curve"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player replaces each segment of a snowflake outline with four smaller segments over several rounds.",
+    "teachers": [
+      "enc.device.koch_curve"
+    ],
+    "eureka": "eur.math.koch_curve"
+  },
+  {
+    "id": "math.calc.series",
+    "field": "math",
+    "sub": "calc",
+    "tier": 6,
+    "title": "Infinite series",
+    "prereq": [
+      "math.calc.limits",
+      "math.alg.exponentials"
+    ],
+    "tags": [
+      "infinite",
+      "series"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player adds ever smaller strips to a greenhouse plot and watches their total approach a boundary.",
+    "teachers": [
+      "enc.margin.series"
+    ],
+    "eureka": "eur.math.series"
+  },
+  {
+    "id": "math.linalg.determinant",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 6,
+    "title": "Determinant as signed area scaling",
+    "prereq": [
+      "math.linalg.matrices",
+      "math.geo.area"
+    ],
+    "tags": [
+      "determinant",
+      "signed",
+      "area"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player transforms an oriented square on the Annex floor and compares its signed area with the original.",
+    "teachers": [
+      "enc.device.determinant"
+    ],
+    "eureka": "eur.math.determinant"
+  },
+  {
+    "id": "math.stat.normal_distribution",
+    "field": "math",
+    "sub": "stat",
+    "tier": 6,
+    "title": "The normal distribution",
+    "prereq": [
+      "math.stat.mean",
+      "math.stat.sampling",
+      "math.stat.std_dev"
+    ],
+    "tags": [
+      "normal",
+      "distribution"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player fits a bell-shaped model to a symmetric histogram of repeated simulated measurements.",
+    "teachers": [
+      "enc.device.normal_distribution"
+    ],
+    "eureka": "eur.math.normal_distribution"
+  },
+  {
+    "id": "math.comb.pigeonhole",
+    "field": "math",
+    "sub": "comb",
+    "tier": 6,
+    "title": "Pigeonhole principle",
+    "prereq": [
+      "math.comb.combinations",
+      "math.arith.counting"
+    ],
+    "tags": [
+      "pigeonhole",
+      "principle"
+    ],
+    "zone": "Basecamp Bernoulli",
+    "scene": "The player places more labeled parcels than lockers and finds a locker that must hold at least two.",
+    "teachers": [
+      "enc.explore.pigeonhole"
+    ],
+    "eureka": "eur.math.pigeonhole"
+  },
+  {
+    "id": "math.nt.fermats_little_theorem",
+    "field": "math",
+    "sub": "nt",
+    "tier": 6,
+    "title": "Fermat's little theorem",
+    "prereq": [
+      "math.nt.euclidean_algorithm",
+      "math.nt.primes",
+      "math.alg.exponentials"
+    ],
+    "tags": [
+      "fermats",
+      "little",
+      "theorem"
+    ],
+    "zone": "The Archive",
+    "scene": "The player cycles nonzero residues on a prime-numbered dial and compares their powers.",
+    "teachers": [
+      "enc.device.fermats_little_theorem"
+    ],
+    "eureka": "eur.math.fermats_little_theorem"
+  },
+  {
+    "id": "math.proof.contradiction",
+    "field": "math",
+    "sub": "proof",
+    "tier": 6,
+    "title": "Proof by contradiction",
+    "prereq": [
+      "math.proof.counterexample",
+      "math.proof.induction"
+    ],
+    "tags": [
+      "proof",
+      "contradiction"
+    ],
+    "zone": "The Archive",
+    "scene": "The player assumes two odd-sized stacks combine to make an odd-sized stack and pairs their blocks until the assumption leads to a contradiction.",
+    "teachers": [
+      "enc.npc.contradiction"
+    ],
+    "eureka": "eur.math.contradiction"
+  },
+  {
+    "id": "math.calc.taylor_series",
+    "field": "math",
+    "sub": "calc",
+    "tier": 7,
+    "title": "Taylor series",
+    "prereq": [
+      "math.calc.series",
+      "math.calc.derivative"
+    ],
+    "tags": [
+      "taylor",
+      "series"
+    ],
+    "zone": "Euler Observatory",
+    "scene": "The player adds successive local polynomial terms to match a curve near a marked point.",
+    "teachers": [
+      "enc.discovery.taylor_series"
+    ],
+    "eureka": "eur.math.taylor_series"
+  },
+  {
+    "id": "math.linalg.eigenvectors",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 7,
+    "title": "Eigenvectors",
+    "prereq": [
+      "math.linalg.matrices",
+      "math.linalg.determinant"
+    ],
+    "tags": [
+      "eigenvectors"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player stretches a floor grid and finds arrows whose directions remain on the same line.",
+    "teachers": [
+      "enc.discovery.eigenvectors"
+    ],
+    "eureka": "eur.math.eigenvectors"
+  },
+  {
+    "id": "math.stat.central_limit_theorem",
+    "field": "math",
+    "sub": "stat",
+    "tier": 7,
+    "title": "Central limit theorem",
+    "prereq": [
+      "math.stat.normal_distribution",
+      "math.stat.sampling",
+      "math.stat.std_dev"
+    ],
+    "tags": [
+      "central",
+      "limit",
+      "theorem"
+    ],
+    "zone": "The Floe Sea",
+    "scene": "The player repeatedly samples independent simulated measurements and compares the distribution of their standardized averages with a bell curve.",
+    "teachers": [
+      "enc.discovery.central_limit_theorem"
+    ],
+    "eureka": "eur.math.central_limit_theorem"
+  },
+  {
+    "id": "math.nt.rsa",
+    "field": "math",
+    "sub": "nt",
+    "tier": 7,
+    "title": "The RSA idea",
+    "prereq": [
+      "math.nt.fermats_little_theorem",
+      "math.nt.euclidean_algorithm"
+    ],
+    "tags": [
+      "idea"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player locks a small numbered message with a public exponent and opens it with its matching private exponent.",
+    "teachers": [
+      "enc.discovery.rsa"
+    ],
+    "eureka": "eur.math.rsa"
+  },
+  {
+    "id": "math.fractal.mandelbrot",
+    "field": "math",
+    "sub": "fractal",
+    "tier": 7,
+    "title": "The Mandelbrot set",
+    "prereq": [
+      "math.fractal.self_similarity",
+      "math.alg.quadratics",
+      "math.alg.complex_numbers"
+    ],
+    "tags": [
+      "mandelbrot"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player iterates a complex-number rule for points on a screen and colors them by whether they escape within a chosen number of steps.",
+    "teachers": [
+      "enc.discovery.mandelbrot"
+    ],
+    "eureka": "eur.math.mandelbrot"
+  },
+  {
+    "id": "math.proof.cantor_diagonal",
+    "field": "math",
+    "sub": "proof",
+    "tier": 8,
+    "title": "Cantor's diagonal argument",
+    "prereq": [
+      "math.proof.contradiction",
+      "math.proof.induction"
+    ],
+    "tags": [
+      "cantors",
+      "diagonal",
+      "argument"
+    ],
+    "zone": "The Archive",
+    "scene": "The player flips diagonal digits in a proposed list of infinite binary sequences to construct a missing sequence.",
+    "teachers": [
+      "enc.explore.cantor_diagonal"
+    ],
+    "eureka": "eur.math.cantor_diagonal"
+  },
+  {
+    "id": "math.prob.markov_stationary",
+    "field": "math",
+    "sub": "prob",
+    "tier": 8,
+    "title": "Stationary distributions",
+    "prereq": [
+      "math.linalg.matrices",
+      "math.prob.conditional_probability"
+    ],
+    "tags": [
+      "stationary",
+      "distributions"
+    ],
+    "zone": "Kepler Reserve",
+    "scene": "The player adjusts transition chances between animal paddocks until the distribution of a simulated population stays unchanged from one step to the next.",
+    "teachers": [
+      "enc.device.markov_stationary"
+    ],
+    "eureka": "eur.math.markov_stationary"
+  },
+  {
+    "id": "math.graph.eulerian_paths",
+    "field": "math",
+    "sub": "graph",
+    "tier": 8,
+    "title": "Eulerian paths",
+    "prereq": [
+      "math.graph.trees",
+      "math.proof.induction"
+    ],
+    "tags": [
+      "eulerian",
+      "paths"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player traces every corridor of an Annex floor plan exactly once and compares plans with different numbers of odd-degree junctions.",
+    "teachers": [
+      "enc.device.eulerian_paths"
+    ],
+    "eureka": "eur.math.eulerian_paths"
+  },
+  {
+    "id": "math.stat.bayesian_updating",
+    "field": "math",
+    "sub": "stat",
+    "tier": 8,
+    "title": "Bayesian updating",
+    "prereq": [
+      "math.prob.bayes",
+      "math.stat.normal_distribution"
+    ],
+    "tags": [
+      "bayesian",
+      "updating"
+    ],
+    "zone": "Carnot Springs",
+    "scene": "The player updates a range of pool sensor estimates as simulated measurements arrive one at a time.",
+    "teachers": [
+      "enc.device.bayesian_updating"
+    ],
+    "eureka": "eur.math.bayesian_updating"
+  },
+  {
+    "id": "math.calc.fourier_l2",
+    "field": "math",
+    "sub": "calc",
+    "tier": 9,
+    "title": "Fourier series in mean square",
+    "prereq": [
+      "math.calc.series",
+      "math.trig.unit_circle",
+      "math.calc.integral"
+    ],
+    "tags": [
+      "fourier",
+      "series",
+      "mean"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player adds harmonics to a signal and watches its average squared approximation error shrink.",
+    "teachers": [
+      "enc.explore.fourier_l2"
+    ],
+    "eureka": "eur.math.fourier_l2"
+  },
+  {
+    "id": "math.linalg.singular_value_decomposition",
+    "field": "math",
+    "sub": "linalg",
+    "tier": 9,
+    "title": "Singular value decomposition",
+    "prereq": [
+      "math.linalg.eigenvectors",
+      "math.linalg.matrices"
+    ],
+    "tags": [
+      "singular",
+      "value",
+      "decomposition"
+    ],
+    "zone": "Turing Annex",
+    "scene": "The player separates a grid transformation into a rotation or reflection, a stretch, and another rotation or reflection.",
+    "teachers": [
+      "enc.explore.singular_value_decomposition"
+    ],
+    "eureka": "eur.math.singular_value_decomposition"
+  },
+  {
+    "id": "math.topo.hausdorff_dimension",
+    "field": "math",
+    "sub": "topo",
+    "tier": 9,
+    "title": "Hausdorff dimension",
+    "prereq": [
+      "math.fractal.koch_curve",
+      "math.calc.limits",
+      "math.alg.logarithms"
+    ],
+    "tags": [
+      "hausdorff",
+      "dimension"
+    ],
+    "zone": "Fourier Greenhouses",
+    "scene": "The player covers a branching fractal model with shrinking patches and compares how the required cover cost changes with dimension.",
+    "teachers": [
+      "enc.explore.hausdorff_dimension"
+    ],
+    "eureka": "eur.math.hausdorff_dimension"
+  },
+  {
+    "id": "math.logic.incompleteness",
+    "field": "math",
+    "sub": "logic",
+    "tier": 9,
+    "title": "Gödel's incompleteness idea",
+    "prereq": [
+      "math.proof.cantor_diagonal",
+      "math.proof.induction"
+    ],
+    "tags": [
+      "gdels",
+      "incompleteness",
+      "idea"
+    ],
+    "zone": "The Archive",
+    "scene": "The player builds a coded statement that refers to its own provability and follows what a consistent formal system can establish about it.",
+    "teachers": [
+      "enc.device.incompleteness"
+    ],
+    "eureka": "eur.math.incompleteness"
+  }
+]

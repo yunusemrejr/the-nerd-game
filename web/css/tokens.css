@@ -1,0 +1,14 @@
+:root {
+  --paper: #EEF3FA;
+  --shade: #DCE5F2;
+  --grid: #B8C7E0;
+  --ink: #0F1B3D;
+  --soft: #3A4A78;
+  --blue: #2457E6;
+  --red: #F0412D;
+  --green: #1FA971;
+  --yellow: #FFD23F;
+  --amber: #FFB04A;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}

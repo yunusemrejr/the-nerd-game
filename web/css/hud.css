@@ -1,0 +1,365 @@
+/* HUD: everything the player sees while walking. Panels are paper; pen colours
+   keep their meaning (red = you, blue = given by the world, yellow = next). */
+.hud,
+.dialogue {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud [hidden],
+.dialogue [hidden] {
+  display: none !important;
+}
+
+.hud .paper,
+.dialogue .paper {
+  pointer-events: none;
+}
+
+.hud button,
+.dialogue button {
+  pointer-events: auto;
+}
+
+/* The paper's clip-path cuts the border at the corner; this draws the cut. */
+.cut-corner::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 10px;
+  width: 17px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 0;
+  transform: rotate(-45deg);
+}
+
+.keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font: 700 13px/1 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* Compass: a strip that slides under a fixed red caret. */
+.compass {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(460px, 52vw);
+  height: 62px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.compass-strip {
+  position: relative;
+  height: 30px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.compass-track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transition: transform 100ms linear;
+}
+
+.compass.jump .compass-track {
+  transition: none;
+}
+
+.compass-ticks {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.compass-degree,
+.compass-cardinal {
+  fill: var(--soft);
+  font: 700 12px system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.compass-cardinal {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.compass-north {
+  font-size: 19px;
+}
+
+.compass-caret {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  width: 14px;
+  height: 10px;
+  margin-left: -7px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.compass-degrees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 41px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Zone banner: slides in on a zone change, out after three seconds. */
+.zone {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 20px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 240ms cubic-bezier(.2, .8, .2, 1), transform 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.zone.in {
+  opacity: 1;
+  transform: none;
+}
+
+.zone.leaving {
+  transition-duration: 480ms;
+}
+
+.zone svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.zone-plain {
+  font-weight: 700;
+  font-size: 25px;
+}
+
+/* Quest card: collapsible, toggled with Q. */
+.quest {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: min(280px, 30vw);
+  padding: 4px 12px 8px;
+}
+
+.quest-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.quest-head:hover {
+  background: none;
+}
+
+.quest-head .eyebrow {
+  grid-column: 1;
+  margin: 0;
+}
+
+.quest-head .keycap {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.quest-title {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.quest-now {
+  display: none;
+  grid-column: 1;
+  grid-row: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quest.collapsed {
+  padding-bottom: 4px;
+}
+
+.quest.collapsed .eyebrow,
+.quest.collapsed .quest-title,
+.quest.collapsed .quest-steps {
+  display: none;
+}
+
+.quest.collapsed .quest-now {
+  display: block;
+}
+
+.quest-steps {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-steps li {
+  position: relative;
+  margin: 0 0 6px;
+  padding: 2px 4px 2px 24px;
+}
+
+.quest-steps li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.quest-steps .now {
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.quest-steps .now::before {
+  background: var(--ink);
+}
+
+.quest-steps .done {
+  color: var(--soft);
+  text-decoration: line-through;
+}
+
+.quest-steps .done::before {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* Ring map: a dial of paper, redrawn only when a map message arrives. */
+.map {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+
+.map-canvas {
+  display: block;
+  width: 136px;
+  height: 136px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.stats {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.prompt {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 24px 8px 12px;
+  font-size: 18px;
+}
+
+.prompt .keycap {
+  min-width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
+
+.prompt:hover,
+.prompt:focus-visible {
+  background: var(--shade);
+}
+
+.prompt-verb {
+  font-weight: 700;
+}
+
+.controls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.controls-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toasts {
+  position: absolute;
+  top: 164px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(320px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  margin: 0;
+  padding: 8px 16px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 240ms cubic-bezier(.2, .8, .2, 1), transform 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.toast.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-contrast: more) {
+  .paper,
+  .keycap {
+    border-width: 3px;
+  }
+}

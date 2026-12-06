@@ -1,0 +1,19 @@
+[package]
+name = "nerd-game"
+description = "The Nerd Game: simulation glue, frame packet writer, player, camera, sky, UI bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# Only the crates this lane uses today. The world, actors, brain, tutor and margin crates join
+# here when they replace the stand-ins behind `WorldSource` and the UI bridge.
+[dependencies]
+nerd-math = { path = "../nerd-math" }
+nerd-json = { path = "../nerd-json" }
+nerd-gfx = { path = "../nerd-gfx" }
+nerd-tutor = { path = "../nerd-tutor" }
+nerd-brain = { path = "../nerd-brain" }
+
+nerd-world = { path = "../nerd-world" }
+nerd-actors = { path = "../nerd-actors" }

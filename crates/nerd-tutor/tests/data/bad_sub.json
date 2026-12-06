@@ -1,0 +1,10 @@
+[
+  {
+    "id": "math.alg.bad_sub",
+    "field": "math",
+    "sub": "quantum",
+    "tier": 2,
+    "title": "Quantum arithmetic",
+    "prereq": []
+  }
+]

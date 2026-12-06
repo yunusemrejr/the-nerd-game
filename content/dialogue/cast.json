@@ -1,0 +1,774 @@
+{
+  "greet": [
+    {
+      "text": "Good to see you, Yunoko.",
+      "tags": [
+        "amara",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hello, Yunoko. The terminal is free.",
+      "tags": [
+        "kenji",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Come in, Yunoko. The tea is warm.",
+      "tags": [
+        "leyla",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko! Come see this seedling.",
+      "tags": [
+        "sofia",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "You made it through the snow.",
+      "tags": [
+        "tobias",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko! Over here!",
+      "tags": [
+        "mika",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hey, Yunoko. Just in time.",
+      "tags": [
+        "dara",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko. Boots checked.",
+      "tags": [
+        "gauss",
+        "precise",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hello, Yunoko.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    }
+  ],
+  "explain": [
+    {
+      "text": "A little patience; even pendulums take time to settle.",
+      "tags": [
+        "amara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The routine stops at the same instruction every time. That is useful.",
+      "tags": [
+        "kenji",
+        "precise",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I kept the old program. It was my first here.",
+      "tags": [
+        "kenji",
+        "warm",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "One counterexample is enough to send me back to my notes. Lovely.",
+      "tags": [
+        "leyla",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I made tea. Let it steep while we look at that curve.",
+      "tags": [
+        "leyla",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "This pattern holds for the first few cases. I would not trust it yet.",
+      "tags": [
+        "leyla",
+        "precise",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Look at this seedling! Its leaves turned toward the warm glass.",
+      "tags": [
+        "sofia",
+        "excited",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The Sine-hares have been hopping beside the greenhouse again!",
+      "tags": [
+        "sofia",
+        "excited",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Keep your distance from the elk. They need room, same as us.",
+      "tags": [
+        "tobias",
+        "grumpy",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Snow is coming sideways. Get inside before your coat freezes.",
+      "tags": [
+        "tobias",
+        "warm",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko! That snowdrift is at least a thousand metres tall!",
+      "tags": [
+        "mika",
+        "excited",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Your notebook and my hands: we can get this thing moving!",
+      "tags": [
+        "mika",
+        "excited",
+        "margin"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "If you are heading out in that sleet, I am coming too.",
+      "tags": [
+        "mika",
+        "warm",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The lever sticks at the top. Let me try a smaller adjustment.",
+      "tags": [
+        "dara",
+        "precise",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Wet boots detected. Floor endangered.",
+      "tags": [
+        "gauss",
+        "grumpy",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Please wipe boots. Floor deserves respect.",
+      "tags": [
+        "gauss",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Spill contained. Floor restored.",
+      "tags": [
+        "gauss",
+        "excited",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The soup is ready whenever you need a break.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I will check the wiring once the power is off.",
+      "tags": [
+        "resident",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The aurora made the whole cove look green last night.",
+      "tags": [
+        "resident",
+        "curious",
+        "weather"
+      ],
+      "weight": 1
+    }
+  ],
+  "ask": [
+    {
+      "text": "Yunoko, the lab needs a steady hand. Will you help?",
+      "tags": [
+        "amara",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, could you check the Annex terminal with me?",
+      "tags": [
+        "kenji",
+        "precise",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, will you help me line up the observatory mechanism?",
+      "tags": [
+        "leyla",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hold on, little plant. Yunoko, can you help with the greenhouse fan?",
+      "tags": [
+        "sofia",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, the paddock gate is stuck. Give me a hand?",
+      "tags": [
+        "tobias",
+        "grumpy",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, can you sketch a path for my stubborn little cart?",
+      "tags": [
+        "dara",
+        "curious",
+        "margin"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I tightened one bolt and three others fell out. Progress?",
+      "tags": [
+        "dara",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, could you help us get the pump moving again?",
+      "tags": [
+        "resident",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, can I help with that? I brought at least a million tools!",
+      "tags": [
+        "mika",
+        "excited",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko. Mop, please?",
+      "tags": [
+        "gauss",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "joke": [
+    {
+      "text": "The instruments disagree. At least they are talking to each other.",
+      "tags": [
+        "amara",
+        "dry",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The server is making that noise again. It is not a reassuring noise.",
+      "tags": [
+        "kenji",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Fine, maybe two metres. I was estimating with enthusiasm.",
+      "tags": [
+        "mika",
+        "playful",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "It almost worked! The wheel just went the other way.",
+      "tags": [
+        "dara",
+        "playful",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I found a counterexample to my theory that tea never goes cold.",
+      "tags": [
+        "leyla",
+        "dry",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "This seedling has more patience than I do. It is winning.",
+      "tags": [
+        "sofia",
+        "playful",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The fox stole my lunch. At least someone liked it.",
+      "tags": [
+        "tobias",
+        "dry",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Wet boots: one. My patience: zero.",
+      "tags": [
+        "gauss",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The soup survived another shift. So did I.",
+      "tags": [
+        "resident",
+        "dry",
+        "general"
+      ],
+      "weight": 1
+    }
+  ],
+  "worry": [
+    {
+      "text": "The Lattice is flickering again. Let us keep an eye on it.",
+      "tags": [
+        "amara",
+        "worried",
+        "margin"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I hope the cold stays outside until we fix that vent.",
+      "tags": [
+        "sofia",
+        "worried",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "That fox is favouring a paw. I will bring the med kit.",
+      "tags": [
+        "tobias",
+        "worried",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko. Mop needed. Assistance requested.",
+      "tags": [
+        "gauss",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The terminal lost power before I could save our work.",
+      "tags": [
+        "kenji",
+        "worried",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The dome mechanism is jammed. I hope the next gust is gentle.",
+      "tags": [
+        "leyla",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Yunoko, that wind sounds awful. Are you warm enough?",
+      "tags": [
+        "mika",
+        "worried",
+        "weather"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The cart is rattling again. I hope the wheel stays on.",
+      "tags": [
+        "dara",
+        "worried",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The pump is slowing down. I hope it holds until help arrives.",
+      "tags": [
+        "resident",
+        "worried",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "farewell": [
+    {
+      "text": "Take care out there.",
+      "tags": [
+        "amara",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I will save our work.",
+      "tags": [
+        "kenji",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Mind the steps down from the dome.",
+      "tags": [
+        "leyla",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "See you! I must water these.",
+      "tags": [
+        "sofia",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Watch for ice on the path.",
+      "tags": [
+        "tobias",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "See you back at the dorm!",
+      "tags": [
+        "mika",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I will keep the wrench handy.",
+      "tags": [
+        "dara",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Goodbye. Floor remains clean.",
+      "tags": [
+        "gauss",
+        "precise",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "See you around.",
+      "tags": [
+        "resident",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    }
+  ],
+  "hint": [
+    {
+      "text": "Watch the swing for a moment, Yunoko. Its timing may help.",
+      "tags": [
+        "amara",
+        "warm",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Try following one instruction at a time.",
+      "tags": [
+        "kenji",
+        "precise",
+        "cs"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Try a small case first. A counterexample may be hiding there.",
+      "tags": [
+        "leyla",
+        "curious",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Look where the leaves lean. They might show us the warmer side.",
+      "tags": [
+        "sofia",
+        "curious",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Watch the hare from here. Give it room to move.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Try a smaller curve! I mean, much smaller than my last estimate.",
+      "tags": [
+        "mika",
+        "playful",
+        "margin"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The wheel catches here. Try shifting the curve a little.",
+      "tags": [
+        "dara",
+        "curious",
+        "physics"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Hint: wipe boots. Then proceed.",
+      "tags": [
+        "gauss",
+        "precise",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The pump rattles near that joint. Start there.",
+      "tags": [
+        "resident",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    }
+  ],
+  "gossip": [
+    {
+      "text": "I hear Dara fixed the kettle. It only whistles when the lights go out.",
+      "tags": [
+        "amara",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Someone left a little paper fox by my terminal. I kept it.",
+      "tags": [
+        "kenji",
+        "warm",
+        "general"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "I hear someone found a counterexample over tea. A fine afternoon.",
+      "tags": [
+        "leyla",
+        "warm",
+        "math"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Tobias brought a shivering fox inside! I saved it a warm spot.",
+      "tags": [
+        "sofia",
+        "excited",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Sofia left a blanket by the fox den. Do not tell her I saw.",
+      "tags": [
+        "tobias",
+        "warm",
+        "creatures"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Dara says her cart can carry a million crates. I believe her!",
+      "tags": [
+        "mika",
+        "playful",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Mika helped test my cart. We found the brakes eventually.",
+      "tags": [
+        "dara",
+        "playful",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "Report: Tobias tracked snow indoors. Evidence removed.",
+      "tags": [
+        "gauss",
+        "dry",
+        "island"
+      ],
+      "weight": 1
+    },
+    {
+      "text": "The cook saved the last warm roll for whoever fixes the pump.",
+      "tags": [
+        "resident",
+        "warm",
+        "island"
+      ],
+      "weight": 1
+    }
+  ]
+}

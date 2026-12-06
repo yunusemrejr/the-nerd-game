@@ -1,0 +1,505 @@
+[
+  {
+    "id": "eur.phys.position",
+    "concept": "phys.kin.position",
+    "title": "Every place is numbers measured from a chosen zero",
+    "scene": "You paced from the ferry pier to the boathouse and pinned both places onto the notebook grid.",
+    "intuition": "To say where something is, you pick a starting point and count how far along each direction it sits. Two numbers pin a spot on a grid. The gap between two spots is the difference between their numbers.",
+    "terms": [
+      {"word": "origin", "meaning": "The zero point you measure every position from."},
+      {"word": "coordinate", "meaning": "One of the numbers that gives a position along one direction."}
+    ],
+    "formal": "On a straight line, a position is one number x measured from the origin. The displacement from point a to point b is {{m: x_b - x_a}}, negative when b lies behind a. On a grid, a position is a pair (x, y), and the straight-line distance between two points is {{m: sqrt((x_b - x_a)^2 + (y_b - y_a)^2)}}.",
+    "worked": "The pier sits at (2, 1) grid squares and the boathouse at (8, 5). Along x the change is 8 - 2 = 6 squares, and along y it is 5 - 1 = 4 squares. The straight-line distance is {{m: sqrt(6^2 + 4^2) = sqrt(52) = 7.21}} squares.",
+    "deeper": "Position says where something is, not how it moves. The next idea measures how quickly distance is covered, which is speed.",
+    "next": ["phys.kin.speed"],
+    "mistake": "Distance and displacement feel like the same thing. Walk a loop back to the pier and you have covered many metres, but your displacement is zero."
+  },
+  {
+    "id": "eur.phys.speed",
+    "concept": "phys.kin.speed",
+    "title": "Speed is how much ground you cover each second",
+    "scene": "You counted the pier bell's ticks while a Sine-hare crossed the cove between two painted posts and worked out its speed.",
+    "intuition": "Speed tells you how far something travels in each second, and it does not care which way it heads. Divide the distance covered by the time taken. Faster means more ground per second.",
+    "terms": [
+      {"word": "speed", "meaning": "How far something moves per unit of time, with no direction attached."}
+    ],
+    "formal": "For a steady speed, {{m: v = d/t}}, where d is the distance covered in time t. For changing speed, the average speed is the total distance divided by the total time. The speed at one instant is {{m: ds/dt}}, where s is the distance travelled along the path.",
+    "worked": "The hare covers the 30 m between the posts in 12 s. Its speed is {{m: v = 30/12 = 2.5}} m/s, which is 2.5 * 3.6 = 9 km/h.",
+    "deeper": "Speed ignores direction. Once direction joins in, you get velocity, the next step.",
+    "next": ["phys.kin.velocity"],
+    "mistake": "An average speed can hide the changes. A hare that sprints and then rests can average the same speed as one that trots evenly over the same course."
+  },
+  {
+    "id": "eur.phys.weight",
+    "concept": "phys.grav.weight",
+    "title": "Weight is how hard gravity pulls on what you hold",
+    "scene": "You hung a bucket of fish from the pier crane, then a heavier one, and compared how hard each rope pulled.",
+    "intuition": "Gravity pulls on everything near the ground, and the pull grows with how much stuff there is. A rope holding a bucket still has to pull up just as hard as gravity pulls down.",
+    "terms": [
+      {"word": "mass", "meaning": "The amount of stuff in an object, measured in kilograms; it stays the same wherever the object goes."},
+      {"word": "weight", "meaning": "The pull of gravity on an object, measured in newtons."}
+    ],
+    "formal": "Weight is the force gravity exerts on a mass m near Earth's surface: {{m: W = m g}}, with g = 9.8 m/s^2. Weight is a force, so it is measured in newtons, where 1 N = 1 kg m/s^2. A hanging object is still only when the rope pull equals its weight.",
+    "worked": "A bucket and fish with a total mass of 4 kg have {{m: W = 4 * 9.8 = 39.2}} N. The 7 kg bucket has {{m: W = 7 * 9.8 = 68.6}} N, which is 68.6 / 39.2 = 1.75 times as much, the same as 7 / 4.",
+    "deeper": "Gravity accelerates falling objects in a special way. The next idea shows what happens to the falling itself.",
+    "next": ["phys.grav.free_fall"],
+    "mistake": "Weight and mass feel like the same thing because we weigh things on scales. Mass is the stuff itself and stays the same; weight is the pull on it and changes with the local gravity."
+  },
+  {
+    "id": "eur.phys.buoyancy",
+    "concept": "phys.fluid.buoyancy",
+    "title": "A floating block sinks until it pushes aside its own weight",
+    "scene": "You piled snow onto a drifting ice block until it settled lower, and found the load at which it just kept floating.",
+    "intuition": "Water pushes up on anything in it, and the push equals the weight of the water that thing pushes out of the way. A block floats when that push matches its own weight. Add snow and it sinks until it pushes aside enough water.",
+    "terms": [
+      {"word": "buoyancy", "meaning": "The upward push a fluid gives to anything placed in it."},
+      {"word": "density", "meaning": "Mass per unit volume, such as kilograms per cubic metre."}
+    ],
+    "formal": "Archimedes' principle: the buoyant force equals the weight of the fluid displaced, {{m: F_b = rho_f V_s g}}, where rho_f is the fluid density and V_s the submerged volume. A floating object has {{m: F_b = m g}}, so its submerged fraction is {{m: V_s/V = rho_o/rho_f}}, with rho_o the object's average density. This holds for a body at rest in a fluid.",
+    "worked": "Without the snow load, ice of density 917 kg/m^3 floats in sea water of density 1025 kg/m^3. The submerged fraction is {{m: 917/1025 = 0.895}}, so about 89.5 percent of the block sits under the surface.",
+    "deeper": "Buoyancy depends on the pressure in the water, which grows with depth. The next idea explains that pressure.",
+    "next": ["phys.fluid.pressure"],
+    "mistake": "A heavy material sinks and a light one floats. A steel ship floats because its hollow hull pushes aside water equal in weight to the whole ship, so its average density is less than water's."
+  },
+  {
+    "id": "eur.phys.temperature",
+    "concept": "phys.thermo.temperature",
+    "title": "Temperature is the number that decides which way heat flows",
+    "scene": "You dipped a finger and then a thermometer into three Carnot pools, ranked them by feel, and then checked the numbers.",
+    "intuition": "Temperature says how hot something is. Heat moves from the hotter thing to the colder one, so comparing temperatures tells you which way energy will go. Your finger is a rough guess; a thermometer gives the number.",
+    "terms": [
+      {"word": "temperature", "meaning": "A measure of how hot something is, which decides the direction heat flows."},
+      {"word": "kelvin", "meaning": "The temperature scale that starts at absolute zero, the coldest state there can be."}
+    ],
+    "formal": "Absolute temperature T in kelvin (K) relates to Celsius by {{m: T = T_C + 273.15}}, so 0 K is absolute zero. Two bodies in contact at equal temperature have no net heat flow between them. A one-degree change is the same size on both scales, but ratios only mean something in kelvin.",
+    "worked": "Pool A is at 10 C and pool B at 20 C. In kelvin they are {{m: 10 + 273.15 = 283.15}} K and {{m: 20 + 273.15 = 293.15}} K. Pool B is 10 degrees warmer, but its ratio to pool A is only {{m: 293.15/283.15 = 1.035}}, not 2.",
+    "deeper": "Once you know which way heat flows, the next question is how it moves and how much goes. That is heat flow.",
+    "next": ["phys.thermo.heat_flow"],
+    "mistake": "Zero degrees Celsius is not zero heat. It is just the freezing point of water, and the water there still holds a great deal of thermal energy. Zero kelvin is the zero of the absolute temperature scale."
+  },
+  {
+    "id": "eur.phys.ripples",
+    "concept": "phys.wave.ripples",
+    "title": "A ripple carries a pattern while water moves mostly in place",
+    "scene": "You dropped a pebble into the greenhouse tank and watched a floating cork bob in place while the rings spread past it.",
+    "intuition": "Each ring is a bump of the surface that moves outward, but the water in it moves mostly in small loops around its own spot. The cork mostly bobs in place. What travels is the shape, and the shape carries energy from one place to another.",
+    "terms": [
+      {"word": "wave", "meaning": "A repeating pattern that moves through a medium, carrying energy without carrying the medium along."},
+      {"word": "wavelength", "meaning": "The distance from one crest of a wave to the next."}
+    ],
+    "formal": "A wave moving in the positive x direction is {{m: y(x,t) = A sin(k x - omega t)}}, with wave speed {{m: v = omega/k}}. The wavelength is {{m: lambda = 2 pi/k}} and the period is {{m: T = 2 pi/omega}}, so {{m: v = lambda/T}}. In this idealised sinusoidal wave, each point oscillates about its rest position.",
+    "worked": "A ripple in deep water with wavelength 0.05 m and period about 0.17 s has speed {{m: v = lambda/T = 0.05/0.17 = 0.294}} m/s. Its angular frequency is about {{m: omega = 2 pi/0.17 = 37.0}} rad/s and its wave number is {{m: k = 2 pi/0.05 = 125.7}} per metre.",
+    "deeper": "A single ring is one wave. Two rings crossing combine into new patterns, which is the next idea.",
+    "next": ["phys.wave.superposition"],
+    "mistake": "The ring looks like water moving outward across the tank. In the ideal wave the water near the cork moves in small loops; real water and the cork can drift."
+  },
+  {
+    "id": "eur.phys.velocity",
+    "concept": "phys.kin.velocity",
+    "title": "Speed with a direction adds like arrows, not like numbers",
+    "scene": "The ferry drifted sideways in the current while steaming forward, so you drew both arrows and found where the boat really went.",
+    "intuition": "Velocity is speed plus a direction. When two movements act on one boat, you put the arrows tip to tail, and the arrow from start to finish is the real motion. Adding them as arrows is not the same as adding the numbers.",
+    "terms": [
+      {"word": "velocity", "meaning": "Speed with a direction, drawn as an arrow whose length is the speed."},
+      {"word": "vector", "meaning": "A quantity with both size and direction, such as velocity or force."}
+    ],
+    "formal": "Velocity is a vector, {{m: vec(v) = d vec(r)/dt}}, the rate of change of position. Vectors add part by part, so {{m: vec(v) = vec(v_1) + vec(v_2)}}, and the speed is {{m: v = sqrt(v_x^2 + v_y^2)}}.",
+    "worked": "The ferry's own motion through the water is 4 m/s east, and the current carries it 3 m/s north. So {{m: v_x = 4}} and {{m: v_y = 3}}, and the speed is {{m: v = sqrt(4^2 + 3^2) = 5}} m/s. The bow points due east, but the boat really travels {{m: atan(3/4) = 36.9}} degrees north of east.",
+    "deeper": "Velocity changes when speed or direction changes, and that change has a name. The next idea is acceleration.",
+    "next": ["phys.kin.acceleration"],
+    "mistake": "A boat goes where it points. The bow only shows where the engine pushes; the current can carry the whole boat sideways."
+  },
+  {
+    "id": "eur.phys.acceleration",
+    "concept": "phys.kin.acceleration",
+    "title": "Acceleration is how fast your velocity changes",
+    "scene": "Mika raced a sled down the village slope while you marked its position each second and watched the gaps between marks grow.",
+    "intuition": "A sled that speeds up covers more ground each second than the second before, so its marks spread farther apart. Acceleration is the rate at which velocity changes. It covers changes in speed or direction.",
+    "terms": [
+      {"word": "acceleration", "meaning": "The rate at which velocity changes, in metres per second per second."}
+    ],
+    "formal": "Acceleration is {{m: vec(a) = d vec(v)/dt}}. For straight-line motion with constant acceleration starting from rest at x = 0, {{m: v = a t}} and {{m: x = a t^2/2}}. The distances in the first three one-second steps are 1, 3 and 5 times the first step's distance. With a starting speed, {{m: v = v_0 + a t}} and {{m: x = v_0 t + a t^2/2}}.",
+    "worked": "The sled starts from rest with {{m: a = 2}} m/s^2. After 1 s it has covered {{m: 2 * 1^2/2 = 1}} m, after 2 s {{m: 2 * 2^2/2 = 4}} m, and after 3 s {{m: 2 * 3^2/2 = 9}} m. The gaps are 1, 3 and 5 m, and its speed at 3 s is {{m: 2 * 3 = 6}} m/s.",
+    "deeper": "Acceleration needs a cause, and that cause is a push or a pull. The next idea links force and acceleration.",
+    "next": ["phys.dyn.newton_second"],
+    "mistake": "Acceleration means speeding up. Slowing down is acceleration too, opposite to the velocity; turning a corner at a steady speed is acceleration as well."
+  },
+  {
+    "id": "eur.phys.inertia",
+    "concept": "phys.dyn.inertia",
+    "title": "A moving thing keeps going until something pulls on it",
+    "scene": "Gauss the drone cut its motors in the corridor and coasted, and you marked how far it glided on the tile and then on the canteen rug.",
+    "intuition": "Nothing changes how something moves unless a push or a pull acts on it. The drone glides far on smooth tile because little pulls it back. On the rug the fabric grips it, and it stops much sooner.",
+    "terms": [
+      {"word": "inertia", "meaning": "The tendency of an object to keep its velocity unchanged unless a net force acts on it."},
+      {"word": "net force", "meaning": "The sum of all the pushes and pulls acting on one object."}
+    ],
+    "formal": "Newton's first law in an inertial frame: if the net force is zero, {{m: vec(v) = const}}. A body at rest stays at rest, and a moving one keeps its speed and direction. Stopping from speed u with a steady deceleration a of size a takes a distance from {{m: 0 = u^2 - 2 a s}}, so {{m: s = u^2/(2 a)}}. A smaller deceleration gives a longer glide.",
+    "worked": "Gauss leaves the corridor at 2 m/s. On the rug it stops in 1.2 m, so its deceleration is {{m: a = u^2/(2 s) = 4/2.4 = 1.67}} m/s^2. On smooth tile it glides 6 m, so {{m: a = 4/12 = 0.333}} m/s^2, five times smaller.",
+    "deeper": "Inertia says nothing about how much force it takes to change motion. The next idea gives that rule.",
+    "next": ["phys.dyn.newton_second"],
+    "mistake": "A moving thing needs a constant push to keep moving. The push is only needed to beat friction and drag, which is why a cart eventually stops when you stop pushing it."
+  },
+  {
+    "id": "eur.phys.free_fall",
+    "concept": "phys.grav.free_fall",
+    "title": "Without air, a hammer and a feather fall together",
+    "scene": "You dropped a hammer and a feather inside the pier's glass vacuum tube and watched them strike the base together.",
+    "intuition": "Gravity pulls harder on the heavier hammer, but the heavier hammer also takes more pull to speed up. The two effects cancel, so every object falls with the same acceleration. Air is what makes a feather drift.",
+    "terms": [
+      {"word": "free fall", "meaning": "Falling with only gravity acting on the object, with no air resistance."},
+      {"word": "vacuum", "meaning": "Space with almost no air or gas in it."}
+    ],
+    "formal": "Newton's second law gives {{m: m a = m g}}, so {{m: a = g}} whatever the mass, with g = 9.8 m/s^2 near Earth's surface. From rest, a drop of height h takes {{m: t = sqrt(2 h/g)}} and reaches speed {{m: v = sqrt(2 g h)}}. Air drag breaks this exact result, and g changes slightly with height.",
+    "worked": "In a 1.2 m tube, the drop takes {{m: t = sqrt(2 * 1.2/9.8) = 0.495}} s for both objects. The speed on arrival is {{m: v = 9.8 * 0.495 = 4.85}} m/s, the same for the hammer and the feather.",
+    "deeper": "Gravity from a planet weakens with distance, and that single fact produces orbits. The next concept is falling and missing.",
+    "next": ["phys.grav.orbit"],
+    "mistake": "Heavier things fall faster. That is how it looks in air, where a feather drifts because the air pushes against its broad surface. In a vacuum the feather falls as fast as the hammer."
+  },
+  {
+    "id": "eur.phys.heat_flow",
+    "concept": "phys.thermo.heat_flow",
+    "title": "Heat flows from hot to cold, and stops only when they match",
+    "scene": "You carried a hot stone between two Carnot pools and watched both pools creep toward the same temperature.",
+    "intuition": "A hot thing gives heat to a colder thing that touches it, and the heat never flows back on its own. The flow slows as the difference shrinks, and it stops when both are the same temperature.",
+    "terms": [
+      {"word": "heat", "meaning": "Energy that moves from one body to another because their temperatures differ."},
+      {"word": "thermal equilibrium", "meaning": "The state where two bodies in contact have the same temperature and no heat flows between them."}
+    ],
+    "formal": "Heat moves from hot to cold, and in a closed system the total energy is conserved. A temperature change of a body with mass m and specific heat c takes {{m: Q = m c (T_f - T_i)}}, where c is in J/(kg K). For two insulated bodies with constant specific heats and no phase change, heat lost by one equals heat gained by the other. Their final temperature is {{m: T_f = (m_1 c_1 T_1 + m_2 c_2 T_2)/(m_1 c_1 + m_2 c_2)}}.",
+    "worked": "Two equal pools of water, 100 kg each, at 60 C and 20 C are joined. The final temperature is {{m: (100 * 60 + 100 * 20)/200 = 40}} C. The heat that leaves the hot pool is {{m: 100 * 4186 * (40 - 60) = -8.37 * 10^6}} J, so 8.37 MJ moves into the cold pool.",
+    "deeper": "Heat travels through solids in a particular way, and the material decides how fast. The next idea is conduction.",
+    "next": ["phys.thermo.conduction"],
+    "mistake": "Cold flows into a warm thing, as if cold were a substance. Only heat moves; cold is just the lower temperature of the other body."
+  },
+  {
+    "id": "eur.phys.pressure",
+    "concept": "phys.fluid.pressure",
+    "title": "Deep water pushes harder, and it pushes in every direction",
+    "scene": "You opened three taps at different heights on the canteen water barrel and ranked how far each stream shot.",
+    "intuition": "Water near the bottom has more water sitting on top of it, so it is squeezed harder. The push at a point acts equally sideways, up and down. A lower tap has a faster jet, though its range also depends on its height above the ground.",
+    "terms": [
+      {"word": "pressure", "meaning": "Force spread over an area: the push per square metre."},
+      {"word": "pascal", "meaning": "The unit of pressure: one newton per square metre."}
+    ],
+    "formal": "Pressure is {{m: p = F/A}}, in pascals (1 Pa = 1 N/m^2). In a liquid of constant density at rest, the pressure at depth h is {{m: p = p_0 + rho g h}}, with p_0 the pressure at the surface and rho the density. The pressure depends on depth alone, not on the shape of the container.",
+    "worked": "Water has density 1000 kg/m^3. At a tap 0.5 m down, the gauge pressure (the amount above the surface's) is {{m: 1000 * 9.8 * 0.5 = 4900}} Pa. At 1.0 m it is {{m: 1000 * 9.8 * 1.0 = 9800}} Pa, twice as much, so the lower tap pushes harder.",
+    "deeper": "Pressure gives a push, and a push on a moving fluid changes its speed. The next idea is how water speeds up through a narrow gap.",
+    "next": ["phys.fluid.flow"],
+    "mistake": "A narrow tall tube seems to press its base harder than a wide bowl of the same depth. The pressure is the same; only the total force, pressure times area, is different."
+  },
+  {
+    "id": "eur.phys.work",
+    "concept": "phys.energy.work",
+    "title": "Work is force times the distance it moves something",
+    "scene": "You hauled a supply crate up the Basecamp ramp with a hand winch and counted the turns for each step of height.",
+    "intuition": "Work is the effort that moves something against a force, measured as the push times the distance moved. Lifting a crate twice as high takes twice the work against gravity, ignoring losses.",
+    "terms": [
+      {"word": "work", "meaning": "Force times the distance moved in the direction of the force."},
+      {"word": "joule", "meaning": "The unit of work and energy: one newton metre."}
+    ],
+    "formal": "For a constant force F moving an object a distance d along a line, the work is {{m: W = F d cos(theta)}}, with theta the angle between the force and the motion. Lifting a mass m at constant speed through height h takes {{m: W = m g h}}. Work is in joules, 1 J = 1 N m.",
+    "worked": "A 20 kg crate lifted 3 m needs {{m: W = 20 * 9.8 * 3 = 588}} J. Lifted 6 m it needs {{m: 20 * 9.8 * 6 = 1176}} J, twice as much. Holding it still at 3 m does no work on the crate, since d = 0.",
+    "deeper": "Work changes the energy an object holds. Energy stored by height and energy stored in motion are the next two ideas.",
+    "next": ["phys.energy.kinetic", "phys.energy.potential"],
+    "mistake": "Holding a heavy crate still feels like work because your arms tire. The crate gains no energy, since it does not move, and the formula gives zero."
+  },
+  {
+    "id": "eur.phys.shadows",
+    "concept": "phys.optics.shadows",
+    "title": "Light goes straight, so a shadow can be predicted",
+    "scene": "At low sun you staked poles along the pier, traced where each shadow fell, and used the pattern to predict the next pole's shadow.",
+    "intuition": "Light travels in straight lines, so a solid object blocks the rays behind it. The shadow is the patch those blocked rays never reach. Lower sun means longer shadows.",
+    "terms": [
+      {"word": "ray", "meaning": "A straight path along which light travels through a uniform material."},
+      {"word": "elevation angle", "meaning": "The angle of the sun above the flat ground."}
+    ],
+    "formal": "Light travels in straight lines through a uniform medium. For a pole of height h with the sun at elevation alpha above the ground, the shadow length is {{m: L = h/tan(alpha) = h cot(alpha)}}. This treats the sun's rays as parallel and the ground as flat. A real sun is a disc, so real shadows have soft edges.",
+    "worked": "A 2.0 m pole with the sun 20 degrees above the horizon casts a shadow of {{m: L = 2/tan(20) = 2/0.364 = 5.49}} m. At 45 degrees the shadow is {{m: 2/tan(45) = 2.00}} m, as long as the pole is tall.",
+    "deeper": "Light does more than travel straight: it bounces off surfaces. The next idea is reflection.",
+    "next": ["phys.optics.reflection"],
+    "mistake": "Shadows are black because the sun is the only light. Skylight fills most shadows, so on a bright day they are never fully dark."
+  },
+  {
+    "id": "eur.phys.projectile",
+    "concept": "phys.kin.projectile",
+    "title": "A thrown thing draws a curve called a parabola",
+    "scene": "You fired the canteen snowball cannon at a fence-line target and tilted the barrel until the arc landed on the mark.",
+    "intuition": "Sideways, the snowball keeps the speed it left with. Downward, gravity speeds it up. Both happen at once, and together they draw a smooth curve that rises, peaks and falls.",
+    "terms": [
+      {"word": "projectile", "meaning": "Anything thrown or fired that moves only under the pull of gravity."},
+      {"word": "range", "meaning": "The horizontal distance a projectile covers before it lands."}
+    ],
+    "formal": "Ignoring air drag and treating gravity as constant, a launch at speed v_0 and angle theta above the horizontal gives {{m: x = v_0 cos(theta) t}} and {{m: y = v_0 sin(theta) t - g t^2/2}}. For landing at the launch height, the range is {{m: R = v_0^2 sin(2 theta)/g}}, and the peak height is {{m: H = (v_0 sin(theta))^2/(2 g)}}. Air drag changes the arc of a real snowball, so these formulas are an idealisation.",
+    "worked": "With {{m: v_0 = 12}} m/s at 30 degrees, {{m: R = 12^2 sin(60)/9.8 = 144 * 0.866/9.8 = 12.7}} m. The peak is {{m: H = (12 * 0.5)^2/(2 * 9.8) = 36/19.6 = 1.84}} m.",
+    "deeper": "Air pushes back on a moving body, and that drag bends the arc. The next idea is drag.",
+    "next": ["phys.fluid.drag"],
+    "mistake": "A snowball stops moving forward at the top of its arc. In the no-drag model its sideways speed stays the same; its upward speed falls to zero."
+  },
+  {
+    "id": "eur.phys.newton_second",
+    "concept": "phys.dyn.newton_second",
+    "title": "The same push speeds a light cart up more than a heavy one",
+    "scene": "You loaded a lab cart with weights, pulled each load with the same spring, and timed the heavier runs.",
+    "intuition": "A push changes how fast something speeds up. The same pull gives a light cart a bigger speed-up than a heavy one, so acceleration grows with the push and shrinks with the mass moved.",
+    "terms": [
+      {"word": "force", "meaning": "A push or a pull, measured in newtons."},
+      {"word": "newton", "meaning": "The unit of force: one kilogram metre per second squared."}
+    ],
+    "formal": "The net force on a body equals its mass times its acceleration, {{m: vec(F) = m vec(a)}}, where the net force is the vector sum of all the forces acting. One newton is {{m: 1 N = 1 kg m/s^2}}. This is Newton's second law, and it defines force by its effect on motion.",
+    "worked": "The spring supplies a constant net force of {{m: F = 6}} N on a 2 kg cart, so {{m: a = 6/2 = 3}} m/s^2. On a 4 kg cart, {{m: a = 6/4 = 1.5}} m/s^2. After 2 s from rest the light cart moves at {{m: 3 * 2 = 6}} m/s and the heavy one at {{m: 1.5 * 2 = 3}} m/s.",
+    "deeper": "Every push comes with a matching push back. The next idea is that pairing.",
+    "next": ["phys.dyn.newton_third"],
+    "mistake": "A strong push means a fast cart. Force sets how quickly speed changes, not the speed itself; a cart with no net force keeps whatever speed it has."
+  },
+  {
+    "id": "eur.phys.newton_third",
+    "concept": "phys.dyn.newton_third",
+    "title": "Every push is answered by an equal push back",
+    "scene": "On slick sea ice you shoved a heavy crate away and slid backward, just as hard.",
+    "intuition": "When you push on something, it pushes back on you with the same strength and in the opposite direction. Those two forces act on different things, so they do not cancel. If these are the only horizontal forces, the one with less mass accelerates more.",
+    "terms": [
+      {"word": "action and reaction", "meaning": "The equal and opposite pair of forces that two bodies exert on each other."}
+    ],
+    "formal": "If body A exerts the force {{m: vec(F_AB)}} on body B, then B exerts {{m: vec(F_BA) = -vec(F_AB)}} on A. The two forces are equal in size, opposite in direction, and act on different bodies, so they do not cancel each other's effect on the bodies.",
+    "worked": "On nearly frictionless ice, you push the crate with 80 N, so the crate pushes you back with 80 N. Your mass is 70 kg and the crate's is 40 kg, so your acceleration is {{m: 80/70 = 1.14}} m/s^2 and the crate's is {{m: 80/40 = 2.0}} m/s^2.",
+    "deeper": "Friction can slow a slide, and it is the next idea.",
+    "next": ["phys.dyn.friction"],
+    "mistake": "The heavier body pushes back harder, so it wins the shove. The two forces are always equal; the heavier body just accelerates less."
+  },
+  {
+    "id": "eur.phys.friction",
+    "concept": "phys.dyn.friction",
+    "title": "Friction is the rubbing that slows sliding things",
+    "scene": "You sent a puck down two ice lanes, one scraped rough and one polished, and marked which puck stopped first.",
+    "intuition": "Two surfaces in contact grip each other, and that grip resists sliding. A rough lane grips hard and stops the puck quickly. A polished lane grips weakly, so the puck slides on much farther.",
+    "terms": [
+      {"word": "friction", "meaning": "The force that resists sliding between two surfaces in contact."},
+      {"word": "coefficient of friction", "meaning": "For sliding, the ratio of friction force to the force pressing the surfaces together; it depends on the surfaces."}
+    ],
+    "formal": "For sliding, the friction force is {{m: f = mu N}}, where N is the normal force, the squeeze between the surfaces, and mu the coefficient of kinetic friction. On level ground N = m g, so the deceleration is {{m: a = mu g}} and the stopping distance from speed v is {{m: d = v^2/(2 mu g)}}. The coefficient depends on the pair of surfaces and is only roughly constant, so this is a model.",
+    "worked": "A puck leaves at 3 m/s. On the rough lane mu = 0.10 gives {{m: d = 3^2/(2 * 0.10 * 9.8) = 9/1.96 = 4.6}} m. On the polished lane mu = 0.02 gives {{m: 9/(2 * 0.02 * 9.8) = 9/0.392 = 23.0}} m, five times farther.",
+    "deeper": "Friction turns motion into heat, and energy has to go somewhere. The next idea is the bookkeeping of energy.",
+    "next": ["phys.energy.conservation"],
+    "mistake": "Friction only slows things down. It can also push things forward: the ground's grip drives your foot when you walk, and a tyre's grip drives a car."
+  },
+  {
+    "id": "eur.phys.kinetic",
+    "concept": "phys.energy.kinetic",
+    "title": "Moving things store energy, and doubling speed quadruples it",
+    "scene": "A Bounce-boar bowled into a stack of hay bales, and you raised the ramp until the height scattered them all.",
+    "intuition": "A moving thing carries energy that it can hand over to whatever it hits. The amount grows with its mass and with the square of its speed, so a fast impact does far more damage than a slow one.",
+    "terms": [
+      {"word": "kinetic energy", "meaning": "The energy an object has because it moves, equal to half its mass times its speed squared."}
+    ],
+    "formal": "Kinetic energy is {{m: K = m v^2/2}}, in joules. The net work done on a body equals the change in its kinetic energy, {{m: W_net = K_f - K_i}}. A body that starts from rest and slides down a height h without losses arrives with {{m: v = sqrt(2 g h)}}.",
+    "worked": "A 90 kg boar at 4 m/s has {{m: K = 90 * 4^2/2 = 720}} J. At 8 m/s, twice the speed, it has {{m: 90 * 8^2/2 = 2880}} J, four times as much. Starting from rest on a frictionless ramp, a drop of {{m: h = v^2/(2 g) = 16/19.6 = 0.82}} m gives the boar 4 m/s at the bottom.",
+    "deeper": "Energy can also be stored by height, not only by motion. The next idea is potential energy.",
+    "next": ["phys.energy.potential"],
+    "mistake": "Doubling the speed doubles the energy. Energy grows with the square of the speed, so double the speed means four times the energy."
+  },
+  {
+    "id": "eur.phys.potential",
+    "concept": "phys.energy.potential",
+    "title": "Height stores energy that comes back as motion when you let go",
+    "scene": "You wound the Observatory hoist's counterweight to two heights and compared how far each fall lifted a crate.",
+    "intuition": "Lifting something stores energy in it, because gravity will pull it back down. The higher it sits, the more energy it holds, and that energy comes out as speed when it falls.",
+    "terms": [
+      {"word": "potential energy", "meaning": "Energy stored in a position, such as height above the ground, that can turn into motion."}
+    ],
+    "formal": "Near Earth's surface, gravitational potential energy is {{m: U = m g h}}, with h measured from a chosen reference level. Only differences in U have physical meaning. If gravity is the only force doing work, the sum of kinetic and gravitational potential energy stays fixed: {{m: m v^2/2 + m g h = const}}.",
+    "worked": "Measured from the lower reference level, the 50 kg counterweight at 4 m holds {{m: U = 50 * 9.8 * 4 = 1960}} J, and at 8 m it holds {{m: 50 * 9.8 * 8 = 3920}} J, twice as much. Starting from rest and falling freely 4 m, it reaches {{m: v = sqrt(2 * 9.8 * 4) = 8.85}} m/s.",
+    "deeper": "If potential energy turns into motion and back, the total is kept. The next idea is that bookkeeping.",
+    "next": ["phys.energy.conservation"],
+    "mistake": "The ground has zero potential energy as if that were a fact of nature. The zero is a choice of reference; only the difference between two heights is physical."
+  },
+  {
+    "id": "eur.phys.hooke",
+    "concept": "phys.osc.hooke",
+    "title": "A spring stretches in step with the pull",
+    "scene": "In the mechanics lab you hung weights on a bench spring and marked where the hook settled for each one.",
+    "intuition": "A gentle spring stretches a fixed amount for each unit of pull. Double the weight and you double the stretch. It pulls back in proportion to how far it has been stretched.",
+    "terms": [
+      {"word": "spring constant", "meaning": "How many newtons of pull it takes to stretch a spring by one metre."}
+    ],
+    "formal": "For a small stretch x from the rest length, the restoring force is {{m: F = -k x}}, where k is the spring constant in N/m. The minus sign means the force opposes the stretch. This is Hooke's law, a linear model valid for small stretches; a spring can cease to be linear before it is permanently deformed.",
+    "worked": "At equilibrium, with {{m: k = 200}} N/m, a 2 kg weight pulls with {{m: 2 * 9.8 = 19.6}} N, so the stretch is {{m: x = 19.6/200 = 0.098}} m, about 10 cm. A 4 kg weight pulls with 39.2 N and stretches the spring {{m: 39.2/200 = 0.196}} m, twice as far.",
+    "deeper": "A spring that is pulled and released swings back and forth. The next idea is that repeated motion.",
+    "next": ["phys.osc.shm"],
+    "mistake": "A spring pulls back in step for any stretch, so it seems the rule must hold forever. In fact a spring can stop following the linear rule even before it is permanently stretched."
+  },
+  {
+    "id": "eur.phys.flow",
+    "concept": "phys.fluid.flow",
+    "title": "Water speeds up when it is squeezed through a narrow gap",
+    "scene": "You squeezed the end of the canteen hose, fed by a steady pump, and watched the jet reach farther.",
+    "intuition": "In steady flow, the same volume of water passes through each part of the hose every second, so it moves faster through the narrow gap. The jet that comes out can reach farther.",
+    "terms": [
+      {"word": "flow rate", "meaning": "The volume of fluid that passes a point each second."}
+    ],
+    "formal": "For steady flow of an incompressible fluid in a single unbranched pipe, the flow rate is the same at every cross-section: {{m: A_1 v_1 = A_2 v_2}}, where A is the cross-sectional area and v the average speed. The speed therefore rises as the area falls. Along a level streamline with no losses, Bernoulli's principle adds {{m: p + rho v^2/2 = const}}, so fast water has lower pressure.",
+    "worked": "A 2.0 cm hose carries water at 1.0 m/s. Its flow rate is {{m: pi * 0.01^2 * 1.0 = 3.14 * 10^-4}} m^3/s. If that same flow passes through a 0.5 cm nozzle, its area is 16 times smaller, so the speed is {{m: 1.0 * (2.0/0.5)^2 = 16}} m/s.",
+    "deeper": "Speed and pressure trade off in flowing water, which is an energy story. The next idea is energy conservation.",
+    "next": ["phys.energy.conservation"],
+    "mistake": "Squeezing the nozzle makes more water come out. With the steady pump, the jet reaches farther because it is faster, while the same volume leaves each second."
+  },
+  {
+    "id": "eur.phys.conservation",
+    "concept": "phys.energy.conservation",
+    "title": "Energy changes form but its total never changes",
+    "scene": "You let a sled run from the Kepler ridge into a dip and checked that the height it lost matched the speed it gained.",
+    "intuition": "A sled on a slope trades height for speed: the lower it goes, the faster it moves. The total stays the same as long as friction and air are small. Height energy becomes motion energy.",
+    "terms": [
+      {"word": "conservation", "meaning": "A quantity that keeps the same total as a system changes."},
+      {"word": "mechanical energy", "meaning": "The sum of the kinetic and potential energy of an object or system."}
+    ],
+    "formal": "When gravity is the only force doing work, {{m: m v_1^2/2 + m g h_1 = m v_2^2/2 + m g h_2}}. More generally, total energy is conserved only when every form is counted, including the heat from friction. Mechanical energy alone is not conserved when friction acts.",
+    "worked": "A sled starts at rest on a frictionless ridge 10 m high and reaches a dip 2 m high. Then {{m: v^2 = 2 * 9.8 * (10 - 2) = 156.8}}, so {{m: v = 12.5}} m/s, whatever its mass.",
+    "deeper": "When friction removes mechanical energy, it becomes heat. The next idea is heat flow.",
+    "next": ["phys.thermo.heat_flow"],
+    "mistake": "Energy is used up when something slows down. Friction turns the motion into heat, which can be measured, so the energy is still there."
+  },
+  {
+    "id": "eur.phys.power",
+    "concept": "phys.energy.power",
+    "title": "Power is how fast energy is used",
+    "scene": "You and Mika cranked the canteen generator, timed each bucket lift, and compared how bright the lamp burned.",
+    "intuition": "The same job done faster needs more power. Power measures how quickly energy is moved or used. A brighter lamp is using energy faster.",
+    "terms": [
+      {"word": "power", "meaning": "Energy used or moved per second, measured in watts."},
+      {"word": "watt", "meaning": "One joule per second."}
+    ],
+    "formal": "Average power is work divided by time, {{m: P = W/t}}. For a steady force F moving at speed v in the direction of the force, {{m: P = F v}}. The unit is the watt, {{m: 1 W = 1 J/s}}.",
+    "worked": "Lifting a 10 kg bucket 5 m takes {{m: 10 * 9.8 * 5 = 490}} J. Done in 10 s that is {{m: P = 490/10 = 49}} W; done in 5 s it is {{m: 490/5 = 98}} W, twice the power for the same work.",
+    "deeper": "Power is a rate of energy, and energy itself comes in forms. The next idea is potential energy, stored by height.",
+    "next": ["phys.energy.potential"],
+    "mistake": "Power and energy are the same thing, so a 100 W lamp holds 100 J. Power is a rate; the lamp uses 100 J every second."
+  },
+  {
+    "id": "eur.phys.momentum",
+    "concept": "phys.dyn.momentum",
+    "title": "Mass times velocity measures how hard a thing is to stop",
+    "scene": "You rolled two steel balls of different mass into each other on the lab track and marked where each one ended up.",
+    "intuition": "Momentum counts how much motion a thing carries: heavy and fast carries more. A heavy slow thing and a light fast thing can carry the same momentum. The total momentum of a set of objects changes only when outside forces push on them.",
+    "terms": [
+      {"word": "momentum", "meaning": "Mass times velocity, a vector pointing the way the object moves."}
+    ],
+    "formal": "Momentum is {{m: vec(p) = m vec(v)}}. Newton's second law then reads {{m: vec(F) = d vec(p)/dt}}, so with no net outside force the total momentum of a system stays constant.",
+    "worked": "A 2 kg ball moving at 3 m/s and a 1 kg ball moving at 6 m/s the other way have momentum {{m: 2 * 3 = 6}} and {{m: 1 * (-6) = -6}} kg m/s, so their total is {{m: 6 - 6 = 0}}. A 0.5 kg ball at 12 m/s also carries {{m: 0.5 * 12 = 6}} kg m/s.",
+    "deeper": "In a collision the total momentum before equals the total after. The next idea works through a collision.",
+    "next": ["phys.dyn.collisions"],
+    "mistake": "Speed alone decides how much a thing carries. A 2 kg ball at 1 m/s carries 2 kg m/s, more than a 0.5 kg ball at 3 m/s, which carries only 1.5."
+  },
+  {
+    "id": "eur.phys.collisions",
+    "concept": "phys.dyn.collisions",
+    "title": "In a bump, the total momentum before equals the total after",
+    "scene": "Two ice sleds bumped on the Floe Sea; you loaded one with stones and predicted how both would drift after the bump.",
+    "intuition": "When two sleds collide, they push on each other, but the total momentum of the pair does not change. The lighter sled takes the bigger change in speed, and the two can end up moving together.",
+    "terms": [
+      {"word": "elastic collision", "meaning": "A collision that keeps the total kinetic energy the same, as approximately happens when a hard steel ball bounces off a steel plate."},
+      {"word": "inelastic collision", "meaning": "A collision where some kinetic energy turns into heat, sound or deformation."}
+    ],
+    "formal": "For a one-dimensional collision with no net external impulse, momentum is conserved: {{m: m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2}}, with u and v the signed velocities before and after. If the bodies stick together, {{m: v = (m_1 u_1 + m_2 u_2)/(m_1 + m_2)}}. In an elastic collision kinetic energy is also conserved; in a sticking one it is not, and the difference goes into heat and deformation.",
+    "worked": "A 40 kg sled at 3 m/s hits a 20 kg sled at rest, and they stick. The final speed is {{m: 40 * 3/60 = 2}} m/s. Kinetic energy falls from {{m: 0.5 * 40 * 3^2 = 180}} J to {{m: 0.5 * 60 * 2^2 = 120}} J; the 60 J missing goes into heat and deformation.",
+    "deeper": "Energy lost in a collision turns into heat, and that brings the next idea, energy conservation, back in.",
+    "next": ["phys.energy.conservation"],
+    "mistake": "The heavier sled keeps its speed and the lighter one simply stops. In the example both sleds change speed and share one final velocity."
+  },
+  {
+    "id": "eur.phys.torque",
+    "concept": "phys.rot.torque",
+    "title": "A longer lever turns the same push into more turning",
+    "scene": "The canteen storm shutter jammed, so you slid the handle bar into a longer hole until it swung free.",
+    "intuition": "A push turns something more when it acts farther from the hinge. A longer handle means the same hand gives a bigger turn. Pushing straight along the handle turns nothing.",
+    "terms": [
+      {"word": "torque", "meaning": "The turning effect of a force: the force times its lever arm."},
+      {"word": "lever arm", "meaning": "The perpendicular distance from the pivot to the line of the force."}
+    ],
+    "formal": "Torque about a pivot is {{m: tau = r F sin(theta)}}, with r the distance from the pivot to where the force acts and theta the angle between r and F. For a push at right angles to the lever, {{m: tau = r F}}. A body in rotational equilibrium has zero net torque, and a net torque changes its rotation.",
+    "worked": "A 60 N push at right angles on a handle 0.5 m long gives {{m: tau = 0.5 * 60 = 30}} N m. Moving the push to a 0.8 m handle gives {{m: 0.8 * 60 = 48}} N m, 1.6 times the turn for the same hand force.",
+    "deeper": "A turning push changes spin, and spin is a quantity that can be kept. The next idea is angular momentum.",
+    "next": ["phys.rot.angular_momentum"],
+    "mistake": "Turning depends only on how hard you push. Where you push and in which direction count just as much."
+  },
+  {
+    "id": "eur.phys.orbit",
+    "concept": "phys.grav.orbit",
+    "title": "Falling and missing the ground is what an orbit is",
+    "scene": "At the Observatory you used a scale model to sketch a cannon shot curving around the globe.",
+    "intuition": "A thrown ball falls toward the ground, but if it moves sideways fast enough, the ground curves away beneath it as fast as it falls. It keeps missing, and that endless miss is an orbit.",
+    "terms": [
+      {"word": "orbit", "meaning": "The path a body follows while it falls under gravity and keeps missing the body it circles."}
+    ],
+    "formal": "For a circular orbit of radius r around mass M, gravity supplies the centripetal force: {{m: G M m/r^2 = m v^2/r}}, so {{m: v = sqrt(G M/r)}}. Near Earth's surface {{m: G M = g R^2}}, giving {{m: v = sqrt(g R)}} with R about 6.37 * 10^6 m. Real orbits are often ellipses, the subject of Kepler's laws. At Earth's surface the ideal orbital speed is about 7.9 km/s; the model illustrates the path, not a real toy orbit.",
+    "worked": "With g = 9.8 m/s^2 and R = 6.37 * 10^6 m, {{m: v = sqrt(9.8 * 6.37 * 10^6) = 7900}} m/s, about 7.9 km/s, which is over 28,000 km/h.",
+    "deeper": "Orbits need not be circles: they can be ellipses, and their shapes follow simple rules. The next idea is Kepler's laws.",
+    "next": ["phys.grav.kepler"],
+    "mistake": "Astronauts float because there is no gravity up there. At station height gravity is still about 90 percent of its surface value; they float because they and the station fall together."
+  },
+  {
+    "id": "eur.phys.reflection",
+    "concept": "phys.optics.reflection",
+    "title": "A mirror sends light off at the angle it arrived",
+    "scene": "You aimed a lab lamp at a hinged mirror to reach a target around a corner, measuring the angles off the bench.",
+    "intuition": "A flat mirror bounces light so that the angle it comes in at equals the angle it leaves at, measured from the line perpendicular to the mirror. Tilt the mirror by a small angle and the reflected beam swings by twice that angle.",
+    "terms": [
+      {"word": "normal", "meaning": "The line perpendicular to a surface at the point where light hits it."},
+      {"word": "angle of incidence", "meaning": "The angle between the incoming ray and the normal."}
+    ],
+    "formal": "For a smooth flat surface, {{m: theta_i = theta_r}}, both measured from the normal. The incoming ray, the normal and the reflected ray lie in one plane. Rotating the mirror in the plane of incidence by {{m: alpha}} with the incoming ray fixed turns the reflected ray by {{m: 2 alpha}}, so a small tilt swings the beam twice as far.",
+    "worked": "A lamp strikes a mirror at 35 degrees to the normal, so the light leaves at 35 degrees on the other side. Tilt the mirror by 10 degrees and the reflected beam turns by {{m: 2 * 10 = 20}} degrees, while the incoming beam stays the same.",
+    "deeper": "Light entering another material can bend, while some light can also reflect. The next idea is refraction.",
+    "next": ["phys.optics.refraction"],
+    "mistake": "A mirror bounces light straight back the way it came, whatever the angle. Only a beam that hits the mirror square on comes straight back."
+  },
+  {
+    "id": "eur.phys.conduction",
+    "concept": "phys.thermo.conduction",
+    "title": "Metal feels colder because it pulls heat out of you faster",
+    "scene": "You touched a metal rail and a wooden rail at the same pool, felt the metal as colder, and then checked that both read the same temperature.",
+    "intuition": "Heat moves through touching materials from hot to cold. Metal carries heat away from your fingers much faster than wood, so your skin feels a sharp chill. Both rails are at the same temperature.",
+    "terms": [
+      {"word": "conduction", "meaning": "Heat moving through a material from particle to particle, without the material itself moving."},
+      {"word": "thermal conductivity", "meaning": "How well a material carries heat, in watts per metre per kelvin."}
+    ],
+    "formal": "Heat flow by conduction through a slab is {{m: Q/t = k A (T_hot - T_cold)/L}}, where k is the thermal conductivity in W/(m K), A the contact area and L the thickness. Materials with a large k, such as metals, carry heat far faster than wood with a small k. This is Fourier's law, valid when the flow is steady.",
+    "worked": "Take a slab 0.01 m thick with 0.01 m^2 of contact area and a 10 K difference. A metal with k = 50 W/(m K) passes {{m: 50 * 0.01 * 10/0.01 = 500}} W, while wood with k = 0.1 passes {{m: 0.1 * 0.01 * 10/0.01 = 1}} W. The metal carries 500 times more heat.",
+    "deeper": "Heat also moves by fluid flow and by radiation, and some heat flow cannot be undone. The next idea is entropy, which explains why heat flows one way.",
+    "next": ["phys.thermo.entropy"],
+    "mistake": "Metal is colder than wood when both sit in the same pool. They are the same temperature; the metal just draws heat from your skin faster."
+  },
+  {
+    "id": "eur.phys.circular_motion",
+    "concept": "phys.rot.circular_motion",
+    "title": "Going round in a circle needs a pull toward the centre",
+    "scene": "You swung a bait pouch on a rope over the paddock, then let go at different points to see where it flew.",
+    "intuition": "Something moving in a circle is always pulled toward the middle, or it would fly straight. At the moment you let go, it starts along the line it was moving on, a tangent to the circle; gravity then bends its path.",
+    "terms": [
+      {"word": "centripetal", "meaning": "Directed toward the centre of a circle; the pull that keeps a body on its curved path."},
+      {"word": "tangent", "meaning": "A straight line that touches a circle at one point, in the direction of motion."}
+    ],
+    "formal": "A body moving in a circle of radius r at constant speed v has acceleration {{m: a = v^2/r}} toward the centre, so the pull it needs is {{m: F = m v^2/r}}. Speed and angular speed are related by {{m: v = omega r}}. Without other forces, once released the body moves along the tangent. Under gravity it follows a falling path that starts tangent to the circle.",
+    "worked": "A 0.2 kg pouch moving in a horizontal circle of radius 1.5 m at 6 m/s needs a horizontal pull of {{m: 0.2 * 6^2/1.5 = 4.8}} N toward the centre, supplied by the rope. Its acceleration is {{m: 6^2/1.5 = 24}} m/s^2, about 2.4 times gravity.",
+    "deeper": "A spinning body carries an amount of spin that can be kept. The next idea is angular momentum.",
+    "next": ["phys.rot.angular_momentum"],
+    "mistake": "Something spinning is pushed outward by a centrifugal force. In an inertial frame there is no outward centrifugal force on the pouch: the rope pulls it inward, while gravity pulls it down."
+  },
+  {
+    "id": "eur.phys.angular_momentum",
+    "concept": "phys.rot.angular_momentum",
+    "title": "Spin is kept, so pulling your arms in speeds you up",
+    "scene": "You spun on the ranger's swivel seat holding two stone weights, pulled them in, and counted how the turns sped up.",
+    "intuition": "Without an outside turning push, the total spin stays the same. Pulling the weights in moves their mass closer to the axis, so the body turns faster to keep the same spin.",
+    "terms": [
+      {"word": "angular momentum", "meaning": "The spin of a body: its moment of inertia times its angular speed."},
+      {"word": "moment of inertia", "meaning": "How the mass is spread around the turning axis; mass far out counts for more."}
+    ],
+    "formal": "For rotation about a fixed principal axis, angular momentum is {{m: L = I omega}}, with the moment of inertia {{m: I = m_1 r_1^2 + m_2 r_2^2}} for two masses and omega the angular speed in rad/s. With no net external torque L is constant. Pulling mass inward lowers I, so omega rises; the spin's kinetic energy rises too, because the pulling does work.",
+    "worked": "With arms out, the body has {{m: I = 4.0}} kg m^2 and turns at {{m: omega = 1.0}} rad/s, so {{m: L = 4.0}} kg m^2/s. Pulling in to {{m: I = 2.0}} kg m^2 keeps {{m: L = 4.0}}, so {{m: omega = 4.0/2.0 = 2.0}} rad/s. One turn is 2 pi rad, so the turn rate goes from 0.16 to 0.32 turns per second.",
+    "deeper": "A spinning wheel that resists tilting is a gyroscope, and it uses this same conservation. The next idea is the gyroscope.",
+    "next": ["phys.rot.gyroscope"],
+    "mistake": "Pulling your arms in is a push that adds spin. Pulling in is an action inside the spinning body, so the total spin does not change; the speed-up comes from the smaller moment of inertia."
+  }
+]

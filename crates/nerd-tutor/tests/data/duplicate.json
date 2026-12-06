@@ -1,0 +1,18 @@
+[
+  {
+    "id": "math.alg.linear",
+    "field": "math",
+    "sub": "alg",
+    "tier": 1,
+    "title": "Linear equations",
+    "prereq": []
+  },
+  {
+    "id": "math.alg.linear",
+    "field": "math",
+    "sub": "alg",
+    "tier": 2,
+    "title": "Linear equations, again",
+    "prereq": []
+  }
+]

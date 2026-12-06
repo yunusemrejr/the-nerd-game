@@ -1,0 +1,2374 @@
+[
+  {
+    "id": "enc.device.locker_index",
+    "kind": "device",
+    "teaches": "cs.ds.hash_table",
+    "reinforces": [
+      "cs.ds.linked_list",
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "slot_count": [
+        4,
+        16
+      ],
+      "label_max": [
+        40,
+        99
+      ],
+      "target_reading": [
+        1,
+        4
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "A hundred locker keys hang from one rail, and every student is late for the ferry. The caretaker wants a numbered rack where one glance at a label finds its hook.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Send each label to a numbered slot. Some slots will hold more than one key.",
+      "Too few slots and the piles grow; too many and the rack runs out of numbers.",
+      "Choose a slot count near the key count, spread label numbers across it, and keep each pile short."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.key_wall",
+    "kind": "explore",
+    "teaches": "cs.ds.hash_table",
+    "reinforces": [
+      "cs.ds.linked_list",
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "distance": [
+        20,
+        80
+      ],
+      "radius": [
+        2,
+        4
+      ]
+    },
+    "setup": "The old key wall has a hook for every locker but no order at all. The caretaker wants to see how far a searcher must walk for a key that shares its hook with three others.",
+    "goal": "explore_reach",
+    "hints": [
+      "Walk from hook to hook and notice how many share one label.",
+      "Keys that land together cost a walk along the whole pile.",
+      "Find the hooks with four keys and time the walk; that is the worst a lookup gets."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.flare_search",
+    "kind": "explore",
+    "teaches": "cs.ds.bfs_dfs",
+    "reinforces": [
+      "cs.ds.graph",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        120,
+        600
+      ],
+      "radius": [
+        5,
+        12
+      ]
+    },
+    "setup": "A red flare hangs over a far floe. The ranger's rope lies in coils, and two ways to search cross the ice: rings outward from the dock, or one channel followed to its end.",
+    "goal": "explore_reach",
+    "hints": [
+      "Before you move, ask which way finds something close before something far.",
+      "Rings check every nearby floe first; the single channel can run long before it turns.",
+      "Follow the ring that grows one crossing at a time and stop at the first floe the flare reaches."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_flare",
+    "kind": "npc",
+    "teaches": "cs.ds.bfs_dfs",
+    "reinforces": [
+      "cs.ds.graph",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias saw the flare but cannot decide how to send the rescue line. Rings around the dock would check everything near first; a single channel might strike straight for the far floe if the guess is right.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Which search promises the nearest help soonest, even if the target is far?",
+      "Rings visit every close floe before any far one; the channel commits to one guess.",
+      "Take the rings when you know nothing yet, and the channel only when a trail tells you where to go."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.hanoi_rig",
+    "kind": "device",
+    "teaches": "cs.recur.hanoi",
+    "reinforces": [
+      "cs.recur.factorial_chain",
+      "cs.recur.nested_boxes"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "disk_count": [
+        3,
+        7
+      ],
+      "speed": [
+        0.5,
+        2
+      ],
+      "target_reading": [
+        7,
+        127
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "A pegboard machine in the annex lifts one disk at a time. A tower waits on the left peg, and a visiting class wants it moved to the right without ever setting a larger disk on a smaller one.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Count how many moves the smallest tower needs before you lift the next size.",
+      "The biggest disk moves once, after everything above it is parked on the middle peg.",
+      "Move the top stack aside, shift the bottom disk, then repeat the same small pattern on the far peg."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.disk_sketch",
+    "kind": "margin",
+    "teaches": "cs.recur.hanoi",
+    "reinforces": [
+      "cs.recur.factorial_chain",
+      "cs.recur.nested_boxes"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        6
+      ],
+      "obstacles": [
+        1,
+        3
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "The pegboard jams when the small disk takes a new route. Its keeper wants the route drawn across the board first, so the little disk never crosses a peg already carrying a bigger one.",
+    "goal": "path_connect",
+    "hints": [
+      "The small disk does the most travelling; watch where it lands between bigger moves.",
+      "Each round sends it to the spare peg, then back beside its grown stack.",
+      "Sketch the route that visits the pegs in the order the tower needs them, never through a blocked one."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.npc.sofia_fern",
+    "kind": "npc",
+    "teaches": "cs.auto.l_systems",
+    "reinforces": [
+      "cs.auto.cellular_automata",
+      "cs.lang.regex"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Sofia's fern keeps growing a frond she did not expect. She has one rule card half written and cannot decide whether the same split should apply to the side stems as well.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Look at a side stem and a main stem: do they split the same way?",
+      "One rule applied to every stem at once would make the whole frond.",
+      "Write one split rule and let it replace every stem each pass; the shape repeats."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.fern_rule",
+    "kind": "discovery",
+    "teaches": "cs.auto.l_systems",
+    "reinforces": [
+      "cs.auto.cellular_automata",
+      "cs.lang.regex"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "distance": [
+        12,
+        30
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "A fallen frond lies on the greenhouse path, still folded, with a card beside it. The card holds a short rule and a note: apply it again and again, and the plant redraws itself.",
+    "goal": "explore_reach",
+    "hints": [
+      "Read from one tip back: each stem splits into the same pair of smaller stems.",
+      "Write the split once, then replace every stem by that same split and see the shape.",
+      "Two rules, repeated three or four times, draw this whole frond."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.relay_poles",
+    "kind": "device",
+    "teaches": "cs.net.routing",
+    "reinforces": [
+      "cs.net.addressing",
+      "cs.ds.graph"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "poles": [
+        6,
+        18
+      ],
+      "hop_range": [
+        1,
+        4
+      ],
+      "target_reading": [
+        6,
+        18
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "Radio poles on the floes can hear only their nearest neighbours. The operator's board assigns each far address to one next hop, and the test lamp stays dark while any address points at a silent pole.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A pole does not need the whole map, only a useful neighbour for each destination.",
+      "Point every far address at a pole that can actually hear this one.",
+      "Build the table one hop at a time: each pole names the neighbour that gets the message closer."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.radio_route",
+    "kind": "explore",
+    "teaches": "cs.net.routing",
+    "reinforces": [
+      "cs.net.addressing",
+      "cs.ds.graph"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        150,
+        500
+      ],
+      "radius": [
+        4,
+        10
+      ]
+    },
+    "setup": "A test message must reach the far station before the supply ferry leaves. The signal dies if you step to a pole that cannot hear the one behind you, and the station's lamp will answer only at the end.",
+    "goal": "explore_reach",
+    "hints": [
+      "Every pole only needs one fact: which neighbour takes the message closer.",
+      "Choose poles within earshot, not the nearest pole on the map.",
+      "Hop to the pole whose lamp mirrors yours, and repeat that single choice until the station answers."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.plotter_grid",
+    "kind": "device",
+    "teaches": "cs.graphics.rasterisation",
+    "reinforces": [
+      "cs.graphics.pixels",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "columns": [
+        12,
+        30
+      ],
+      "rows": [
+        6,
+        18
+      ],
+      "slope": [
+        0.2,
+        1.5
+      ],
+      "target_reading": [
+        12,
+        30
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "The plotter must draw one straight line across the lamp grid before the morning lecture. Lamps sit at whole positions, and a gap anywhere leaves the drawing broken.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A sloped line cannot pass through every point; choose one lamp for each column.",
+      "In each column, light the lamp nearest the true line, and let the choice step up or stay level.",
+      "Walk column by column, keep a running error, and step the row when that error passes half a lamp."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.line_sketch",
+    "kind": "margin",
+    "teaches": "cs.graphics.rasterisation",
+    "reinforces": [
+      "cs.graphics.pixels",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 4,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "waypoints": [
+        2,
+        4
+      ],
+      "obstacles": [
+        0,
+        2
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "A plotter arm hangs over a grid of dark lamps. Its pen cannot stop between lamps, and the keeper wants a line drawn from corner to corner with every column lit.",
+    "goal": "path_connect",
+    "hints": [
+      "Pick one lamp per column; the true line passes between your choices.",
+      "Let the pen step up only when the line has climbed past the middle of a lamp.",
+      "Sketch from corner to corner, keeping the path within half a lamp of the straight line."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.nand_door",
+    "kind": "device",
+    "teaches": "cs.logic.nand_universal",
+    "reinforces": [
+      "cs.logic.half_adder",
+      "cs.logic.truth_table"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "chip_count": [
+        3,
+        7
+      ],
+      "input_pairs": [
+        1,
+        3
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "The circuit shop has one drawer left unopened and a tray of identical NAND chips. Dara has wired three of them to a lamp that refuses to light, and the drawer's lock listens for the right answer.",
+    "goal": "device_calibrate",
+    "hints": [
+      "One chip gives the opposite of what you feed both its pins.",
+      "Wire a chip so it takes two signals, then feed its answer back into both pins of another.",
+      "Build NOT first, then AND as NOT after NAND, then OR as NAND with both inputs inverted."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.dara_nand",
+    "kind": "npc",
+    "teaches": "cs.logic.nand_universal",
+    "reinforces": [
+      "cs.logic.half_adder",
+      "cs.logic.truth_table"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Pendulum Hall"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Dara has a box of NAND chips and a locked drawer that needs three different gates. She cannot see how one kind of chip could stand in for all of them, and she keeps asking you to talk it through.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "What happens if both pins of one chip receive the same signal?",
+      "Two chips can make AND; a third can turn that answer over.",
+      "NOT from one chip, AND from NAND plus NOT, OR from NAND with both inputs NOT."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.sled_web",
+    "kind": "explore",
+    "teaches": "cs.algo.dijkstra",
+    "reinforces": [
+      "cs.net.routing",
+      "cs.ds.bfs_dfs"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        200,
+        700
+      ],
+      "radius": [
+        6,
+        12
+      ]
+    },
+    "setup": "Supply sleds must cross a web of floes, each crossing timed by its ice. The station needs the quickest arrival, and every wrong floe costs the sled a slow detour before the next attempt.",
+    "goal": "explore_reach",
+    "hints": [
+      "From the dock, which floe can you reach soonest right now?",
+      "A floe's fastest time is the best settled neighbour plus that crossing.",
+      "Settle the quickest reachable floe each turn and stop when the station gets its time."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_sleds",
+    "kind": "npc",
+    "teaches": "cs.algo.dijkstra",
+    "reinforces": [
+      "cs.net.routing",
+      "cs.ds.bfs_dfs"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias needs a sled at the far station by dusk. Each floe crossing takes a different time, and he keeps asking whether to trust the nearest floe or the one that looked quick on the map.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The first floe you settle should be the one you can reach fastest right now.",
+      "A floe's fastest time comes from the best settled neighbour plus that crossing.",
+      "Start at the dock with time zero, settle the quickest reachable floe each turn, and stop at the station."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kitchen_prep",
+    "kind": "npc",
+    "teaches": "cs.recur.memoisation",
+    "reinforces": [
+      "cs.recur.hanoi",
+      "cs.recur.factorial_chain"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The canteen queue is out of the door, and the cook chops the same onions for every stew. She wants a board where a finished step is written once and the next order can skip straight to it.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Before chopping, check whether this exact step has been done and written down.",
+      "When a step repeats, the note on the board is faster than the knife.",
+      "Write each finished answer under its ingredients, and let the next order read the board first."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.prep_board",
+    "kind": "device",
+    "teaches": "cs.recur.memoisation",
+    "reinforces": [
+      "cs.recur.hanoi",
+      "cs.recur.factorial_chain"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "orders": [
+        5,
+        20
+      ],
+      "repeat_rate": [
+        0.3,
+        0.8
+      ],
+      "target_reading": [
+        5,
+        20
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "A long prep board runs the length of the kitchen. Each order asks for many of the same small steps, and the cooks want the board to remember a finished step so the next order skips it.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Every finished step should have a name another order can read.",
+      "The board only helps if the order checks it before starting that step.",
+      "Write each result beside its ingredients and have the next order look there first."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.bracket_tape",
+    "kind": "device",
+    "teaches": "cs.lang.parsing",
+    "reinforces": [
+      "cs.lang.regex",
+      "cs.ds.tree"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "depth": [
+        2,
+        6
+      ],
+      "tape_length": [
+        8,
+        40
+      ],
+      "target_reading": [
+        0,
+        0
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A command tape arrives as one long row of opening and closing marks, and the annex printer refuses it. The reader can stack a mark, compare it with the next, or drop it into a nested frame.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Do not read the whole tape at once; the last mark you met must close first.",
+      "Keep a pile: each opening goes on top, and a closing must match the top before it lifts off.",
+      "If a close meets the wrong opener, or marks remain piled at the end, the sentence is broken."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.bracket_sketch",
+    "kind": "margin",
+    "teaches": "cs.lang.parsing",
+    "reinforces": [
+      "cs.lang.regex",
+      "cs.ds.tree"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "waypoints": [
+        4,
+        10
+      ],
+      "obstacles": [
+        0,
+        2
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "A long command has folded over itself, and the printer needs its nested shape drawn before it will read it. Each opening mark goes one level in, each closing one level back out.",
+    "goal": "path_connect",
+    "hints": [
+      "Read left to right and count how deep you are after each mark.",
+      "An opener lifts the line by one; a close brings it down by one.",
+      "Sketch the line through every mark and end where you began, or the nesting is broken."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.whistle_code",
+    "kind": "device",
+    "teaches": "cs.info.huffman",
+    "reinforces": [
+      "cs.ds.tree",
+      "cs.crypto.frequency_analysis"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "symbols": [
+        4,
+        9
+      ],
+      "message_length": [
+        20,
+        80
+      ],
+      "target_reading": [
+        20,
+        80
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "The springs keeper writes the nightly pressure log by whistle, and the common puffs take as long as the rare ones. She wants short whistles for the frequent patterns so the whole report fits one page.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Count how often each puff pattern appears before you choose any length.",
+      "The most common pattern deserves the shortest whistle; no whistle may be the start of another.",
+      "Pair the two rarest patterns, treat the pair as one, and keep pairing until everything is joined."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.springs_keeper",
+    "kind": "npc",
+    "teaches": "cs.info.huffman",
+    "reinforces": [
+      "cs.ds.tree",
+      "cs.crypto.frequency_analysis"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "The keeper's nightly log runs to four pages of equal-length whistles. Most puffs repeat the same few patterns, and she asks how a whistle could ever be shorter than the pattern it names.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Which pattern do you hear most often in one night?",
+      "Give that one the fewest notes, and keep no whistle a beginning of another.",
+      "Build upward from the rarest pair; the common patterns end up nearest the top."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.cook_standoff",
+    "kind": "npc",
+    "teaches": "cs.os.deadlock",
+    "reinforces": [
+      "cs.os.processes",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Two cooks each grip one pan and wait for the other to hand over the second. Dinner is late, neither will move first, and the pass is filling with cold plates.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Nobody will move while both keep holding and both keep waiting.",
+      "A standoff needs a circle of waits; break the circle and one cook can finish.",
+      "Ask one cook to set her pan down first, then let the other take both in order."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.pan_circle",
+    "kind": "margin",
+    "teaches": "cs.os.deadlock",
+    "reinforces": [
+      "cs.os.processes",
+      "cs.ds.stack_queue"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "Basecamp Bernoulli"
+    ],
+    "params": {
+      "center": [
+        0,
+        8
+      ],
+      "gravity": [
+        1,
+        9.8
+      ],
+      "initial_velocity": [
+        0.5,
+        2
+      ],
+      "tolerance": [
+        0.1,
+        0.5
+      ]
+    },
+    "setup": "On the canteen board, each cook's wait points to the other's pan. The head cook wants the loop drawn plainly, so everyone can see why no pan ever moves and where the circle can be cut.",
+    "goal": "orbit_stable",
+    "hints": [
+      "Draw who holds what, then an arrow to what each still wants.",
+      "The arrows close a loop when every wait depends on the next.",
+      "Sketch the circle of waits; it stays shut until one arrow is removed."
+    ],
+    "script": {
+      "intro": "dlg.orbit.intro",
+      "success": "dlg.orbit.win",
+      "fail": "dlg.orbit.miss"
+    }
+  },
+  {
+    "id": "enc.device.radio_ack",
+    "kind": "device",
+    "teaches": "cs.net.tcp_reliability",
+    "reinforces": [
+      "cs.net.packet_postcard",
+      "cs.net.addressing"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "packets": [
+        5,
+        30
+      ],
+      "loss": [
+        0.1,
+        0.5
+      ],
+      "target_reading": [
+        5,
+        30
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "The station radio drops postcards in the sleet, and some arrive twice or out of order. The operator wants a numbered bundle and a receipt for every card so nothing is lost or counted twice.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Before the station can trust a card, it must know which place in the letter it fills.",
+      "A receipt tells the sender what arrived; a missing number tells it what to send again.",
+      "Number each card, wait for the receipt, resend only the gaps, and drop any card you already hold."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.sleet_drop",
+    "kind": "explore",
+    "teaches": "cs.net.tcp_reliability",
+    "reinforces": [
+      "cs.net.packet_postcard",
+      "cs.net.addressing"
+    ],
+    "difficulty": 5,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        40,
+        120
+      ],
+      "radius": [
+        3,
+        6
+      ]
+    },
+    "setup": "A bundle of postcards was thrown from the ferry into the sleet. Some lie on the ice, one is frozen to a post, and the station needs to know which places in the letter are still missing.",
+    "goal": "explore_reach",
+    "hints": [
+      "Collect the cards and read the numbers, not just the words.",
+      "A gap in the numbers names a card still out on the ice.",
+      "Walk the drop, gather each numbered card once, and mark the gaps for a second throw."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.gauge_slot",
+    "kind": "device",
+    "teaches": "cs.bits.floating_point",
+    "reinforces": [
+      "cs.bits.byte_colours",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "exponent_bits": [
+        2,
+        4
+      ],
+      "fraction_bits": [
+        2,
+        5
+      ],
+      "target_reading": [
+        0.001,
+        1000
+      ],
+      "tolerance": [
+        0.001,
+        0.01
+      ]
+    },
+    "setup": "One small gauge with eight switches must record both the faint aurora glow and the huge nightly snowfall. Kenji has left the point loose; slide it until both readings fit the same slot.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A point fixed in one place cannot hold both a whisper and a shout.",
+      "Let the point move: keep a sign, a scale, and the few digits that matter.",
+      "Spend most switches on the scale for the huge reading and keep enough digits for the faint one."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_gauge",
+    "kind": "npc",
+    "teaches": "cs.bits.floating_point",
+    "reinforces": [
+      "cs.bits.byte_colours",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji's weather gauge keeps losing either the aurora's faint flicker or the night's snowfall total. He has eight switches and one movable point, and he asks where you would put it.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Which reading is tiny, and which is huge? One slot must hold both.",
+      "A moving point lets the same switches describe very different sizes.",
+      "Trade digits for range: a larger scale reaches the snow, while a few leftover digits keep the glow."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.instruction_drum",
+    "kind": "device",
+    "teaches": "cs.logic.tiny_cpu",
+    "reinforces": [
+      "cs.logic.nand_universal",
+      "cs.logic.half_adder"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "step_count": [
+        3,
+        12
+      ],
+      "register_count": [
+        2,
+        4
+      ],
+      "target_reading": [
+        0,
+        255
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "An old processor's instruction drum turns past a brass head, and the annex door code has been lost. Kenji has cards for add, jump and halt, and a row of small slots that hold numbers between steps.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The drum reads one card, does it, then moves on unless a card tells it to jump.",
+      "Keep the count in one small slot, add one each pass, and jump back until it matches.",
+      "Load the start, add one, compare with the target, jump back if short, halt when equal."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_cpu",
+    "kind": "npc",
+    "teaches": "cs.logic.tiny_cpu",
+    "reinforces": [
+      "cs.logic.nand_universal",
+      "cs.logic.half_adder"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji is rebuilding a processor from a drum, three instruction cards and four small slots. He cannot get the door code to come out, and he suspects the jump card is never reached.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Walk the cards as the drum would, one at a time, and write down each slot.",
+      "A jump sends the head backward; if it never fires, the count runs past the target.",
+      "Compare before jumping, jump while short, and let the equal case fall through to halt."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.tape_head",
+    "kind": "device",
+    "teaches": "cs.auto.turing_machine",
+    "reinforces": [
+      "cs.auto.cellular_automata",
+      "cs.auto.vending_machine"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "tape_length": [
+        6,
+        24
+      ],
+      "states": [
+        2,
+        4
+      ],
+      "target_reading": [
+        2,
+        12
+      ],
+      "tolerance": [
+        0,
+        1
+      ]
+    },
+    "setup": "A paper tape of blank and marked squares runs under a movable head. The head reads one square, writes one, and steps once; a card table tells it what to do next, and the machine must stop on the last mark.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A rule only needs where the head is and what square it sees.",
+      "When the head meets a mark, change mode and move on; let a blank send it back or stop it.",
+      "Use two modes, sweep right counting marks, and halt when a blank shows the tape has ended."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.tape_rules",
+    "kind": "margin",
+    "teaches": "cs.auto.turing_machine",
+    "reinforces": [
+      "cs.auto.cellular_automata",
+      "cs.auto.vending_machine"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        8
+      ],
+      "obstacles": [
+        0,
+        3
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "The tape head has no rules yet, only a path the keeper wants traced across the squares. It must visit every mark in order, turn at each blank, and finish on the last marked square.",
+    "goal": "path_connect",
+    "hints": [
+      "A rule is a small table: where the head is and what it sees decide the next move.",
+      "Two modes can carry the head out and back; a blank near the end tells it to stop.",
+      "Sketch the head's route across the marks, then back, ending on the final square."
+    ],
+    "script": {
+      "intro": "dlg.classify.intro",
+      "success": "dlg.classify.win",
+      "fail": "dlg.classify.miss"
+    }
+  },
+  {
+    "id": "enc.device.public_padlock",
+    "kind": "device",
+    "teaches": "cs.crypto.rsa",
+    "reinforces": [
+      "cs.crypto.caesar_wheel",
+      "math.nt.modular_arithmetic"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "prime_bits": [
+        4,
+        8
+      ],
+      "message_max": [
+        10,
+        99
+      ],
+      "target_reading": [
+        0,
+        999
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A padlock hangs open on the noticeboard for anyone to snap shut, but only Leyla's small key reopens it. She wants a note sent to her through the lock, and the numbers on the shackle are the only clue.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Anyone can close the lock; that is the point. Closing is not the secret.",
+      "The lock's number and Leyla's public number make a rule for scrambling your note.",
+      "Raise your message to the public number inside the lock's clock arithmetic; her key undoes it."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_lock",
+    "kind": "npc",
+    "teaches": "cs.crypto.rsa",
+    "reinforces": [
+      "cs.crypto.caesar_wheel",
+      "math.nt.modular_arithmetic"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla has left an open padlock on the Observatory noticeboard and keeps the only key. She asks how a stranger could seal a note for her without ever holding that key.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The open lock is meant for anyone; sealing it does not reveal the key.",
+      "Your note gets scrambled by a public number that only her private number undoes.",
+      "Lock with the public pair, unlock with the private one: same clock arithmetic, different exponent."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.hare_twins",
+    "kind": "creature",
+    "teaches": "cs.ml.overfitting",
+    "reinforces": [
+      "cs.ml.perceptron",
+      "cs.complexity.big_o"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "amplitude": [
+        0.3,
+        1.2
+      ],
+      "frequency": [
+        0.5,
+        2.0
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "Two Sine-hares hop side by side, but the predictor has learned every twitch of the first one and stumbles on her twin. Tobias wants a rule that follows both, not one hare's bad morning.",
+    "goal": "creature_law_match",
+    "hints": [
+      "A rule that touches every hop of one hare has learned the weather, not the hare.",
+      "Drop the odd, one-off hops and keep the rhythm both twins share.",
+      "Fit the smooth law under the noise: fewer bends, checked on both hares."
+    ],
+    "script": {
+      "intro": "dlg.creature.intro",
+      "success": "dlg.creature.win",
+      "fail": "dlg.creature.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_overfit",
+    "kind": "npc",
+    "teaches": "cs.ml.overfitting",
+    "reinforces": [
+      "cs.ml.perceptron",
+      "cs.complexity.big_o"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias trained a predictor on one hare and it now fails on her twin. He cannot see why a model that matches every training hop so closely should be worse anywhere else.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "What did the predictor learn that belongs only to that one hare?",
+      "Every extra wiggle that matches a training hop can be a wrong bend between them.",
+      "Remove the odd hops, keep the simple shared rhythm, and test on the twin."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.seal_press",
+    "kind": "device",
+    "teaches": "cs.crypto.hash_function",
+    "reinforces": [
+      "cs.crypto.frequency_analysis",
+      "cs.ds.hash_table"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "manifest_length": [
+        8,
+        40
+      ],
+      "digest_bits": [
+        8,
+        16
+      ],
+      "target_reading": [
+        0,
+        65535
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A supply crate must show it was never opened. The seal press grinds a short mark from the crate's manifest, and the mark must change beyond recognition if a single digit changes.",
+    "goal": "device_calibrate",
+    "hints": [
+      "The press reads the whole manifest and returns one short mark, whatever the length.",
+      "The same manifest always gives the same mark; one changed digit gives an unrelated mark.",
+      "Stir and fold the digits in order through the press, then keep only the last few."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_seal",
+    "kind": "npc",
+    "teaches": "cs.crypto.hash_function",
+    "reinforces": [
+      "cs.crypto.frequency_analysis",
+      "cs.ds.hash_table"
+    ],
+    "difficulty": 6,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji needs a seal that proves a crate was not opened in transit. The manifest is long, the seal must be short, and a single altered digit must make the old seal useless.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The seal cannot repeat the manifest; it must stand for all of it in a few marks.",
+      "Same manifest, same seal; one changed digit, a totally different seal.",
+      "Mix the digits step by step and keep a short fingerprint, so any change spreads."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.signature_stamp",
+    "kind": "device",
+    "teaches": "cs.crypto.digital_signature",
+    "reinforces": [
+      "cs.crypto.rsa",
+      "cs.crypto.hash_function"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "key_bits": [
+        8,
+        16
+      ],
+      "message_length": [
+        10,
+        60
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A telescope order must prove it came from Leyla. Anyone at the Observatory may check the stamp, but no one else may make one, and a copied order must not pass as new.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A signature is made with the key only Leyla holds, but checked with what everyone has.",
+      "Stamp the order's short fingerprint, not the whole page, so any length fits.",
+      "Leyla signs with her private key; a colleague unscrambles with her public key and compares."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_order",
+    "kind": "npc",
+    "teaches": "cs.crypto.digital_signature",
+    "reinforces": [
+      "cs.crypto.rsa",
+      "cs.crypto.hash_function"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla's telescope order arrived unsigned, and the workshop will not act on it. She wants a stamp anyone can verify, made with something no one else can use.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Encryption hides a message for one reader; a signature is the opposite direction.",
+      "Use the private key to stamp, and let the public key let anyone check.",
+      "Sign the short fingerprint with her private key; the workshop compares it with her public key."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.dome_projector",
+    "kind": "device",
+    "teaches": "cs.graphics.ray_tracing",
+    "reinforces": [
+      "cs.graphics.rasterisation",
+      "math.linalg.vectors"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "angle": [
+        10,
+        80
+      ],
+      "mirror_height": [
+        1,
+        5
+      ],
+      "pane_height": [
+        1,
+        8
+      ],
+      "target_reading": [
+        0,
+        3
+      ],
+      "tolerance": [
+        0.05,
+        0.2
+      ]
+    },
+    "setup": "A projector beam crosses the steam and strikes the glass dome. Sofia wants the picture to land on one particular pane, and the only controls are the beam's angle, the mirror, and the pane's height.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Start at the pane and follow the beam backward; light and sight take the same path.",
+      "At the mirror, the beam leaves at the same angle it arrived.",
+      "Trace pane to mirror to lamp, matching the angles at the glass, then set the beam to that line."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.sofia_glass",
+    "kind": "npc",
+    "teaches": "cs.graphics.ray_tracing",
+    "reinforces": [
+      "cs.graphics.rasterisation",
+      "math.linalg.vectors"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Fourier Greenhouses"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Sofia's projector keeps throwing its picture onto the wrong pane. She can aim the beam and move one mirror, and she asks you to work out where the light actually goes.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Follow one ray from the lamp, not the whole beam.",
+      "At the glass, the ray turns by the same angle it met the surface.",
+      "Trace from the lamp to the mirror to the pane, and set the controls so those angles agree."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.snow_slope",
+    "kind": "creature",
+    "teaches": "cs.ml.gradient_descent",
+    "reinforces": [
+      "cs.ml.perceptron",
+      "math.calc.derivative"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "amplitude": [
+        0.3,
+        1.2
+      ],
+      "frequency": [
+        0.5,
+        2.0
+      ],
+      "tolerance": [
+        0.02,
+        0.15
+      ]
+    },
+    "setup": "A young creature leaves tracks in fresh snow, and its little predictor draws a second set beside them. Tobias nudges one weight at a time, watching the gap between the tracks shrink.",
+    "goal": "creature_law_match",
+    "hints": [
+      "The gap between the tracks is the error; its slope says which way is down.",
+      "Change one weight a little and see whether the gap grows or shrinks.",
+      "Step each weight against the slope, with a small step, and repeat until the tracks lie together."
+    ],
+    "script": {
+      "intro": "dlg.creature.intro",
+      "success": "dlg.creature.win",
+      "fail": "dlg.creature.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_slope",
+    "kind": "npc",
+    "teaches": "cs.ml.gradient_descent",
+    "reinforces": [
+      "cs.ml.perceptron",
+      "math.calc.derivative"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias keeps adjusting the predictor by guesswork and the tracks never settle. He asks whether there is a way to know, from the gap alone, which way to move a weight and how far.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The error is a height; the slope under your feet points downhill.",
+      "Try a small change in one weight and watch the error move.",
+      "Step opposite the slope, small enough not to overshoot, and repeat."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.pad_pages",
+    "kind": "device",
+    "teaches": "cs.crypto.one_time_pad",
+    "reinforces": [
+      "cs.crypto.frequency_analysis",
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "message_length": [
+        8,
+        40
+      ],
+      "reuse": [
+        1,
+        3
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "Leyla's note is scrambled with a key page as long as the message. She used one page twice by mistake, and the words are already showing through; she wants a fresh page for every note.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A key page used once leaves nothing to compare; used twice, two notes share it.",
+      "Two scrambled notes made with the same page can be laid against each other to cancel it.",
+      "Give every message its own random page, combine mark by mark, and never keep a page after use."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_pad",
+    "kind": "npc",
+    "teaches": "cs.crypto.one_time_pad",
+    "reinforces": [
+      "cs.crypto.frequency_analysis",
+      "cs.bits.byte_colours"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Euler Observatory"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla has a book of random key pages and a habit of saving paper. She cannot see why reusing a page should be worse than using a short key twice.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "What can you do with two scrambled notes that share the same key page?",
+      "The shared page cancels when the notes are laid together, leaving their difference.",
+      "Use each page once: a fresh random page as long as the message leaves no pattern."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.spring_rhythm",
+    "kind": "discovery",
+    "teaches": "cs.info.entropy",
+    "reinforces": [
+      "cs.info.signal_yes_no",
+      "cs.info.huffman"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "distance": [
+        15,
+        40
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "Two hot springs breathe at the path's fork. One puffs on a steady beat; the other pauses, then bursts twice in a row. A copper cup hangs by the pools, warm to the touch, as if someone was counting.",
+    "goal": "explore_reach",
+    "hints": [
+      "Sit by each pool and guess the next puff before it comes.",
+      "The steady pool is easy to guess, so each puff tells you little.",
+      "Surprise is the measure: the pool you cannot predict carries more in every puff."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.guess_cards",
+    "kind": "margin",
+    "teaches": "cs.info.entropy",
+    "reinforces": [
+      "cs.info.signal_yes_no",
+      "cs.info.huffman"
+    ],
+    "difficulty": 7,
+    "zones": [
+      "Carnot Springs"
+    ],
+    "params": {
+      "waypoints": [
+        4,
+        10
+      ],
+      "obstacles": [
+        0,
+        3
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "Two springs puff cards onto the snow, one on a steady beat and one in bursts. The keeper wants your guess for each next card marked across the bank, so the difference between the two rhythms shows.",
+    "goal": "path_connect",
+    "hints": [
+      "Mark what you expect before each puff, not after.",
+      "A steady rhythm lets your guess run in a straight line; bursts break it.",
+      "Sketch your calls across both banks: smooth where the pool repeats, broken where it surprises."
+    ],
+    "script": {
+      "intro": "dlg.wave.intro",
+      "success": "dlg.wave.win",
+      "fail": "dlg.wave.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_archive",
+    "kind": "npc",
+    "teaches": "cs.complexity.p_vs_np",
+    "reinforces": [
+      "cs.complexity.big_o",
+      "cs.auto.turing_machine"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla holds a key to a locked shelf in the Archive but cannot find the shelf's twin key. Checking a key she holds is quick; finding one among every drawer is not, and she keeps asking which is which.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Some tasks are fast to check and slow to search.",
+      "A quick check does not make the search quick; it only means you would know the answer if you saw it.",
+      "Tell Leyla the two questions are different: checking a given answer, and finding one from nothing."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.locked_shelves",
+    "kind": "explore",
+    "teaches": "cs.complexity.p_vs_np",
+    "reinforces": [
+      "cs.complexity.big_o",
+      "cs.auto.turing_machine"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        30,
+        90
+      ],
+      "radius": [
+        2,
+        5
+      ]
+    },
+    "setup": "A shelf in the Archive is locked, and its key is somewhere among a wall of drawers. The shelf opens at once with the right key; finding that key means opening drawers until one fits.",
+    "goal": "explore_reach",
+    "hints": [
+      "Time how long one check takes, then time the search for the key.",
+      "The lock answers in a moment once the key is in hand.",
+      "Walk the drawers until one turns the lock, and note how much longer that was than a single check."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.check_bits",
+    "kind": "device",
+    "teaches": "cs.info.error_correcting",
+    "reinforces": [
+      "cs.info.huffman",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "data_bits": [
+        4,
+        8
+      ],
+      "check_bits": [
+        3,
+        4
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "Static flips single marks in the relay message, and the station cannot tell which postcard went wrong. The operator wants extra marks on each card so one flipped mark can be found and turned back.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Add marks whose values depend on groups of data marks.",
+      "When one mark flips, the checks that no longer agree point at the damage.",
+      "Let the check groups overlap so their pattern names one position, then flip that mark back."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.explore.static_relay",
+    "kind": "explore",
+    "teaches": "cs.info.error_correcting",
+    "reinforces": [
+      "cs.info.huffman",
+      "cs.bits.bitwise_masks"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "The Floe Sea"
+    ],
+    "params": {
+      "distance": [
+        60,
+        200
+      ],
+      "radius": [
+        3,
+        6
+      ]
+    },
+    "setup": "Static crackles over the relay on the far floe. The postcard in your hand has one mark that disagrees with its checks, and the station needs to know which mark before it can repair the message.",
+    "goal": "explore_reach",
+    "hints": [
+      "Read the check marks and the data, not just the message text.",
+      "Some checks no longer agree with their group; together they name a position.",
+      "Walk the check groups against the card until one mark is named, then flip it and compare again."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.translation_desk",
+    "kind": "device",
+    "teaches": "cs.lang.compiler",
+    "reinforces": [
+      "cs.lang.parsing",
+      "cs.ds.tree"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "nesting_depth": [
+        2,
+        5
+      ],
+      "commands": [
+        4,
+        12
+      ],
+      "target_reading": [
+        4,
+        12
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A page of nested commands must become cards the old drum can read. Kenji's desk keeps the meaning intact only if the brackets unfold in the right order; one wrong card and the drum counts the wrong thing.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Translate the inner command first; its result is what the outer command uses.",
+      "Walk the bracket tree bottom-up and give each result a temporary slot.",
+      "Turn each part into one or two cards, pass slots upward, and keep the outer instruction last."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.kenji_compiler",
+    "kind": "npc",
+    "teaches": "cs.lang.compiler",
+    "reinforces": [
+      "cs.lang.parsing",
+      "cs.ds.tree"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Turing Annex"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Kenji has a page of nested commands and a drum that only understands add, jump and halt. He asks how to turn the first into the second without changing what it means.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "The page has a shape; read the innermost part first.",
+      "Give each finished part a slot, then let the part around it use that slot.",
+      "Walk the shape from the leaves up and write one card per step."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.creature.network_trace",
+    "kind": "creature",
+    "teaches": "cs.ml.backpropagation",
+    "reinforces": [
+      "cs.ml.gradient_descent",
+      "math.calc.derivative"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "amplitude": [
+        0.3,
+        1.2
+      ],
+      "frequency": [
+        0.5,
+        2.0
+      ],
+      "tolerance": [
+        0.02,
+        0.15
+      ]
+    },
+    "setup": "The creature turned right when the tracks went left. Its little network has three layers, and Tobias wants to know which layer to blame before the next run, not after another week of guesses.",
+    "goal": "creature_law_match",
+    "hints": [
+      "The last layer's error is easy to see; an earlier layer's share depends on how strongly it fed the next.",
+      "Send the blame backward, one layer at a time, multiplying by the link's strength.",
+      "Start with the output gap, pass it back through each weight, and adjust every layer in proportion."
+    ],
+    "script": {
+      "intro": "dlg.creature.intro",
+      "success": "dlg.creature.win",
+      "fail": "dlg.creature.miss"
+    }
+  },
+  {
+    "id": "enc.npc.tobias_backprop",
+    "kind": "npc",
+    "teaches": "cs.ml.backpropagation",
+    "reinforces": [
+      "cs.ml.gradient_descent",
+      "math.calc.derivative"
+    ],
+    "difficulty": 8,
+    "zones": [
+      "Kepler Reserve"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Tobias changed only the last layer and the creature still turns wrong. He asks how an earlier weight can be blamed for an error it never directly touched.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Every earlier weight reaches the output through the weights after it.",
+      "An early weight's blame is the later blame times how strongly it fed that later layer.",
+      "Pass the error back layer by layer, sharing it in proportion to each connection."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.cave_lamp",
+    "kind": "discovery",
+    "teaches": "cs.bits.quantum_bits",
+    "reinforces": [
+      "cs.bits.binary_counting",
+      "math.linalg.vectors"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "Deep in the Archive a lamp hangs dark and lit at once until someone looks. Leyla has set a second lamp beside it, and both answer as one when she turns the brass ring. A note says they share a single result.",
+    "goal": "explore_reach",
+    "hints": [
+      "Before you look, the lamp is not committed to either answer; it holds odds.",
+      "The odds for dark and lit are two numbers, and their squares are the chances you will see each.",
+      "Set the two lamps so their odds are linked, then look once and both settle to the same answer."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_qubit",
+    "kind": "npc",
+    "teaches": "cs.bits.quantum_bits",
+    "reinforces": [
+      "cs.bits.binary_counting",
+      "math.linalg.vectors"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla has two lamps that always answer together, though each one alone looks random. She asks how two separate lamps could share a result before either is looked at.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "A lamp before looking is not dark or lit; it carries odds for both.",
+      "Two lamps can be prepared together so their odds are linked.",
+      "Look at one and the other settles to match, even across the hall."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.discovery.cave_drawings",
+    "kind": "discovery",
+    "teaches": "cs.complexity.kolmogorov",
+    "reinforces": [
+      "cs.info.entropy",
+      "cs.auto.turing_machine"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "distance": [
+        20,
+        60
+      ],
+      "radius": [
+        1,
+        3
+      ]
+    },
+    "setup": "Two cave drawings fill the same wall. One stamps the same spiral in rows; the other has no repeat anywhere. Beside them lies a chisel and a blank slate, as if someone wanted each wall described in the fewest marks.",
+    "goal": "explore_reach",
+    "hints": [
+      "Ask how many marks it takes to tell someone how to redraw each wall.",
+      "The repeating spiral can be named by a short recipe; the scattered one needs almost every mark named.",
+      "Length of the shortest recipe is the measure; a wall with no pattern cannot be shortened."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_shortest",
+    "kind": "npc",
+    "teaches": "cs.complexity.kolmogorov",
+    "reinforces": [
+      "cs.info.entropy",
+      "cs.auto.turing_machine"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "Leyla is copying two cave walls into the Archive ledger. One fits in a line; the other fills pages, and she asks whether the second could be written shorter without losing a single mark.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Which wall can you describe to someone without naming every mark?",
+      "The spiral repeats, so a short recipe redraws it; the other has no such recipe.",
+      "The shortest recipe that redraws the wall is its true length; randomness cannot be shortened."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.device.rule_crank",
+    "kind": "device",
+    "teaches": "cs.lang.lambda_calculus",
+    "reinforces": [
+      "cs.auto.turing_machine",
+      "cs.lang.compiler"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "substitutions": [
+        2,
+        6
+      ],
+      "terms": [
+        2,
+        5
+      ],
+      "target_reading": [
+        0,
+        20
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A hand-cranked machine in the Archive takes a rule card and returns a new card. Leyla feeds it a rule about rules, and numbers begin to appear from cards that contain no numbers at all.",
+    "goal": "device_calibrate",
+    "hints": [
+      "A rule is a value here; it can be handed to another rule like a card.",
+      "Applying a rule replaces its placeholder everywhere in the body, then cranks again.",
+      "Build one and add one as rules, feed them to each other, and let the replacements count."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.margin.rule_cards",
+    "kind": "margin",
+    "teaches": "cs.lang.lambda_calculus",
+    "reinforces": [
+      "cs.auto.turing_machine",
+      "cs.lang.compiler"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "waypoints": [
+        3,
+        8
+      ],
+      "obstacles": [
+        0,
+        2
+      ],
+      "tolerance": [
+        0.5,
+        1.5
+      ]
+    },
+    "setup": "Leyla's rule machine returns a new card for every crank, and the cards form a chain across the floor. She wants the path from the first card to the answer drawn before the machine is run.",
+    "goal": "path_connect",
+    "hints": [
+      "Each crank replaces a placeholder with the card it was handed.",
+      "Follow one card into the next; the chain ends when no placeholder remains.",
+      "Sketch the chain of cards, stepping from each rewrite to the next, until the final card is bare."
+    ],
+    "script": {
+      "intro": "dlg.archive.intro",
+      "success": "dlg.archive.win",
+      "fail": "dlg.archive.miss"
+    }
+  },
+  {
+    "id": "enc.device.oracle_box",
+    "kind": "device",
+    "teaches": "cs.auto.halting_problem",
+    "reinforces": [
+      "cs.auto.turing_machine",
+      "math.proof.cantor_diagonal"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "machine_count": [
+        2,
+        8
+      ],
+      "steps": [
+        10,
+        100
+      ],
+      "target_reading": [
+        0,
+        1
+      ],
+      "tolerance": [
+        0,
+        0
+      ]
+    },
+    "setup": "A brass oracle box in the Archive claims to answer one question about any tape machine: will it stop? Leyla has built a machine that reads the box's answer and then does the opposite.",
+    "goal": "device_calibrate",
+    "hints": [
+      "Ask the box about a machine that reads its own verdict and then disobeys.",
+      "If the box says stop, the machine runs forever; if it says forever, the machine stops.",
+      "No answer can be right, so no box can answer this for every machine."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  },
+  {
+    "id": "enc.npc.leyla_oracle",
+    "kind": "npc",
+    "teaches": "cs.auto.halting_problem",
+    "reinforces": [
+      "cs.auto.turing_machine",
+      "math.proof.cantor_diagonal"
+    ],
+    "difficulty": 9,
+    "zones": [
+      "The Archive"
+    ],
+    "params": {
+      "patience": [
+        1,
+        3
+      ]
+    },
+    "setup": "A cave oracle claims it can say whether any tape machine will stop. Leyla wants to test it with a machine built to do the opposite of its answer, and she asks you which line to feed it.",
+    "goal": "dialogue_resolve",
+    "hints": [
+      "Ask the oracle about a machine that reads its own verdict and then does the opposite.",
+      "If the oracle says stop, the machine runs forever; if it says forever, the machine stops.",
+      "No answer can be right, so no such oracle can exist for every machine."
+    ],
+    "script": {
+      "intro": "dlg.generic.intro",
+      "success": "dlg.generic.win",
+      "fail": "dlg.generic.miss"
+    }
+  }
+]

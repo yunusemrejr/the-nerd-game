@@ -1,0 +1,10 @@
+[
+  {
+    "id": "chem.elem.hydrogen",
+    "field": "chemistry",
+    "sub": "arith",
+    "tier": 1,
+    "title": "Hydrogen",
+    "prereq": []
+  }
+]
