@@ -1,17 +1,10 @@
-import { filterCards, ladderProgress } from '../notebook-logic.mjs';
+import { cardMetadata, filterCards, ladderProgress } from '../notebook-logic.mjs';
 import { mathmlFragment } from '../mathml.js';
 
 export function renderNotebook(ctx) {
   const { state, render, node, btn, display, panel } = ctx;
   const appendMetadata = (parent, card) => {
-    if (Number.isInteger(card.tier) && card.tier >= 0 && card.tier <= 9) {
-      parent.append(node('span', 'tier-chip', `Tier ${card.tier}`));
-    }
-    if (Array.isArray(card.tags)) {
-      card.tags.filter((tag) => typeof tag === 'string' && tag.trim()).forEach((tag) => {
-        parent.append(node('span', 'tier-chip', tag));
-      });
-    }
+    cardMetadata(card).forEach((label) => parent.append(node('span', 'tier-chip', label)));
   };
   const box = panel('Notebook');
   box.classList.add('notebook');

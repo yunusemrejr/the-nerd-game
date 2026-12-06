@@ -8,5 +8,4 @@ repository.workspace = true
 
 [dependencies]
 nerd-math = { path = "../nerd-math" }
-nerd-gfx = { path = "../nerd-gfx" }
 nerd-json = { path = "../nerd-json" }

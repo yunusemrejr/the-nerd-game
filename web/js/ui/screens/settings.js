@@ -34,7 +34,7 @@ export function renderSettings(ctx) {
       const value = state.settings[key];
       if (value == null) return;
       if (type === 'checkbox') input.checked = !!value;
-      else input.value = value;
+      else if (document.activeElement !== input) input.value = value;
       if (output) {
         output.textContent = `${Math.round(Number(input.value) * 100)}%`;
         input.setAttribute('aria-valuetext', output.textContent);

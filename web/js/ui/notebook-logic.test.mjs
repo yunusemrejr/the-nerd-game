@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCards, ladderProgress } from './notebook-logic.mjs';
+import { cardMetadata, filterCards, ladderProgress } from './notebook-logic.mjs';
 
 test('filters only the selected field by title or tags without case sensitivity', () => {
   const cards = [{ field: 'math', title: 'Arc', tags: ['Gravity'] },
@@ -8,6 +8,12 @@ test('filters only the selected field by title or tags without case sensitivity'
   assert.deepEqual(filterCards(cards, 'math', ' GRAV '), [cards[0]]);
   assert.deepEqual(filterCards(cards, 'math', 'arc'), [cards[0]]);
   assert.deepEqual(filterCards(cards, 'cs', ''), []);
+});
+
+test('card metadata handles missing and malformed fields', () => {
+  assert.deepEqual(cardMetadata({ tier: 0, tags: ['gravity', '', null] }), ['Tier 0', 'gravity']);
+  assert.deepEqual(cardMetadata({ tier: 10, tags: 'no' }), []);
+  assert.deepEqual(cardMetadata(), []);
 });
 
 test('clamps malformed ladder values', () => {

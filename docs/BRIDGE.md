@@ -5,7 +5,7 @@ JSON objects pass through `initUI({send, onMessage, onLabels})`. `send` takes an
 ## Rust to UI
 
 - Loading, on each step: `{"t":"loading","step":1,"of":4,"label":"Loading world"}`.
-- HUD, at most 10 Hz: `{"t":"hud","heading":0,"zone":"Landing Cove","hour":12,"weather":"Snow","fps":60,"frame_ms":16.7}`. Mode is `title` or `playing`. Heading is radians clockwise from north.
+- HUD, at most 10 Hz: `{"t":"hud","mode":"playing","heading":0,"zone":"Landing Cove","hour":12,"weather":"Snow","fps":60,"frame_ms":16.7}`. Mode is `title` or `playing`. Heading is radians clockwise from north.
 - Map, on change at most 10 Hz: `{"t":"map","player":[0,0],"radius":100,"pois":[{"x":10,"z":20,"kind":"quest","label":"Pier"}]}`. Positions and radius are world metres; north is negative z.
 - Prompt: `{"t":"prompt","id":1,"verb":"Talk","label":"Mika"}`; null id closes it.
 - Dialogue: `{"t":"dialogue","npc":1,"name":"Mika","role":"Student","lines":["Hello."],"choices":["Hello."]}`. NPC matches a projected label id. Empty lines close it.

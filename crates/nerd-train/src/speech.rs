@@ -191,11 +191,11 @@ fn train_policy(
             for &index in batch {
                 let example = &examples[index];
                 forward(shape, &params, &example.x, &mut pass);
-                for block in 0..3 {
+                for (block, &label) in example.labels.iter().enumerate().take(3) {
                     let range = block * BLOCK..(block + 1) * BLOCK;
                     softmax(&pass.output[range.clone()], &mut probs);
                     for (k, d) in d_output[range].iter_mut().enumerate() {
-                        let target = if k == example.labels[block] { 1.0 } else { 0.0 };
+                        let target = if k == label { 1.0 } else { 0.0 };
                         *d = probs[k] - target;
                     }
                 }

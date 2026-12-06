@@ -29,7 +29,7 @@ fn host_frame(g: &mut Game, live: &mut BTreeSet<u32>) -> (usize, Vec<u32>) {
     };
     let mut uploaded = 0usize;
     let mut acked = Vec::new();
-    for op in ops.chunks_exact(12) {
+    for op in ops.as_chunks::<12>().0 {
         match op[0] {
             1 => {
                 let bytes = (op[4] + op[6] * 4) as usize;
@@ -53,7 +53,7 @@ fn host_frame(g: &mut Game, live: &mut BTreeSet<u32>) -> (usize, Vec<u32>) {
     for key in &acked {
         g.mesh_ack(*key);
     }
-    for d in draws.chunks_exact(8) {
+    for d in draws.as_chunks::<8>().0 {
         assert!(live.contains(&d[0]), "draw of non-resident mesh {}", d[0]);
         assert!([1, 2, 4, 8].contains(&d[1]), "draw has {} pass bits", d[1]);
         assert!(

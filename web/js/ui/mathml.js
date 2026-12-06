@@ -48,8 +48,13 @@ function mn(value) {
 function mi(value) {
   return node('mi', {}, [text(value)])
 }
+// ASCII operator spellings that the markup accepts, drawn as the real symbols.
+const OPERATOR_GLYPHS = { '<=': '≤', '>=': '≥', '!=': '≠', '->': '→' }
 function mo(value) {
-  return node('mo', {}, [text(value)])
+  return node('mo', {}, [text(OPERATOR_GLYPHS[value] ?? value)])
+}
+function mspace(width) {
+  return node('mspace', { width }, [])
 }
 function mrow(children) {
   return node('mrow', {}, children)
@@ -116,8 +121,11 @@ function tokenize(expr) {
       i++
       continue
     }
+    const angle = /^<([A-Za-z][A-Za-z0-9]*)>/.exec(expr.slice(i))
+    if (angle) { tokens.push({ type: 'angle', value: angle[1] }); i += angle[0].length; continue }
+    if (expr.slice(i, i + 3) === '::=') { tokens.push({ type: 'op', value: '::=' }); i += 3; continue }
     const two = expr.slice(i, i + 2)
-    if (['->', '<=', '>=', '!=', '==', '||'].includes(two)) {
+    if (['->', '<=', '>=', '!=', '==', '||', ':='].includes(two)) {
       tokens.push({ type: 'op', value: two })
       i += 2
       continue
@@ -150,9 +158,12 @@ function parseMath(expr) {
     next()
   }
   const isPrimaryStart = (t) => !!t && (
-    t.type === 'number' || t.type === 'name' ||
-    (t.type === 'op' && (t.value === '(' || t.value === '[' || t.value === '{'))
+    t.type === 'number' || t.type === 'name' || t.type === 'angle' ||
+    (t.type === 'op' && (t.value === '(' || t.value === '[' || t.value === '{')) || t.value === '#'
   )
+
+  const isWord = (t) => !!t && t.type === 'name' && t.value.length > 1 &&
+    /^[A-Za-z]+$/.test(t.value) && !(t.value in SYMBOLS) && !(t.value in GREEK)
 
   const named = (name) => {
     if (name in SYMBOLS) return mi(SYMBOLS[name])
@@ -166,7 +177,7 @@ function parseMath(expr) {
     let node = parseAddSub()
     while (true) {
       const t = peek()
-      if (t && t.type === 'op' && ['->', '<=', '>=', '!=', '=', '==', '<', '>', '~', ':'].includes(t.value)) {
+      if (t && t.type === 'op' && (['->', '<=', '>=', '!=', '=', '==', '<', '>', '~', ':', ':=', '::=', '.'].includes(t.value) || (t.value === '|' && !activeBars.has('|')))) {
         next()
         node = mrow([node, mo(t.value === '==' ? '≡' : t.value === '~' ? '≈' : t.value), parseAddSub()])
       } else {
@@ -202,8 +213,13 @@ function parseMath(expr) {
         node = mfrac(node, parsePower()) // a/b is a fraction
         continue
       }
-      if (isPrimaryStart(t) || (t && ['|', '||'].includes(t.value) && !activeBars.has(t.value))) {
-        node = mrow([node, parsePower()]) // implicit multiplication (juxtaposition)
+      const hasClosingBar = t?.value === '|' && !activeBars.has('|') &&
+        tokens.slice(pos + 1).find(token => ['|', ')', ']', '}', ','].includes(token.value))?.value === '|'
+      if (isPrimaryStart(t) || hasClosingBar || (t && t.value === '||' && !activeBars.has(t.value))) {
+        // Implicit multiplication (juxtaposition). A word such as `stones`, `and` or `sin`
+        // next to another atom gets a thin gap so that "# stones in A" does not read "#stonesinA".
+        const gap = isWord(tokens[pos - 1]) || isWord(t)
+        node = mrow([node, ...(gap ? [mspace('0.25em')] : []), parsePower()])
         continue
       }
       break
@@ -222,14 +238,21 @@ function parseMath(expr) {
     const t = peek()
     if (!t) throw new Error('unexpected end of input')
     if (t.type === 'number') { next(); return { base: mn(t.value), baseName: null } }
+    if (t.type === 'angle') { next(); return { base: mrow([mo('<'), named(t.value), mo('>')]), baseName: null } }
+    if (t.value === '#' || t.value === '*') { next(); return { base: mo(t.value), baseName: null } }
     if (t.type === 'name') {
       const name = t.value
       next()
       if ((name === 'bar' || name === 'hat') && peek() && peek().value !== '(') return { base: mover(parsePostfix(), mo(name === 'bar' ? '¯' : '^')), baseName: null }
       if (peek() && peek().type === 'op' && peek().value === '(') {
         next() // consume '('
-        return { call: functionCall(name) }
+        const call = functionCall(name)
+        if (['sin', 'cos', 'tan'].includes(name) && ['^', '_'].includes(peek()?.value)) {
+          return { call: mrow([named(name), supsub(call.children[1], null)]) }
+        }
+        return { call }
       }
+      if (name === 'inf' && peek()?.value === '{') return { base: node('mi', { mathvariant: 'normal' }, [text(name)]), baseName: name }
       return { base: named(name), baseName: name }
     }
     if (t.type === 'op') {
@@ -238,7 +261,7 @@ function parseMath(expr) {
         const parts = [parseExpr()]
         while (peek()?.value === ',') { next(); parts.push(mo(','), parseExpr()) }
         expect('op', ')')
-        return { base: parts.length === 1 ? parts[0] : mrow([mo('('), ...parts, mo(')')]), baseName: null }
+        return { base: mrow([mo('('), ...parts, mo(')')]), baseName: null }
       }
       if (t.value === '[') return { base: bracketed(), baseName: null }
       if (t.value === '{' || t.value === '|' || t.value === '||') {
@@ -261,10 +284,23 @@ function parseMath(expr) {
   const supsub = (base, baseName) => {
     let sup = null
     let sub = null
+    const script = () => {
+      const t = peek()
+      if (t?.type === 'name') return named(next().value)
+      if (t?.type === 'op' && t.value === '(') {
+        // `^(...)` and `_(...)` delimit the script, so their parentheses are not drawn.
+        next()
+        const parts = [parseExpr()]
+        while (peek()?.value === ',') { next(); parts.push(mo(','), parseExpr()) }
+        expect('op', ')')
+        return parts.length === 1 ? parts[0] : mrow(parts)
+      }
+      return parsePrimary().base
+    }
     while (true) {
       const t = peek()
-      if (t && t.type === 'op' && t.value === '^') { next(); sup = parsePrimary().base; continue }
-      if (t && t.type === 'op' && t.value === '_') { next(); if (peek()?.value === 'bar') { next(); base = mover(base, mo('¯')) } else sub = parsePrimary().base; continue }
+      if (t && t.type === 'op' && t.value === '^') { next(); sup = script(); continue }
+      if (t && t.type === 'op' && t.value === '_') { next(); if (peek()?.value === 'bar') { next(); base = mover(base, mo('¯')) } else sub = script(); continue }
       break
     }
     if (baseName && LARGE_OPERATORS.has(baseName)) {
@@ -287,10 +323,12 @@ function parseMath(expr) {
       }
     }
     expect('op', ')')
+    // The parentheses of sqrt(), vec(), bar() and hat() delimit the argument and are not drawn.
     if (name === 'sqrt') return msqrt(mrow(args))
     if (name === 'vec') return mover(args[0] || mi(''), mo('→'))
     if (name === 'bar' || name === 'hat') return mover(args[0] || mi(''), mo(name === 'bar' ? '¯' : '^'))
-    return mrow([named(name), mo('('), ...args.flatMap(a => [a, mo(',')]).slice(0, -1), mo(')')])
+    const group = mrow([mo('('), ...args.flatMap(a => [a, mo(',')]).slice(0, -1), mo(')')])
+    return mrow([named(name), group])
   }
   const bracketed = () => {
     expect('op', '[')
@@ -322,6 +360,9 @@ function parseMath(expr) {
     return mrow([mo('['), ...cells, mo(']')])
   }
 
+  if (/^\s*[+*\/-]\s*(?:,\s*[+*\/-]\s*)+$/.test(expr)) {
+    return node('math', { xmlns: MATHML_NS }, [mrow(tokens.map(t => mo(t.value)))])
+  }
   let body = tokens.length ? parseExpr() : mrow([])
   while (peek()?.value === ',') {
     next()
@@ -354,28 +395,51 @@ export function mathml(expr, { dom = defaultDocument } = {}) {
   return materialize(parseMath(expr), dom)
 }
 
+export function* mathMarkup(source) {
+  const start = /\{\{\s*m:\s*/g
+  let match
+  while ((match = start.exec(source))) {
+    const from = start.lastIndex
+    let depth = 0
+    let end = -1
+    for (let i = from; i < source.length; i++) {
+      if (/^\{\{\s*m:/.test(source.slice(i))) break
+      if (source[i] === '{') depth++
+      else if (source[i] === '}') {
+        if (depth) depth--
+        else if (source[i + 1] === '}') { end = i; break }
+      }
+    }
+    if (end < 0) {
+      start.lastIndex = from
+      continue
+    }
+    const after = end + 2
+    yield { index: match.index, end: after, expr: source.slice(from, end).trim(), raw: source.slice(match.index, after) }
+    start.lastIndex = after
+  }
+}
+
 export function mathmlFragment(source, { dom = defaultDocument } = {}) {
   const segments = []
-  const re = /\{\{\s*m:\s*([\s\S]*?)\s*\}\}/g
   let lastIndex = 0
-  let match
-  while ((match = re.exec(source)) !== null) {
+  for (const match of mathMarkup(source)) {
     if (match.index > lastIndex) {
       segments.push({ type: 'text', value: source.slice(lastIndex, match.index) })
     }
-    const expr = match[1]
+    const expr = match.expr
     if (!expr || !expr.trim()) {
       // Empty expression: leave the literal markup untouched.
-      segments.push({ type: 'text', value: match[0] })
+      segments.push({ type: 'text', value: match.raw })
     } else {
       try {
         segments.push({ type: 'math', dom: materialize(parseMath(expr), dom) })
       } catch (_) {
         // Invalid math: fall back to literal text, never throw.
-        segments.push({ type: 'text', value: match[0] })
+        segments.push({ type: 'text', value: match.raw })
       }
     }
-    lastIndex = re.lastIndex
+    lastIndex = match.end
   }
   if (lastIndex < source.length) {
     segments.push({ type: 'text', value: source.slice(lastIndex) })

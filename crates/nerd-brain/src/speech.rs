@@ -365,6 +365,21 @@ impl Grammar {
         &self.acts[act.index()]
     }
 
+    /// One realised line of an authored group such as `dlg.cannon.intro`.
+    pub fn line(&self, group: &str, rng: &mut Rng) -> Result<String, SpeechError> {
+        let templates = self.slot(group).ok_or_else(|| SpeechError::UnknownSymbol {
+            symbol: group.to_string(),
+        })?;
+        self.realise(group, templates, rng)
+    }
+
+    /// The speaker who owns the first template of an authored group.
+    pub fn group_voice(&self, group: &str) -> Option<&str> {
+        self.slot(group)
+            .and_then(|templates| templates.first())
+            .map(|template| template.voice.as_str())
+    }
+
     fn slot(&self, name: &str) -> Option<&[Template]> {
         self.slots
             .iter()

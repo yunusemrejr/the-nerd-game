@@ -12,6 +12,7 @@ pub mod encounters;
 mod game;
 mod input;
 pub mod interact;
+pub mod net_selector;
 pub mod notebook;
 mod packet;
 mod player;

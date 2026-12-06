@@ -5,6 +5,13 @@ export function filterCards(cards, field, query = '') {
       .some((value) => String(value ?? '').toLocaleLowerCase().includes(needle)));
 }
 
+export function cardMetadata(card = {}) {
+  const labels = [];
+  if (Number.isInteger(card.tier) && card.tier >= 0 && card.tier <= 9) labels.push(`Tier ${card.tier}`);
+  if (Array.isArray(card.tags)) labels.push(...card.tags.filter((tag) => typeof tag === 'string' && tag.trim()));
+  return labels;
+}
+
 export function ladderProgress(ladder = {}) {
   const tier = Number.isFinite(Number(ladder.tier)) ? Number(ladder.tier) : 0;
   const progress = Number.isFinite(Number(ladder.progress)) ? Number(ladder.progress) : 0;

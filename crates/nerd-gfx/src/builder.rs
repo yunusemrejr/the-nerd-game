@@ -554,7 +554,7 @@ mod tests {
 
     /// Every triangle's geometric normal must agree with its stored normal and point away from `inside`.
     fn assert_outward(mesh: &MeshData, inside: Vec3) {
-        for t in mesh.indices.chunks_exact(3) {
+        for t in mesh.indices.as_chunks::<3>().0 {
             let (a, b, c) = (
                 mesh.verts[t[0] as usize].position(),
                 mesh.verts[t[1] as usize].position(),
@@ -637,7 +637,7 @@ mod tests {
             // 6 wall quads (12 tris) + 4 top + 4 bottom.
             assert_eq!(m.triangle_count(), 12 + 8);
             // The L is concave, so check face orientation per face against the nearest interior point.
-            for t in m.indices.chunks_exact(3) {
+            for t in m.indices.as_chunks::<3>().0 {
                 let (a, b2, c) = (
                     m.verts[t[0] as usize].position(),
                     m.verts[t[1] as usize].position(),

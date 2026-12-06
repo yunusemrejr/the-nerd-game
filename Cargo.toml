@@ -7,8 +7,6 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/yunusemrejr/the-nerd-game"
-authors = ["Yunus Emre Vurgun"]
-rust-version = "1.80"
 
 [profile.release]
 opt-level = 3

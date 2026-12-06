@@ -777,7 +777,7 @@ mod tests {
             tz: 0,
         });
         let ground = CELLS * CELLS * 2;
-        for (n, t) in mesh.indices.chunks_exact(3).enumerate() {
+        for (n, t) in mesh.indices.as_chunks::<3>().0.iter().enumerate() {
             let (a, b, c) = (
                 mesh.verts[t[0] as usize].position(),
                 mesh.verts[t[1] as usize].position(),

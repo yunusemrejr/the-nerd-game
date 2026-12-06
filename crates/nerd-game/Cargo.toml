@@ -17,3 +17,4 @@ nerd-brain = { path = "../nerd-brain" }
 
 nerd-world = { path = "../nerd-world" }
 nerd-actors = { path = "../nerd-actors" }
+nerd-margin = { path = "../nerd-margin" }

@@ -16,6 +16,7 @@ use crate::content::Encounter;
 use crate::director::EncounterKind;
 use crate::ui::UiBridge;
 use crate::world::WorldSource;
+use nerd_brain::speech::Grammar;
 use nerd_gfx::{
     material, DrawFlags, Instance, MeshBuilder, MeshData, MeshKey, PassMask, RenderSink,
 };
@@ -77,6 +78,8 @@ impl Outcome {
 pub struct RuntimeCtx<'a> {
     pub ui: &'a mut UiBridge,
     pub player: DVec3,
+    /// The authored dialogue (`dlg.*` groups); `None` in tests that need none.
+    pub grammar: Option<&'a Grammar>,
 }
 
 /// One encounter's state machine. Implementations send their own UI messages

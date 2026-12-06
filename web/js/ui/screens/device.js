@@ -3,6 +3,7 @@ export function renderDevice(ctx) {
   const device = state.device;
   const box = panel(device.title || 'Device');
   box.classList.add('device-panel');
+  const controls = new Map();
   for (const control of Array.isArray(device.controls) ? device.controls : []) {
     const min = Number(control.min);
     const max = Number(control.max);
@@ -19,11 +20,18 @@ export function renderDevice(ctx) {
     range.addEventListener('input', () => {
       const next = Number(range.value);
       output.textContent = `${next} ${control.unit || ''}`.trim();
+      range.setAttribute('aria-valuetext', output.textContent);
       cmd('device_set', { id: control.id, value: next });
     });
-    label.append(node('span', null, control.label), output, range);
+    const name = node('span', null, control.label);
+    label.append(name, output, range);
+    controls.set(control.id, { name, output, range });
     box.append(label);
   }
+  const readings = node('div');
+  box.append(readings);
+  const updateReadings = (device) => {
+  readings.replaceChildren();
   for (const reading of Array.isArray(device.readings) ? device.readings : []) {
     const value = Number(reading.value);
     const target = Number(reading.target);
@@ -48,6 +56,24 @@ export function renderDevice(ctx) {
     marker.style.left = `${(value - low) / width * 100}%`;
     bar.append(band, marker);
     gauge.append(bar);
-    box.append(gauge);
+    readings.append(gauge);
   }
+  };
+  ctx.updateDevice = () => {
+    for (const control of Array.isArray(state.device.controls) ? state.device.controls : []) {
+      const entry = controls.get(control.id);
+      const min = Number(control.min);
+      const max = Number(control.max);
+      const value = Number(control.value);
+      if (!entry || ![min, max, value].every(Number.isFinite) || max <= min) continue;
+      entry.name.textContent = control.label;
+      entry.range.min = min;
+      entry.range.max = max;
+      if (document.activeElement !== entry.range) entry.range.value = value;
+      entry.output.textContent = `${entry.range.value} ${control.unit || ''}`.trim();
+      entry.range.setAttribute('aria-valuetext', entry.output.textContent);
+    }
+    updateReadings(state.device);
+  };
+  ctx.updateDevice();
 }

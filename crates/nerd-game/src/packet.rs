@@ -182,7 +182,8 @@ impl Packet {
             b.draws.extend_from_slice(v);
         }
         let text_base = b.label_text.as_ptr() as usize as u32;
-        for rec in b.labels.chunks_exact_mut(8) {
+        let (records, _) = b.labels.as_chunks_mut::<8>();
+        for rec in records {
             rec[5] = rec[5].wrapping_add(text_base);
         }
 

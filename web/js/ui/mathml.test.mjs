@@ -5,7 +5,7 @@ import assert from 'node:assert'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { mathml, mathmlFragment } from './mathml.js'
+import { mathml, mathmlFragment, mathMarkup } from './mathml.js'
 
 // Escape like an XML serializer: text and attributes may hold <, &, >.
 const escapeText = (value) => String(value)
@@ -160,8 +160,8 @@ function eurekaFiles(dir, out = []) {
 
 function mathExpressions(value, out = []) {
   if (typeof value === 'string') {
-    for (const match of value.matchAll(/\{\{\s*m:\s*([\s\S]*?)\s*\}\}/g)) {
-      if (match[1].trim()) out.push(match[1])
+    for (const match of mathMarkup(value)) {
+      if (match.expr) out.push(match.expr)
     }
   } else if (Array.isArray(value)) {
     for (const item of value) mathExpressions(item, out)
@@ -201,9 +201,27 @@ check('every eureka math expression renders to well-formed MathML', () => {
   const failures = []
   for (const [expr, filesWithIt] of sources) {
     try {
-      const xml = mathml(expr, { dom }).toString()
+      const el = mathml(expr, { dom })
+      const xml = el.toString()
       const problem = xmlProblem(xml)
       if (problem) failures.push(`${expr}  --  ${problem}  [${[...filesWithIt].join(', ')}]`)
+      const arity = { msup: 2, msub: 2, msubsup: 3, munderover: 3, mfrac: 2 }
+      const walk = node => {
+        if (node.type === 'text') return
+        if (arity[node.tag] && node.children.length !== arity[node.tag]) throw new Error(`${node.tag} has ${node.children.length} children`)
+        for (const child of node.children) walk(child)
+      }
+      walk(el)
+      // Every parenthesis is drawn except the pair that delimits a script (^( _() or the
+      // argument of sqrt, vec, bar and hat.
+      const drawn = collectByTag(el, 'mo').filter(x => x === '(' || x === ')')
+      const consumed = (expr.match(/[\^_]\s*\(|\b(?:sqrt|vec|bar|hat)\s*\(/g) || []).length
+      const open = [...expr].filter(x => x === '(').length - consumed
+      const close = [...expr].filter(x => x === ')').length - consumed
+      const drawnOpen = drawn.filter(x => x === '(').length
+      if (drawnOpen !== open || drawn.length - drawnOpen !== close) {
+        throw new Error(`parentheses differ: expected ${open} open and ${close} close, drawn ${drawnOpen} and ${drawn.length - drawnOpen}`)
+      }
     } catch (error) {
       failures.push(`${expr}  --  ${error.message}  [${[...filesWithIt].join(', ')}]`)
     }
@@ -281,6 +299,8 @@ check('sum_(i=1)^n', () => {
   assert.equal(big.tag, 'munderover')
   assert.equal(big.children[0].children[0].value, '∑')
   assert.equal(big.children[1].tag, 'mrow') // lower limit i=1
+  assert.deepEqual(collectByTag(big.children[1], 'mo'), ['='])
+  assert.deepEqual(collectByTag(big, 'mo').filter(x => x === '(' || x === ')'), [])
   assert.equal(big.children[2].children[0].value, 'n') // upper limit n
 })
 
@@ -304,8 +324,9 @@ check('lim_(x->0)', () => {
   assert.equal(big.children[0].children[0].value, 'lim')
   const sub = big.children[1]
   assert.equal(sub.tag, 'mrow')
-  assert.equal(sub.children[0].children[0].value, 'x')
-  assert.ok(sub.children.some(c => c.tag === 'mo' && c.children[0].value === '->'))
+  assert.deepEqual(collectByTag(sub, 'mi'), ['x'])
+  assert.ok(sub.children.some(c => c.tag === 'mo' && ['->', '→'].includes(c.children[0].value)))
+  assert.deepEqual(collectByTag(sub, 'mo').filter(x => x === '(' || x === ')'), [])
 })
 
 // ---- Greek ----
@@ -334,7 +355,7 @@ check('* as multiplication dot', () => {
 
 check('operators -> <= >= !=', () => {
   const el = mathml('a -> b <= c >= d != e', { dom })
-  assert.deepEqual(collectByTag(el, 'mo'), ['->', '<=', '>=', '!='])
+  assert.deepEqual(collectByTag(el, 'mo'), ['→', '≤', '≥', '≠'])
 })
 
 // ---- vec ----
@@ -343,7 +364,8 @@ check('vec(v)', () => {
   const el = mathml('vec(v)', { dom })
   const v = el.children[0].children[0]
   assert.equal(v.tag, 'mover')
-  assert.equal(v.children[0].children[0].value, 'v')
+  assert.equal(v.children[0].tag, 'mi')
+  assert.deepEqual(collectByTag(v.children[0], 'mi'), ['v'])
   assert.equal(v.children[1].children[0].value, '→')
 })
 
@@ -500,7 +522,7 @@ check('markup: set braces', () => {
 check('markup: chained comparison with single <', () => {
   const el = renderChecked('0 <= x < w')
   const ops = collectByTag(el, 'mo')
-  assert.ok(ops.includes('<=') && ops.includes('<'), JSON.stringify(ops))
+  assert.ok(ops.includes('≤') && ops.includes('<'), JSON.stringify(ops))
 })
 
 check('markup: greater-than comparison', () => {
@@ -522,7 +544,7 @@ check('markup: hat accent hat(x)', () => {
   const el = renderChecked('hat(x)')
   const accent = el.children[0].children[0]
   assert.equal(accent.tag, 'mover')
-  assert.equal(accent.children[0].children[0].value, 'x')
+  assert.deepEqual(collectByTag(accent.children[0], 'mi'), ['x'])
   assert.ok(['^', 'ˆ'].includes(accent.children[1].children[0].value))
 })
 
@@ -572,7 +594,8 @@ check('markup: fraction as exponent base', () => {
   const el = renderChecked('(4/3)^n')
   const msup = el.children[0].children[0]
   assert.equal(msup.tag, 'msup')
-  assert.equal(msup.children[0].tag, 'mfrac')
+  assert.equal(msup.children[0].tag, 'mrow')
+  assert.ok(collectTags(msup.children[0]).includes('mfrac'))
 })
 
 check('markup: parenthesized fraction', () => {
@@ -591,6 +614,65 @@ check('markup: numeric matrix', () => {
   assert.ok(table, 'matrix renders an mtable')
   assert.equal(table.children.length, 2)
   assert.deepEqual(collectByTag(table, 'mn'), ['1', '1', '0', '1'])
+})
+
+check('brace fences survive markup delimiters and infimum is not infinity', () => {
+  const segs = mathmlFragment('{{m: inf{x : x > 0}}}', { dom })
+  assert.equal(segs.length, 1)
+  assert.equal(segs[0].type, 'math')
+  assert.deepEqual(collectByTag(segs[0].dom, 'mi'), ['inf', 'x', 'x'])
+  assert.deepEqual(collectByTag(segs[0].dom, 'mo'), ['{', ':', '>', '}'])
+})
+
+check('conditional and alternative bars differ from absolute bars', () => {
+  assert.deepEqual(collectByTag(renderChecked('P(B|A)'), 'mo'), ['(', '|', ')'])
+  assert.deepEqual(collectByTag(renderChecked('E -> n | (E op E)'), 'mo'), ['→', '|', '(', ')'])
+  assert.deepEqual(collectByTag(renderChecked('2|E|'), 'mo'), ['|', '|'])
+})
+
+check('CS notation retains symbols and operands', () => {
+  assert.deepEqual(collectByTag(renderChecked('M ::= x | lambda x. M'), 'mo'), ['::=', '|', '.'])
+  assert.deepEqual(collectByTag(renderChecked('M[x := N]'), 'mo'), ['[', ':=', ']'])
+  assert.deepEqual(collectByTag(renderChecked('H(<M>, w)'), 'mo'), ['(', '<', '>', ',', ')'])
+  assert.deepEqual(collectByTag(renderChecked('V^*'), 'mo'), ['*'])
+  assert.deepEqual(collectByTag(renderChecked('# stones'), 'mo'), ['#'])
+  assert.deepEqual(collectByTag(renderChecked('+, -, *, /'), 'mo'), ['+', ',', '-', ',', '*', ',', '/'])
+})
+
+check('script followed by parentheses retains exponent and argument', () => {
+  const el = renderChecked('H^d(E)')
+  assert.deepEqual(collectByTag(el, 'mi'), ['H', 'd', 'E'])
+  assert.ok(collectTags(el).includes('msup'))
+})
+
+check('script atom exact MathML', () => {
+  const wrap = body => `<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>${body}</mrow></math>`
+  const group = inner => `<mrow><mo>(</mo>${inner}<mo>)</mo></mrow>`
+  const sup = (base, exponent) => `<msup>${base}<mn>${exponent}</mn></msup>`
+  const row = (a, op, b) => `<mrow>${a}<mo>${op}</mo>${b}</mrow>`
+  const mi = name => `<mi>${name}</mi>`
+  const circle = row(sup(group(row(mi('x'), '-', mi('a'))), '2'), '+', sup(group(row(mi('y'), '-', mi('b'))), '2'))
+  assert.equal(renderChecked('(x - a)^2 + (y - b)^2 = r^2').toString(), wrap(row(circle, '=', sup(mi('r'), '2'))))
+  assert.equal(renderChecked('(a+b)^n').toString(), wrap(`<msup>${group(row(mi('a'), '+', mi('b')))}${mi('n')}</msup>`))
+  assert.equal(renderChecked('f(x)^2').toString(), wrap(sup(`<mrow>${mi('f')}${group(mi('x'))}</mrow>`, '2')))
+  assert.equal(renderChecked('sin(x)^2').toString(), wrap(`<mrow><mi mathvariant="normal">sin</mi>${sup(group(mi('x')), '2')}</mrow>`))
+  assert.equal(renderChecked('H^d(E)').toString(), wrap(`<mrow><msup>${mi('H')}${mi('d')}</msup>${group(mi('E'))}</mrow>`))
+})
+
+check('delimiter parentheses are consumed by macros and scripts', () => {
+  assert.equal(collectByTag(renderChecked('sqrt(x+1)'), 'mo').join(''), '+')
+  assert.deepEqual(collectByTag(renderChecked('hat(x)'), 'mo'), ['^'])
+  assert.deepEqual(collectByTag(renderChecked('x^(n+1)'), 'mo'), ['+'])
+  assert.deepEqual(collectByTag(renderChecked('a_(i,j)'), 'mo'), [','])
+  assert.deepEqual(collectByTag(renderChecked('f^((n))(x)'), 'mo'), ['(', ')', '(', ')'])
+})
+
+check('balanced markup and malformed braces', () => {
+  const nested = mathmlFragment('a {{m: {x : {y : y > 0}}}} b', { dom })
+  assert.equal(nested[1].type, 'math')
+  assert.deepEqual(collectByTag(nested[1].dom, 'mo'), ['{', ':', '{', ':', '>', '}', '}'])
+  const bad = 'a {{m: {x}} b'
+  assert.equal(mathmlFragment(bad, { dom }).map(s => s.value).join(''), bad)
 })
 
 // ---- exported API ----

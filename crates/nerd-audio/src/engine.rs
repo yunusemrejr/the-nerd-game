@@ -148,7 +148,8 @@ impl Engine {
 
     /// Render `out.len() / 2` stereo frames (interleaved L, R). An odd trailing sample is zeroed.
     pub fn render(&mut self, out: &mut [f32]) {
-        for frame in out.chunks_exact_mut(2) {
+        let (frames, _) = out.as_chunks_mut::<2>();
+        for frame in frames {
             if self.pos == 0 {
                 self.control();
             }

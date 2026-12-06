@@ -291,8 +291,8 @@ mod tests {
         let p = Vec3::new(1.0, 2.0, 3.0);
         assert!(close(i.transform_point(m.transform_point(p)), p));
         let id = m * i;
-        for k in 0..16 {
-            assert!((id.m[k] - Mat4::IDENTITY.m[k]).abs() < 1e-4);
+        for (got, want) in id.m.iter().zip(Mat4::IDENTITY.m.iter()) {
+            assert!((got - want).abs() < 1e-4);
         }
         assert!(Mat4::scale(Vec3::ZERO).inverse().is_none());
     }

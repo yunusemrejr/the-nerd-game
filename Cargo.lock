@@ -1192,6 +1192,7 @@ dependencies = [
  "nerd-brain",
  "nerd-gfx",
  "nerd-json",
+ "nerd-margin",
  "nerd-math",
  "nerd-tutor",
  "nerd-world",
@@ -1212,7 +1213,6 @@ version = "0.1.0"
 name = "nerd-margin"
 version = "0.1.0"
 dependencies = [
- "nerd-gfx",
  "nerd-json",
  "nerd-math",
 ]

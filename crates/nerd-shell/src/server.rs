@@ -150,18 +150,32 @@ fn write_port_file(data_dir: &Path, port: u16) -> io::Result<()> {
     result
 }
 
+/// Claims one of the `MAX_CONNECTIONS` slots; false when all are in use.
+fn try_reserve_connection(active: &AtomicUsize) -> bool {
+    let mut current = active.load(Ordering::Relaxed);
+    loop {
+        if current >= MAX_CONNECTIONS {
+            return false;
+        }
+        match active.compare_exchange_weak(
+            current,
+            current + 1,
+            Ordering::Relaxed,
+            Ordering::Relaxed,
+        ) {
+            Ok(_) => return true,
+            Err(seen) => current = seen,
+        }
+    }
+}
+
 fn accept_loop(listener: TcpListener, source: Arc<Source>, saves: SaveStore, port: u16) {
     let active = Arc::new(AtomicUsize::new(0));
     for incoming in listener.incoming() {
         match incoming {
             Ok(stream) => {
                 let deadline = Instant::now() + CONNECTION_DEADLINE;
-                if active
-                    .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
-                        (n < MAX_CONNECTIONS).then_some(n + 1)
-                    })
-                    .is_err()
-                {
+                if !try_reserve_connection(&active) {
                     continue;
                 }
                 let guard = ConnectionGuard(Arc::clone(&active));
@@ -978,8 +992,10 @@ fn parse_reply(raw: &[u8]) -> Result<Reply, String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        cache_control, decode_target, has_content_hash, host_allowed, parse_head, RequestHead,
+        cache_control, decode_target, has_content_hash, host_allowed, parse_head,
+        try_reserve_connection, RequestHead, MAX_CONNECTIONS,
     };
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     fn test_server(name: &str) -> (super::Server, std::path::PathBuf) {
         let dir =
@@ -993,6 +1009,18 @@ mod tests {
         )
         .unwrap();
         (server, dir)
+    }
+
+    #[test]
+    fn connection_slots_are_capped_and_reusable() {
+        let active = AtomicUsize::new(0);
+        for _ in 0..MAX_CONNECTIONS {
+            assert!(try_reserve_connection(&active));
+        }
+        assert!(!try_reserve_connection(&active));
+        active.fetch_sub(1, Ordering::Relaxed);
+        assert!(try_reserve_connection(&active));
+        assert!(!try_reserve_connection(&active));
     }
 
     #[test]

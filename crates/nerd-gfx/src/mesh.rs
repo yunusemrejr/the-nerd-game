@@ -184,7 +184,8 @@ impl MeshData {
             - m.at(0, 1) * (m.at(1, 0) * m.at(2, 2) - m.at(1, 2) * m.at(2, 0))
             + m.at(0, 2) * (m.at(1, 0) * m.at(2, 1) - m.at(1, 1) * m.at(2, 0));
         if det < 0.0 {
-            for t in self.indices.chunks_exact_mut(3) {
+            let (triangles, _) = self.indices.as_chunks_mut::<3>();
+            for t in triangles {
                 t.swap(1, 2);
             }
         }

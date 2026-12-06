@@ -94,6 +94,8 @@ const SHADOW_HALF: f32 = 60.0;
 const SHADOW_MAP: f32 = 2048.0;
 const START_TOD: f32 = 0.31;
 const EYE: f64 = 1.5;
+/// Simulated seconds the loading screen may wait for the first terrain to stream in.
+const LOADING_TIMEOUT_S: f32 = 20.0;
 
 /// The whole simulation.
 pub struct Game {
@@ -133,6 +135,7 @@ pub struct Game {
     map_anchor: DVec3,
     next_poi_id: u32,
     loading_step: u8,
+    loading_time: f32,
 }
 
 impl Game {
@@ -211,6 +214,7 @@ impl Game {
             map_anchor: DVec3::ZERO,
             next_poi_id: 1,
             loading_step: 0,
+            loading_time: 0.0,
         }
     }
 
@@ -283,6 +287,11 @@ impl Game {
         self.world.stats().coverage < 1.0
     }
 
+    /// True from `new_game` until the "Ready" step has been sent: the page keeps its loading screen up.
+    fn loading_screen_up(&self) -> bool {
+        self.loading_step > 0 && self.loading_step < 4
+    }
+
     /// Start (or restart) a game: new world from `seed`, player at the spawn point.
     pub fn new_game(&mut self, seed: u64) {
         self.seed = seed;
@@ -306,6 +315,7 @@ impl Game {
         self.map_anchor = self.player.pos;
         self.next_poi_id = 1;
         self.loading_step = 1;
+        self.loading_time = 0.0;
         if let Some(cur) = self.curriculum.as_mut() {
             cur.director = Director::from_content(&cur.content, seed);
             if let Ok(notebook) = Notebook::new(cur.content.eureka.clone(), &cur.content.graph) {
@@ -741,7 +751,7 @@ impl Game {
             | (loading as u32) << 1
             | ((self.mode == Mode::Paused) as u32) << 2
             | (self.world.interior_at(self.player.pos) as u32) << 3;
-        self.emit_events(dt, &atm, loading);
+        self.emit_events(dt, &atm);
         self.packet.finish_frame(flags, &u, stats);
         self.input.end_frame();
         let _ = self.init_failed;
@@ -752,13 +762,16 @@ impl Game {
         if self.offer_cooldown > 0.0 {
             self.offer_cooldown -= dt;
         }
-        if self.loading_step > 0 && self.loading_step < 4 {
+        if self.loading_screen_up() {
+            self.loading_time += dt;
             let coverage = self.world.stats().coverage;
             if self.loading_step == 1 && coverage > 0.3 {
                 self.loading_step = 2;
                 bridge::send_loading(&mut self.ui, 2, 4, "Waking the cast");
             }
-            if self.loading_step <= 2 && coverage >= 0.999 {
+            if self.loading_step <= 2
+                && (coverage >= 0.999 || self.loading_time >= LOADING_TIMEOUT_S)
+            {
                 self.loading_step = 4;
                 bridge::send_loading(&mut self.ui, 4, 4, "Ready");
             }
@@ -775,6 +788,7 @@ impl Game {
                 let mut ctx = RuntimeCtx {
                     ui: &mut self.ui,
                     player: self.player.pos,
+                    grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
                 };
                 outcome = active.runtime.update(dt, &mut ctx);
             }
@@ -823,6 +837,7 @@ impl Game {
             let mut ctx = RuntimeCtx {
                 ui: &mut self.ui,
                 player: self.player.pos,
+                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
             };
             runtime.start(&offer.encounter, &mut ctx);
         }
@@ -917,6 +932,7 @@ impl Game {
             let mut ctx = RuntimeCtx {
                 ui: &mut self.ui,
                 player: self.player.pos,
+                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
             };
             active.runtime.command(command, value, &mut ctx)
         } else {
@@ -936,6 +952,7 @@ impl Game {
             let mut ctx = RuntimeCtx {
                 ui: &mut self.ui,
                 player: self.player.pos,
+                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
             };
             active.runtime.close(&mut ctx);
             (active.elapsed, Outcome::abandoned(active.elapsed))
@@ -1121,7 +1138,7 @@ impl Game {
         self.camera.snap(self.player.pos, &self.world);
     }
 
-    fn emit_events(&mut self, dt: f32, atm: &Atmosphere, loading: bool) {
+    fn emit_events(&mut self, dt: f32, atm: &Atmosphere) {
         if self.mode == Mode::Paused {
             return;
         }
@@ -1165,7 +1182,8 @@ impl Game {
                 x: self.player.pos.x,
                 y: height,
                 z: self.player.pos.z,
-                load: loading.then_some(load),
+                // Present only while the loading screen is up: the page ends it on the first frame without it.
+                load: self.loading_screen_up().then_some(load),
             };
             bridge::send_hud(&mut self.ui, &hud);
         }

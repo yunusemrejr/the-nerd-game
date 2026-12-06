@@ -40,9 +40,12 @@ export function initUI({ send, onMessage, onLabels }) {
   let dialogOpener = null;
 
   function close() {
+    // Closing the Margin walks away from its encounter (a recorded soft
+    // failure); every other surface just resumes play.
+    const leavingMargin = state.screen === 'margin';
     state.screen = state.hud ? 'hud' : 'title';
     if (state.hud) {
-      cmd('resume');
+      cmd(leavingMargin ? 'close' : 'resume');
     }
     render();
   }
@@ -60,7 +63,10 @@ export function initUI({ send, onMessage, onLabels }) {
     display: (tag, text, size, drawOn) => display(state, tag, text, size, drawOn),
     panel: (name) => {
       const box = panel({ root, close }, name);
-      dialog = openDialog(box, { onClose: close, returnFocus: dialogOpener });
+      if (['notebook', 'device', 'settings', 'pause'].includes(state.screen)
+        || state.screen.startsWith('slots-')) {
+        dialog = openDialog(box, { onClose: close, returnFocus: dialogOpener });
+      }
       return box;
     },
     render,
@@ -135,7 +141,9 @@ export function initUI({ send, onMessage, onLabels }) {
         ctx.hud.setHud(message);
         const leavesTitle = state.screen === 'title'
           && (message.mode === 'playing' || state.starting);
-        if (state.screen === 'loading' || leavesTitle) {
+        // The core keeps `load` on its HUD frames while the loading steps run; the first frame without it ends the loading screen.
+        const loadingDone = state.screen === 'loading' && message.load == null;
+        if (loadingDone || leavesTitle) {
           state.starting = false;
           state.screen = 'hud';
           break;
@@ -164,6 +172,10 @@ export function initUI({ send, onMessage, onLabels }) {
         break;
       case 'device':
         state.device = message;
+        if (state.screen === 'device') {
+          ctx.updateDevice?.();
+          return;
+        }
         state.screen = 'device';
         break;
       case 'margin':

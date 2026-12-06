@@ -73,8 +73,9 @@ fn read_f32s(bytes: &[u8], off: &mut usize, n: usize) -> Result<Vec<f32>, BlobEr
     let end = off.checked_add(len).ok_or(BlobError::Truncated)?;
     let slice = bytes.get(*off..end).ok_or(BlobError::Truncated)?;
     let mut values = Vec::with_capacity(n);
-    for chunk in slice.chunks_exact(4) {
-        values.push(f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
+    let (words, _) = slice.as_chunks::<4>();
+    for word in words {
+        values.push(f32::from_le_bytes(*word));
     }
     *off = end;
     Ok(values)

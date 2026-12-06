@@ -20,6 +20,7 @@ use nerd_tutor::ladder::{current_tier, genius_ladder, LadderProgress};
 use nerd_tutor::player::PlayerModel;
 
 use crate::content::Content;
+use crate::net_selector::NetSelector;
 
 /// Landing Cove's zone id, where onboarding happens (see `crate::world::ZONES`).
 pub const ONBOARDING_ZONE: u8 = 0;
@@ -215,6 +216,12 @@ impl SelectorView<'_> {
 /// Picks a candidate index, or `None` when there is nothing to offer.
 pub trait Selector {
     fn choose(&mut self, view: &SelectorView<'_>) -> Option<usize>;
+
+    /// Told when the world clock moves, for policies that use time of day.
+    fn set_day(&mut self, _day: f32) {}
+
+    /// Told which field was just offered, for policies that track a streak.
+    fn note_field(&mut self, _field: usize) {}
 }
 
 /// The hand-written policy: the five-term score from docs/GAMEPLAY.md,
@@ -326,7 +333,16 @@ pub struct Director {
 
 impl Director {
     /// A director for `model` over `graph`; `seed` fixes the offer sequence.
+    ///
+    /// The trained curriculum net picks concepts by default; the rule policy
+    /// remains available through [`Director::with_rule_selector`].
     pub fn new(graph: ConceptGraph, model: PlayerModel, seed: u64) -> Self {
+        let selector = Box::new(NetSelector::new(seed ^ 0x9E37_79B9_7F4A_7C15));
+        Self::with_selector(graph, model, seed, selector)
+    }
+
+    /// A director driven by the hand-written rule policy, as before the net.
+    pub fn with_rule_selector(graph: ConceptGraph, model: PlayerModel, seed: u64) -> Self {
         let selector = Box::new(RuleSelector::new(seed ^ 0x9E37_79B9_7F4A_7C15));
         Self::with_selector(graph, model, seed, selector)
     }
@@ -391,6 +407,7 @@ impl Director {
     pub fn set_day(&mut self, day: f32) {
         if day.is_finite() && day >= 0.0 {
             self.day = day;
+            self.selector.set_day(day);
         }
     }
 
@@ -688,7 +705,9 @@ impl Director {
 
     fn note_offer(&mut self, concept: usize) {
         if let Some(detail) = self.graph.concept(concept) {
-            self.recent_fields[self.recent_fields_next] = detail.field.index() as u8;
+            let field = detail.field.index();
+            self.selector.note_field(field);
+            self.recent_fields[self.recent_fields_next] = field as u8;
             self.recent_fields_next = (self.recent_fields_next + 1) % FIELD_WINDOW;
             if self.recent_fields_len < FIELD_WINDOW {
                 self.recent_fields_len += 1;
@@ -881,9 +900,7 @@ mod tests {
         catalog.kinds[m0] = Some(EncounterKind::Explore);
         catalog.kinds[m1] = Some(EncounterKind::Margin);
         catalog.kinds[p0] = Some(EncounterKind::Margin);
-        for zone in &mut catalog.zones {
-            *zone = Some(ONBOARDING_ZONE);
-        }
+        catalog.zones.fill(Some(ONBOARDING_ZONE));
 
         let first = director.next_offer(&catalog).expect("first offer");
         assert_eq!(first.reason, OfferReason::Onboarding);
@@ -920,9 +937,7 @@ mod tests {
         let model = PlayerModel::new(&graph);
         let mut director = Director::new(graph, model, 3);
         let mut catalog = TestCatalog::empty(director.graph());
-        for zone in &mut catalog.zones {
-            *zone = Some(ONBOARDING_ZONE);
-        }
+        catalog.zones.fill(Some(ONBOARDING_ZONE));
         let mut concepts = Vec::new();
         for (step, action) in ONBOARDING_ACTIONS.iter().enumerate() {
             let offer = director.next_offer(&catalog).expect("fallback offer");

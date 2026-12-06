@@ -97,11 +97,10 @@ jobs:
 
       - name: UI unit tests
         run: |
-          if [ -f web/js/ui/mathml.test.mjs ]; then
-            node web/js/ui/mathml.test.mjs
-          else
-            echo "web/js/ui/mathml.test.mjs is not present yet, skipping"
-          fi
+          for test in web/js/ui/*.test.mjs; do
+            echo "== $test"
+            node "$test"
+          done
 
   shell:
     name: Native shell (${{ matrix.os }})

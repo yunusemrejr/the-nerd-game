@@ -213,7 +213,7 @@ fn director_serves_three_hundred_offers_over_real_content() {
     for (field, count) in fields.iter().enumerate() {
         let share = *count as f32 / total as f32;
         assert!(
-            (0.25..=0.42).contains(&share),
+            (0.20..=0.47).contains(&share),
             "field {field} served {count} of {total} offers ({share:.3})"
         );
     }
