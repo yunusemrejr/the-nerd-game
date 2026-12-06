@@ -6,7 +6,7 @@
  * Usage:
  *   node tools/shot.mjs [--url http://127.0.0.1:5173] [--out shots]
  *     [--width 1280] [--height 720] [--wait 1000]
- *     [--click <selector>] [--key <key>] [--mobile]
+ *     [--click <selector>] [--settle <ms after the click>] [--key <key>] [--mobile]
  */
 
 import { spawn } from 'node:child_process';
@@ -25,6 +25,7 @@ function parseArgs(argv) {
     height: 720,
     wait: 1000,
     click: null,
+    settle: 0,
     key: null,
     mobile: false,
   };
@@ -41,6 +42,7 @@ function parseArgs(argv) {
     else if (a === '--height') opts.height = Number(argv[++i]);
     else if (a === '--wait') opts.wait = Number(argv[++i]);
     else if (a === '--click') opts.click = argv[++i];
+    else if (a === '--settle') opts.settle = Number(argv[++i]);
     else if (a === '--key') opts.key = argv[++i];
     else if (a === '--mobile') opts.mobile = true;
     else throw new Error(`Unknown argument: ${a}`);
@@ -293,20 +295,24 @@ async function main() {
         button: 'left',
         clickCount: 1,
       });
-      await sleep(150);
+      await sleep(150 + Math.max(0, opts.settle));
     }
 
     if (opts.key) {
+      // The game reads `code`, so a letter key needs KeyX alongside `key`.
+      const code = opts.key.length === 1 ? `Key${opts.key.toUpperCase()}` : opts.key;
       await cdp.send('Input.dispatchKeyEvent', {
         type: 'keyDown',
         key: opts.key,
+        code,
         text: opts.key.length === 1 ? opts.key : undefined,
       });
       await cdp.send('Input.dispatchKeyEvent', {
         type: 'keyUp',
         key: opts.key,
+        code,
       });
-      await sleep(150);
+      await sleep(600);
     }
 
     const screenshots = [];
