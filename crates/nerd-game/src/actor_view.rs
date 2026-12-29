@@ -33,6 +33,17 @@ pub struct ActorView {
     cast_poses: [HumanoidPose; 8],
     labels: Vec<(String, DVec3)>,
 }
+/// Model turn for a compass heading: 0 is north (-z), a quarter turn east (+x).
+/// The models face +z, so the two run in opposite directions.
+fn compass_yaw(heading: f32) -> f32 {
+    std::f32::consts::PI - heading
+}
+
+/// Model turn for the crowd's heading, the angle from +x towards +z.
+fn plane_yaw(heading: f32) -> f32 {
+    std::f32::consts::FRAC_PI_2 - heading
+}
+
 impl ActorView {
     pub fn new(sink: &mut impl RenderSink) -> Self {
         let mut renderer = ActorRenderer::new(0x3000_0000);
@@ -96,7 +107,7 @@ impl ActorView {
         };
         self.pose.update(state, dt, speed, 0.0, 0.0, 0.0);
         self.player
-            .draw_humanoid(sink, pos, cam, heading, &self.pose);
+            .draw_humanoid(sink, pos, cam, compass_yaw(heading), &self.pose);
         self.pose.footsteps.clone()
     }
     pub(crate) fn draw_npcs_and_creatures(
@@ -126,13 +137,19 @@ impl ActorView {
                 };
                 let pose = &mut self.cast_poses[i];
                 pose.update(state, dt, speed, 0.0, 0.0, 0.0);
-                self.cast[i].draw_humanoid(sink, pos, cam, crowd.heading(i), pose);
+                self.cast[i].draw_humanoid(sink, pos, cam, plane_yaw(crowd.heading(i)), pose);
             }
             self.labels.push((name, pos + DVec3::new(0.0, 2.1, 0.0)));
         }
         for (scene, actor) in &mut self.animals {
             actor.anchor.y = world_height_fn(actor.anchor.x, actor.anchor.z) as f64;
             actor.step(dt as f64, time);
+            // The law gives the height above the snow; the snow is where the creature is now.
+            let lift = actor.position.y - actor.anchor.y;
+            let ground = world_height_fn(actor.position.x, actor.position.z);
+            let mut standing = actor.clone();
+            standing.position.y = f64::from(ground) + lift;
+            let actor = &standing;
             if (actor.position - cam).length() > 75.0 {
                 continue;
             }
@@ -149,5 +166,37 @@ impl ActorView {
     }
     pub fn label_anchors(&self) -> &[(String, DVec3)] {
         &self.labels
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use nerd_math::{Mat4, Vec3};
+
+    /// Where the front of a model turned by `yaw` points, in the ground plane.
+    fn front(yaw: f32) -> (f32, f32) {
+        let ahead = Mat4::rotation_y(yaw).transform_vector(Vec3::new(0.0, 0.0, 1.0));
+        (ahead.x, ahead.z)
+    }
+
+    #[test]
+    fn people_face_the_way_they_walk() {
+        for step in 0..16 {
+            let heading = step as f32 * std::f32::consts::TAU / 16.0;
+            let (sin, cos) = heading.sin_cos();
+            // The player walks along (sin, -cos), see `Player::update`.
+            let (x, z) = front(compass_yaw(heading));
+            assert!(
+                (x - sin).abs() < 1e-5 && (z + cos).abs() < 1e-5,
+                "{heading}"
+            );
+            // The crowd walks along (cos, sin), see `nerd_brain::crowd`.
+            let (x, z) = front(plane_yaw(heading));
+            assert!(
+                (x - cos).abs() < 1e-5 && (z - sin).abs() < 1e-5,
+                "{heading}"
+            );
+        }
     }
 }
