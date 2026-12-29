@@ -1,10 +1,15 @@
 import { hasGlyph, textSVG } from '../glyphs.js';
+import { createWorldTags } from '../world-tags.js';
 import {
+  bearing,
   compassOffset,
+  compassPin,
+  distanceText,
   headingDegrees,
   isHeadingJump,
   prefersReducedMotion,
   projectPoi,
+  windName,
 } from '../hud-logic.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -13,6 +18,8 @@ const TRACK_HEIGHT = 30;
 const ZONE_VISIBLE_MS = 3000;
 const CONTROLS_VISIBLE_MS = 60000;
 const TOAST_VISIBLE_MS = 4000;
+const EUREKA_VISIBLE_MS = 12000;
+const PIN_INSET = 14;
 const MAX_TOASTS = 4;
 const DIAL_PX = 136;
 const KEY_HINTS = [
@@ -184,6 +191,8 @@ export function createHud(ctx) {
   const { state, node, cmd } = ctx;
   const timers = {};
   let heading = 0;
+  let view = 0;
+  let compassWidth = 0;
   let compassOn = false;
   let questOpen = !matchMedia('(max-width: 600px)').matches;
   let controlsShownAt = 0;
@@ -203,7 +212,9 @@ export function createHud(ctx) {
   const caret = node('span', 'compass-caret');
   caret.setAttribute('aria-hidden', 'true');
   const degreeText = node('span', 'compass-degrees', '0°');
-  compass.append(strip, caret, degreeText);
+  const pin = node('span', 'compass-pin');
+  pin.hidden = true;
+  compass.append(strip, caret, degreeText, pin);
 
   const zone = node('div', 'paper cut-corner zone');
   zone.setAttribute('role', 'status');
@@ -218,7 +229,9 @@ export function createHud(ctx) {
   const questKeyCap = keycap(node, 'Q');
   questHead.append(node('span', 'eyebrow', 'Field notes'), questTitle, questStepNow, questKeyCap);
   const questSteps = node('ol', 'quest-steps');
-  quest.append(questHead, questSteps);
+  const questAway = node('p', 'quest-away');
+  questAway.hidden = true;
+  quest.append(questHead, questSteps, questAway);
   questHead.addEventListener('click', () => toggleQuest());
 
   const mapWrap = node('div', 'map');
@@ -255,7 +268,12 @@ export function createHud(ctx) {
   toastEl.setAttribute('role', 'status');
   toastEl.setAttribute('aria-live', 'polite');
 
-  el.append(compass, zone, quest, mapWrap, stats, prompt, controls);
+  const tags = createWorldTags(ctx);
+  const eureka = node('aside', 'paper cut-corner eureka');
+  eureka.hidden = true;
+  eureka.setAttribute('role', 'status');
+
+  el.append(tags.el, compass, zone, quest, mapWrap, stats, prompt, controls, eureka);
 
   function setQuestOpen(open) {
     questOpen = open;
@@ -296,18 +314,22 @@ export function createHud(ctx) {
   }
 
   function setHud(message) {
-    const previous = heading;
+    const previous = view;
     heading = Number(message.heading) || 0;
-    const turn = headingDegrees(heading);
+    // The compass shows where you look, the arrow on the map which way you face.
+    view = Number.isFinite(message.view) ? message.view : heading;
+    const turn = headingDegrees(view);
     const unchanged = compassOn && degreeText.dataset.deg === String(turn);
     if (!unchanged) {
-      compass.classList.toggle('jump', isHeadingJump(previous, heading));
-      track.style.transform = `translateX(${-compassOffset(heading, PX_PER_DEGREE)}px)`;
+      compass.classList.toggle('jump', isHeadingJump(previous, view));
+      track.style.transform = `translateX(${-compassOffset(view, PX_PER_DEGREE)}px)`;
       degreeText.textContent = `${turn}°`;
       degreeText.dataset.deg = String(turn);
-      compass.setAttribute('aria-label', `Heading ${turn} degrees`);
+      compass.setAttribute('aria-label', `Looking ${windName(view)}, ${turn} degrees`);
       compassOn = true;
     }
+    // The width is only known once the HUD is on the page.
+    if (!unchanged || !compassWidth) placePin();
     if (message.zone && message.zone !== zoneName) {
       zoneName = message.zone;
       showZone(zoneName);
@@ -351,10 +373,63 @@ export function createHud(ctx) {
     setQuestOpen(questOpen);
   }
 
+  // The quest as the map last placed it: direction and distance from the player.
+  function questFix() {
+    const target = lastMap?.pois?.find((poi) => poi.kind === 'quest');
+    if (!target || !Array.isArray(lastMap.player)) return null;
+    const to = [Number(target.x), Number(target.z)];
+    const from = lastMap.player.map(Number);
+    return { angle: bearing(from, to), away: Math.hypot(to[0] - from[0], to[1] - from[1]) };
+  }
+
+  function placePin() {
+    const fix = questFix();
+    pin.hidden = !fix;
+    if (!fix) return;
+    compassWidth ||= compass.clientWidth;
+    const spot = compassPin(view, fix.angle, PX_PER_DEGREE, compassWidth / 2 - PIN_INSET);
+    pin.dataset.side = spot.side;
+    pin.style.transform = `translateX(${spot.x}px)`;
+  }
+
   function setMap(message) {
     lastMap = message;
     mapWrap.hidden = false;
     drawMap(canvas, message, heading);
+    placePin();
+    const fix = questFix();
+    questAway.hidden = !fix;
+    if (fix) {
+      const text = fix.away < 3 ? 'Right here' : `${distanceText(fix.away)} ${windName(fix.angle)}`;
+      if (questAway.textContent !== text) questAway.textContent = text;
+    }
+  }
+
+  /** A note was just unlocked: show the idea itself for a while, with the way to the whole card. */
+  function showEureka(card) {
+    clearTimeout(timers.eureka);
+    const open = node('button', 'eureka-open');
+    open.type = 'button';
+    open.append(keycap(node, 'N'), node('span', null, 'Read the note'));
+    open.addEventListener('click', () => ctx.openNotebook());
+    const idea = String(card.intuition || '').replace(/\{\{\s*m:\s*([\s\S]*?)\s*\}\}/g, '$1');
+    eureka.replaceChildren(
+      node('p', 'eyebrow', 'Eureka'),
+      node('h2', 'eureka-title', card.title || ''),
+      node('p', 'eureka-idea', idea),
+      open,
+    );
+    eureka.hidden = false;
+    eureka.classList.remove('in');
+    void eureka.offsetWidth;
+    eureka.classList.add('in');
+    timers.eureka = setTimeout(hideEureka, EUREKA_VISIBLE_MS);
+  }
+
+  function hideEureka() {
+    clearTimeout(timers.eureka);
+    eureka.classList.remove('in');
+    timers.eureka = setTimeout(() => { eureka.hidden = true; }, 260);
   }
 
   function setPrompt(message) {
@@ -408,6 +483,8 @@ export function createHud(ctx) {
   }
 
   function redrawMap() {
+    compassWidth = 0;
+    placePin();
     if (lastMap) {
       drawMap(canvas, lastMap, heading);
     }
@@ -426,6 +503,9 @@ export function createHud(ctx) {
     setSuppressed,
     toggleQuest,
     toast,
+    showEureka,
+    hideEureka,
+    setLabels: tags.set,
     redrawMap,
   };
 }

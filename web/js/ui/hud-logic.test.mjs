@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  bearing,
   chipOpacity,
   clampBubble,
   compassOffset,
+  compassPin,
   createTypewriter,
+  distanceText,
   headingDegrees,
   isHeadingJump,
   projectPoi,
+  windName,
 } from './hud-logic.js';
 
 test('headingDegrees wraps radians into 0..359', () => {
@@ -108,4 +112,24 @@ test('projectPoi scales metres to dial pixels and pins far points to the rim', (
   assert.ok(Math.abs(far.x - 30) < 1e-9 && Math.abs(far.y - 40) < 1e-9);
   const relative = projectPoi({ x: 12, z: 6 }, [2, 6], 100, 100);
   assert.deepEqual(relative, { x: 10, y: 0, rim: false });
+});
+
+test('bearing and windName read the map with north at negative z', () => {
+  const names = [[0, -10], [10, -10], [10, 0], [10, 10], [0, 10], [-10, 10], [-10, 0], [-10, -10]]
+    .map(([x, z]) => windName(bearing([5, 5], [5 + x, 5 + z])));
+  assert.deepEqual(names, ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']);
+});
+
+test('distanceText rounds the way people say it', () => {
+  assert.deepEqual([0, 4.4, 99.4, 123, 994, 1250, -1, NaN].map(distanceText),
+    ['0 m', '4 m', '99 m', '120 m', '990 m', '1.3 km', '', '']);
+});
+
+test('compassPin follows the shorter way round and waits at the edge', () => {
+  const degree = Math.PI / 180;
+  assert.deepEqual(compassPin(0, 0, 3, 200), { x: 0, side: '' });
+  assert.ok(Math.abs(compassPin(350 * degree, 10 * degree, 3, 200).x - 60) < 1e-9);
+  assert.ok(Math.abs(compassPin(10 * degree, 350 * degree, 3, 200).x + 60) < 1e-9);
+  assert.deepEqual(compassPin(0, 100 * degree, 3, 200), { x: 200, side: 'right' });
+  assert.deepEqual(compassPin(0, -100 * degree, 3, 200), { x: -200, side: 'left' });
 });

@@ -121,6 +121,8 @@ pub fn send_loading(ui: &mut UiBridge, step: u32, of: u32, label: &str) {
 pub struct Hud<'a> {
     pub mode: &'a str,
     pub heading: f32,
+    /// Where the camera looks, like `heading`: what the compass shows.
+    pub view: f32,
     pub zone: &'a str,
     pub hour: f32,
     pub weather: &'a str,
@@ -138,6 +140,7 @@ pub fn send_hud(ui: &mut UiBridge, hud: &Hud<'_>) {
         w.begin_object().key("t").str("hud");
         w.key("mode").str(hud.mode);
         w.key("heading").f32(hud.heading);
+        w.key("view").f32(hud.view);
         w.key("zone");
         text(w, hud.zone);
         w.key("hour")
@@ -163,6 +166,8 @@ pub fn send_hud(ui: &mut UiBridge, hud: &Hud<'_>) {
 
 /// One map marker, in world metres.
 pub struct MapPoi<'a> {
+    /// `quest`, `person`, `creature` or `poi` (a place).
+    pub kind: &'a str,
     pub x: f64,
     pub z: f64,
     pub label: &'a str,
@@ -181,7 +186,7 @@ pub fn send_map(ui: &mut UiBridge, player: (f64, f64), radius: f32, pois: &[MapP
                 .key("z")
                 .f64(poi.z)
                 .key("kind")
-                .str("quest")
+                .str(poi.kind)
                 .key("label");
             text(w, poi.label);
             w.end_object();
@@ -477,6 +482,7 @@ mod tests {
             &Hud {
                 mode: "playing",
                 heading: 0.5,
+                view: 0.5,
                 zone: "Landing Cove",
                 hour: 12.0,
                 weather: "Snow",
@@ -496,6 +502,7 @@ mod tests {
             (1.0, 2.0),
             100.0,
             &[MapPoi {
+                kind: "quest",
                 x: 3.0,
                 z: 4.0,
                 label: "Pier",

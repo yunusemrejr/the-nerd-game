@@ -72,6 +72,39 @@ export function createTypewriter(lines, { msPerChar = 24, pauseMs = 260 } = {}) 
   };
 }
 
+const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+
+/** Compass direction in radians (clockwise from north, which is negative z) from one map point to another. */
+export function bearing(from, to) {
+  return Math.atan2(to[0] - from[0], -(to[1] - from[1]));
+}
+
+/** The nearest of the eight winds. */
+export function windName(radians) {
+  return WINDS[Math.round(headingDegrees(radians) / 45) % 8];
+}
+
+/** Metres for the eye: whole below 100, then tens, then kilometres. */
+export function distanceText(metres) {
+  const value = Number(metres);
+  if (!Number.isFinite(value) || value < 0) return '';
+  if (value < 100) return `${Math.round(value)} m`;
+  if (value < 995) return `${Math.round(value / 10) * 10} m`;
+  return `${(value / 1000).toFixed(1)} km`;
+}
+
+/**
+ * Where the quest pin sits on the compass, in px from its middle. A quest
+ * outside the strip is held at the edge it lies beyond, and says so.
+ */
+export function compassPin(view, target, pxPerDegree, halfWidth) {
+  const turn = ((target - view) * 180 / Math.PI % 360 + 540) % 360 - 180;
+  const x = turn * pxPerDegree;
+  const edge = Math.max(0, halfWidth);
+  if (Math.abs(x) <= edge) return { x, side: '' };
+  return { x: Math.sign(x) * edge, side: x < 0 ? 'left' : 'right' };
+}
+
 function clamp(value, low, high) {
   return Math.max(low, Math.min(high, value));
 }
