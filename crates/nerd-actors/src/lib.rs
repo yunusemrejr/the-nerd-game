@@ -144,6 +144,8 @@ fn root(world: DVec3, camera: DVec3, yaw: f32) -> Option<Mat4> {
     Some(Mat4::translation(p) * Mat4::rotation_y(yaw))
 }
 impl ActorScene {
+    /// Draws a person at `world`. `yaw` turns the model about the vertical
+    /// axis: at 0 it faces +z, at a quarter turn +x.
     pub fn draw_humanoid(
         &self,
         sink: &mut impl RenderSink,
@@ -205,7 +207,7 @@ impl ActorScene {
         {
             return;
         }
-        if let Some(root) = root(actor.position, camera, 0.0) {
+        if let Some(root) = root(actor.position, camera, actor.yaw) {
             let frequency = if actor.species == CreatureSpecies::BounceBoar {
                 12.0
             } else {
@@ -408,8 +410,19 @@ mod tests {
     fn creature_motion_laws() {
         let anchor = DVec3::new(4.0, 2.0, 5.0);
         let mut h = CreatureActor::new(CreatureSpecies::SineHare, anchor);
-        h.step(0.1, 1.3);
-        assert!((h.position.y - (anchor.y + (1.3f64).sin() * 0.5)).abs() < 1e-10);
+        for step in 0..4000 {
+            let before = h.position;
+            h.step(0.016, f64::from(step) * 0.016);
+            let along = h.position.x - anchor.x;
+            assert!(along.abs() <= h.bounds + 1e-9, "the hare stays in its lane");
+            let hop = h.amplitude * (1.0 + (h.frequency * along).sin());
+            assert!((h.position.y - anchor.y - hop).abs() < 1e-9 && hop >= 0.0);
+            // Half a second after a turn it looks where it goes: +x is a quarter turn.
+            let way = h.position.x - before.x;
+            if step > 40 && along.abs() < h.bounds - 1.0 {
+                assert!(f64::from(h.yaw.sin()) * way > 0.99 * way.abs());
+            }
+        }
         let mut f = CreatureActor::new(CreatureSpecies::OrbitFox, anchor);
         for t in [0.0, 1.0, 2.0, 5.0] {
             f.step(0.1, t);

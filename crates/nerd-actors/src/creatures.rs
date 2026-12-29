@@ -102,24 +102,48 @@ pub struct CreatureActor {
     pub restitution: f64,
     pub bounds: f64,
     pub antler_angle: f64,
+    /// Turn of the model about the vertical axis: 0 faces +z, towards +x positive.
+    pub yaw: f32,
 }
 impl CreatureActor {
     pub fn new(species: CreatureSpecies, anchor: DVec3) -> Self {
+        // The hare's hop is low and quick; the antlers of the elk swing wide.
+        let (amplitude, frequency, bounds) = match species {
+            CreatureSpecies::SineHare => (0.22, 2.4, 5.0),
+            _ => (0.5, 1.0, 4.0),
+        };
         Self {
             species,
             position: anchor,
             anchor,
             velocity: DVec3::new(1.0, 0.0, 0.7),
-            amplitude: 0.5,
-            frequency: 1.0,
+            amplitude,
+            frequency,
             phase: 0.0,
             radius: 3.0,
             eccentricity: 0.3,
             restitution: 1.0,
-            bounds: 4.0,
+            bounds,
             antler_angle: 0.0,
+            yaw: 0.0,
         }
     }
+
+    /// Turn towards where the last step went, over about a tenth of a second.
+    fn face_motion(&mut self, before: DVec3, dt: f64) {
+        let (dx, dz) = (self.position.x - before.x, self.position.z - before.z);
+        let moved = dx.hypot(dz);
+        // A creature that stands keeps its direction; so does one put somewhere else.
+        if !(1e-6..2.0).contains(&moved) {
+            return;
+        }
+        let tau = std::f64::consts::TAU;
+        let turn = (dx.atan2(dz) - f64::from(self.yaw)).rem_euclid(tau);
+        let turn = if turn > tau / 2.0 { turn - tau } else { turn };
+        let eased = f64::from(self.yaw) + turn * (1.0 - (-10.0 * dt).exp());
+        self.yaw = eased.rem_euclid(tau) as f32;
+    }
+
     pub fn step(&mut self, dt: f64, time: f64) {
         if !dt.is_finite()
             || dt < 0.0
@@ -141,11 +165,23 @@ impl CreatureActor {
         {
             return;
         }
+        let before = self.position;
+        self.position.y = self.anchor.y;
         match self.species {
             CreatureSpecies::SineHare => {
+                // Up and down one lane of the reserve, 1.6 m/s, height a sine of the way gone.
+                // The wave is lifted by its amplitude: a hop starts and lands on the snow.
+                let bound = self.bounds.abs();
+                let lane = (time * 1.6).rem_euclid(4.0 * bound.max(1e-3));
+                let along = if lane < 2.0 * bound {
+                    lane - bound
+                } else {
+                    3.0 * bound - lane
+                };
+                let wave = (self.frequency * along + self.phase).sin();
                 self.position = DVec3::new(
-                    self.anchor.x + time,
-                    self.anchor.y + self.amplitude * (self.frequency * time + self.phase).sin(),
+                    self.anchor.x + along,
+                    self.anchor.y + self.amplitude * (1.0 + wave),
                     self.anchor.z,
                 );
             }
@@ -197,5 +233,6 @@ impl CreatureActor {
                 }
             }
         }
+        self.face_motion(before, dt);
     }
 }
