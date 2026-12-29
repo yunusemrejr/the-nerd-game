@@ -1,5 +1,6 @@
 import { mathml } from '../mathml.js';
 import { iconSVG } from '../icons.js';
+import { ink, liftPen } from '../sound.js';
 import {
   autoView, canvasToWorld, curveSamples, fitViewToCanvas, gridSteps, handleStroke,
   pathFraction, worldToCanvas,
@@ -66,6 +67,7 @@ export function renderMargin(ctx) {
   let view = baseView;
   let active = null;
   let lastPixel = null;
+  let lastStamp = 0;
   let preview = null;
   let queued = false;
   const anim = { fit: null, run: null };
@@ -295,7 +297,10 @@ export function renderMargin(ctx) {
     const rect = canvas.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;
-    if (lastPixel && Math.hypot(px - lastPixel[0], py - lastPixel[1]) < MIN_STEP_PX) return;
+    const step = lastPixel ? Math.hypot(px - lastPixel[0], py - lastPixel[1]) : 0;
+    if (lastPixel && step < MIN_STEP_PX) return;
+    ink(step / Math.max(1, event.timeStamp - lastStamp));
+    lastStamp = event.timeStamp;
     lastPixel = [px, py];
     const [x, y] = canvasToWorld(view, width, height, px, py);
     active.push([x, y, Math.round(performance.now() - started)]);
@@ -319,13 +324,14 @@ export function renderMargin(ctx) {
   canvas.addEventListener('pointerup', (event) => {
     if (!active || !canvas.hasPointerCapture(event.pointerId)) return;
     point(event);
+    liftPen();
     const points = active;
     active = null;
     lastPixel = null;
     if (points.length < 3) { request(); return; }
     commit(points.slice(0, MAX_POINTS).map(([x, y, t]) => [round4(x), round4(y), t]));
   });
-  const abandon = () => { active = null; lastPixel = null; request(); };
+  const abandon = () => { liftPen(); active = null; lastPixel = null; request(); };
   canvas.addEventListener('pointercancel', abandon);
 
   // Side column: the fitted curve as an equation, the verdict, the hint, the tools.

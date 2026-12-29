@@ -95,6 +95,9 @@ async function boot() {
       });
       saves?.start();
     }).catch((e) => console.info('UI module not loaded:', e.message));
+    import('./ui/sound.js').then((m) => {
+      uiHandlers.push(m.attachSounds((kind, a, b, c) => audio?.event(kind, a, b, c)));
+    });
     import('./audio/audio.js').then(async (m) => {
       const ret = await m.initAudio(audioApi);
       audio = ret && typeof ret.event === 'function' ? ret : audioApi;
