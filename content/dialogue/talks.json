@@ -1,0 +1,1031 @@
+{
+  "enc.npc.mika_crates": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "Four lamps, twenty-two crates. How is a lamp supposed to count past itself?",
+        "answers": [
+          {"say": "Let every lamp be worth twice the one before it.", "reply": "Sixteen, eight, four, two. Oh! They add up."},
+          {"say": "Give every crate its own lamp and light them one by one.", "reply": "Then I run out at crate four, and there are eighteen more."},
+          {"say": "Make every lamp worth ten.", "reply": "Ten, twenty, thirty. Twenty-two never comes up."}
+        ]
+      },
+      {
+        "says": "So which ones do I light for twenty-two?",
+        "answers": [
+          {"say": "Sixteen, four and two.", "reply": "Sixteen, twenty, twenty-two! The manifest is saved."},
+          {"say": "Sixteen and eight, the big ones.", "reply": "That is twenty-four. I would be inventing two crates."},
+          {"say": "All four of them.", "reply": "Thirty. The captain would send a second ferry."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.cook_steps": {
+    "speaker": "The canteen cook",
+    "beats": [
+      {
+        "says": "Pour, simmer, stock, pot. All my cards are here and none of them says when. Where do I even start?",
+        "answers": [
+          {"say": "With the one step that needs nothing done before it.", "reply": "The pot on the stove. It waits for nobody."},
+          {"say": "With pouring the soup, because that is what people come for.", "reply": "Pour what? I would be ladling air."},
+          {"say": "Any order, as long as every card gets used.", "reply": "I tried that once. The stock went onto the bare stove."}
+        ]
+      },
+      {
+        "says": "Pot is on. What comes next, and how do I know?",
+        "answers": [
+          {"say": "Stock, then simmer, then pour: each needs the one before.", "reply": "Then the order was in the cards all along. Soup at noon!"},
+          {"say": "Simmer, then stock, then pour: heat always comes first.", "reply": "Simmering an empty pot. The smoke bell disagrees."},
+          {"say": "Stock, then pour, then simmer.", "reply": "Cold soup in the bowls and an empty pot simmering. No."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.dara_crates": {
+    "speaker": "dara",
+    "beats": [
+      {
+        "says": "I cannot read a single label from up here. What do you call down so I grab the right crate?",
+        "answers": [
+          {"say": "Its place in the row, by number.", "reply": "Places I can count from the cab. Perfect."},
+          {"say": "The name that is painted on its side.", "reply": "From here every name is a grey smudge."},
+          {"say": "Its colour.", "reply": "Three of them are blue. I would be guessing."}
+        ]
+      },
+      {
+        "says": "The first crate stands at place zero. You want the third one. What do you call?",
+        "answers": [
+          {"say": "Place two.", "reply": "Zero, one, two. Got it, and nothing dropped."},
+          {"say": "Place three.", "reply": "That is the fourth crate. Counting from zero shifts everything by one."},
+          {"say": "Place zero plus three.", "reply": "Still place three. Still one too far."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_steam": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "One flag, and I am meant to read the whole weather from it. How much can it actually tell me?",
+        "answers": [
+          {"say": "Two things: up or down.", "reply": "Yes or no. Fair enough. A flag is no newspaper."},
+          {"say": "As many things as there are heights on the pole.", "reply": "In this wind it slides. I can trust up and I can trust down."},
+          {"say": "Only one thing.", "reply": "If it only ever said one thing, why would I look?"}
+        ]
+      },
+      {
+        "says": "Say they put up three flags. How many different answers then?",
+        "answers": [
+          {"say": "Eight: every flag doubles the count.", "reply": "Two, four, eight. That covers all the pools. I will ask for rope."},
+          {"say": "Six: two for each of the three flags.", "reply": "Up-up-up, up-up-down... I count more than six out there."},
+          {"say": "Three: one for each flag.", "reply": "Each flag has two positions. You lost most of them."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_mug": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "Eight switches, each one on or off. How many settings do you suppose the panel has?",
+        "answers": [
+          {"say": "Two times two, eight times over: 256.", "reply": "Exactly 256. I checked it twice, for the pleasure of it."},
+          {"say": "Two for each switch, eight switches: sixteen of them.", "reply": "That adds them. But every switch doubles what the others can do."},
+          {"say": "Eight, one for each switch.", "reply": "Only if no two were ever on together."}
+        ]
+      },
+      {
+        "says": "Then why does the display stop at 255 and not at 256?",
+        "answers": [
+          {"say": "Because the first setting is counted as 0.", "reply": "0 to 255 is 256 numbers. My mug sits at 224, near the top."},
+          {"say": "One of the settings must have broken over the years.", "reply": "I tested all of them. It took an evening. It was a good evening."},
+          {"say": "It is rounded down.", "reply": "A switch does not round. It is on or it is off."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.mika_key": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "Twelve drawers, one key. I have opened the third one four times now. What is the plan?",
+        "answers": [
+          {"say": "Start at one end and open each drawer once.", "reply": "No skipping, no repeats. Boring. I love it."},
+          {"say": "Keep picking drawers at random until one of them has it.", "reply": "That is how I met drawer three so often."},
+          {"say": "Only open the ones that look likely.", "reply": "They all look like drawers!"}
+        ]
+      },
+      {
+        "says": "What if my luck is terrible? How many drawers at the very worst?",
+        "answers": [
+          {"say": "Twelve. The key is in the last one.", "reply": "Twelve I can do before the bell. Here goes."},
+          {"say": "Six, because on average it is half of them.", "reply": "That is the usual luck. I asked about terrible luck."},
+          {"say": "There is no limit.", "reply": "There was no limit before. That was the problem."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.canteen_queue": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "The tray I put down last is the first one people take. Why does the pile do that?",
+        "answers": [
+          {"say": "You can only reach the top, and the newest is on top.", "reply": "Last in, first out. The bottom tray has been there since spring."},
+          {"say": "People like clean trays, and the new ones look the cleanest.", "reply": "They are all clean! Mostly."},
+          {"say": "The pile picks at random.", "reply": "It is always the top one. I watched for an hour."}
+        ]
+      },
+      {
+        "says": "And if I served the hungry people like that pile?",
+        "answers": [
+          {"say": "The first to arrive would wait the longest.", "reply": "So that is why they glare. People need a queue: first in, first out."},
+          {"say": "Nothing much changes, everyone still gets soup.", "reply": "Tell that to the woman who has been first since ten."},
+          {"say": "The queue gets shorter faster.", "reply": "Same soup, same speed. Only the anger is new."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.dara_boxes": {
+    "speaker": "dara",
+    "beats": [
+      {
+        "says": "A box in a box in a box. I do not know how many, so how do I even write the job down?",
+        "answers": [
+          {"say": "Open it. If there is a box inside, do the same to that one.", "reply": "One rule, and it calls itself. That is tidy."},
+          {"say": "Write one line for each box, from the outside to the inside.", "reply": "I would need to know how many boxes there are. That is the point."},
+          {"say": "Guess ten and hope.", "reply": "Last time there were eleven. The eleventh had the screws."}
+        ]
+      },
+      {
+        "says": "One thing worries me. How does a rule like that ever stop?",
+        "answers": [
+          {"say": "When a box has no box inside, you are done.", "reply": "The empty one ends it. Without that line I would be here forever."},
+          {"say": "It stops when you get tired of opening boxes.", "reply": "I do not get tired. I get bolts."},
+          {"say": "It never does.", "reply": "It does if the boxes shrink and the last one says stop."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_note": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "Every letter moved by the same amount, and suddenly it is nonsense. Why does so little do so much?",
+        "answers": [
+          {"say": "The eye knows words, not letters shifted three places.", "reply": "And yet nothing was lost. Turn it back and it is all there."},
+          {"say": "The letters were shuffled, so nobody can put them back.", "reply": "Not shuffled. A becomes D every single time. That matters."},
+          {"say": "Some letters were removed.", "reply": "Count them. Same number, same gaps."}
+        ]
+      },
+      {
+        "says": "Now a counterexample to my own cleverness: how safe is this note, really?",
+        "answers": [
+          {"say": "Not very. There are only 25 other shifts to try.", "reply": "A patient afternoon, and it is open. Pretty, but no lock."},
+          {"say": "Safe for centuries, nobody could ever guess the turn.", "reply": "A child with a wheel could try every turn before supper."},
+          {"say": "Safe if the wheel is brass.", "reply": "I admire the brass. The secret does not."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.cook_rush": {
+    "speaker": "The canteen cook",
+    "beats": [
+      {
+        "says": "Five chores, five deadlines, two hands. Which one do I start?",
+        "answers": [
+          {"say": "The one that must be finished soonest.", "reply": "The toast! It was about to turn into roofing."},
+          {"say": "The one that takes the longest, to get it over with.", "reply": "The dishes are longest. The toast burned behind my back."},
+          {"say": "The one that is most fun.", "reply": "That is the eggs. They were not even due yet."}
+        ]
+      },
+      {
+        "says": "Toast by eight, eggs by nine, dishes by noon. And if a chore for half past eight walks in?",
+        "answers": [
+          {"say": "It goes between the toast and the eggs.", "reply": "So the list is never finished, only sorted. I can live with that."},
+          {"say": "It goes to the end of the list, it came last.", "reply": "Then it would be done after noon. It was due at half past eight."},
+          {"say": "It goes first, it is new.", "reply": "New is not the same as urgent. The toast says so."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.gauss_shelves": {
+    "speaker": "gauss",
+    "beats": [
+      {
+        "says": "KENJI CHECKS TAPES ONE BY ONE. FLOOR WORN. WHY LOOK IN MIDDLE FIRST?",
+        "answers": [
+          {"say": "One look tells you which half to forget.", "reply": "HALF OF SHELF: DISMISSED. FLOOR APPROVES."},
+          {"say": "The middle is closer to the door than the front is.", "reply": "MEASURED. IT IS NOT."},
+          {"say": "The tape is usually in the middle.", "reply": "TAPE IS ANYWHERE. LUCK IS NOT METHOD."}
+        ]
+      },
+      {
+        "says": "SIXTY-FOUR TAPES. HOW MANY LOOKS UNTIL ONE REMAINS?",
+        "answers": [
+          {"say": "Six. 64, 32, 16, 8, 4, 2, 1.", "reply": "SIX LOOKS. SIX WALKS. FLOOR SAVED."},
+          {"say": "Thirty-two, because that is half of sixty-four.", "reply": "HALF EVERY TIME. NOT HALF ONCE."},
+          {"say": "Sixty-four, to be sure.", "reply": "THAT IS KENJI METHOD. SEE FLOOR."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.mika_vendor": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "I pressed soup, then paid. Nothing! Same button, same coin. What is it sulking about?",
+        "answers": [
+          {"say": "When you pressed, it was still waiting for a coin.", "reply": "So it has moods. Waiting for a coin, and ready to pour."},
+          {"say": "The button is broken, it does not work for anybody.", "reply": "It worked for the person after me. Out of spite, I thought."},
+          {"say": "It wants two coins.", "reply": "The sign says one. I read it. Afterwards."}
+        ]
+      },
+      {
+        "says": "Then what does the button actually do?",
+        "answers": [
+          {"say": "It depends on the state the machine is in.", "reply": "Coin first, then the button means soup. Friends again."},
+          {"say": "It always pours, whatever happened before.", "reply": "Then I would have soup, and I have a dark machine."},
+          {"say": "Nothing at all, the coin does everything.", "reply": "The coin only made the lamp blink. The soup waited for me."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.post_office": {
+    "speaker": "The post clerk",
+    "beats": [
+      {
+        "says": "The letter is as thick as my arm and the slot takes one card. How do I get it to the mainland?",
+        "answers": [
+          {"say": "Cut it into cards and number every one.", "reply": "Card one of forty. Then the order can look after itself."},
+          {"say": "Cut it into cards and send them off in the right order.", "reply": "The boats do not promise order. Card nine often wins."},
+          {"say": "Push harder.", "reply": "The slot has met many people who pushed harder."}
+        ]
+      },
+      {
+        "says": "They wrote back: card seventeen never came. Do I send the lot again?",
+        "answers": [
+          {"say": "Only seventeen. The number says what is missing.", "reply": "One stamp instead of forty. I like this system."},
+          {"say": "Yes, send all forty again, to be on the safe side.", "reply": "Thirty-nine of them are already there, waiting for one friend."},
+          {"say": "No, they can guess what it said.", "reply": "It was the page with the address on it."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_intercepts": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "One symbol turns up in every line of these notes, far more than the rest. What does it want to tell me?",
+        "answers": [
+          {"say": "It probably stands for the most common letter.", "reply": "E, in English. A swapped alphabet hides letters, but not habits."},
+          {"say": "It is a spelling mistake that someone keeps making.", "reply": "The same mistake sixty times? That is no longer a mistake."},
+          {"say": "Nothing, some symbols are just prettier.", "reply": "I grant you it is a pretty one. It is still E."}
+        ]
+      },
+      {
+        "says": "I have a note of only five words. Would you trust the same trick on it?",
+        "answers": [
+          {"say": "Not much. A short note may not follow the habits.", "reply": "A sound doubt! Counting needs something to count."},
+          {"say": "Yes, E is always the most common letter, in every sentence.", "reply": "\"Snow falls on dark floors.\" One E? None. There is your counterexample."},
+          {"say": "Yes, shorter notes are easier.", "reply": "Fewer letters, less evidence. It works against you."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.photo_lineup": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "Five of us in one row. I am sure I missed a line-up. How many are there?",
+        "answers": [
+          {"say": "Five for the first place, then four, three, two, one.", "reply": "5 × 4 × 3 × 2 × 1. That is 120. I had eleven."},
+          {"say": "Five people times five places, so twenty-five line-ups.", "reply": "That lets me stand in two places at once. Tempting."},
+          {"say": "Fifteen, five plus four plus three and so on.", "reply": "After each first choice there are four more. That multiplies."}
+        ]
+      },
+      {
+        "says": "And if Gauss rolls into the picture as number six?",
+        "answers": [
+          {"say": "Six times as many: 720.", "reply": "One drone, 600 more photos. He stays out of it."},
+          {"say": "One more than before: 121.", "reply": "He can stand in six places, for every line-up we had."},
+          {"say": "Twice as many: 240.", "reply": "Only if he had two places to choose from. He has six."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.mail_cart": {
+    "speaker": "The post clerk",
+    "beats": [
+      {
+        "says": "My helper wrote \"the station\" on nine parcels. Which station? How should a label work?",
+        "answers": [
+          {"say": "One code for one place, and never the same code twice.", "reply": "Then a label cannot be half right. Good."},
+          {"say": "Describe the place in as much detail as you can fit on it.", "reply": "\"The cold one by the water.\" That is all of them."},
+          {"say": "Sort them by size.", "reply": "The big ones do not all want to go to the annex."}
+        ]
+      },
+      {
+        "says": "I will write A3 for the sea station. Does A3 have to mean anything?",
+        "answers": [
+          {"say": "No, as long as everyone shares the same list.", "reply": "So the list is the important thing. I will pin it to the cart."},
+          {"say": "Yes, it should sound like the place it stands for.", "reply": "Then the lake hut, the pier and the floe hut all want it."},
+          {"say": "Yes, or nobody can remember it.", "reply": "Nobody has to remember it. They look at the list."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_folders": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "I climb to the root, I go down, I climb again. Is there no danger of walking in circles in here?",
+        "answers": [
+          {"say": "No, every folder has exactly one folder above it.", "reply": "One way in. So there are no circles, only my own steps."},
+          {"say": "Yes, somewhere down there two folders may lead into each other.", "reply": "They would need two ways in. I looked. None has two."},
+          {"say": "Only if there are many folders.", "reply": "A thousand folders, each with one parent. Still no circle."}
+        ]
+      },
+      {
+        "says": "Then how many paths lead from the root to my lost log?",
+        "answers": [
+          {"say": "Exactly one.", "reply": "One. Then I choose at each fork and never turn back. Thank you."},
+          {"say": "As many as there are folders.", "reply": "Each folder has its own path. The log has just the one."},
+          {"say": "It depends on where you start.", "reply": "I start at the root. I always start at the root."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_race": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "The left arm finished first today. I have put a biscuit on it for the big pile, too. Wise?",
+        "answers": [
+          {"say": "Only if its work grows slowly with the pile.", "reply": "Ah. One race says nothing about growth."},
+          {"say": "Yes, the arm that is faster today stays the faster one.", "reply": "At 64 cards, yes. At 640 it was still sorting at midnight."},
+          {"say": "No, the right arm looks stronger.", "reply": "It is the same model. I maintain both."}
+        ]
+      },
+      {
+        "says": "The left one compares every pair, the right one keeps halving the pile. The pile grows ten times. And?",
+        "answers": [
+          {"say": "The left has about a hundred times the work, the right far less.", "reply": "I withdraw the biscuit. I shall eat it in silence."},
+          {"say": "Both have ten times the work, so nothing changes between them.", "reply": "Ten times the cards is a hundred times the pairs."},
+          {"say": "The left still wins, it had a head start.", "reply": "A head start is a constant. Growth eats constants."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.sofia_moss": {
+    "speaker": "sofia",
+    "beats": [
+      {
+        "says": "Look at my bench! One night, and it is a perfect pattern. Who told the moss what to draw?",
+        "answers": [
+          {"say": "Nobody. Each patch only looked at its neighbours.", "reply": "No plan and no boss. I have to tell my seedling."},
+          {"say": "There must be one patch in charge that tells the others.", "reply": "I looked for a chief moss. I even asked."},
+          {"say": "It is chance.", "reply": "Two benches, one rule, the same pattern. Chance does not do that."}
+        ]
+      },
+      {
+        "says": "Then I want to grow it again. What do I have to keep the same?",
+        "answers": [
+          {"say": "The rule, and the patches it starts from.", "reply": "Same start, same rule, same lace. Wonderful!"},
+          {"say": "The final picture, so that the moss can copy it.", "reply": "It never sees the picture. It only sees next door."},
+          {"say": "Only the bench.", "reply": "I tried it with other moss. Same bench, quite another mood."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_logs": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "A thousand lines, and I have read 600. Is there a rule that could read them for me?",
+        "answers": [
+          {"say": "Fix the part that never changes and leave the rest open.", "reply": "\"failed\", then anything, then \"login\". One line for a thousand."},
+          {"say": "Look for each of the lines separately, one after the other.", "reply": "That is what I have been doing since breakfast."},
+          {"say": "Search for the letter f.", "reply": "It lights up half the log. Even \"fine\" begins with f."}
+        ]
+      },
+      {
+        "says": "I wrote a star after the letter o. What does \"go*al\" accept?",
+        "answers": [
+          {"say": "gal, goal, gooal: any number of o, even none.", "reply": "Even none. That is the one that always bites me."},
+          {"say": "Only the exact text \"go*al\", with the star in the middle.", "reply": "The star is not a letter. It speaks about the letter before it."},
+          {"say": "goal and nothing else.", "reply": "Then the star would do nothing. It is never idle."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_weights": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "The gate has to let the hare in and keep the wind out. It has three sensors and no brain. How?",
+        "answers": [
+          {"say": "Give each sensor a weight and add them up.", "reply": "Warmth counts a lot, movement a bit. A scale. I know scales."},
+          {"say": "Open the gate as soon as any one sensor moves.", "reply": "Then it opens for every gust. It did, all night."},
+          {"say": "Open when all three agree.", "reply": "The hare is small. The big sensor never notices her."}
+        ]
+      },
+      {
+        "says": "Fine, I have a total. When does it open?",
+        "answers": [
+          {"say": "When the total passes a limit you set.", "reply": "A line, and yes or no. I can explain that to the hare."},
+          {"say": "When the total comes out as an even number.", "reply": "The hare does not do arithmetic for me."},
+          {"say": "Always, a bit more for a bigger total.", "reply": "A gate that is a bit open is a wind instrument."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.dara_cards": {
+    "speaker": "dara",
+    "beats": [
+      {
+        "says": "I have two tidy piles, both sorted. I want one tidy pile. Do I really have to shuffle and start over?",
+        "answers": [
+          {"say": "No, keep taking the smaller of the two top cards.", "reply": "Only two cards to look at, ever. My kind of job."},
+          {"say": "Yes, put both piles together and sort the lot again.", "reply": "And throw away all the tidying I already did?"},
+          {"say": "Put one pile on top of the other.", "reply": "Then 9 sits on 2. That is two tidy piles in a coat."}
+        ]
+      },
+      {
+        "says": "And where do two tidy piles come from in the first place?",
+        "answers": [
+          {"say": "Split until each pile is one card. One card is always sorted.", "reply": "Ha! One card is a tidy pile. Then merge, merge, merge."},
+          {"say": "You sort each of them by hand first, and then you merge them all.", "reply": "If I could do that quickly, I would not be standing here."},
+          {"say": "From the shop.", "reply": "The shop sends them in a bag. A torn bag."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_flare": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "Somebody is out there and I do not know how far. Do I search all the near floes first, or follow one channel out?",
+        "answers": [
+          {"say": "The near ones first, ring by ring.", "reply": "Then whoever is closest gets found soonest. Good."},
+          {"say": "One channel, as far as it goes, then the next.", "reply": "And if they are on the floe next to the dock? I would sail right past."},
+          {"say": "Wait for a second flare.", "reply": "I do not wait. That is not what flares are for."}
+        ]
+      },
+      {
+        "says": "I need to remember which floes to visit next. In what order do I take them off my list?",
+        "answers": [
+          {"say": "The one that has waited longest.", "reply": "A queue. First noted, first visited. That makes the rings."},
+          {"say": "The one I wrote down last, while I remember it.", "reply": "That runs off down one channel again. Not today."},
+          {"say": "Whichever has the nicest name.", "reply": "They have numbers."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.sofia_fern": {
+    "speaker": "sofia",
+    "beats": [
+      {
+        "says": "My rule card says: a stem splits in two. Does that go for the little side stems too, do you think?",
+        "answers": [
+          {"say": "Yes, every stem follows the same card.", "reply": "The same card everywhere, and look: a fern!"},
+          {"say": "Only for the main stem, the side ones just grow.", "reply": "Then I get a letter Y. A very healthy Y."},
+          {"say": "Each stem needs its own card.", "reply": "It has thousands of stems. Where would it keep the cards?"}
+        ]
+      },
+      {
+        "says": "One stem today. All of them split every night. How many tips after five nights?",
+        "answers": [
+          {"say": "Thirty-two, it doubles each night.", "reply": "2, 4, 8, 16, 32. I will need a bigger dome."},
+          {"say": "Ten, because there are two more each night.", "reply": "The new ones split as well. They do not wait politely."},
+          {"say": "Six, one more each night.", "reply": "That would be one busy stem and five lazy ones."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.dara_nand": {
+    "speaker": "dara",
+    "beats": [
+      {
+        "says": "All I have is NAND chips. I need something that just flips a signal. Dead end?",
+        "answers": [
+          {"say": "Feed the same signal into both pins.", "reply": "On and on gives off, off and off gives on. It flips!"},
+          {"say": "Order a NOT chip, that is what they are made for.", "reply": "The ferry comes on Thursday. The drawer is locked now."},
+          {"say": "Leave one pin loose.", "reply": "A loose pin picks up whatever it likes. Mostly the radio."}
+        ]
+      },
+      {
+        "says": "Now I want AND. NAND is so close, it is only backwards.",
+        "answers": [
+          {"say": "So flip it: NAND, then your flipper.", "reply": "Backwards twice is forwards. Two chips, one AND."},
+          {"say": "Turn the chip around, so that it is backwards as well.", "reply": "I did. Now it is warm, and that is all it is."},
+          {"say": "Use two NANDs side by side.", "reply": "Then I have the wrong answer twice."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_sleds": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "Every crossing takes its own time. Which floe do I trust first?",
+        "answers": [
+          {"say": "The one you can reach fastest from here.", "reply": "Nothing slower can undercut it later. That one is settled."},
+          {"say": "The one that looks nearest to the dock on the map.", "reply": "It looks near. It is rotten ice. Forty minutes."},
+          {"say": "The one with the shortest single crossing anywhere.", "reply": "That one is on the far side. I have to get there first."}
+        ]
+      },
+      {
+        "says": "Dock to A is 5, dock to B is 9, A to B is 3. When am I at B?",
+        "answers": [
+          {"say": "At 8, by way of A.", "reply": "So a detour beats the straight line. I will rewrite the board."},
+          {"say": "At 9, straight across the ice.", "reply": "I thought so for ten years. A, then B: five and three."},
+          {"say": "At 3, the crossing is short.", "reply": "I am not standing on A. I am standing here."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kitchen_prep": {
+    "speaker": "The canteen cook",
+    "beats": [
+      {
+        "says": "I have chopped the same onions for the ninth stew. There must be a way to be done with onions.",
+        "answers": [
+          {"say": "Write a finished step down and look there first.", "reply": "Onions: done, third bowl. I may cry for joy this time."},
+          {"say": "Chop faster, until you are ahead of all the orders.", "reply": "I am down to nine fingers of patience."},
+          {"say": "Leave the onions out.", "reply": "There was a petition. It had signatures."}
+        ]
+      },
+      {
+        "says": "And if every order wanted something completely different?",
+        "answers": [
+          {"say": "Then the board would save you nothing.", "reply": "So it only pays when things repeat. Luckily it is always stew."},
+          {"say": "It would save you even more than now.", "reply": "I would write all day and never read a word of it."},
+          {"say": "The board would fill itself.", "reply": "It has never once done that."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.springs_keeper": {
+    "speaker": "The springs keeper",
+    "beats": [
+      {
+        "says": "Every pattern gets a whistle of the same length, and my lips give out by midnight. Could some be shorter?",
+        "answers": [
+          {"say": "Yes, give the most common pattern the shortest one.", "reply": "The steady puff, all night long. One note for that one!"},
+          {"say": "Make all of them as short as the shortest one you know.", "reply": "Then two patterns share a whistle, and they read me wrong."},
+          {"say": "Give the rarest one the shortest.", "reply": "I heard that one twice this winter. It would hardly help."}
+        ]
+      },
+      {
+        "says": "One short note for steady. May another whistle begin with that same note?",
+        "answers": [
+          {"say": "No, or nobody knows whether you have finished.", "reply": "So no whistle begins with another whistle. Now I can breathe."},
+          {"say": "Yes, people will simply wait and see what comes after it.", "reply": "They wrote down \"steady\" and went to bed."},
+          {"say": "Yes, if it is louder.", "reply": "In this steam everything sounds equally tired."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.cook_standoff": {
+    "speaker": "The canteen cook",
+    "beats": [
+      {
+        "says": "She holds the pan and waits for the lid. He holds the lid and waits for the pan. Will that sort itself out?",
+        "answers": [
+          {"say": "No, each waits for the other, and nobody lets go.", "reply": "I have been watching for twenty minutes. You are right."},
+          {"say": "Yes, just be patient, it sorts itself out in the end.", "reply": "Patience is all they have. That is exactly the problem."},
+          {"say": "Yes, somebody always gives in.", "reply": "You have not met my cooks."}
+        ]
+      },
+      {
+        "says": "Then give me a house rule, so it cannot happen again.",
+        "answers": [
+          {"say": "Everyone takes the pan first, then the lid.", "reply": "Whoever has no pan holds nothing. No circle, no cold plates!"},
+          {"say": "Everyone takes whichever is nearest to them.", "reply": "That is today's rule. Look where it got us."},
+          {"say": "Everyone holds on more firmly.", "reply": "More firmly! I will be married to that pan."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_gauge": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "Eight switches, and I must note a tiny glow and a huge snowfall. Where do I put the decimal point?",
+        "answers": [
+          {"say": "Let it move, and note where it stands.", "reply": "Some switches for the figures, some for the place. Elegant."},
+          {"say": "Exactly in the middle, that is fair to both.", "reply": "Fair to both, and useless to both. I lose the glow and the snow."},
+          {"say": "At the far right.", "reply": "Then the glow is a zero. It deserves better than zero."}
+        ]
+      },
+      {
+        "says": "If I give more switches to the scale, what do I pay for it?",
+        "answers": [
+          {"say": "Finer figures: more reach, fewer digits.", "reply": "So it always costs something. I find that honest."},
+          {"say": "Nothing at all, a wider range comes for free.", "reply": "Eight switches are eight switches. Somebody gives one up."},
+          {"say": "The smallest values disappear.", "reply": "The other way round. More scale reaches smaller values, too."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_cpu": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "The drum has cards for add, jump and halt. The jump never seems to happen. How would you look for the fault?",
+        "answers": [
+          {"say": "Be the drum: one card at a time, writing down every slot.", "reply": "Slowly, like reading a letter. I should have started there."},
+          {"say": "Swap the drum for a new one and see whether that one jumps.", "reply": "There is no new one. They stopped making them before I was born."},
+          {"say": "Run it faster.", "reply": "Then it is wrong sooner."}
+        ]
+      },
+      {
+        "says": "It should count to nine. The card says: jump back if the slot is above nine. Hm.",
+        "answers": [
+          {"say": "It has to jump back while the slot is below nine.", "reply": "Starting from zero it was never above nine. One word, a whole week."},
+          {"say": "Take the jump card out, it only confuses the drum.", "reply": "Then it adds once and halts. The door wants nine, not one."},
+          {"say": "Set the target higher.", "reply": "The door is quite firm about nine."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_lock": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "My padlock hangs open on the board for anyone to take. Have I lost my mind?",
+        "answers": [
+          {"say": "No, they can close it, but only you can open it.", "reply": "Precisely! Closing was never the secret."},
+          {"say": "Yes, anyone who takes it could then read your notes.", "reply": "With what? The key has not left my pocket."},
+          {"say": "Yes, you should hand out keys instead.", "reply": "Then I would have to trust everybody. This way I trust nobody."}
+        ]
+      },
+      {
+        "says": "Somebody studies the open lock all night. What are they hoping to do?",
+        "answers": [
+          {"say": "Work the key out from the lock itself.", "reply": "And with large enough primes, the night is far too short."},
+          {"say": "Close it, so that nobody else can get at it.", "reply": "They are welcome to. Everyone is."},
+          {"say": "Find the note that is inside.", "reply": "There is nothing in it yet. It is an open lock."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_overfit": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "It copies every hop of the first hare. Every twitch. And with her twin it is hopeless. Why?",
+        "answers": [
+          {"say": "It learned that hare's twitches, not how hares hop.", "reply": "It learned her bad Tuesday by heart. Typical."},
+          {"say": "The twin hops wrong, the first hare shows how it is done.", "reply": "The twin hops fine. I have known her since she was a snowball."},
+          {"say": "It needs to copy even more closely.", "reply": "I tried that. Better on the first, worse on the second."}
+        ]
+      },
+      {
+        "says": "So how do I find out whether it has understood anything?",
+        "answers": [
+          {"say": "Test it on a hare it has never seen.", "reply": "A fresh hare. That is fair. I will fetch the grumpy one."},
+          {"say": "Test it once more on the hare it learned from.", "reply": "It knows those answers. That is not a test, that is a poem."},
+          {"say": "Ask it.", "reply": "It is a box, Yunoko."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_seal": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "The manifest has two pages, the seal has four signs. Can four signs vouch for two pages?",
+        "answers": [
+          {"say": "Yes, if every digit has a say in them.", "reply": "Then no digit can change in secret. I like a strict seal."},
+          {"say": "No, four signs can never hold two pages.", "reply": "They do not hold them. They only have to notice."},
+          {"say": "Yes, use the first four digits.", "reply": "Then someone alters the fifth, and the seal smiles."}
+        ]
+      },
+      {
+        "says": "Somebody changes a single 3 to an 8. What should my seal look like then?",
+        "answers": [
+          {"say": "Completely different.", "reply": "Good. A small lie must make a loud noise."},
+          {"say": "Almost the same as before.", "reply": "Then one could creep towards a match, digit by digit."},
+          {"say": "Exactly the same.", "reply": "A seal that forgives everything. That is a sticker."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_order": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "The workshop wants proof that the order is mine. But if they can check my stamp, can they not also forge it?",
+        "answers": [
+          {"say": "No, you stamp with a private key, they check with a public one.", "reply": "Two keys, two directions. Everyone may look, only I may sign."},
+          {"say": "Yes, so you have to keep the way they check it a secret, too.", "reply": "A proof that nobody may check? I have refereed papers like that."},
+          {"say": "Just sign with a pen.", "reply": "Mika can do my signature. Better than I can."}
+        ]
+      },
+      {
+        "says": "Someone lifts my stamp from this order and sticks it on another. Do I own two telescopes now?",
+        "answers": [
+          {"say": "No, the stamp fits only this order's fingerprint.", "reply": "It vouches for the words, not only for me. Excellent."},
+          {"say": "Yes, a stamp is a stamp, wherever somebody puts it.", "reply": "That was the old rubber one. We do not speak of the seven lamps."},
+          {"say": "Only if they copy it neatly.", "reply": "As neatly as they please. The fingerprint will not match."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.sofia_glass": {
+    "speaker": "sofia",
+    "beats": [
+      {
+        "says": "I aim at my pane and the picture lands on the neighbour's. It is a lovely picture, but still! Where does the light go?",
+        "answers": [
+          {"say": "Follow one ray: at the mirror it leaves as steeply as it came.", "reply": "One ray, two equal angles. It suddenly looks so easy."},
+          {"say": "Light bends a little towards whatever is brightest in the room.", "reply": "My brightest orchid gets none of it. She has complained."},
+          {"say": "The mirror sends it straight back.", "reply": "Only when I aim at it squarely. Then I am dazzled."}
+        ]
+      },
+      {
+        "says": "The beam lands too high. I can only turn the mirror. If I tilt it by one degree, how far does the beam turn?",
+        "answers": [
+          {"say": "Two degrees: both angles change.", "reply": "Twice! No wonder I always went past it."},
+          {"say": "One degree, the same as the mirror.", "reply": "I believed that all morning, and overshot all morning."},
+          {"say": "It does not turn at all.", "reply": "It does, it does! It is on the fern now."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_slope": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "The predictor misses by some amount. I turn a weight. Up? Down? I might as well ask the elk.",
+        "answers": [
+          {"say": "Nudge it a little and see if the miss gets smaller.", "reply": "Feel for the slope and step downhill. In fog I do the same."},
+          {"say": "Turn it up, because more of a good thing is always better.", "reply": "It got worse. Then I turned it up more."},
+          {"say": "Try every value there is.", "reply": "There are nine hundred weights and one of me."}
+        ]
+      },
+      {
+        "says": "I know which way is down now. Why not take one huge step?",
+        "answers": [
+          {"say": "You can jump right over the valley.", "reply": "Hm. That is how I ended up on the other ridge. Small steps."},
+          {"say": "You should, it gets you there faster.", "reply": "I did. The miss doubled. Then it doubled again."},
+          {"say": "Big steps make noise.", "reply": "That is hares, not weights. Though you are right about hares."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_pad": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "A page of pure random marks, as long as my note. I used it for two notes, to save paper. Does it matter?",
+        "answers": [
+          {"say": "Yes, laid together the page cancels out.", "reply": "And what is left is my two notes, talking to each other. Horrible."},
+          {"say": "No, random marks stay random however often you use them.", "reply": "Random once. The second time, it is a repetition."},
+          {"say": "Only if someone finds the page.", "reply": "They need not. Two notes under one page are enough."}
+        ]
+      },
+      {
+        "says": "And with a fresh page every time, what can a spy still work out?",
+        "answers": [
+          {"say": "Nothing but the length: any note of that size fits.", "reply": "Provably nothing. It is the only lock I would swear on."},
+          {"say": "Everything, once they have a machine that is big enough.", "reply": "The machine finds every possible note, and no reason to prefer one."},
+          {"say": "The most common letter.", "reply": "Each mark got its own shift. The habits are gone."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_archive": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "Show me a key and I know in a second whether it fits. Then finding it should be just as easy, should it not?",
+        "answers": [
+          {"say": "No, checking one key says nothing about finding it.", "reply": "Quick to check, slow to search. Two questions, not one."},
+          {"say": "Yes, whatever you can check that fast you can also find.", "reply": "If you can prove that, please sit down. There is a prize."},
+          {"say": "Yes, just check faster.", "reply": "A million drawers, and each new lock doubles them. Fast is not enough."}
+        ]
+      },
+      {
+        "says": "So is there surely no quick way to find it?",
+        "answers": [
+          {"say": "Nobody knows. It has never been proved.", "reply": "The most honest answer in the Archive. We are still looking."},
+          {"say": "Surely not, everyone who has looked at it agrees.", "reply": "Most believe it. Belief is not a proof, my dear."},
+          {"say": "Surely there is, we are just slow.", "reply": "Perhaps! But then show me, and the locks of the world fall open."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.kenji_compiler": {
+    "speaker": "kenji",
+    "beats": [
+      {
+        "says": "The page says: print, of the sum, of 3 and 4, times 2. The drum knows only small steps. Where do I begin?",
+        "answers": [
+          {"say": "With the innermost part, 3 plus 4.", "reply": "From the inside out, like unwrapping a gift the wrong way."},
+          {"say": "With print, because it is the first word on the page.", "reply": "Print what? The drum waited very politely for a number."},
+          {"say": "In the middle.", "reply": "I admire the balance. The drum did not."}
+        ]
+      },
+      {
+        "says": "The 7 is ready, but the drum moves on at once. How does the next card find it?",
+        "answers": [
+          {"say": "Put it in a slot, and let the next card read that slot.", "reply": "A name for every half-finished thought. That is all a compiler is."},
+          {"say": "The next card simply works the sum out again.", "reply": "It could. Then the page grows, and grows, and grows."},
+          {"say": "It remembers by itself.", "reply": "The drum remembers nothing. I am sometimes envious."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_backprop": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "The last layer says the turn was wrong. I fixed the last layer. It is still wrong. Now what?",
+        "answers": [
+          {"say": "Part of the blame belongs to the layers before it.", "reply": "So the mistake travels backwards. Like a rumour."},
+          {"say": "Fix the last layer once more, and do it properly this time.", "reply": "I did. It is very well fixed. It is still wrong."},
+          {"say": "The first layer is too far away to matter.", "reply": "It feeds everything after it. Of course it matters."}
+        ]
+      },
+      {
+        "says": "How much blame does an early weight get?",
+        "answers": [
+          {"say": "The later blame, times how strongly it fed into it.", "reply": "Whoever pushed more, carries more. Finally, some justice."},
+          {"say": "All of it, because it came first and started everything.", "reply": "Then the first one always pays. I have worked in places like that."},
+          {"say": "The same share for each.", "reply": "Even for the one that was switched off? No."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_qubit": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "Alone, each lamp is a coin toss. Together, they always agree. Has someone set them in advance?",
+        "answers": [
+          {"say": "No, they were prepared together and share one state.", "reply": "Not two secrets, but one. It took my field thirty years to accept."},
+          {"say": "Yes, each one was given its answer before you ever looked.", "reply": "A lovely idea. Bell's measurements rule out the simple version."},
+          {"say": "One sends the other a message.", "reply": "Across the hall, faster than light? I had to disappoint a general."}
+        ]
+      },
+      {
+        "says": "I look at mine, it is lit. So yours is lit too. Did I just send you a message?",
+        "answers": [
+          {"say": "No, I only see a coin toss until we compare.", "reply": "So no message. The world is odd, but it is not careless."},
+          {"say": "Yes, at once, right across the whole hall.", "reply": "What did you read? \"Lit.\" And had I sent nothing? Half the time, \"lit\"."},
+          {"say": "Yes, if you choose what comes up.", "reply": "If only! I look. I do not get to choose."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_shortest": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "One wall is a spiral, the other pure scribble, both ten metres long. Which one is longer to describe?",
+        "answers": [
+          {"say": "The scribble: there is no recipe for it.", "reply": "The spiral fits into one line. The scribble is its own shortest story."},
+          {"say": "Both the same, because both of them are ten metres long.", "reply": "\"Turn a little, step, repeat.\" There, the spiral is finished."},
+          {"say": "The spiral, it is more complicated.", "reply": "It looks rich. It is one small rule, showing off."}
+        ]
+      },
+      {
+        "says": "I have searched for a week and found no shorter recipe. Is the scribble truly random then?",
+        "answers": [
+          {"say": "You cannot be sure, there may be one you have not seen.", "reply": "And no method can ever settle it for all walls. I call that wild."},
+          {"say": "Yes, after a whole week of searching you would have found it.", "reply": "The digits of pi look like scribble, too. For more than a week."},
+          {"say": "Yes, it looks random.", "reply": "So does a good cipher. That is its whole profession."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.leyla_oracle": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "The oracle says whether any machine will ever stop. Which machine would you put in front of it?",
+        "answers": [
+          {"say": "One that asks the oracle about itself and does the opposite.", "reply": "Wicked. I hoped you would say that."},
+          {"say": "The biggest one we have, with the most tape and the most states.", "reply": "It answered at once. Size does not embarrass it."},
+          {"say": "One that never stops.", "reply": "\"Never stops,\" it said. Correct, and rather smug."}
+        ]
+      },
+      {
+        "says": "It says: your machine stops. And the machine, hearing that, runs forever. So was the oracle just unlucky?",
+        "answers": [
+          {"say": "No, the other answer would be wrong as well.", "reply": "No answer survives. So no such oracle, not even a clever one."},
+          {"say": "Yes, just ask it once more and it will get it right.", "reply": "\"Runs forever.\" And the machine stops, waves, and goes home."},
+          {"say": "Yes, it needs more time.", "reply": "It had all the time there is. The question eats its answer."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.contradiction": {
+    "speaker": "leyla",
+    "beats": [
+      {
+        "says": "Two odd stacks of blocks. I want their sum to be odd. Pair the blocks up with me. What is left over in each?",
+        "answers": [
+          {"say": "One block in each stack.", "reply": "One here, one there. That is what odd means."},
+          {"say": "Nothing at all, they pair up.", "reply": "Then it would be an even stack. You changed my stack!"},
+          {"say": "It depends on how tall they are.", "reply": "3, 7, 101: always one. Height does not matter."}
+        ]
+      },
+      {
+        "says": "Now push the stacks together. What becomes of my claim?",
+        "answers": [
+          {"say": "The two leftovers pair up, so the sum is even.", "reply": "I assumed odd and got even. So the claim falls, for all stacks."},
+          {"say": "It holds, because odd and odd always make odd.", "reply": "3 and 5 make 8. There goes the claim, on its first outing."},
+          {"say": "We need to try more stacks.", "reply": "A thousand tries are a thousand tries. The pairing settles every one."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.mika_landmarks": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "I drew a rock, a hut and a very good seal. But where are they? \"Over there\" is not working.",
+        "answers": [
+          {"say": "Pick one starting point and measure from it.", "reply": "The pier! Everyone finds the pier. That is zero."},
+          {"say": "Draw them bigger, so that nobody can miss them.", "reply": "The seal is already bigger than the hut."},
+          {"say": "Say how far each one is from you.", "reply": "I keep moving. The hut does not."}
+        ]
+      },
+      {
+        "says": "The hut is 40 steps from the pier. Good enough?",
+        "answers": [
+          {"say": "No, 40 steps leads anywhere on a circle.", "reply": "So I need two numbers: across and up. The seal gets two as well."},
+          {"say": "Yes, 40 steps is an exact number of steps, after all.", "reply": "I walked 40 steps. I was in the sea."},
+          {"say": "Yes, if you write it neatly.", "reply": "It is very neat. It is still a whole circle."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.tobias_fish_bucket": {
+    "speaker": "tobias",
+    "beats": [
+      {
+        "says": "The scale shows a number. Is it the fish it measures, or what?",
+        "answers": [
+          {"say": "It shows how hard the bucket pulls on the spring.", "reply": "A pull. Not a fish. All right."},
+          {"say": "It shows how many fish somebody put into the bucket.", "reply": "One big cod, and it says the same as twenty herring."},
+          {"say": "It shows how big the bucket is.", "reply": "The empty one is just as big. The spring barely moves."}
+        ]
+      },
+      {
+        "says": "If I took this bucket to the Moon, which of my numbers would change?",
+        "answers": [
+          {"say": "The pull. The kilograms of fish stay the same.", "reply": "Same supper, lighter arm. I would still rather fish here."},
+          {"say": "Both of them, everything weighs less up there.", "reply": "Nobody ate any on the way. It is the same fish."},
+          {"say": "Neither.", "reply": "The Moon pulls with a sixth of the strength. The spring would notice."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.ferry_captain_current": {
+    "speaker": "The ferry captain",
+    "beats": [
+      {
+        "says": "My bow points straight at the mainland, and the island slides off to the left. Which way am I going?",
+        "answers": [
+          {"say": "Along both arrows together: your own and the current's.", "reply": "So I have never once gone where I point. That explains a lot."},
+          {"say": "Exactly where the bow points, the rest only looks that way.", "reply": "Then the lighthouse is walking. I have my doubts."},
+          {"say": "Where the current goes.", "reply": "Then the engine is a hobby. It costs too much for that."}
+        ]
+      },
+      {
+        "says": "I make 4 metres a second ahead, the current 3 to the side. How fast do I really go?",
+        "answers": [
+          {"say": "5 metres a second, along the slant.", "reply": "Three, four, five. Even the sea does Pythagoras."},
+          {"say": "7 metres a second, because the two add up.", "reply": "Only if they pulled the same way. They are at right angles."},
+          {"say": "1, they cancel.", "reply": "Only if it came from dead ahead. It comes from the side."}
+        ]
+      }
+    ]
+  },
+  "enc.npc.mika_sled_race": {
+    "speaker": "mika",
+    "beats": [
+      {
+        "says": "I made a mark every second, all the way down. The gaps get wider and wider. Did I count badly?",
+        "answers": [
+          {"say": "No, you were going faster every second.", "reply": "So the marks drew my speed. I am a scientist!"},
+          {"say": "Yes, you have to count the seconds more evenly.", "reply": "Kenji held the watch. Kenji does not count badly."},
+          {"say": "The hill gets longer further down.", "reply": "It is the same hill. I asked it."}
+        ]
+      },
+      {
+        "says": "The gaps are 1, 3, 5 and 7 metres. What would the next one be?",
+        "answers": [
+          {"say": "9, it grows by 2 each time.", "reply": "9! The same gain every second. Then comes the snowdrift."},
+          {"say": "7 again, the sled stays at that speed now.", "reply": "It did not feel like staying. It felt like screaming."},
+          {"say": "14, it doubles.", "reply": "3, 5, 7: two more each time. Doubling would be a rocket sled."}
+        ]
+      }
+    ]
+  }
+}

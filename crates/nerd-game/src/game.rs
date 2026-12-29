@@ -121,6 +121,8 @@ pub struct Game {
     speech_rng: Rng,
     bubble: Option<(usize, String, f32)>,
     speech_cooldown: f32,
+    /// Crowd slot of the character in the open conversation.
+    speaker: Option<usize>,
     packet: Packet,
     pub ui: UiBridge,
     size: (u32, u32, f32),
@@ -209,6 +211,7 @@ impl Game {
             speech_rng: Rng::new(seed),
             bubble: None,
             speech_cooldown: 0.0,
+            speaker: None,
             packet,
             ui,
             size: (1280, 720, 1.0),
@@ -686,6 +689,16 @@ impl Game {
                 remaining.min(1.0),
             );
         }
+        if let Some(slot) = self.speaker.filter(|_| self.active.is_some()) {
+            let pos = self.crowd.position(slot) + DVec3::new(0.0, 2.1, 0.0) - cam;
+            self.packet.push_label(
+                crate::encounters::npc::SPEAKER_LABEL,
+                2,
+                [pos.x as f32, pos.y as f32, pos.z as f32],
+                "",
+                0.0,
+            );
+        }
         if self.mode != Mode::Title {
             let beacon = self.poi.as_ref().map(|poi| poi.pos);
             let ring = self.active.as_ref().and_then(|a| a.runtime.marker());
@@ -790,10 +803,7 @@ impl Game {
                     .and_then(|o| self.poi.as_ref().map(|p| (&o.encounter, p.pos, false)))
             })
             .map(|(encounter, pos, open)| {
-                let voice = self
-                    .curriculum
-                    .as_ref()
-                    .and_then(|c| c.content.grammar.group_voice(&encounter.script.intro));
+                let voice = encounter.talk.as_ref().map(|talk| talk.speaker.as_str());
                 let slot = voice
                     .and_then(|v| SPEAKERS.iter().position(|name| *name == v))
                     .unwrap_or_else(|| {
@@ -809,6 +819,7 @@ impl Game {
                     });
                 (slot, pos, open)
             });
+        self.speaker = target.and_then(|(slot, _, open)| open.then_some(slot));
         self.crowd
             .update(dt, &self.world, tod, self.player.pos, target);
         self.speech_cooldown = (self.speech_cooldown - dt).max(0.0);

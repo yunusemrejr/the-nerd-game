@@ -33,6 +33,11 @@ pub const HOME_RADIUS: f64 = 15.0;
 /// NPCs whose post is farther than this from the player are not simulated (metres).
 const ACTIVE_RANGE: f64 = 110.0;
 
+/// Nothing draws a person beyond this from the camera, so one may be moved there unseen.
+const UNSEEN_RANGE: f64 = 80.0;
+/// A person called to an encounter from farther off than this enters from here, in metres.
+const ENTER_RANGE: f64 = 35.0;
+
 /// Distance at which an NPC counts as standing at its goal, in metres.
 const ARRIVE_RADIUS: f32 = 0.6;
 
@@ -179,6 +184,7 @@ impl CrowdDirector {
                     self.release_override(tod);
                     self.override_slot = Some(slot);
                 }
+                self.enter_unseen(slot, pos, player, world);
                 let here = self.position(slot);
                 if engaged {
                     let ground = world.height_at(pos.x, pos.z) as f64;
@@ -309,6 +315,33 @@ impl CrowdDirector {
     }
 
     /// Stop overriding at `tod`: let the NPC walk home if the override carried it away.
+    /// The island is half a kilometre across: somebody called from the far side would still be
+    /// walking when the player arrives. While nobody can see them, bring them close, or right to
+    /// the spot when that is out of sight as well.
+    fn enter_unseen(&mut self, slot: usize, pos: DVec3, player: DVec3, world: &WorldAdapter) {
+        let here = self.position(slot);
+        let away = flat(here, pos);
+        if away <= ENTER_RANGE || flat(here, player) <= UNSEEN_RANGE {
+            return;
+        }
+        let mut spot = pos;
+        if flat(pos, player) <= UNSEEN_RANGE {
+            let step = ENTER_RANGE / away;
+            let edge = DVec3::new(
+                pos.x + (here.x - pos.x) * step,
+                0.0,
+                pos.z + (here.z - pos.z) * step,
+            );
+            let y = f64::from(world.height_at(edge.x, edge.z));
+            let dry = world.surface_at(edge.x, edge.z) != Surface::Slush;
+            if dry && !world.interior_at(DVec3::new(edge.x, y, edge.z)) {
+                spot = edge;
+            }
+        }
+        self.crowd
+            .place(slot, [spot.x, spot.z], face_heading(spot, pos));
+    }
+
     fn release_override(&mut self, tod: f32) {
         let Some(slot) = self.override_slot else {
             return;

@@ -127,7 +127,7 @@ pub struct Poi {
 pub fn verb_for(kind: EncounterKind) -> &'static str {
     match kind {
         EncounterKind::Margin => "Sketch",
-        EncounterKind::Npc => "Talk",
+        EncounterKind::Npc => "Talk to",
         EncounterKind::Device => "Use",
         EncounterKind::Creature => "Watch",
         EncounterKind::Discovery => "Inspect",
@@ -136,8 +136,12 @@ pub fn verb_for(kind: EncounterKind) -> &'static str {
 }
 
 /// A short label for the prompt, from the encounter and the concept title.
-pub fn prompt_label(_encounter: &Encounter, concept_title: &str, kind: EncounterKind) -> String {
+pub fn prompt_label(encounter: &Encounter, concept_title: &str, kind: EncounterKind) -> String {
     match kind {
+        EncounterKind::Npc => encounter
+            .talk
+            .as_ref()
+            .map_or_else(|| "someone".to_owned(), |talk| talk.addressed()),
         EncounterKind::Explore => "the ring".to_owned(),
         EncounterKind::Discovery => "the find".to_owned(),
         _ if !concept_title.is_empty() => concept_title.to_owned(),
