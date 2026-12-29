@@ -1,0 +1,101 @@
+/* Touch controls. The layer lies between the world and the interface, so every
+   panel covers it. Red is the player's own pen: the knob is their hand. */
+#game {
+  touch-action: none;
+}
+
+.touch-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-layer[hidden] {
+  display: none;
+}
+
+.touch-stick {
+  position: absolute;
+  left: -56px;
+  top: -56px;
+  width: 112px;
+  height: 112px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  opacity: 0;
+}
+
+.touch-stick.in {
+  opacity: 1;
+}
+
+.touch-stick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.touch-pads {
+  position: absolute;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.touch-pad {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-pad:last-child {
+  width: 72px;
+  height: 72px;
+}
+
+.touch-pad .ng-icon {
+  margin: 0;
+}
+
+/* Keys that are not there are not worth mentioning. */
+.touch .controls,
+.touch .prompt .keycap,
+.touch .eureka-open .keycap,
+.touch .choice .keycap,
+.touch .quest-head .keycap {
+  display: none;
+}
+
+.touch button {
+  touch-action: manipulation;
+}
+
+.touch .prompt {
+  min-height: 56px;
+  padding-inline: 24px;
+}
+
+@media (max-width: 600px) {
+  .touch .prompt {
+    max-width: calc(100% - 120px);
+  }
+}

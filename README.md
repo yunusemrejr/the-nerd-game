@@ -122,6 +122,8 @@ Linux needs WebKitGTK 4.1 and the GTK development packages (see [CONTRIBUTING.md
 | Esc | Pause, settings, save and load |
 | F3 | Frame statistics |
 
+On a phone or tablet, the left thumb walks (push to the rim to run), a drag on the right looks around, and buttons jump, open the notebook and pause. A gamepad moves and looks with the sticks; A runs, B jumps, X interacts, Y opens the notebook, Back folds the quest card and Start pauses.
+
 ## Platforms
 
 | Platform | Architectures | State |

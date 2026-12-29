@@ -6,6 +6,7 @@ import { GLError } from './gl/glutil.js';
 import { showError, StatsOverlay } from './gl/overlay.js';
 import { loadCore, LoadError } from './loader.js';
 import { attachInput } from './app/input.js';
+import { attachTouch } from './app/touch.js';
 import { createSaves } from './app/saves.js';
 
 const params = new URLSearchParams(location.search);
@@ -109,6 +110,9 @@ async function boot() {
     lockAllowed: () => !marginOpen,
   });
   let marginOpen = false;
+
+  const touch = attachTouch(canvas, send, { onFirstGesture: () => { audio?.resume?.(); } });
+  uiHandlers.push(touch.onMessage);
 
   function onRestored() {
     // meshes are gone: ask the core to list them again, and fall back to a reload if it does not

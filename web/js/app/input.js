@@ -1,5 +1,9 @@
 // Keyboard, mouse, pointer lock, wheel and gamepad forwarded to nerd_input. No allocation per event or frame.
 import { INPUT, KEY_IDS } from '../gl/abi.js';
+import { pressKey } from './touch.js';
+
+// Standard gamepad buttons that stand for a key: X interacts, Y opens the notebook, Back the quest, Start pauses.
+const PAD_KEYS = { 2: ['e', 'KeyE'], 3: ['n', 'KeyN'], 8: ['q', 'KeyQ'], 9: ['Escape', 'Escape'] };
 
 const isTyping = (el) => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
 // A focused button or link owns Enter and Space: the browser clicks it, the game does not see the key.
@@ -94,7 +98,12 @@ export function attachInput(canvas, send, hooks = {}) {
       const nb = Math.min(pad.buttons.length, padButtons.length);
       for (let i = 0; i < nb; i++) {
         const p = pad.buttons[i].pressed ? 1 : 0;
-        if (p !== padButtons[i]) { padButtons[i] = p; send(INPUT.PAD_BUTTON, i, p, 0); gesture(); }
+        if (p !== padButtons[i]) {
+          padButtons[i] = p;
+          send(INPUT.PAD_BUTTON, i, p, 0);
+          gesture();
+          if (p && PAD_KEYS[i]) pressKey(...PAD_KEYS[i]);
+        }
       }
     },
   };
