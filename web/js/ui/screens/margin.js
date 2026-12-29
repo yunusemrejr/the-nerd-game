@@ -41,6 +41,7 @@ export function renderMargin(ctx) {
   box.querySelector('h2').id = 'margin-title';
   box.querySelector('.dialog-head button').dataset.focusId = 'close';
 
+  if (message.brief) box.append(node('p', 'margin-brief', message.brief));
   const layout = node('div', 'margin-layout');
   const board = node('div', 'margin-board');
   const side = node('div', 'margin-side');

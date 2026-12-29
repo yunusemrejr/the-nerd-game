@@ -19,6 +19,8 @@ JSON objects pass through `initUI({send, onMessage, onLabels})`. `send` takes an
 
 Examples are JSON.
 
+The Margin message carries `"brief"` when its encounter has a scene: one or two sentences shown above the graph paper. Equations are written with at most three figures, terms that round to nothing left out.
+
 ## UI to Rust
 
 Sent on player action: `{"c":"new_game"}`, `{"c":"interact","id":1}`, `{"c":"choose","index":0}` (zero based), `{"c":"margin_stroke","pts":[[10,20,0],[30,40,12]]}`, `{"c":"margin_undo"}`, `{"c":"margin_clear"}`, `{"c":"margin_submit"}`, `{"c":"margin_hint","level":1}` (1–3), `{"c":"setting","key":"quality","value":"high"}`, `{"c":"pause"}`, `{"c":"resume"}`, `{"c":"save","slot":1}`, `{"c":"load","slot":1}`, `{"c":"quit"}`. Stroke points `[x,y,t]` are simulation metres with y up (the coordinates of the Margin message's `view`, converted by the UI, not canvas pixels) and elapsed milliseconds since pointer down; the UI sends no stroke of fewer than three points. Handle fallback sends the same stroke. Settings keys match the settings message.

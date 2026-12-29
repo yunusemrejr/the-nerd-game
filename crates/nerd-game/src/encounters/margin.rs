@@ -17,6 +17,8 @@ pub fn make(_encounter: &Encounter, seed: u64) -> Box<dyn EncounterRuntime> {
 /// An open Margin puzzle and its interaction state.
 pub struct MarginRuntime {
     seed: u64,
+    /// The scene the sketch is for, shown above the graph paper.
+    brief: String,
     state: MarginState,
     elapsed: f32,
     success_wait: Option<f32>,
@@ -29,6 +31,7 @@ impl MarginRuntime {
     pub fn new(seed: u64) -> Self {
         Self {
             seed,
+            brief: String::new(),
             state: MarginState::default(),
             elapsed: 0.0,
             success_wait: None,
@@ -39,7 +42,7 @@ impl MarginRuntime {
     }
 
     fn send(&self, ctx: &mut RuntimeCtx<'_>) {
-        bridge::send_margin(ctx.ui, &self.state);
+        bridge::send_margin(ctx.ui, &self.state, &self.brief);
     }
 
     fn hint(&mut self) {
@@ -83,6 +86,7 @@ impl EncounterRuntime for MarginRuntime {
         self.misses = 0;
         self.success_wait = None;
         self.finished = false;
+        self.brief = encounter.setup.clone();
         let puzzle = generate_puzzle(&encounter.goal, self.seed, encounter.difficulty)
             .or_else(|| generate_puzzle("path_connect", self.seed, encounter.difficulty));
         self.state = match puzzle {

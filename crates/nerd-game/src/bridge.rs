@@ -353,14 +353,18 @@ fn write_card(w: &mut JsonWriter, card: &EurekaCard, graph: &ConceptGraph) {
     w.end_array().end_object();
 }
 
-/// Send the Margin state with its current hint level.
-pub fn send_margin(ui: &mut UiBridge, state: &nerd_margin::MarginState) {
+/// Send the Margin state with its current hint level and the scene it is about.
+pub fn send_margin(ui: &mut UiBridge, state: &nerd_margin::MarginState, brief: &str) {
     if let Ok(mut value) = nerd_json::parse(&state.to_json()) {
         if let nerd_json::Value::Obj(fields) = &mut value {
             fields.push((
                 "hint_level".to_owned(),
                 nerd_json::Value::Num(f64::from(state.hint_level)),
             ));
+            if !brief.is_empty() {
+                let brief = nerd_json::Value::Str(clean_text(brief));
+                fields.push(("brief".to_owned(), brief));
+            }
         }
         ui.send(|writer| value.write(writer));
     }

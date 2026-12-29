@@ -9,6 +9,11 @@
 
 .margin-dialog { width: min(1080px, 100%); }
 
+.margin-brief {
+  max-width: 80ch;
+  margin-bottom: 8px;
+}
+
 .margin-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 312px;
