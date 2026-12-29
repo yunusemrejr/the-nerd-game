@@ -7,6 +7,7 @@ export function filterCards(cards, field, query = '') {
 
 export function cardMetadata(card = {}) {
   const labels = [];
+  if (card.fading === true) labels.push('Fading');
   if (Number.isInteger(card.tier) && card.tier >= 0 && card.tier <= 9) labels.push(`Tier ${card.tier}`);
   if (Array.isArray(card.tags)) labels.push(...card.tags.filter((tag) => typeof tag === 'string' && tag.trim()));
   return labels;
