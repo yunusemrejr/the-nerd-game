@@ -107,7 +107,9 @@ export class Renderer {
   _applyQuality(q) {
     this.requestedQuality = q;
     let eff = q;
-    if (q === 0) eff = this.software ? 1 : 3;
+    // Automatic: a phone or tablet starts one step down, where its small screen hides the difference.
+    const mobile = matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (q === 0) eff = this.software ? 1 : mobile ? 2 : 3;
     this.q = QUALITY[eff] || QUALITY[3];
     this.stats.quality = eff;
     if (q === 0 && this.software) this.dynres.force(0.5);
