@@ -378,6 +378,35 @@ impl Game {
         self.settings.quality.level()
     }
 
+    /// Leave the running game for the title flyover. The world stays loaded; the next game resets it.
+    fn quit_to_title(&mut self) {
+        if self.mode == Mode::Title {
+            return;
+        }
+        self.close_surface();
+        self.active = None;
+        self.offer = None;
+        self.poi = None;
+        self.bubble = None;
+        self.prompt_visible = false;
+        bridge::send_prompt(&mut self.ui, None);
+        bridge::close_quest(&mut self.ui);
+        self.mode = Mode::Title;
+        self.hud_timer = 0.0;
+    }
+
+    /// Close whatever surface the open encounter shows: the Margin, a device or a conversation.
+    fn close_surface(&mut self) {
+        if let Some(active) = self.active.as_mut() {
+            let mut ctx = RuntimeCtx {
+                ui: &mut self.ui,
+                player: self.player.pos,
+                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
+            };
+            active.runtime.close(&mut ctx);
+        }
+    }
+
     /// Handle a JSON command from the page. Bad input produces an `error` message, never a panic.
     pub fn ui_command(&mut self, bytes: &[u8]) {
         let parsed = std::str::from_utf8(bytes)
@@ -444,7 +473,7 @@ impl Game {
             }
             "close" => self.abandon_encounter(),
             "choose" | "device_set" => self.forward_command(cmd, &v),
-            "quit" => {}
+            "quit" => self.quit_to_title(),
             other if other.starts_with("margin_") => self.forward_command(other, &v),
             // Unknown or newer commands are ignored; the page may outrun the core.
             _ => {}
@@ -1075,24 +1104,15 @@ impl Game {
 
     /// Leave an open encounter: a recorded soft failure, never a block.
     fn abandon_encounter(&mut self) {
-        let (seconds, outcome) = {
-            let Some(active) = self.active.as_mut() else {
-                return;
-            };
-            let mut ctx = RuntimeCtx {
-                ui: &mut self.ui,
-                player: self.player.pos,
-                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
-            };
-            active.runtime.close(&mut ctx);
-            (active.elapsed, Outcome::abandoned(active.elapsed))
+        let Some(elapsed) = self.active.as_ref().map(|active| active.elapsed) else {
+            return;
         };
-        let _ = seconds;
-        self.finish_outcome(outcome);
+        self.finish_outcome(Outcome::abandoned(elapsed));
     }
 
     /// Record an outcome, unlock the Eureka card on success and free the loop for the next offer.
     fn finish_outcome(&mut self, outcome: Outcome) {
+        self.close_surface();
         let Some(active) = self.active.take() else {
             return;
         };

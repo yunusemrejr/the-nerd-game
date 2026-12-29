@@ -7,6 +7,7 @@ import { showError, StatsOverlay } from './gl/overlay.js';
 import { loadCore, LoadError } from './loader.js';
 import { attachInput } from './app/input.js';
 import { createSaves } from './app/saves.js';
+import { CORE_KEYS, createSettings } from './app/settings.js';
 
 const params = new URLSearchParams(location.search);
 const QUALITY_NAMES = { auto: 0, low: 1, medium: 2, high: 3 };
@@ -15,6 +16,7 @@ const parseQuality = (v) => {
   const n = typeof v === 'number' ? v : (QUALITY_NAMES[String(v).toLowerCase()] ?? Number(v));
   return n >= 0 && n <= 3 ? n | 0 : 0;
 };
+const MASTER_LEVEL = 0.8; // gain of the finished mix at 100 percent
 const root = document.documentElement;
 const useFixture = (params.get('fixture') ?? root.dataset.nerdFixture) === '1';
 const useUi = root.dataset.nerdUi !== '0' && params.get('ui') !== '0';
@@ -75,29 +77,42 @@ async function boot() {
     ex.nerd_dealloc(ptr, bytes.length);
   };
   const uiSend = (cmd) => {
+    if (cmd && cmd.c === 'setting') { settings.set(cmd.key, cmd.value); return; }
+    if (cmd && cmd.c === 'quit' && window.ipc) { settings.flush().finally(() => window.ipc.postMessage('quit')); return; }
+    if (cmd && cmd.c === 'quit') saves?.autosave?.();
     if (saves && saves.handleCommand(cmd)) return;
-    if (cmd && cmd.c === 'setting') applySetting(cmd.key, cmd.value);
     forwardUi(cmd);
   };
+  // Settings live in the page. A quality or scale in the address (benchmarks, screenshots) wins for this visit.
   function applySetting(key, value) {
-    if (key === 'quality') renderer.setQuality(parseQuality(value));
-    else if (key === 'render_scale') renderer.setRenderScale(value === 'auto' || value == null ? 'auto' : Number(value));
+    if (key === 'quality' && !params.has('quality')) renderer.setQuality(parseQuality(value));
+    else if (key === 'render_scale' && !params.has('scale')) renderer.setRenderScale(value >= 1 ? 'auto' : value);
+    else if (key === 'master') audio?.setMasterVolume?.(value * MASTER_LEVEL);
+    else if (key === 'music') audio?.setMusicVolume?.(value);
+    else if (key === 'effects') audio?.setEffectsVolume?.(value);
+    if (CORE_KEYS.includes(key)) forwardUi({ c: 'setting', key, value });
   }
+  const settings = createSettings({ shell: !!window.__NERD_SHELL__, apply: applySetting });
+  addEventListener('pagehide', () => { settings.flush(); });
 
+  let ui = null;
   let audio = null;
   const audioApi = { event() {}, resume() {} };
   if (useUi) {
     import('./ui/ui.js').then((m) => {
-      m.initUI({
+      ui = m.initUI({
         send: uiSend,
         onMessage: (fn) => uiHandlers.push(fn),
         onLabels: (fn) => labelHandlers.push(fn),
+        onSurface: setSurface,
       });
+      dispatchUi(settings.message());
       saves?.start();
     }).catch((e) => console.info('UI module not loaded:', e.message));
     import('./audio/audio.js').then(async (m) => {
       const ret = await m.initAudio(audioApi);
       audio = ret && typeof ret.event === 'function' ? ret : audioApi;
+      for (const key of ['master', 'music', 'effects']) applySetting(key, settings.values[key]);
     }).catch((e) => console.info('Audio module not loaded:', e.message));
   }
 
@@ -106,9 +121,24 @@ async function boot() {
   const input = attachInput(canvas, send, {
     onF3: () => stats.toggle(),
     onFirstGesture: () => { audio?.resume?.(); },
-    lockAllowed: () => !marginOpen,
+    lockAllowed: () => !surface,
+    onLockLost: () => { if (!surface) { ui?.pointerFreed(); relock = true; } },
   });
-  let marginOpen = false;
+
+  // What the interface has open: '' (the world), 'talk' (a conversation: the player may still walk away) or
+  // 'panel' (a menu, the notebook, the Margin, a device: the keyboard belongs to it). The pointer is free in
+  // both, and goes back to looking around when the surface closes.
+  let surface = '';
+  let relock = false;
+  function setSurface(next) {
+    if (next === surface) return;
+    const opening = !surface;
+    surface = next;
+    if (opening) relock = input.locked;
+    input.setMuted(next === 'panel');
+    if (next) input.exitLock();
+    else if (relock) { relock = false; input.requestLock(); }
+  }
 
   function onRestored() {
     // meshes are gone: ask the core to list them again, and fall back to a reload if it does not
@@ -117,14 +147,18 @@ async function boot() {
   }
 
   function dispatchUi(msg) {
-    if (msg.t === 'settings') { if (msg.quality != null) applySetting('quality', msg.quality); if (msg.render_scale !== undefined) applySetting('render_scale', msg.render_scale); }
-    else if (msg.t === 'margin') { marginOpen = !!msg.open; if (marginOpen) input.exitLock(); }
-    else if (msg.t === 'error') console.error('[core]', msg.message);
+    if (msg.t === 'error') console.error('[core]', msg.message);
     for (const h of uiHandlers) { try { h(msg); } catch (e) { console.error(e); } }
   }
   const handleUi = (raw) => {
     let msg;
     try { msg = JSON.parse(raw); } catch (e) { console.warn('bad UI message', raw); return; }
+    // A new or loaded game brings the core's defaults: hand it the player's settings again.
+    if (msg.t === 'settings') {
+      for (const key of CORE_KEYS) forwardUi({ c: 'setting', key, value: settings.values[key] });
+      dispatchUi(settings.message());
+      return;
+    }
     // The page owns the save slots: the core's one-slot list is replaced by the store's.
     if (msg.t === 'saved' && saves) { saves.noteCoreSaved(); return; }
     dispatchUi(msg);
@@ -153,6 +187,8 @@ async function boot() {
     };
     saves = createSaves({ core: coreSaves, send: dispatchUi, forward: forwardUi, shell: !!window.__NERD_SHELL__ });
   }
+
+  settings.load().then(() => dispatchUi(settings.message()));
 
   // labels: preallocated objects, text decoded only when its bytes change
   const labelOut = Array.from({ length: 48 }, () => ({ id: 0, kind: 0, x: 0, y: 0, depth: 0, text: '', aux: 0 }));

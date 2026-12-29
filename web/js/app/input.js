@@ -8,7 +8,7 @@ const isActivating = (el, code) => !!el && (code === 'Enter' || code === 'Space'
 /**
  * @param canvas the game canvas
  * @param send (kind, a, b, c) => void   thin wrapper over nerd_input
- * @param hooks {onF3(), onFirstGesture()}
+ * @param hooks {onF3(), onFirstGesture(), lockAllowed(), onLockLost()}
  */
 export function attachInput(canvas, send, hooks = {}) {
   const down = new Uint8Array(32);
@@ -17,6 +17,8 @@ export function attachInput(canvas, send, hooks = {}) {
   let padConnected = false;
   let locked = false;
   let gestured = false;
+  let leaving = false; // the page itself is giving the pointer back
+  let muted = false; // a panel has the keyboard: the world hears no new key
   const gesture = () => { if (!gestured) { gestured = true; hooks.onFirstGesture?.(); } };
 
   const releaseAll = () => {
@@ -33,7 +35,7 @@ export function attachInput(canvas, send, hooks = {}) {
     e.preventDefault();
     gesture();
     if (id === 12 && !e.repeat) hooks.onF3?.();
-    if (e.repeat || down[id]) return;
+    if (muted || e.repeat || down[id]) return;
     down[id] = 1;
     send(INPUT.KEY_DOWN, id, 0, 0);
   };
@@ -58,7 +60,10 @@ export function attachInput(canvas, send, hooks = {}) {
     send(INPUT.WHEEL, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY, 0, 0);
   };
   const onLockChange = () => {
+    const was = locked;
     locked = document.pointerLockElement === canvas;
+    if (was && !locked && !leaving && document.hasFocus()) hooks.onLockLost?.();
+    leaving = false;
     send(INPUT.POINTER_LOCK, locked ? 1 : 0, 0, 0);
   };
   const onVisibility = () => { if (document.hidden) releaseAll(); };
@@ -78,7 +83,10 @@ export function attachInput(canvas, send, hooks = {}) {
 
   return {
     get locked() { return locked; },
-    exitLock() { if (document.pointerLockElement) document.exitPointerLock(); },
+    exitLock() { if (document.pointerLockElement) { leaving = true; document.exitPointerLock(); } },
+    /** Ask for the pointer again; the browser may refuse, and the next click on the world asks as before. */
+    requestLock() { try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch { /* refused */ } },
+    setMuted(value) { if (value && !muted) releaseAll(); muted = value; },
     /** Poll the first gamepad once per frame; only changes are sent. */
     poll() {
       if (!padConnected) return;

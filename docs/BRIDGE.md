@@ -22,3 +22,9 @@ Examples are JSON.
 ## UI to Rust
 
 Sent on player action: `{"c":"new_game"}`, `{"c":"interact","id":1}`, `{"c":"choose","index":0}` (zero based), `{"c":"margin_stroke","pts":[[10,20,0],[30,40,12]]}`, `{"c":"margin_undo"}`, `{"c":"margin_clear"}`, `{"c":"margin_submit"}`, `{"c":"margin_hint","level":1}` (1–3), `{"c":"setting","key":"quality","value":"high"}`, `{"c":"pause"}`, `{"c":"resume"}`, `{"c":"save","slot":1}`, `{"c":"load","slot":1}`, `{"c":"quit"}`. Stroke points `[x,y,t]` are simulation metres with y up (the coordinates of the Margin message's `view`, converted by the UI, not canvas pixels) and elapsed milliseconds since pointer down; the UI sends no stroke of fewer than three points. Handle fallback sends the same stroke. Settings keys match the settings message.
+
+## Settings and quitting
+
+The page owns the settings (`web/js/app/settings.js`). It keeps them between visits, sends the core the ones it uses (`quality`, `render_scale`, `sensitivity`, `invert_y`) and answers the core's own `settings` message, which carries defaults when a game starts, with the player's. `sensitivity` is the look speed, 0.2-3. A render scale of 1 lets the renderer lower the resolution by itself.
+
+`{"c":"quit"}` goes back to the title: whatever is open closes and HUD frames carry mode `title`. Inside the native window the page posts `quit` to the window instead, which closes it.
