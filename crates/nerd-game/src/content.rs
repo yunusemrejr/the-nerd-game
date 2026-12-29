@@ -73,6 +73,8 @@ pub struct Encounter {
     /// Named parameters, each in the shape the encounter kind expects.
     pub params: Vec<(String, Param)>,
     pub setup: String,
+    /// The conversation of an `npc` encounter, from `dialogue/talks.json`.
+    pub talk: Option<std::sync::Arc<crate::talk::Talk>>,
     /// A goal id from `docs/GOALS.md`.
     pub goal: String,
     pub hints: Vec<String>,
@@ -294,7 +296,9 @@ impl Content {
 
         for &(path, source) in files {
             let name = file_name(path);
-            if path.starts_with("dialogue/") || path.contains("/dialogue/") {
+            if crate::talk::is_talks(path) {
+                continue; // read by `parse_talks` below; it is not part of the line grammar
+            } else if path.starts_with("dialogue/") || path.contains("/dialogue/") {
                 dialogue_files.push((path, source));
                 if name == "cast.json" {
                     cast_source = Some((path, source));
@@ -308,6 +312,10 @@ impl Content {
             }
         }
 
+        let mut talks = crate::talk::parse_talks(files).map_err(|message| ContentError::Shape {
+            file: "dialogue/talks.json".to_owned(),
+            message,
+        })?;
         let graph = ConceptGraph::from_json_files(
             &concept_files
                 .iter()
@@ -462,6 +470,15 @@ impl Content {
                         });
                     }
                 }
+                let talk = talks.remove(&id);
+                if (kind == EncounterKind::Npc) != talk.is_some() {
+                    return Err(ContentError::Shape {
+                        file: path.to_owned(),
+                        message: format!(
+                            "{id}: an npc encounter, and only an npc encounter, needs a talk in talks.json"
+                        ),
+                    });
+                }
                 let encounter = Encounter {
                     id: id.clone(),
                     kind,
@@ -471,6 +488,7 @@ impl Content {
                     zones,
                     params: parse_params(entry, path, &id)?,
                     setup: string_field(entry, path, &id, "setup")?,
+                    talk,
                     goal: string_field(entry, path, &id, "goal")?,
                     hints: string_list(entry, path, &id, "hints")?,
                     script: parse_script(entry, path, &id)?,
@@ -491,6 +509,15 @@ impl Content {
         let mut cast_index = HashMap::with_capacity(cast.len());
         for (index, member) in cast.iter().enumerate() {
             cast_index.insert(member.id.clone(), index);
+        }
+
+        if let Some(id) = talks.into_keys().next() {
+            return Err(ContentError::UnknownReference {
+                file: "dialogue/talks.json".to_owned(),
+                id: id.clone(),
+                field: "encounter",
+                value: id,
+            });
         }
 
         let grammar = Grammar::from_json_files(
@@ -575,6 +602,7 @@ impl Content {
             difficulty: detail.map_or(0, |item| item.tier),
             zones,
             params: Vec::new(),
+            talk: None,
             setup: index
                 .and_then(|index| self.scenes.get(index).cloned().flatten())
                 .unwrap_or_else(|| "Something half-buried in the snow catches the eye.".to_owned()),

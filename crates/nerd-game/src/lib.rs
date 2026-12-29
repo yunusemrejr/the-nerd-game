@@ -19,6 +19,7 @@ mod pack;
 mod packet;
 mod player;
 mod sky;
+pub mod talk;
 mod terrain_stub;
 pub mod ui;
 mod world;

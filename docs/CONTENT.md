@@ -84,6 +84,29 @@ Kinds: `margin` (sketch puzzle), `npc` (conversation puzzle), `device` (lab devi
 
 Symbols expand to lists of templates; each template has `tags` (tone, topic, role) and `weight`. NPC speech nets pick an act (`greet`, `explain`, `ask`, `joke`, `hint`, `gossip`, `worry`, `farewell`), a topic and a tone; the grammar yields candidate sentences; the net ranks them. Keep each line under 140 characters and in the speaker's voice. No quizzes: characters wonder aloud, challenge, or ask for help.
 
+## Conversations (`content/dialogue/talks.json`)
+
+Every `npc` encounter has one talk, keyed by its encounter id:
+
+```json
+"enc.npc.mika_key": {
+  "speaker": "mika",
+  "beats": [{
+    "says": "Twelve drawers, one key. What is the plan?",
+    "answers": [
+      {"say": "Start at one end and open each drawer once.", "reply": "No skipping, no repeats. Boring. I love it."},
+      {"say": "Keep picking drawers at random.", "reply": "That is how I met drawer three so often."}
+    ]
+  }]
+}
+```
+
+- `speaker` is a cast id, or a resident's name starting with "The".
+- The first answer moves the talk on; the page shows them in random order, with a line to leave added at the end. Two or three answers for each beat.
+- The first beat finds the idea, the second puts it to work.
+- A wrong answer is something a sensible person might say. Its reply is what would happen, in the speaker's voice, never "wrong". It then leaves the list, so every talk can be finished.
+- Lines stay under 140 characters. The right answer must not be the longest one as a rule; the check counts.
+
 ## Genius Ladder
 
 For each field the Notebook shows tiers 0 to 9 as steps. A tier unlocks when enough concepts at that tier are mastered (BKT mastery above 0.8). The ladder is progress feedback only; it never blocks play.

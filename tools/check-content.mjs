@@ -466,6 +466,7 @@ for (const filePath of dialogueFiles) {
   const rel = path.relative(ROOT, filePath);
   const data = readJson(filePath);
   if (data === null) continue;
+  if (path.basename(filePath) === 'talks.json') { checkTalks(rel, data); continue; }
 
   function checkDialogueNode(node, nodePath, parentKey = '') {
     if (typeof node === 'string') {
@@ -494,6 +495,31 @@ for (const filePath of dialogueFiles) {
   }
 
   checkDialogueNode(data, '$');
+}
+
+// Conversations: one for every npc encounter, short lines, and a right answer that its length does not betray.
+function checkTalks(rel, talks) {
+  let beats = 0;
+  let longest = 0;
+  for (const [id, talk] of Object.entries(talks)) {
+    const loc = `${rel} (${id})`;
+    if (encountersById.get(id)?.kind !== 'npc') err(`${loc}: is not an npc encounter`);
+    if (!isNonEmptyString(talk?.speaker)) err(`${loc}: speaker must be a non-empty string`);
+    if (!Array.isArray(talk?.beats) || talk.beats.length === 0) { err(`${loc}: beats must be a non-empty array`); continue; }
+    for (const beat of talk.beats) {
+      const answers = Array.isArray(beat?.answers) ? beat.answers : [];
+      if (answers.length < 2 || answers.length > 3) { err(`${loc}: a beat needs two or three answers`); continue; }
+      const lines = [beat.says, ...answers.flatMap((a) => [a?.say, a?.reply])];
+      for (const line of lines) {
+        if (!isNonEmptyString(line)) err(`${loc}: empty line`);
+        else if (line.length > 140) err(`${loc}: line exceeds 140 chars (${line.length}): "${line.slice(0, 60)}..."`);
+      }
+      beats += 1;
+      if (answers.slice(1).every((a) => String(a?.say).length < String(answers[0]?.say).length)) longest += 1;
+    }
+  }
+  for (const [id, enc] of encountersById) if (enc.kind === 'npc' && !(id in talks)) err(`${enc._loc} (${id}): npc encounter has no talk in ${rel}`);
+  if (longest * 3 > beats) err(`${rel}: the right answer is the longest one in ${longest} of ${beats} beats; even the lengths out`);
 }
 
 function printSummary(cCounts, eCounts, encCounts, tCounts, dlgCount) {
