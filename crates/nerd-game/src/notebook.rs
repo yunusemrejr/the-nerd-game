@@ -274,10 +274,9 @@ impl Notebook {
         &self,
         graph: &ConceptGraph,
         player: &PlayerModel,
-        now_day: f32,
         writer: &mut JsonWriter,
     ) {
-        let ladders = field_ladders(graph, player, now_day);
+        let ladders = field_ladders(graph, player);
         writer
             .begin_object()
             .key("t")
@@ -303,23 +302,24 @@ impl Notebook {
     }
 
     /// Convenience for tests and non-streaming callers.
-    pub fn message_json(&self, graph: &ConceptGraph, player: &PlayerModel, now_day: f32) -> String {
+    pub fn message_json(&self, graph: &ConceptGraph, player: &PlayerModel) -> String {
         let mut writer = JsonWriter::with_capacity(256 + self.unlocked_count * 1024);
-        self.write_message(graph, player, now_day, &mut writer);
+        self.write_message(graph, player, &mut writer);
         writer.into_string()
     }
 }
 
 /// Tier and progress for math, physics and cs, in [`Field::index`] order.
 ///
-/// A concept counts as mastered at effective mastery 0.8 or above. A tier
+/// A concept counts as mastered once it was known to 0.8 or above; forgetting asks
+/// for a review and never takes a step of the ladder away. A tier
 /// unlocks once every lower tier has reached 0.6 of its concepts mastered,
 /// mirroring the tutor's ladder (`nerd_tutor::ladder`); the ladder is feedback
 /// only and never blocks play.
-pub fn field_ladders(graph: &ConceptGraph, player: &PlayerModel, now_day: f32) -> [FieldLadder; 3] {
+pub fn field_ladders(graph: &ConceptGraph, player: &PlayerModel) -> [FieldLadder; 3] {
     let mut mastery = Vec::with_capacity(graph.len());
     for concept in 0..graph.len() {
-        mastery.push(player.mastery(concept, now_day));
+        mastery.push(player.p_known(concept));
     }
 
     let grouped = graph.by_field_tier();
@@ -698,7 +698,7 @@ mod tests {
         let (graph, mut notebook) = notebook();
         notebook.unlock("eur.math.two");
         let player = PlayerModel::new(&graph);
-        let text = notebook.message_json(&graph, &player, 0.0);
+        let text = notebook.message_json(&graph, &player);
         let document = nerd_json::parse(&text).expect("notebook message is valid JSON");
 
         assert_eq!(document.get("t").and_then(Value::as_str), Some("notebook"));
@@ -756,7 +756,7 @@ mod tests {
     fn empty_notebook_still_sends_all_three_ladders() {
         let (graph, notebook) = notebook();
         let player = PlayerModel::new(&graph);
-        let text = notebook.message_json(&graph, &player, 0.0);
+        let text = notebook.message_json(&graph, &player);
         let document = nerd_json::parse(&text).unwrap();
         assert_eq!(
             document
@@ -777,21 +777,21 @@ mod tests {
     fn ladder_unlocks_after_enough_concepts_of_the_lower_tier_are_mastered() {
         let graph = graph();
         let mut player = PlayerModel::new(&graph);
-        let fresh = field_ladders(&graph, &player, 0.0);
+        let fresh = field_ladders(&graph, &player);
         assert_eq!(fresh[Field::Math.index()].tier, 0);
         assert_eq!(fresh[Field::Math.index()].progress, 0.0);
 
         for _ in 0..8 {
             player.record(0, true, false, 4.0, 0.0);
         }
-        let partial = field_ladders(&graph, &player, 0.0);
+        let partial = field_ladders(&graph, &player);
         assert_eq!(partial[Field::Math.index()].tier, 0);
         assert!((partial[Field::Math.index()].progress - 0.5).abs() < 1e-6);
 
         for _ in 0..8 {
             player.record(1, true, false, 4.0, 0.0);
         }
-        let ladders = field_ladders(&graph, &player, 0.0);
+        let ladders = field_ladders(&graph, &player);
         assert!(
             player.mastery(0, 0.0) >= 0.8,
             "test needs both math concepts mastered"
@@ -829,7 +829,7 @@ mod tests {
         let mut notebook = Notebook::new(vec![unusual], &graph).unwrap();
         notebook.unlock("eur.math.one");
         let player = PlayerModel::new(&graph);
-        let text = notebook.message_json(&graph, &player, 0.0);
+        let text = notebook.message_json(&graph, &player);
 
         assert!(!text.contains('\n'));
         assert!(!text.chars().any(char::is_control));
@@ -850,8 +850,8 @@ mod tests {
         notebook.unlock("eur.cs.one");
         let player = PlayerModel::new(&graph);
         assert_eq!(
-            notebook.message_json(&graph, &player, 3.0),
-            notebook.message_json(&graph, &player, 3.0)
+            notebook.message_json(&graph, &player),
+            notebook.message_json(&graph, &player)
         );
     }
 }

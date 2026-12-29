@@ -38,6 +38,18 @@ pub const UNLOCK_MASTERY: f32 = 0.6;
 /// Retention below this makes a practised concept a due review.
 pub const REVIEW_RETENTION: f32 = 0.7;
 
+/// Offers served in one zone before the island may send the player elsewhere.
+pub const ZONE_STAY: u32 = 4;
+
+/// New things between two reviews, when there are both.
+pub const REVIEW_SPACING: u32 = 2;
+
+/// A field with a balance bonus above this, a fifth of the recent offers or less, goes next.
+const FIELD_STARVED: f32 = 0.4;
+
+/// How many tiers above the player's ladder a new concept may lie.
+pub const TIER_REACH: u8 = 3;
+
 /// Offers kept for the field-balance window.
 const FIELD_WINDOW: usize = 20;
 
@@ -110,6 +122,12 @@ pub struct EncounterRef {
 pub trait EncounterCatalog {
     /// The encounter that teaches `concept`, `None` when content has none yet.
     fn encounter(&self, concept: usize) -> Option<EncounterRef>;
+
+    /// The encounter for the `visit`-th time (from 0) the concept comes up. A
+    /// concept with several encounters takes turns, so a review is not a rerun.
+    fn encounter_on_visit(&self, concept: usize, _visit: u32) -> Option<EncounterRef> {
+        self.encounter(concept)
+    }
 
     /// Zone id the concept belongs to, `None` when content does not say.
     fn zone(&self, _concept: usize) -> Option<u8> {
@@ -340,6 +358,10 @@ pub struct Director {
     recent_fields_len: usize,
     recent_fields_next: usize,
     offers: u64,
+    /// Zone of the last offers and how many of them it has had in a row.
+    zone_run: (u8, u32),
+    /// Offers since the last review.
+    since_review: u32,
 }
 
 impl Director {
@@ -391,6 +413,8 @@ impl Director {
             recent_fields_len: 0,
             recent_fields_next: 0,
             offers: 0,
+            zone_run: (ONBOARDING_ZONE, 0),
+            since_review: 0,
         }
     }
 
@@ -519,7 +543,7 @@ impl Director {
     pub fn ladder(&self) -> LadderProgress {
         let mut by_tier: Vec<Vec<f32>> = vec![Vec::new(); 10];
         for (index, concept) in self.graph.concepts().iter().enumerate() {
-            by_tier[usize::from(concept.tier)].push(self.model.mastery(index, self.day));
+            by_tier[usize::from(concept.tier)].push(self.model.p_known(index));
         }
         genius_ladder(&by_tier)
     }
@@ -540,6 +564,7 @@ impl Director {
             self.policy_offer(catalog)
         }?;
         self.note_offer(offer.concept);
+        self.note_pace(&offer, catalog);
         self.offers += 1;
         Some(offer)
     }
@@ -606,12 +631,13 @@ impl Director {
 
     fn policy_offer(&mut self, catalog: &dyn EncounterCatalog) -> Option<Offer> {
         let unlocked = {
+            // What was learned once keeps its doors open: forgetting asks for
+            // a review, it never takes a place away again.
             let model = &self.model;
-            let day = self.day;
             let mut flags = vec![false; self.graph.len()];
             for index in self
                 .graph
-                .unlocked(&|prereq| model.mastery(prereq, day) > UNLOCK_MASTERY)
+                .unlocked(&|prereq| model.p_known(prereq) > UNLOCK_MASTERY)
             {
                 flags[index] = true;
             }
@@ -641,6 +667,7 @@ impl Director {
         if candidates.is_empty() {
             return None;
         }
+        self.pace(&mut candidates, context.unlocked_tier, catalog);
 
         let view = SelectorView {
             candidates: &candidates,
@@ -649,7 +676,7 @@ impl Director {
         };
         let choice = self.selector.choose(&view)?;
         let candidate = candidates.get(choice)?;
-        let due = candidate.due_review;
+        let due = self.is_review(candidate);
         let concept = candidate.concept;
         let title = self
             .graph
@@ -769,7 +796,8 @@ impl Director {
     }
 
     fn encounter_for(&self, concept: usize, catalog: &dyn EncounterCatalog) -> EncounterRef {
-        if let Some(encounter) = catalog.encounter(concept) {
+        let visit = self.model.attempts(concept);
+        if let Some(encounter) = catalog.encounter_on_visit(concept, visit) {
             if !encounter.id.trim().is_empty() {
                 return encounter;
             }
@@ -791,6 +819,77 @@ impl Director {
 
     fn next_seed(&mut self) -> u64 {
         (u64::from(self.rng.next_u32()) << 32) | u64::from(self.rng.next_u32())
+    }
+
+    /// Narrows the candidates to what makes a good next step before the policy
+    /// picks among them. Each rule applies only while it leaves a choice, so
+    /// there is always something to offer.
+    fn pace(
+        &self,
+        candidates: &mut Vec<CandidateFeatures>,
+        unlocked_tier: u8,
+        catalog: &dyn EncounterCatalog,
+    ) {
+        let mut keep = |rule: &dyn Fn(&CandidateFeatures) -> bool| {
+            let fits = |c: &CandidateFeatures| rule(c) && Some(c.concept) != self.last_concept;
+            if candidates.iter().any(fits) {
+                candidates.retain(fits);
+            }
+        };
+        // Something new, something not yet understood, or something fading:
+        // never what the player has just shown to know.
+        keep(&|c| c.due_review || !self.is_known(c.concept));
+        let review = |c: &CandidateFeatures| self.is_review(c);
+        let tier = |c: &CandidateFeatures| (c.difficulty * 9.0).round() as u8;
+        if self.since_review < REVIEW_SPACING {
+            keep(&|c| !review(c));
+        } else {
+            // A review pays most on the step of the ladder the player stands on.
+            keep(&review);
+            keep(&|c| review(c) && tier(c) <= unlocked_tier);
+        }
+        keep(&|c| review(c) || tier(c) <= unlocked_tier + TIER_REACH);
+        // No subject falls behind because its places are far away.
+        for field in [Field::Math, Field::Physics, Field::Cs] {
+            if self.field_balance(field) > FIELD_STARVED {
+                keep(&|c| c.field == field);
+            }
+        }
+        // Stay around: first where the player went on their own, then where the
+        // last offers were, until that zone has had its share.
+        let (zone, served) = self.zone_run;
+        let here = |zone: u8| move |c: &CandidateFeatures| catalog.zone(c.concept) == Some(zone);
+        if self.player_zone != zone {
+            keep(&here(self.player_zone));
+        } else if served < ZONE_STAY {
+            keep(&here(zone));
+        } else {
+            keep(&|c| catalog.zone(c.concept) != Some(zone));
+        }
+    }
+
+    fn is_known(&self, concept: usize) -> bool {
+        self.model.p_known(concept) > UNLOCK_MASTERY
+    }
+
+    /// Something known that is fading. A concept that did not work out last
+    /// time is due again too, but that is another try, not a review.
+    fn is_review(&self, candidate: &CandidateFeatures) -> bool {
+        candidate.due_review && self.is_known(candidate.concept)
+    }
+
+    fn note_pace(&mut self, offer: &Offer, catalog: &dyn EncounterCatalog) {
+        self.since_review = if offer.reason == OfferReason::Review {
+            0
+        } else {
+            self.since_review.saturating_add(1)
+        };
+        let zone = catalog.zone(offer.concept).unwrap_or(self.zone_run.0);
+        self.zone_run = if zone == self.zone_run.0 {
+            (zone, self.zone_run.1.saturating_add(1))
+        } else {
+            (zone, 1)
+        };
     }
 
     fn note_offer(&mut self, concept: usize) {

@@ -619,6 +619,15 @@ impl Content {
         self.fallback_encounter(concept)
     }
 
+    /// The encounter an offer names, or the concept's first one when the offer
+    /// was generated without content.
+    pub fn encounter_for_offer(&self, offer: &EncounterRef, concept: &str) -> Encounter {
+        self.encounters_for_concept(concept)
+            .find(|encounter| encounter.id == offer.id)
+            .cloned()
+            .unwrap_or_else(|| self.encounter_for_concept(concept))
+    }
+
     /// A find the player can walk up to when content has no encounter yet.
     ///
     /// The card unlocks directly, so a concept with no authored encounter
@@ -668,6 +677,17 @@ impl EncounterCatalog for Content {
     fn encounter(&self, concept: usize) -> Option<EncounterRef> {
         let id = &self.graph.concept(concept)?.id;
         let encounter = self.encounters_for_concept(id).next()?;
+        Some(EncounterRef {
+            id: encounter.id.clone(),
+            kind: encounter.kind,
+        })
+    }
+
+    fn encounter_on_visit(&self, concept: usize, visit: u32) -> Option<EncounterRef> {
+        let id = &self.graph.concept(concept)?.id;
+        let all = self.encounters_for_concept(id).count();
+        let turn = visit as usize % all.max(1);
+        let encounter = self.encounters_for_concept(id).nth(turn)?;
         Some(EncounterRef {
             id: encounter.id.clone(),
             kind: encounter.kind,

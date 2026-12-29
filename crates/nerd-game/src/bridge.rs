@@ -7,9 +7,11 @@
 //! never receive a template placeholder or a malformed fragment.
 
 use crate::content::EurekaCard;
+use crate::director::REVIEW_RETENTION;
 use crate::notebook::{field_ladders, Notebook};
 use crate::ui::UiBridge;
 use nerd_json::JsonWriter;
+use nerd_tutor::forgetting::retention;
 use nerd_tutor::graph::{ConceptGraph, Field};
 use nerd_tutor::player::PlayerModel;
 
@@ -286,7 +288,7 @@ pub fn send_notebook(
     player: &PlayerModel,
     now_day: f32,
 ) {
-    let ladders = field_ladders(graph, player, now_day);
+    let ladders = field_ladders(graph, player);
     ui.send(|w| {
         w.begin_object()
             .key("t")
@@ -294,7 +296,7 @@ pub fn send_notebook(
             .key("cards")
             .begin_array();
         for card in notebook.unlocked_cards() {
-            write_card(w, card, graph);
+            write_card(w, card, graph, player, now_day);
         }
         w.end_array().key("ladder").begin_object();
         for field in [Field::Math, Field::Physics, Field::Cs] {
@@ -311,8 +313,15 @@ pub fn send_notebook(
     });
 }
 
-fn write_card(w: &mut JsonWriter, card: &EurekaCard, graph: &ConceptGraph) {
-    let concept = graph.index_of(&card.concept).and_then(|i| graph.concept(i));
+fn write_card(
+    w: &mut JsonWriter,
+    card: &EurekaCard,
+    graph: &ConceptGraph,
+    player: &PlayerModel,
+    now_day: f32,
+) {
+    let index = graph.index_of(&card.concept);
+    let concept = index.and_then(|i| graph.concept(i));
     w.begin_object().key("id");
     card_text(w, &card.id);
     w.key("concept");
@@ -344,6 +353,10 @@ fn write_card(w: &mut JsonWriter, card: &EurekaCard, graph: &ConceptGraph) {
     w.end_array().key("mistake");
     card_text(w, &card.mistake);
     w.key("tier").u64(u64::from(concept.map_or(0, |c| c.tier)));
+    w.key("fading").bool(index.is_some_and(|i| {
+        let elapsed = player.last_seen_day(i).map_or(0.0, |seen| now_day - seen);
+        retention(player.stability(i), elapsed) < REVIEW_RETENTION
+    }));
     w.key("tags").begin_array();
     if let Some(concept) = concept {
         for tag in &concept.tags {

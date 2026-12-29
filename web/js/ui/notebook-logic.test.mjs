@@ -13,6 +13,7 @@ test('filters only the selected field by title or tags without case sensitivity'
 test('card metadata handles missing and malformed fields', () => {
   assert.deepEqual(cardMetadata({ tier: 0, tags: ['gravity', '', null] }), ['Tier 0', 'gravity']);
   assert.deepEqual(cardMetadata({ tier: 10, tags: 'no' }), []);
+  assert.deepEqual(cardMetadata({ tier: 2, fading: true }), ['Fading', 'Tier 2']);
   assert.deepEqual(cardMetadata(), []);
 });
 

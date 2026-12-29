@@ -881,6 +881,11 @@ impl Game {
 
     /// One gameplay step: loading progress, the open encounter, offers, prompt and map.
     fn tick_gameplay(&mut self, dt: f32) {
+        // Learning runs on the island's clock: a day is twenty minutes of play.
+        if let Some(cur) = self.curriculum.as_mut() {
+            let day = self.sky.time() / crate::sky::DAY_SECONDS;
+            cur.director.set_day(day as f32);
+        }
         if self.offer_cooldown > 0.0 {
             self.offer_cooldown -= dt;
         }
@@ -1006,7 +1011,7 @@ impl Game {
                 .concept(offer.concept)
                 .map(|c| c.id.clone())
                 .unwrap_or_default();
-            let encounter = content.encounter_for_concept(&concept_id);
+            let encounter = content.encounter_for_offer(&offer.encounter, &concept_id);
             let poi_zone = content
                 .concept_zone(offer.concept)
                 .filter(|z| *z < 8)
