@@ -97,6 +97,12 @@ const SHADOW_HALF: f32 = 60.0;
 const SHADOW_MAP: f32 = 2048.0;
 const START_TOD: f32 = 0.31;
 const EYE: f64 = 1.5;
+/// Label id of the quest marker.
+const QUEST_LABEL: u32 = 0x8000_0002;
+/// Names show on people and creatures this close to the player, in metres.
+const NAME_RANGE: f64 = 14.0;
+/// Reach of the ring map, in metres.
+const MAP_RADIUS: f64 = 60.0;
 /// Simulated seconds the loading screen may wait for the first terrain to stream in.
 const LOADING_TIMEOUT_S: f32 = 20.0;
 
@@ -690,10 +696,19 @@ impl Game {
             &self.crowd,
             |x, z| world.height_at(x, z),
         );
-        for (id, (name, pos)) in self.actors.label_anchors().iter().enumerate() {
-            let rel = (*pos - cam).to_f32();
+        for tag in self.actors.label_anchors() {
+            if self.flat_distance(tag.pos) > NAME_RANGE {
+                continue;
+            }
+            let rel = (tag.pos - cam).to_f32();
             self.packet
-                .push_label(id as u32, 0, [rel.x, rel.y, rel.z], name, 0.0);
+                .push_label(tag.id, tag.kind, [rel.x, rel.y, rel.z], &tag.name, 0.0);
+        }
+        if let Some((pos, label)) = self.quest_place() {
+            let away = self.flat_distance(pos);
+            let rel = (pos + DVec3::new(0.0, 2.3, 0.0) - cam).to_f32();
+            self.packet
+                .push_label(QUEST_LABEL, 4, [rel.x, rel.y, rel.z], &label, away as f32);
         }
         if let Some((slot, text, remaining)) = &self.bubble {
             let pos = self.crowd.position(*slot) + DVec3::new(0.0, 2.8, 0.0) - cam;
@@ -1174,6 +1189,20 @@ impl Game {
         }
     }
 
+    /// Where the quest is now, and what it is called: the offer, or the place an open encounter points to.
+    fn quest_place(&self) -> Option<(DVec3, String)> {
+        if self.mode == Mode::Title {
+            return None;
+        }
+        self.poi
+            .as_ref()
+            .map(|poi| (poi.pos, poi.label.clone()))
+            .or_else(|| {
+                let (pos, _) = self.active.as_ref()?.runtime.marker()?;
+                Some((pos, "the ring".to_owned()))
+            })
+    }
+
     fn update_map(&mut self) {
         let moved = (self.player.pos - self.map_anchor).length() > 2.0;
         if !self.map_dirty && !moved && (self.time as f32) - self.map_at <= 1.0 {
@@ -1183,26 +1212,35 @@ impl Game {
         self.map_anchor = self.player.pos;
         self.map_at = self.time as f32;
         let mut pois = Vec::new();
-        if let Some(poi) = &self.poi {
+        // Places first and the quest last: the page draws them in this order.
+        for zone in &nerd_world::zones::ZONES {
             pois.push(bridge::MapPoi {
-                x: poi.pos.x,
-                z: poi.pos.z,
-                label: &poi.label,
+                kind: "poi",
+                x: zone.center.0,
+                z: zone.center.1,
+                label: zone.name,
             });
         }
-        if let Some((pos, _)) = self.active.as_ref().and_then(|a| a.runtime.marker()) {
+        for tag in self.actors.label_anchors() {
             pois.push(bridge::MapPoi {
+                kind: if tag.kind == 1 { "person" } else { "creature" },
+                x: tag.pos.x,
+                z: tag.pos.z,
+                label: &tag.name,
+            });
+        }
+        let player = (self.player.pos.x, self.player.pos.z);
+        pois.retain(|poi| (poi.x - player.0).hypot(poi.z - player.1) <= MAP_RADIUS);
+        let quest = self.quest_place();
+        if let Some((pos, label)) = &quest {
+            pois.push(bridge::MapPoi {
+                kind: "quest",
                 x: pos.x,
                 z: pos.z,
-                label: "the ring",
+                label,
             });
         }
-        bridge::send_map(
-            &mut self.ui,
-            (self.player.pos.x, self.player.pos.z),
-            100.0,
-            &pois,
-        );
+        bridge::send_map(&mut self.ui, player, MAP_RADIUS as f32, &pois);
     }
 
     /// One offer's POI, id and position, for tests driving the loop.
@@ -1304,6 +1342,7 @@ impl Game {
                     Mode::Paused => "paused",
                 },
                 heading: self.player.heading,
+                view: self.camera.yaw,
                 zone: zone_name,
                 hour: atm.tod * 24.0,
                 weather,

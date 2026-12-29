@@ -31,7 +31,17 @@ pub struct ActorView {
     animals: Vec<(ActorScene, CreatureActor)>,
     pose: HumanoidPose,
     cast_poses: [HumanoidPose; 8],
-    labels: Vec<(String, DVec3)>,
+    labels: Vec<NameTag>,
+}
+
+/// The name of a person or a creature near the camera, for the page's labels.
+pub struct NameTag {
+    /// The same for the same actor on every frame.
+    pub id: u32,
+    /// Label kind from docs/ABI.md: 1 a person, 5 a creature.
+    pub kind: u32,
+    pub name: String,
+    pub pos: DVec3,
 }
 impl ActorView {
     pub fn new(sink: &mut impl RenderSink) -> Self {
@@ -128,9 +138,14 @@ impl ActorView {
                 pose.update(state, dt, speed, 0.0, 0.0, 0.0);
                 self.cast[i].draw_humanoid(sink, pos, cam, crowd.heading(i), pose);
             }
-            self.labels.push((name, pos + DVec3::new(0.0, 2.1, 0.0)));
+            self.labels.push(NameTag {
+                id: i as u32,
+                kind: 1,
+                name,
+                pos: pos + DVec3::new(0.0, 2.1, 0.0),
+            });
         }
-        for (scene, actor) in &mut self.animals {
+        for (i, (scene, actor)) in self.animals.iter_mut().enumerate() {
             actor.anchor.y = world_height_fn(actor.anchor.x, actor.anchor.z) as f64;
             actor.step(dt as f64, time);
             if (actor.position - cam).length() > 75.0 {
@@ -143,11 +158,15 @@ impl ActorView {
                 CreatureSpecies::PendulumElk => "Pendulum Elk",
                 CreatureSpecies::BounceBoar => "Bounce Boar",
             };
-            self.labels
-                .push((name.to_string(), actor.position + DVec3::new(0.0, 1.5, 0.0)));
+            self.labels.push(NameTag {
+                id: (CAST.len() + i) as u32,
+                kind: 5,
+                name: name.to_string(),
+                pos: actor.position + DVec3::new(0.0, 1.5, 0.0),
+            });
         }
     }
-    pub fn label_anchors(&self) -> &[(String, DVec3)] {
+    pub fn label_anchors(&self) -> &[NameTag] {
         &self.labels
     }
 }

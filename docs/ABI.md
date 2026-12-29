@@ -80,13 +80,15 @@ Kinds:
 
 | Kind | Meaning | `aux` |
 | --- | --- | --- |
-| 0 | reserved, never emit (the name anchors in `nerd-game` currently use 0 and should use 1) | - |
+| 0 | reserved, never emit | - |
 | 1 | name tag | 0 |
 | 2 | dialogue anchor: where the open conversation's speech bubble points | 0 |
 | 3 | interaction prompt | 0 |
-| 4 | quest marker | 0 |
+| 4 | quest marker: over the offer, or over the place an open encounter points to | distance from the player in metres |
 | 5 | creature tag | 0 |
 | 6 | ambient speech chip: a short spoken line above a speaker | display strength in 0..1: 0 hidden, 1 fully shown |
+
+Kinds 1 and 5 are listed within 14 m of the player, with the same `id` for the same actor on every frame.
 
 Kind 6 renders as a white paper chip above `(x, y, z)`, at most 12 at once. The core lists the label while the line should be visible and sets `aux`; after the label stops being listed, the UI dissolves it over 3 s (within the intended 2.5-4 s range) before removing it. With the player's reduce-motion setting or the system `prefers-reduced-motion`, the chip appears and disappears without the fade. Lines are plain text; keep them short enough to read in one glance (about 60 characters). The UI holds no speech state: a line that ends and starts again with the same `id` restarts the chip.
 

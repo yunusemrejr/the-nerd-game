@@ -76,6 +76,8 @@ export function initUI({ send, onMessage, onLabels }) {
   ctx.hud = createHud(ctx);
   ctx.dialogue = createDialogue(ctx);
   ctx.speechChips = createSpeechChips(ctx);
+  // The same way in as the N key, so both do whatever that key does.
+  ctx.openNotebook = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'n' }));
   ctx.startGame = () => {
     state.starting = true;
     cmd('new_game');
@@ -172,9 +174,16 @@ export function initUI({ send, onMessage, onLabels }) {
         ctx.dialogue.set(message);
         syncChrome();
         return;
-      case 'notebook':
+      case 'notebook': {
+        const before = new Set((state.notebook.cards || []).map((card) => card.id));
+        const fresh = (message.cards || []).filter((card) => !before.has(card.id));
         state.notebook = message;
+        // One new card is something just learned; many at once is a loaded game.
+        state.fresh = fresh.length === 1 && state.screen !== 'loading' ? fresh[0] : null;
+        if (state.fresh) ctx.hud.showEureka(state.fresh);
+        else ctx.hud.hideEureka();
         break;
+      }
       case 'device':
         state.device = message;
         if (state.screen === 'device') {
@@ -209,6 +218,8 @@ export function initUI({ send, onMessage, onLabels }) {
         state.screen = 'error';
         break;
       case 'toast':
+        // The Eureka panel already says so, at length.
+        if (state.fresh && message.text === `New note: ${state.fresh.title}`) return;
         ctx.hud.toast(String(message.text ?? ''));
         return;
       default:
@@ -220,6 +231,7 @@ export function initUI({ send, onMessage, onLabels }) {
   onLabels((labels) => {
     state.labels = Array.isArray(labels) ? labels : [];
     ctx.speechChips.set(state.labels);
+    ctx.hud.setLabels(state.labels);
     ctx.dialogue.placeBubble();
   });
 

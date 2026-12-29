@@ -6,6 +6,12 @@ export function renderNotebook(ctx) {
   const appendMetadata = (parent, card) => {
     cardMetadata(card).forEach((label) => parent.append(node('span', 'tier-chip', label)));
   };
+  if (state.fresh) {
+    state.field = state.fresh.field;
+    state.notebookCard = state.fresh.id;
+    state.fresh = null;
+    ctx.hud.hideEureka();
+  }
   const box = panel('Notebook');
   box.classList.add('notebook');
   const fields = [['math', 'Math'], ['physics', 'Physics'], ['cs', 'Computer science']];
