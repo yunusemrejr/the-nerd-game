@@ -233,6 +233,8 @@ export function createMockBridge({ now = () => performance.now() } = {}) {
   let marginStrokes = []
   let saves = []
   let calibration = 40
+  let relay = 0
+  let deviceHints = 0
   let dialogue = null
   let world = {
     x: 14,
@@ -382,9 +384,20 @@ export function createMockBridge({ now = () => performance.now() } = {}) {
   }
 
   function emitDevice() {
-    emit({ t: 'device', title: 'Calibration bench',
-      controls: [{ id: 'calibration', label: 'Calibration', min: 0, max: 100, value: calibration, unit: '%' }],
-      readings: [{ label: 'Signal', value: calibration * 2, target: 100, tol: 10 }] })
+    const signal = calibration * 2 * (relay ? 1 : 0)
+    const works = Math.abs(signal - 100) <= 10
+    emit({ t: 'device', open: true, title: 'Calibration bench',
+      brief: 'The amplifier doubles what the dial gives it, and only while the relay is shut.',
+      controls: [
+        { id: 'calibration', label: 'Dial', min: 0, max: 100, step: 1, value: calibration, text: `${calibration} mV` },
+        { id: 'relay', label: 'Relay', min: 0, max: 1, step: 1, value: relay, text: relay ? 'shut' : 'open', words: ['open', 'shut'] },
+      ],
+      readings: [
+        { label: 'Signal', text: `${signal} mV`, value: signal, low: 90, high: 110, met: works, goal: '100 mV ± 10' },
+        { label: 'Relay lamp', text: relay ? 'lit' : 'dark' },
+      ],
+      hint_level: deviceHints, hints_left: 1 - deviceHints, works, solved: false,
+      ...(deviceHints ? { hint: 'Shut the relay first.' } : {}) })
   }
 
   // Projected NPC labels are screen pixels (docs/ABI.md): the head of the
@@ -601,7 +614,14 @@ export function createMockBridge({ now = () => performance.now() } = {}) {
         if (cmd.id === 'calibration' && Number.isFinite(cmd.value)) {
           calibration = Math.max(0, Math.min(100, cmd.value))
           emitDevice()
+        } else if (cmd.id === 'relay') {
+          relay = cmd.value ? 1 : 0
+          emitDevice()
         }
+        break
+      case 'device_hint':
+        deviceHints = 1
+        emitDevice()
         break
       case 'pause':
         paused = true

@@ -380,6 +380,33 @@ for (const [id, e] of eurekaById) {
   }
 }
 
+// devices*.json: one model for every device encounter. The formulas are parsed, and every device is solved on
+// many seeds, by `cargo test -p nerd-game --test devices`; this checks the shape without building anything.
+{
+  const models = new Set();
+  for (const field of FIELDS) {
+    const fieldDir = path.join(CONTENT_DIR, field);
+    for (const file of listPrefixedJsonFiles(fieldDir, 'devices')) {
+      const data = readJson(file);
+      if (data === null) continue;
+      if (!Array.isArray(data)) { err(`content/${field}/${path.basename(file)}: root must be a JSON array`); continue; }
+      data.forEach((device, idx) => {
+        const id = device?.encounter ?? '?';
+        const loc = `content/${field}/${path.basename(file)}[${idx}] (${id})`;
+        if (encountersById.get(id)?.kind !== 'device') err(`${loc}: encounter is not a device encounter`);
+        if (models.has(id)) err(`${loc}: second model for the same encounter`);
+        models.add(id);
+        for (const key of ['title', 'brief']) if (!isNonEmptyString(device?.[key])) err(`${loc}: ${key} must be a non-empty string`);
+        for (const key of ['controls', 'readings']) if (!Array.isArray(device?.[key]) || device[key].length === 0) err(`${loc}: ${key} must be a non-empty array`);
+        if (Array.isArray(device?.readings) && !device.readings.some((r) => 'target' in r || 'at_least' in r || 'at_most' in r)) err(`${loc}: no reading has a goal`);
+      });
+    }
+  }
+  for (const [id, enc] of encountersById) {
+    if (enc.kind === 'device' && !models.has(id)) err(`${enc._loc} (${id}): device encounter has no model in devices*.json`);
+  }
+}
+
 for (const [id, enc] of encountersById) {
   if (!conceptsById.has(enc.teaches)) {
     err(`${enc._loc} (${id}): teaches unknown concept '${enc.teaches}'`);

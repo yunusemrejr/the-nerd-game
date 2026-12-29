@@ -21,5 +21,5 @@ Coordinates and parameters are supplied by each encounter. Margin curves are dra
 | `minima_reach` | Computer science | Parabola | starting point, learning rate, valley, tolerance | Descent stalls or overshoots | Descent reaches the minimum within tolerance |
 | `path_connect` | Computer science | Line, parabola, sine | waypoints, obstacles, tolerance | Path misses a waypoint or hits an obstacle | Path connects all waypoints without collision |
 | `dialogue_resolve` | Dialogue | None | dialogue state, choices | Conversation remains unresolved | Required dialogue state is reached |
-| `device_calibrate` | Device | None | controls, target readings, tolerance | Device remains out of calibration | Readings reach the specified tolerances |
+| `device_calibrate` | Device | None | the model in `devices*.json`: controls, laws, goals | The meters show what the settings do | Every reading with a goal meets it for one second |
 | `explore_reach` | Exploration | None | destination, radius | Destination remains out of reach | Player reaches the destination radius |

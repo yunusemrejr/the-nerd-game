@@ -476,6 +476,7 @@ impl Game {
                     }
                 }
             }
+            "device_hint" => self.forward_command(cmd, &v),
             "close" => self.abandon_encounter(),
             "choose" | "device_set" => self.forward_command(cmd, &v),
             "quit" => self.quit_to_title(),

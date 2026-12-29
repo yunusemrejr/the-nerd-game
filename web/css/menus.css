@@ -52,10 +52,4 @@
 .settings-grid input[type='checkbox'] { justify-self: start; width: 24px; height: 24px; accent-color: var(--ink); }
 
 .settings-grid output { font-weight: 700; }
-.device-control { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 16px 0; }
-.device-control input { grid-column: 1 / -1; width: 100%; min-height: 44px; }
-.device-gauge { position: relative; height: 20px; border: 2px solid var(--ink); background: var(--shade); }
-.device-target { position: absolute; inset-block: 0; background: var(--grid); }
-.device-marker { position: absolute; top: -4px; bottom: -4px; width: 4px; background: var(--ink); }
-.device-marker.in-tolerance { background: var(--green); }
 @media (max-width: 700px) { .settings-grid { grid-template-columns: 1fr; } }
