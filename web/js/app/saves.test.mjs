@@ -215,6 +215,31 @@ for (const kind of ['local', 'shell']) {
   });
 }
 
+test('autosave: a second game in the same world does not replace the first', async () => {
+  const storage = memoryStorage();
+  const game = (cards) => JSON.stringify({ v: 2, seed_lo: 7, seed_hi: 0, cards });
+  const h = harness({ storage, blob: game(['a', 'b']) });
+  const read = (slot) => JSON.parse(storage.map.get(`nerd.save.${slot}`));
+  h.saves.handleCommand({ c: 'new_game' });
+  h.saves.autosave();
+  await h.saves.whenIdle();
+  h.saves.handleCommand({ c: 'new_game' });
+  h.core.blob = game([]);
+  h.saves.autosave();
+  h.saves.autosave();
+  await h.saves.whenIdle();
+  assert.deepEqual(read('auto-previous').cards, ['a', 'b'], 'the first game is kept');
+  // Going on with the first game: it is the same playthrough as its autosave.
+  h.saves.handleCommand({ c: 'load', slot: 'auto-previous' });
+  await h.saves.whenIdle();
+  h.core.blob = game(['a', 'b', 'c']);
+  h.saves.autosave();
+  h.saves.autosave();
+  await h.saves.whenIdle();
+  assert.deepEqual(read('auto').cards, ['a', 'b', 'c']);
+  assert.deepEqual(read('auto-previous').cards, [], 'and the second one is now the one before');
+});
+
 test('autosave: a player cannot save over it by hand', async () => {
   const h = harness({ fetch: async () => reply(404), storage: memoryStorage(), blob: V2(1) });
   h.saves.handleCommand({ c: 'save', slot: 'auto' });

@@ -5,6 +5,18 @@ export function filterCards(cards, field, query = '') {
       .some((value) => String(value ?? '').toLocaleLowerCase().includes(needle)));
 }
 
+/**
+ * The one card that `after` has and `before` has not: something just learned. Null when there is no such
+ * card or there are many (another game), undefined when both hold the same cards.
+ */
+export function justLearned(before, after) {
+  const [had, has] = [before, after].map((cards) => (Array.isArray(cards) ? cards : []));
+  const known = new Set(had.map((card) => card.id));
+  const fresh = has.filter((card) => !known.has(card.id));
+  if (!fresh.length && has.length === had.length) return undefined;
+  return fresh.length === 1 ? fresh[0] : null;
+}
+
 export function cardMetadata(card = {}) {
   const labels = [];
   if (card.fading === true) labels.push('Fading');

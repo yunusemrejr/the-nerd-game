@@ -176,6 +176,11 @@ impl EncounterRuntime for MarginRuntime {
         None
     }
 
+    fn earned(&self) -> Option<Outcome> {
+        self.success_wait
+            .map(|_| Outcome::success(self.elapsed, self.hints_used))
+    }
+
     fn close(&mut self, ctx: &mut RuntimeCtx<'_>) {
         self.state = MarginState::default();
         self.send(ctx);

@@ -166,13 +166,7 @@ impl Game {
         cur.director = learner.director;
         // Every id was checked against this notebook in `read_learner`.
         let _ = cur.notebook.restore(&learner.cards);
-        bridge::send_notebook(
-            &mut self.ui,
-            &cur.notebook,
-            &cur.content.graph,
-            cur.director.model(),
-            cur.director.day(),
-        );
+        self.send_notebook();
         if let Some(offer) = learner.offer {
             let (x, z) = offer.pos;
             self.place_offer(

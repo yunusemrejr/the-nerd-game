@@ -101,6 +101,11 @@ pub trait EncounterRuntime {
     fn update(&mut self, _dt: f32, _ctx: &mut RuntimeCtx<'_>) -> Option<Outcome> {
         None
     }
+    /// The success already earned while its closing moment is still on show: leaving
+    /// then keeps it. `None` while there is nothing to keep.
+    fn earned(&self) -> Option<Outcome> {
+        None
+    }
     /// Called when the player walks away or closes the surface.
     fn close(&mut self, _ctx: &mut RuntimeCtx<'_>) {}
     /// An extra place the world should mark, with a radius in metres.

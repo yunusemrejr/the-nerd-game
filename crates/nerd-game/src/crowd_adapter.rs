@@ -340,6 +340,8 @@ impl CrowdDirector {
         }
         self.crowd
             .place(slot, [spot.x, spot.z], face_heading(spot, pos));
+        // Not a step to be resolved against walls: without this the next one leads back.
+        self.anchor[slot] = (spot.x, spot.z);
     }
 
     fn release_override(&mut self, tod: f32) {
@@ -578,6 +580,25 @@ mod tests {
         let held = director.position(5);
         assert!((held.x - target.x).abs() < 1e-6 && (held.z - target.z).abs() < 1e-6);
         assert!(director.speed(5) < 1e-3, "engaged NPC still walking");
+    }
+
+    #[test]
+    fn someone_called_from_far_away_enters_close_by() {
+        let world = world();
+        let mut director = CrowdDirector::new(3);
+        let target = DVec3::new(CAST_HOMES[0].0, 0.0, CAST_HOMES[0].1 - 12.0);
+        let slot = (0..NPC_COUNT)
+            .max_by(|&a, &b| {
+                let away = |slot| flat(director.position(slot), target);
+                away(a).total_cmp(&away(b))
+            })
+            .unwrap_or_default();
+        assert!(flat(director.position(slot), target) > UNSEEN_RANGE);
+        for _ in 0..3 {
+            director.update(DT, &world, 0.5, target, Some((slot, target, false)));
+        }
+        let away = flat(director.position(slot), target);
+        assert!(away <= ENTER_RANGE + 0.1, "still {away:.0} m away");
     }
 
     #[test]

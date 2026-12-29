@@ -101,6 +101,7 @@ fn solutions_succeed_after_feedback_delay() {
         )
         .is_none());
         message(&mut ui);
+        assert!(runtime.earned().is_none());
         assert!(command(&mut runtime, &mut ui, "margin_submit", &Value::Null).is_none());
         let result = message(&mut ui);
         assert_eq!(
@@ -108,6 +109,7 @@ fn solutions_succeed_after_feedback_delay() {
             Some(true),
             "{goal}"
         );
+        assert!(runtime.earned().is_some_and(|outcome| outcome.success));
         assert!(runtime.update(1.0, &mut ctx(&mut ui)).is_none());
         let out = runtime.update(0.21, &mut ctx(&mut ui)).expect("success");
         assert!(out.success);

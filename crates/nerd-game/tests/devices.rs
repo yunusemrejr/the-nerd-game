@@ -162,10 +162,12 @@ fn a_solved_device_holds_shows_and_closes() {
             continue; // the runtime walked one path, not all eight rows
         }
         assert!(runtime.update(0.5, &mut ctx).is_none());
+        assert!(runtime.earned().is_none(), "not held long enough yet");
         assert!(
             runtime.update(0.6, &mut ctx).is_none(),
             "shows the result first"
         );
+        assert!(runtime.earned().is_some_and(|outcome| outcome.success));
         let outcome = runtime.update(1.5, &mut ctx).expect("then ends");
         assert!(
             outcome.success && outcome.hints_used == 1,
