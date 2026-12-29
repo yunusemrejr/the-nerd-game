@@ -1,6 +1,6 @@
 # Content
 
-Content is JSON under `content/`. The Rust side embeds it at build time (`include_str!`) and parses it with `nerd-json`. All text is English. Every claim must be correct; advanced material is explained from intuition first, then the exact statement.
+Content is JSON under `content/`. The Rust side packs it into the binary at build time (`build.rs`, `pack.rs`) and parses it with `nerd-json`. All text is English. Every claim must be correct; advanced material is explained from intuition first, then the exact statement.
 
 ## Teaching principles
 
