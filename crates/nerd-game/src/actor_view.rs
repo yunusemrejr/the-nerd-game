@@ -80,6 +80,12 @@ impl ActorView {
             labels: Vec::new(),
         }
     }
+    /// Species number (as docs/ABI.md counts them) and position of every creature.
+    pub(crate) fn creatures(&self) -> impl Iterator<Item = (u32, DVec3)> + '_ {
+        self.animals
+            .iter()
+            .map(|(_, actor)| (actor.species as u32, actor.position))
+    }
     pub fn reset(&mut self, sink: &mut impl RenderSink) {
         for key in self
             .player

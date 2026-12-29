@@ -138,6 +138,14 @@ pub struct Game {
     hud_timer: f32,
     ambience_timer: f32,
     music_timer: f32,
+    /// Seconds until the nearest creature may call again.
+    call_timer: f32,
+    /// Its own dice, so that a hare's call never changes what somebody says next.
+    call_rng: Rng,
+    /// True while the player is under a roof: rooms sound different.
+    indoors: bool,
+    /// Where the player stood the last time `indoors` was looked at.
+    heard_at: Option<DVec3>,
     last_zone: u8,
     memory_mb: f32,
     margin: Option<(nerd_math::DVec2, f32)>,
@@ -227,6 +235,10 @@ impl Game {
             hud_timer: 0.0,
             ambience_timer: 0.0,
             music_timer: 0.0,
+            call_timer: 6.0,
+            call_rng: Rng::new(seed ^ 0x0063_616c_6c73),
+            indoors: false,
+            heard_at: None,
             last_zone: 255,
             memory_mb: 0.0,
             margin: None,
@@ -1314,6 +1326,53 @@ impl Game {
         self.camera.snap(self.player.pos, &self.world);
     }
 
+    /// Doors, the echo of a room, and the creatures around.
+    fn emit_near_sounds(&mut self, dt: f32, zone: u8, tod: f32) {
+        /// Creatures are heard from this far, in metres.
+        const CALL_RANGE: f64 = 32.0;
+        /// Nobody walks further than this in a frame: a loaded save, not a door.
+        const STRIDE: f64 = 4.0;
+        let indoors = self.world.interior_at(self.player.pos);
+        if indoors != self.indoors {
+            self.indoors = indoors;
+            let inside = f32::from(indoors);
+            if self
+                .heard_at
+                .is_some_and(|at| self.flat_distance(at) < STRIDE)
+            {
+                self.packet.push_audio(7, inside, 0.0, 0.0);
+            }
+            self.packet
+                .push_audio(3, f32::from(zone), tod * 24.0, inside);
+        }
+        self.heard_at = Some(self.player.pos);
+        self.call_timer -= dt;
+        if self.call_timer > 0.0 {
+            return;
+        }
+        let near = self
+            .actors
+            .creatures()
+            .map(|(species, pos)| (self.flat_distance(pos), species, pos))
+            .filter(|(away, _, _)| *away < CALL_RANGE)
+            .min_by(|a, b| a.0.total_cmp(&b.0));
+        let Some((away, species, pos)) = near else {
+            self.call_timer = 2.0;
+            return;
+        };
+        // Left or right of where the camera looks.
+        let (sin, cos) = f64::from(self.camera.yaw).sin_cos();
+        let (dx, dz) = (pos.x - self.player.pos.x, pos.z - self.player.pos.z);
+        let pan = (dx * cos + dz * sin) / away.max(1.0);
+        self.packet.push_audio(
+            6,
+            species as f32,
+            (away / CALL_RANGE) as f32,
+            pan.clamp(-1.0, 1.0) as f32,
+        );
+        self.call_timer = self.call_rng.range(9.0, 20.0);
+    }
+
     fn emit_events(&mut self, dt: f32, atm: &Atmosphere) {
         if self.mode == Mode::Paused {
             return;
@@ -1338,7 +1397,11 @@ impl Game {
                 bridge::send_autosave(&mut self.ui);
             }
             self.last_zone = zone;
-            self.packet.push_audio(3, zone as f32, atm.tod * 24.0, 0.0);
+            self.packet
+                .push_audio(3, zone as f32, atm.tod * 24.0, f32::from(self.indoors));
+        }
+        if self.mode == Mode::Playing {
+            self.emit_near_sounds(dt, zone, atm.tod);
         }
         self.hud_timer -= dt;
         if self.hud_timer <= 0.0 {

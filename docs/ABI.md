@@ -98,7 +98,7 @@ Kind 6 renders as a white paper chip above `(x, y, z)`, at most 12 at once. The 
 
 ## AudioEvent (4 words)
 
-`kind` (u32), `a`, `b`, `c` (f32). Kinds: 1 footstep (surface id, speed, pan), 2 ambience mix (wind, snow, rain), 3 zone change (zone id, hour, indoor 0/1), 4 music mood (energy, tension, wonder), 5 ui sound (id), 6 creature call (species, distance, pan), 7 door (open/close, material), 8 margin ink (pressure, speed), 9 eureka (tier), 10 thunder (distance). JS forwards unchanged to the audio worklet.
+`kind` (u32), `a`, `b`, `c` (f32). Kinds: 1 footstep (surface id, speed, pan), 2 ambience mix (wind, snow, rain), 3 zone change (zone id, hour, indoor 0/1), 4 music mood (energy, tension, wonder), 5 ui sound (id), 6 creature call (species: 0 Sine-hare, 1 Orbit-fox, 2 Pendulum-elk, 3 Bounce-boar; distance 0 to 1 of earshot; pan), 7 door (open/close, material), 8 margin ink (pressure, speed), 9 eureka (tier), 10 thunder (distance). JS forwards unchanged to the audio worklet.
 
 ## Input (`nerd_input(kind, a, b, c)`)
 
