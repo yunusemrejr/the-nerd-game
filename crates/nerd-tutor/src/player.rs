@@ -328,6 +328,99 @@ impl PlayerModel {
         Ok(model)
     }
 
+    /// Writes the learner keyed by concept id, listing only practised concepts.
+    ///
+    /// [`PlayerModel::to_json`] is positional: one added concept shifts every
+    /// record. A save game outlives the content it was made with, so it uses
+    /// this form, where a new, moved or removed concept leaves the rest intact.
+    pub fn write_save(&self, graph: &ConceptGraph, writer: &mut JsonWriter) {
+        let id = |index: usize| graph.concept(index).map(|concept| concept.id.as_str());
+        writer.begin_object().key("concepts").begin_array();
+        for index in 0..self.len() {
+            let Some(id) = id(index).filter(|_| self.attempts[index] > 0) else {
+                continue;
+            };
+            writer.begin_object().key("id").str(id);
+            writer.key("p_known").f32(self.p_known[index]);
+            writer.key("stability").f32(self.stability[index]);
+            if let Some(day) = self.last_seen_day[index] {
+                writer.key("last_seen_day").f32(day);
+            }
+            writer.key("attempts").u64(u64::from(self.attempts[index]));
+            writer
+                .key("successes")
+                .u64(u64::from(self.successes[index]));
+            writer
+                .key("hints_used")
+                .u64(u64::from(self.hints_used[index]));
+            writer.end_object();
+        }
+        writer.end_array();
+        writer.key("frustration").f32(self.frustration);
+        writer.key("engagement").f32(self.engagement);
+        writer.key("recent").begin_array();
+        for outcome in self.recent_outcomes() {
+            let Some(id) = id(outcome.concept) else {
+                continue;
+            };
+            writer.begin_object().key("id").str(id);
+            writer.key("correct").bool(outcome.correct);
+            writer.key("hinted").bool(outcome.hinted);
+            writer.key("response_secs").f32(outcome.response_secs);
+            writer.end_object();
+        }
+        writer.end_array().end_object();
+    }
+
+    /// Reads a learner written by [`PlayerModel::write_save`].
+    ///
+    /// Ids this build does not know are skipped, so a save survives a content
+    /// update; a record with a missing or mistyped number rejects the save.
+    pub fn from_save(root: &Value, graph: &ConceptGraph) -> Result<Self, PlayerError> {
+        let list = |key: &str| {
+            root.get(key)
+                .and_then(Value::as_array)
+                .ok_or_else(|| PlayerError::Shape(format!("missing {key} array")))
+        };
+        let mut model = Self::new(graph);
+        for record in list("concepts")? {
+            let id = record
+                .get("id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| PlayerError::Shape("concept record has no id".to_string()))?;
+            let Some(index) = graph.index_of(id) else {
+                continue;
+            };
+            model.p_known[index] = float_field(record, "p_known", id)?.clamp(PROB_MIN, PROB_MAX);
+            model.stability[index] = float_field(record, "stability", id)?.max(MIN_STABILITY_DAYS);
+            model.last_seen_day[index] = match record.get("last_seen_day") {
+                None | Some(Value::Null) => None,
+                Some(_) => Some(float_field(record, "last_seen_day", id)?.max(0.0)),
+            };
+            model.attempts[index] = count_field(record, "attempts", id)?;
+            model.successes[index] = count_field(record, "successes", id)?;
+            model.hints_used[index] = count_field(record, "hints_used", id)?;
+        }
+        model.frustration = float_field(root, "frustration", "learner")?.clamp(0.0, 1.0);
+        model.engagement = float_field(root, "engagement", "learner")?.clamp(0.0, 1.0);
+        for record in list("recent")? {
+            let id = record
+                .get("id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| PlayerError::Shape("recent record has no id".to_string()))?;
+            let Some(concept) = graph.index_of(id) else {
+                continue;
+            };
+            model.push_recent(Outcome {
+                concept,
+                correct: bool_field(record, "correct", id)?,
+                hinted: bool_field(record, "hinted", id)?,
+                response_secs: float_field(record, "response_secs", id)?.max(0.0),
+            });
+        }
+        Ok(model)
+    }
+
     fn update_mood(&mut self, correct: bool, hinted: bool, response_secs: f32, difficulty: f32) {
         if correct {
             self.frustration *= 0.8;

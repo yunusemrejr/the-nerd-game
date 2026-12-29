@@ -12,6 +12,7 @@
 //! 16 floats documented there. A net selector scores every row and returns the
 //! index it picks.
 
+use nerd_json::{JsonWriter, Value};
 use nerd_math::Pcg32;
 use nerd_tutor::bkt::{update, BktParams};
 use nerd_tutor::forgetting::retention;
@@ -393,6 +394,73 @@ impl Director {
         }
     }
 
+    /// Everything about the offer sequence that a save must keep, by concept id.
+    pub fn write_save(&self, writer: &mut JsonWriter) {
+        let id = |concept: usize| self.graph.concept(concept).map(|item| item.id.as_str());
+        writer.begin_object().key("day").f32(self.day);
+        writer.key("offers").u64(self.offers);
+        writer.key("onboarding").u64(u64::from(self.onboarding));
+        writer.key("onboarding_taken").begin_array();
+        for taken in self.onboarding_taken.iter().flatten().copied() {
+            if let Some(id) = id(taken) {
+                writer.str(id);
+            }
+        }
+        writer.end_array();
+        if let Some(last) = self.last_concept.and_then(id) {
+            writer.key("last").str(last);
+        }
+        writer.key("recent_fields").begin_array();
+        let start = if self.recent_fields_len < FIELD_WINDOW {
+            0
+        } else {
+            self.recent_fields_next
+        };
+        for offset in 0..self.recent_fields_len {
+            let field = self.recent_fields[(start + offset) % FIELD_WINDOW];
+            writer.u64(u64::from(field));
+        }
+        writer.end_array().end_object();
+    }
+
+    /// A director resumed from [`Director::write_save`] and a restored learner.
+    ///
+    /// The generators are re-seeded from the world seed and the number of
+    /// offers already made, so a loaded game goes on instead of replaying its
+    /// first draws. `None` when the document has the wrong shape.
+    pub fn from_save(
+        content: &Content,
+        seed: u64,
+        model: PlayerModel,
+        saved: &Value,
+    ) -> Option<Self> {
+        let count = |key: &str| {
+            saved
+                .get(key)
+                .and_then(Value::as_f64)
+                .filter(|n| (0.0..9.0e15).contains(n))
+        };
+        let offers = count("offers")? as u64;
+        let mixed = seed ^ offers.wrapping_mul(0xA24B_AED4_963E_E407);
+        let mut director = Self::new(content.graph.clone(), model, mixed);
+        director.offers = offers;
+        director.onboarding = count("onboarding")?.min(ONBOARDING_ACTIONS.len() as f64) as u8;
+        let taken = saved.get("onboarding_taken")?.as_array()?;
+        for (slot, id) in director.onboarding_taken.iter_mut().zip(taken) {
+            *slot = director.graph.index_of(id.as_str()?);
+        }
+        for field in saved.get("recent_fields")?.as_array()? {
+            let field = field.as_f64().filter(|n| (0.0..3.0).contains(n))? as u8;
+            director.push_recent_field(field);
+        }
+        director.last_concept = saved
+            .get("last")
+            .and_then(Value::as_str)
+            .and_then(|id| director.graph.index_of(id));
+        director.set_day(count("day")? as f32);
+        Some(director)
+    }
+
     /// The concept graph every offer refers to.
     pub fn graph(&self) -> &ConceptGraph {
         &self.graph
@@ -728,14 +796,18 @@ impl Director {
     fn note_offer(&mut self, concept: usize) {
         if let Some(detail) = self.graph.concept(concept) {
             let field = detail.field.index();
-            self.selector.note_field(field);
-            self.recent_fields[self.recent_fields_next] = field as u8;
-            self.recent_fields_next = (self.recent_fields_next + 1) % FIELD_WINDOW;
-            if self.recent_fields_len < FIELD_WINDOW {
-                self.recent_fields_len += 1;
-            }
+            self.push_recent_field(field as u8);
         }
         self.last_concept = Some(concept);
+    }
+
+    fn push_recent_field(&mut self, field: u8) {
+        self.selector.note_field(usize::from(field));
+        self.recent_fields[self.recent_fields_next] = field;
+        self.recent_fields_next = (self.recent_fields_next + 1) % FIELD_WINDOW;
+        if self.recent_fields_len < FIELD_WINDOW {
+            self.recent_fields_len += 1;
+        }
     }
 
     /// 1 for a field absent from the recent window, 0 once it holds the

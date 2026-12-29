@@ -157,7 +157,7 @@ Core crates have no third-party dependencies, and `unsafe` is confined to the We
 
 ## Status
 
-An early playable slice. You start at Landing Cove, a short walk teaches the controls, and the first sketches (a straight line, then an arc) are played in the Margin; the cast walks and talks around the cove, the notebook fills with Eureka cards, the curriculum net chooses what the island asks next, and three save slots keep your place. The wider island, the interiors, the music and most of the 261 encounters have content but have not been played through yet; the [gameplay plan](docs/GAMEPLAY.md) and [goal registry](docs/GOALS.md) describe where it is going.
+An early playable slice. You start at Landing Cove, a short walk teaches the controls, and the first sketches (a straight line, then an arc) are played in the Margin; the cast walks and talks around the cove, the notebook fills with Eureka cards, the curriculum net chooses what the island asks next, and three save slots plus an autosave keep your place and everything you have learned. The wider island, the interiors, the music and most of the 261 encounters have content but have not been played through yet; the [gameplay plan](docs/GAMEPLAY.md) and [goal registry](docs/GOALS.md) describe where it is going.
 
 ## Contributing
 

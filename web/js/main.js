@@ -66,6 +66,7 @@ async function boot() {
   const uiHandlers = [];
   const labelHandlers = [];
   let saves = null;
+  let inGame = false; // false while the core still flies over the title
   const forwardUi = (cmd) => {
     const bytes = encoder.encode(JSON.stringify(cmd));
     const ptr = ex.nerd_alloc(bytes.length);
@@ -127,6 +128,8 @@ async function boot() {
     try { msg = JSON.parse(raw); } catch (e) { console.warn('bad UI message', raw); return; }
     // The page owns the save slots: the core's one-slot list is replaced by the store's.
     if (msg.t === 'saved' && saves) { saves.noteCoreSaved(); return; }
+    if (msg.t === 'autosave') { saves?.autosave(); return; }
+    if (msg.t === 'hud') inGame = msg.mode !== 'title';
     dispatchUi(msg);
   };
 
@@ -225,7 +228,10 @@ async function boot() {
     if (renderer.missingFrames > 180) location.reload();
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { running = false; cancelAnimationFrame(rafId); }
+    if (document.hidden) {
+      running = false; cancelAnimationFrame(rafId);
+      if (inGame) saves?.autosave(); // the tab may never come back
+    }
     else if (!running) { running = true; last = performance.now(); rafId = requestAnimationFrame(frame); }
   });
 
