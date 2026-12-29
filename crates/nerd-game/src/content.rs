@@ -12,11 +12,13 @@
 
 use std::collections::HashMap;
 use std::fmt;
+use std::sync::Arc;
 
 use nerd_brain::speech::Grammar;
 use nerd_json::Value;
 use nerd_tutor::graph::{ConceptGraph, Field, GraphError};
 
+use crate::device_model::DeviceModel;
 use crate::director::{EncounterCatalog, EncounterKind, EncounterRef};
 use crate::pack;
 use crate::world::ZONES;
@@ -79,6 +81,8 @@ pub struct Encounter {
     pub goal: String,
     pub hints: Vec<String>,
     pub script: EncounterScript,
+    /// The law and controls of a `device` encounter, from `devices*.json`.
+    pub device: Option<Arc<DeviceModel>>,
 }
 
 impl Encounter {
@@ -187,6 +191,12 @@ pub enum ContentError {
     },
     /// A user-visible string holds a control character.
     ControlCharacter { file: String, id: String },
+    /// A lab device has a broken law, control or reading.
+    Device {
+        file: String,
+        id: String,
+        message: String,
+    },
     /// The concept graph itself is invalid.
     Graph { file: String, message: String },
     /// The dialogue grammar is invalid.
@@ -221,6 +231,9 @@ impl fmt::Display for ContentError {
             }
             ContentError::ControlCharacter { file, id } => {
                 write!(f, "{file}: id {id}: text holds a control character")
+            }
+            ContentError::Device { file, id, message } => {
+                write!(f, "{file}: device {id}: {message}")
             }
             ContentError::Graph { file, message } => write!(f, "{file}: {message}"),
             ContentError::Grammar { files, message } => {
@@ -291,6 +304,7 @@ impl Content {
         let mut concept_files: Vec<(&str, &str)> = Vec::new();
         let mut card_files: Vec<(&str, &str)> = Vec::new();
         let mut encounter_files: Vec<(&str, &str)> = Vec::new();
+        let mut device_files: Vec<(&str, &str)> = Vec::new();
         let mut dialogue_files: Vec<(&str, &str)> = Vec::new();
         let mut cast_source: Option<(&str, &str)> = None;
 
@@ -309,6 +323,8 @@ impl Content {
                 card_files.push((path, source));
             } else if name.starts_with("encounters") {
                 encounter_files.push((path, source));
+            } else if name.starts_with("devices") {
+                device_files.push((path, source));
             }
         }
 
@@ -409,6 +425,7 @@ impl Content {
             }
         }
 
+        let mut devices = parse_devices(&device_files)?;
         let mut encounters = Vec::new();
         let mut encounter_ids: HashMap<String, ()> = HashMap::new();
         let mut encounters_for: HashMap<String, Vec<usize>> = HashMap::new();
@@ -492,7 +509,17 @@ impl Content {
                     goal: string_field(entry, path, &id, "goal")?,
                     hints: string_list(entry, path, &id, "hints")?,
                     script: parse_script(entry, path, &id)?,
+                    device: devices.remove(&id).map(|(_, model)| model),
                 };
+                if (kind == EncounterKind::Device) != encounter.device.is_some() {
+                    return Err(ContentError::Device {
+                        file: path.to_owned(),
+                        id,
+                        message: "a device encounter needs exactly one model in devices*.json, \
+                                  and only a device encounter has one"
+                            .to_owned(),
+                    });
+                }
                 check_encounter_text(path, &encounter)?;
                 encounters_for
                     .entry(teaches)
@@ -500,6 +527,15 @@ impl Content {
                     .push(encounters.len());
                 encounters.push(encounter);
             }
+        }
+
+        if let Some((id, (file, _))) = devices.into_iter().next() {
+            return Err(ContentError::UnknownReference {
+                file,
+                id: id.clone(),
+                field: "encounter",
+                value: id,
+            });
         }
 
         let cast = match cast_source {
@@ -613,6 +649,7 @@ impl Content {
                 success: String::new(),
                 fail: String::new(),
             },
+            device: None,
         }
     }
 
@@ -658,6 +695,34 @@ fn entries<'a>(root: &'a Value, path: &str) -> Result<&'a [Value], ContentError>
         file: path.to_owned(),
         message: "top level must be an array".to_owned(),
     })
+}
+
+/// Every device model by its encounter id, with the file it came from.
+#[allow(clippy::type_complexity)]
+fn parse_devices(
+    files: &[(&str, &str)],
+) -> Result<HashMap<String, (String, Arc<DeviceModel>)>, ContentError> {
+    let mut devices = HashMap::new();
+    for &(path, source) in files {
+        let root = parse_root(path, source)?;
+        for entry in entries(&root, path)? {
+            let id = string_field(entry, path, "<unknown>", "encounter")?;
+            let model = DeviceModel::parse(entry).map_err(|message| ContentError::Device {
+                file: path.to_owned(),
+                id: id.clone(),
+                message,
+            })?;
+            let model = (path.to_owned(), Arc::new(model));
+            if devices.insert(id.clone(), model).is_some() {
+                return Err(ContentError::Duplicate {
+                    file: path.to_owned(),
+                    id,
+                    what: "device model",
+                });
+            }
+        }
+    }
+    Ok(devices)
 }
 
 /// Zone id, scene sentence and source file for every concept, in graph order.

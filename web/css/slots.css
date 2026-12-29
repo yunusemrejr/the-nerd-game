@@ -1,0 +1,6 @@
+/* Save and Continue: one row for each slot and autosave. */
+.slot-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.slot-list .slot { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; text-align: left; }
+.slot-list .slot:disabled { cursor: default; opacity: .6; }
+.slot-list .slot.is-next { background: var(--yellow); }
+.slot-name { font-weight: 700; }

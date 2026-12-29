@@ -1,0 +1,560 @@
+[
+  {
+    "encounter": "enc.device.pedal_door",
+    "title": "Two-pedal door",
+    "brief": "The motor is wired to run only while the red AND the blue pedal are down.",
+    "controls": [
+      {"id": "red", "label": "Red pedal", "words": ["up", "down"]},
+      {"id": "blue", "label": "Blue pedal", "words": ["up", "down"]}
+    ],
+    "readings": [
+      {"label": "Door", "is": "and(red, blue)", "target": 1, "words": ["shut", "open"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.soup_robot",
+    "title": "Soup robot",
+    "brief": "The robot runs card 1 first and card 4 last. Pot on, stock in, simmer, pour: each card needs the one before it to be done.",
+    "controls": [
+      {"id": "pour", "label": "Pour the bowl", "min": 1, "max": 4},
+      {"id": "simmer", "label": "Simmer", "min": 1, "max": 4},
+      {"id": "stock", "label": "Add the stock", "min": 1, "max": 4},
+      {"id": "pot", "label": "Pot on the stove", "min": 1, "max": 4}
+    ],
+    "readings": [
+      {"label": "Steps that find the one before done", "is": "(pot < stock) + (stock < simmer) + (simmer < pour)", "target": 3}
+    ]
+  },
+  {
+    "encounter": "enc.device.flag_line",
+    "title": "Signal flag",
+    "brief": "The hut reads \"no\" from a flag below 1 m and \"yes\" from one above 9 m. The pools are steaming tonight, so the answer is yes.",
+    "controls": [
+      {"id": "height", "label": "Flag height", "unit": "m", "max": 10, "step": 0.5, "start": 5}
+    ],
+    "readings": [
+      {"label": "The hut reads", "is": "if(height > 9, 2, if(height < 1, 0, 1))", "target": 2, "words": ["no", "nothing clear", "yes"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.tile_wall",
+    "title": "Display wall",
+    "brief": "The wall has 16 tiles in every row and numbers them row after row, starting at 0 in the top left corner. The hole in the fox's ear is in row {row}, column {col}, both counted from 0.",
+    "vars": {"row": [2, 4, 1], "col": [9, 11, 1]},
+    "controls": [
+      {"id": "tile", "label": "Tile number", "max": 255}
+    ],
+    "readings": [
+      {"label": "Row", "is": "floor(tile / 16)", "target": "row"},
+      {"label": "Column", "is": "mod(tile, 16)", "target": "col"}
+    ]
+  },
+  {
+    "encounter": "enc.device.eight_switches",
+    "title": "Eight-switch lamp",
+    "brief": "Every switch that is on adds its value to the lamp. The mug measures 224.",
+    "controls": [
+      {"id": "s128", "label": "128", "words": ["off", "on"]},
+      {"id": "s64", "label": "64", "words": ["off", "on"]},
+      {"id": "s32", "label": "32", "words": ["off", "on"]},
+      {"id": "s16", "label": "16", "words": ["off", "on"]},
+      {"id": "s8", "label": "8", "words": ["off", "on"]},
+      {"id": "s4", "label": "4", "words": ["off", "on"]},
+      {"id": "s2", "label": "2", "words": ["off", "on"]},
+      {"id": "s1", "label": "1", "words": ["off", "on"]}
+    ],
+    "readings": [
+      {"label": "Lamp level", "is": "128*s128 + 64*s64 + 32*s32 + 16*s16 + 8*s8 + 4*s4 + 2*s2 + s1", "target": 224}
+    ]
+  },
+  {
+    "encounter": "enc.device.inverted_bell",
+    "title": "Quiet alarm",
+    "brief": "Holding the lever powers the coil, and the coil pulls the working contact shut. The resting contact is shut only while the coil has no power.",
+    "controls": [
+      {"id": "battery", "label": "Bell battery", "words": ["not connected", "connected"]},
+      {"id": "contact", "label": "Bell wire on", "words": ["the working contact", "the resting contact"]}
+    ],
+    "readings": [
+      {"label": "Bell with the lever released", "is": "and(battery, contact)", "target": 1, "words": ["quiet", "ringing"]},
+      {"label": "Bell with the lever held", "is": "and(battery, not(contact))", "target": 0, "words": ["quiet", "ringing"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.turnstile",
+    "title": "Step-counting turnstile",
+    "brief": "The long route takes 5 pulls and 20 strides. The short one takes 12 pulls and 9 strides. A pull and a stride cost one step each.",
+    "controls": [
+      {"id": "pulls", "label": "Lever pulls", "max": 40},
+      {"id": "strides", "label": "Strides", "max": 40}
+    ],
+    "readings": [
+      {"label": "Steps on the counter", "is": "pulls + strides", "target": 21},
+      {"label": "Strides of the short route not counted", "is": "9 - strides", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.cipher_dial",
+    "title": "Cipher dial",
+    "brief": "Leyla turned every letter forward by the same amount. The dial turns them back.",
+    "vars": {"key": [3, 9, 1]},
+    "controls": [
+      {"id": "dial", "label": "Turned back by", "unit": "letters", "max": 25}
+    ],
+    "readings": [
+      {"label": "The note reads", "is": "key - dial", "target": 0, "caesar": "BREAD, TEA, CHALK, A GOOD LAMP"}
+    ]
+  },
+  {
+    "encounter": "enc.device.test_bench",
+    "title": "Lamp test bench",
+    "brief": "Three switches have two positions each. The bench keeps a row for every combination you have tried.",
+    "controls": [
+      {"id": "a", "label": "Switch A", "words": ["off", "on"]},
+      {"id": "b", "label": "Switch B", "words": ["off", "on"]},
+      {"id": "c", "label": "Switch C", "words": ["off", "on"]}
+    ],
+    "readings": [
+      {"label": "Rows recorded", "is": "seen", "target": 8},
+      {"label": "Lamp now", "is": "or(and(a, b), and(not(a), c))", "words": ["dark", "lit"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.tape_rack",
+    "title": "Tape rack",
+    "brief": "The reader stutters while the faulty reel lies anywhere from the low shelf to the high shelf. Close in on it: half of what is left, each time.",
+    "vars": {"reel": [5, 58, 1]},
+    "controls": [
+      {"id": "low", "label": "Low shelf", "max": 63},
+      {"id": "high", "label": "High shelf", "max": 63, "start": 63}
+    ],
+    "readings": [
+      {"label": "Reader", "is": "and(low <= reel, reel <= high)", "target": 1, "words": ["runs clean", "stutters"]},
+      {"label": "Shelves still in question", "is": "max(0, high - low + 1)", "target": 1}
+    ]
+  },
+  {
+    "encounter": "enc.device.soup_vendor",
+    "title": "Soup machine",
+    "brief": "The machine has two states, waiting for a coin and ready to pour. The button only does something in the second one.",
+    "controls": [
+      {"id": "first", "label": "First you", "words": ["wait", "press the button", "drop the coin"]},
+      {"id": "second", "label": "Then you", "words": ["wait", "press the button", "drop the coin"]}
+    ],
+    "readings": [
+      {"label": "State after your first move", "is": "first == 2", "words": ["waiting for a coin", "ready to pour"]},
+      {"label": "Cup", "is": "and(first == 2, second == 1)", "target": 1, "words": ["empty", "full of soup"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.cable_tags",
+    "title": "Cable chain",
+    "brief": "Terminal 4 points at terminal {old}. The new terminal is number {new} and belongs between the two.",
+    "vars": {"old": [5, 9, 1], "new": [11, 14, 1]},
+    "controls": [
+      {"id": "previous", "label": "Terminal 4 points at", "max": 15, "start": "old"},
+      {"id": "next", "label": "The new terminal points at", "max": 15}
+    ],
+    "readings": [
+      {"label": "Terminals reached after number 4", "is": "if(previous == new, 1 + (next == old), previous == old)", "target": 2},
+      {"label": "Chain past the new terminal", "is": "and(previous == new, next == old)", "target": 1, "words": ["broken", "whole"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.label_printer",
+    "title": "Label printer",
+    "brief": "The cart serves nine destinations. A label of n places, each 0 or 1, can be printed in 2 to the power n different ways.",
+    "controls": [
+      {"id": "places", "label": "Places on a label", "min": 1, "max": 8}
+    ],
+    "readings": [
+      {"label": "Different labels", "is": "2 ^ places"},
+      {"label": "Destinations without a label", "is": "max(0, 9 - 2 ^ places)", "target": 0},
+      {"label": "Places the job could do without", "is": "max(0, places - 4)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.punch_mask",
+    "title": "Punch card mask",
+    "brief": "All eight fault lamps burn, but only fans 1 and 2 are failing. A lamp reaches the wall where the lamp is on AND the card has a hole.",
+    "controls": [
+      {"id": "h1", "label": "Hole 1", "words": ["covered", "open"], "start": 1},
+      {"id": "h2", "label": "Hole 2", "words": ["covered", "open"], "start": 1},
+      {"id": "h3", "label": "Hole 3", "words": ["covered", "open"], "start": 1},
+      {"id": "h4", "label": "Hole 4", "words": ["covered", "open"], "start": 1},
+      {"id": "h5", "label": "Hole 5", "words": ["covered", "open"], "start": 1},
+      {"id": "h6", "label": "Hole 6", "words": ["covered", "open"], "start": 1},
+      {"id": "h7", "label": "Hole 7", "words": ["covered", "open"], "start": 1},
+      {"id": "h8", "label": "Hole 8", "words": ["covered", "open"], "start": 1}
+    ],
+    "readings": [
+      {"label": "Failing fans shown", "is": "h1 + h2", "target": 2},
+      {"label": "Healthy fans shown", "is": "h3 + h4 + h5 + h6 + h7 + h8", "target": 0},
+      {"label": "Byte on the wall", "is": "1*h1 + 2*h2 + 4*h3 + 8*h4 + 16*h5 + 32*h6 + 64*h7 + 128*h8"}
+    ]
+  },
+  {
+    "encounter": "enc.device.sorting_arms",
+    "title": "Sorting race",
+    "brief": "The steady arm needs about n × log2(n) looks for n cards. The other compares every pair, n × (n − 1) / 2 looks. Test them on 512 cards and give no more budget than the steady arm uses.",
+    "controls": [
+      {"id": "doublings", "label": "Cards: 2 to the power", "min": 6, "max": 9},
+      {"id": "budget", "label": "Budget", "unit": "thousand looks", "min": 1, "max": 10}
+    ],
+    "readings": [
+      {"label": "Cards in the pile", "is": "2 ^ doublings", "target": 512},
+      {"label": "Steady arm still has to do", "unit": "thousand looks", "is": "max(0, ceil(2 ^ doublings * doublings / 1000) - budget)", "target": 0},
+      {"label": "Budget left unused", "unit": "thousand looks", "is": "max(0, budget - ceil(2 ^ doublings * doublings / 1000))", "target": 0},
+      {"label": "Pair-by-pair arm still has to do", "unit": "thousand looks", "is": "max(0, 2 ^ doublings * (2 ^ doublings - 1) / 2000 - budget)"}
+    ]
+  },
+  {
+    "encounter": "enc.device.log_scanner",
+    "title": "Log scanner",
+    "brief": "Failures: failed login, failed remote login, failed night badge login. Fine: login ok, failed fan, remote login ok. In a pattern, .* stands for anything at all and [a-z]* for one word.",
+    "controls": [
+      {"id": "pattern", "label": "Pattern", "words": ["login", "failed", "failed login", "failed [a-z]* login", "failed.*login", ".*"]}
+    ],
+    "readings": [
+      {"label": "Failures flagged", "is": "pick(pattern, 3, 3, 1, 1, 3, 3)", "target": 3},
+      {"label": "Fine lines flagged by mistake", "is": "pick(pattern, 2, 1, 0, 0, 0, 3)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.job_switchboard",
+    "title": "Job switchboard",
+    "brief": "Six jobs take turns, and every switch costs one tick. No job may wait more than 15 ticks for its next turn, and shorter turns waste more of the processor.",
+    "controls": [
+      {"id": "slice", "label": "Length of a turn", "unit": "ticks", "min": 1, "max": 8, "start": 8}
+    ],
+    "readings": [
+      {"label": "Wait between two turns", "unit": "ticks", "is": "5 * (slice + 1)", "at_most": 15},
+      {"label": "Time lost to switching", "unit": "%", "is": "100 / (slice + 1)", "at_most": 34}
+    ]
+  },
+  {
+    "encounter": "enc.device.adder_bench",
+    "title": "Half adder",
+    "brief": "Four pairs to get right: 0+0, 0+1, 1+0 and 1+1. The sum lamp is the ones bit, the carry lamp the twos bit.",
+    "controls": [
+      {"id": "sum", "label": "Sum lamp on", "words": ["AND", "OR", "XOR", "NAND"]},
+      {"id": "carry", "label": "Carry lamp on", "words": ["AND", "OR", "XOR", "NAND"], "start": 1}
+    ],
+    "readings": [
+      {"label": "Pairs added correctly", "is": "pick(sum,1,1,1,0)*pick(carry,1,1,1,0) + 2*pick(sum,0,1,1,1)*pick(carry,1,0,0,0) + pick(sum,0,0,1,1)*pick(carry,1,1,0,0)", "target": 4}
+    ]
+  },
+  {
+    "encounter": "enc.device.card_merge",
+    "title": "Card merger",
+    "brief": "Left stack, top first: 4, 8, 9. Right stack: 7, 10. Say which stack each lift takes from.",
+    "controls": [
+      {"id": "l1", "label": "Lift 1", "words": ["left", "right"], "start": 1},
+      {"id": "l2", "label": "Lift 2", "words": ["left", "right"], "start": 1},
+      {"id": "l3", "label": "Lift 3", "words": ["left", "right"], "start": 1},
+      {"id": "l4", "label": "Lift 4", "words": ["left", "right"], "start": 1}
+    ],
+    "readings": [
+      {"label": "Cards lifted in order", "is": "not(l1) + and(not(l1), l2) + and(not(l1), l2, not(l3)) + and(not(l1), l2, not(l3), not(l4))", "target": 4}
+    ]
+  },
+  {
+    "encounter": "enc.device.locker_index",
+    "title": "Key rack",
+    "brief": "Eight keys carry the labels 12, 22, 32, 42, 52, 62, 72 and 82. A key hangs on the hook numbered label mod hooks, the remainder.",
+    "controls": [
+      {"id": "hooks", "label": "Hooks on the rack", "min": 4, "max": 16}
+    ],
+    "readings": [
+      {"label": "Most keys on one hook", "is": "pick(hooks - 4, 4, 8, 3, 2, 2, 1, 8, 1, 2, 1, 2, 3, 1)", "target": 1},
+      {"label": "Empty hooks", "is": "pick(hooks - 4, 2, 4, 3, 0, 4, 1, 9, 3, 6, 5, 7, 12, 8)", "at_most": 1}
+    ]
+  },
+  {
+    "encounter": "enc.device.hanoi_rig",
+    "title": "Tower machine",
+    "brief": "The tower has {disks} disks. Moving n disks means moving n − 1 aside, the big one across, and the n − 1 back on top.",
+    "vars": {"disks": [3, 7, 1]},
+    "controls": [
+      {"id": "moves", "label": "Moves allowed", "max": 130}
+    ],
+    "readings": [
+      {"label": "Disks that reach the far peg", "is": "floor(log2(moves + 1))", "target": "disks"},
+      {"label": "Moves left over", "is": "moves - 2 ^ floor(log2(moves + 1)) + 1", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.relay_poles",
+    "title": "Radio relay",
+    "brief": "Nine poles stand in a line. A pole hears no farther than the third pole beside it. The message starts at pole 1 and must reach pole 9.",
+    "controls": [
+      {"id": "one", "label": "Pole 1 hands on to", "min": 1, "max": 9},
+      {"id": "two", "label": "That pole hands on to", "min": 1, "max": 9}
+    ],
+    "readings": [
+      {"label": "Hand-overs that are heard", "is": "and(one > 1, one <= 4) + and(two > one, two - one <= 3) + and(two < 9, 9 - two <= 3)", "target": 3}
+    ]
+  },
+  {
+    "encounter": "enc.device.plotter_grid",
+    "title": "Lamp plotter",
+    "brief": "The line leaves the corner at column 0, row 0 and climbs {slope} rows for every column. Light the lamp nearest to it.",
+    "vars": {"slope": [0.3, 0.9, 0.1]},
+    "controls": [
+      {"id": "r4", "label": "Row in column 4", "max": 12},
+      {"id": "r8", "label": "Row in column 8", "max": 12},
+      {"id": "r12", "label": "Row in column 12", "max": 12}
+    ],
+    "readings": [
+      {"label": "Column 4 is off by", "unit": "lamps", "is": "r4 - round(4 * slope)", "target": 0},
+      {"label": "Column 8 is off by", "unit": "lamps", "is": "r8 - round(8 * slope)", "target": 0},
+      {"label": "Column 12 is off by", "unit": "lamps", "is": "r12 - round(12 * slope)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.nand_door",
+    "title": "NAND lock",
+    "brief": "The lock wants A AND B. A NAND chip is off only while both of its pins are on.",
+    "controls": [
+      {"id": "one", "label": "Chip 1 gets", "words": ["A and A", "A and B", "B and B"]},
+      {"id": "two", "label": "Chip 2 gets", "words": ["A and B", "chip 1 on both pins", "A and chip 1"]}
+    ],
+    "readings": [
+      {"label": "Rows that match A AND B", "is": "pick(two, 0, pick(one, 3, 4, 3), pick(one, 1, 2, 2))", "target": 4}
+    ]
+  },
+  {
+    "encounter": "enc.device.prep_board",
+    "title": "Prep board",
+    "brief": "{orders} orders come in, 6 steps each, but only 9 different steps among them all.",
+    "vars": {"orders": [8, 20, 1]},
+    "controls": [
+      {"id": "write", "label": "Finish a step", "words": ["and move on", "and write it down"]},
+      {"id": "check", "label": "Before a step", "words": ["start at once", "look at the board"]},
+      {"id": "keep", "label": "After an order", "words": ["wipe the board", "keep the board"]}
+    ],
+    "readings": [
+      {"label": "Steps cooked", "is": "if(and(write, check, keep), 9, orders * 6)", "target": 9}
+    ]
+  },
+  {
+    "encounter": "enc.device.bracket_tape",
+    "title": "Bracket reader",
+    "brief": "The tape so far opens three frames: ( then [ then <. Close them.",
+    "controls": [
+      {"id": "c1", "label": "Mark 1", "words": [")", "]", ">"]},
+      {"id": "c2", "label": "Mark 2", "words": [")", "]", ">"]},
+      {"id": "c3", "label": "Mark 3", "words": [")", "]", ">"]}
+    ],
+    "readings": [
+      {"label": "Frames closed properly", "is": "(c1 == 2) + and(c1 == 2, c2 == 1) + and(c1 == 2, c2 == 1, c3 == 0)", "target": 3},
+      {"label": "Frames still open", "is": "3 - (c1 == 2) - and(c1 == 2, c2 == 1) - and(c1 == 2, c2 == 1, c3 == 0)"}
+    ]
+  },
+  {
+    "encounter": "enc.device.whistle_code",
+    "title": "Whistle code",
+    "brief": "In 100 patterns, 50 are steady, 25 rising, 15 falling and 10 alarms. A whistle of n puffs uses up 1/2^n of the code space, and all of them together may not use more than 1.",
+    "controls": [
+      {"id": "a", "label": "Steady", "unit": "puffs", "min": 1, "max": 3, "start": 2},
+      {"id": "b", "label": "Rising", "unit": "puffs", "min": 1, "max": 3, "start": 2},
+      {"id": "c", "label": "Falling", "unit": "puffs", "min": 1, "max": 3, "start": 2},
+      {"id": "d", "label": "Alarm", "unit": "puffs", "min": 1, "max": 3, "start": 2}
+    ],
+    "readings": [
+      {"label": "Code space used", "is": "2^-a + 2^-b + 2^-c + 2^-d", "at_most": 1},
+      {"label": "Puffs for 100 patterns", "is": "50*a + 25*b + 15*c + 10*d", "at_most": 175}
+    ]
+  },
+  {
+    "encounter": "enc.device.radio_ack",
+    "title": "Numbered cards",
+    "brief": "Six numbered cards went out. Receipts came back for all of them except {lost} and {gone}.",
+    "vars": {"lost": [1, 3, 1], "gone": [4, 6, 1]},
+    "controls": [
+      {"id": "r1", "label": "Card 1", "words": ["leave", "send again"]},
+      {"id": "r2", "label": "Card 2", "words": ["leave", "send again"]},
+      {"id": "r3", "label": "Card 3", "words": ["leave", "send again"]},
+      {"id": "r4", "label": "Card 4", "words": ["leave", "send again"]},
+      {"id": "r5", "label": "Card 5", "words": ["leave", "send again"]},
+      {"id": "r6", "label": "Card 6", "words": ["leave", "send again"]}
+    ],
+    "readings": [
+      {"label": "Gaps left in the letter", "is": "2 - pick(lost - 1, r1, r2, r3) - pick(gone - 4, r4, r5, r6)", "target": 0},
+      {"label": "Cards sent twice for nothing", "is": "r1+r2+r3+r4+r5+r6 - pick(lost - 1, r1, r2, r3) - pick(gone - 4, r4, r5, r6)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.gauge_slot",
+    "title": "Floating gauge",
+    "brief": "One switch is the sign. The scale switches move the point, the digit switches hold the figures. The glow measures 0.02, the snowfall 200.",
+    "controls": [
+      {"id": "scale", "label": "Scale switches", "min": 2, "max": 6},
+      {"id": "digits", "label": "Digit switches", "min": 1, "max": 6}
+    ],
+    "readings": [
+      {"label": "Switches used", "is": "1 + scale + digits", "at_most": 8},
+      {"label": "Largest value", "is": "(2 - 2^-digits) * 2^(2^(scale - 1) - 1)", "at_least": 200},
+      {"label": "Smallest value", "is": "2^(2 - 2^(scale - 1))", "at_most": 0.02},
+      {"label": "Marks between 1 and 2", "is": "2 ^ digits", "at_least": 8}
+    ]
+  },
+  {
+    "encounter": "enc.device.instruction_drum",
+    "title": "Instruction drum",
+    "brief": "The door opens on {code}, reached after exactly {passes} passes of the loop. 99 passes means the drum never halts.",
+    "vars": {"s0": [0, 3, 1], "a0": [2, 4, 1], "passes": [3, 5, 1]},
+    "lets": {"code": "s0 + a0 * passes"},
+    "controls": [
+      {"id": "start", "label": "Start value", "max": 3},
+      {"id": "add", "label": "Add on each pass", "min": 1, "max": 4},
+      {"id": "jump", "label": "Jump back", "words": ["never", "while below the code", "always"]}
+    ],
+    "readings": [
+      {"label": "Slot when the drum halts", "is": "pick(jump, start + add, start + add * ceil((code - start) / add), 0)", "target": "code"},
+      {"label": "Passes", "is": "pick(jump, 1, ceil((code - start) / add), 99)", "target": "passes"}
+    ]
+  },
+  {
+    "encounter": "enc.device.tape_head",
+    "title": "Tape head",
+    "brief": "The head starts on the first of {marks} marks in a row. Blank squares follow. It obeys one rule for a mark and one for a blank.",
+    "vars": {"marks": [4, 12, 1]},
+    "controls": [
+      {"id": "mark", "label": "On a mark", "words": ["stop", "step right", "step left"]},
+      {"id": "blank", "label": "On a blank", "words": ["step right", "step left", "stop"]}
+    ],
+    "readings": [
+      {"label": "Marks swept", "is": "pick(mark, 1, marks, 1)", "target": "marks"},
+      {"label": "The machine", "is": "or(mark == 0, blank == 2)", "target": 1, "words": ["runs forever", "halts"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.public_padlock",
+    "title": "Public padlock",
+    "brief": "Anyone may use the lock: raise your number to the power 3, divide by 33 and keep the remainder. Your number is {note}.",
+    "vars": {"note": [2, 9, 1]},
+    "controls": [
+      {"id": "sealed", "label": "Sealed number", "max": 32}
+    ],
+    "readings": [
+      {"label": "What Leyla's key opens it to", "is": "powmod(sealed, 7, 33)", "target": "note"}
+    ]
+  },
+  {
+    "encounter": "enc.device.seal_press",
+    "title": "Seal press",
+    "brief": "The manifest read {a} – a smudge – {c}, and its mark was {mark}. The press gives the same mark for the same digits and an unrelated one for any change.",
+    "vars": {"a": [1, 9, 1], "b": [1, 9, 1], "c": [1, 9, 1]},
+    "lets": {"mark": "mod((100*a + 10*b + c) * 617 + 89, 1009)"},
+    "controls": [
+      {"id": "d1", "label": "First digit", "max": 9},
+      {"id": "d2", "label": "Smudged digit", "max": 9},
+      {"id": "d3", "label": "Last digit", "max": 9}
+    ],
+    "readings": [
+      {"label": "Mark from the press", "is": "mod((100*d1 + 10*d2 + d3) * 617 + 89, 1009)", "target": "mark"}
+    ]
+  },
+  {
+    "encounter": "enc.device.signature_stamp",
+    "title": "Signature stamp",
+    "brief": "The order's fingerprint is {print}. Stamp: the fingerprint to the power of the private key, remainder by 33. Check: the stamp to the power 3, remainder by 33, must give the fingerprint back.",
+    "vars": {"which": [0, 3, 1]},
+    "lets": {"print": "pick(which, 2, 5, 7, 8)"},
+    "controls": [
+      {"id": "key", "label": "Private key", "min": 1, "max": 9}
+    ],
+    "readings": [
+      {"label": "Stamp", "is": "powmod(print, key, 33)"},
+      {"label": "Public check gives", "is": "powmod(powmod(print, key, 33), 3, 33)", "target": "print"}
+    ]
+  },
+  {
+    "encounter": "enc.device.dome_projector",
+    "title": "Dome projector",
+    "brief": "The pane is 6 m away and must be hit at {pane} m. A level mirror hangs overhead: the beam goes up, meets it, and comes down as steeply as it rose.",
+    "vars": {"pane": [1, 3, 0.5]},
+    "controls": [
+      {"id": "angle", "label": "Beam angle", "unit": "°", "min": 10, "max": 70},
+      {"id": "mirror", "label": "Mirror height", "unit": "m", "min": 1, "max": 5, "step": 0.5, "start": 5}
+    ],
+    "readings": [
+      {"label": "Bounces off the mirror", "is": "mirror < 6 * tan(angle)", "target": 1, "words": ["none", "one"]},
+      {"label": "Beam meets the wall at", "unit": "m", "is": "if(mirror < 6 * tan(angle), 2 * mirror - 6 * tan(angle), 6 * tan(angle))", "target": "pane", "tol": 0.15}
+    ]
+  },
+  {
+    "encounter": "enc.device.pad_pages",
+    "title": "One-time pad",
+    "brief": "{notes} notes go out, {marks} marks each. A page is safe once, and only if it is as long as the note.",
+    "vars": {"notes": [3, 6, 1], "marks": [12, 30, 1]},
+    "controls": [
+      {"id": "pages", "label": "Fresh pages", "min": 1, "max": 8},
+      {"id": "length", "label": "Marks on a page", "min": 8, "max": 40}
+    ],
+    "readings": [
+      {"label": "Notes that share a page", "is": "max(0, notes - pages)", "target": 0},
+      {"label": "Marks of a note left readable", "is": "max(0, marks - length)", "target": 0},
+      {"label": "Random marks never used", "is": "max(0, length - marks) * notes + max(0, pages - notes) * length", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.check_bits",
+    "title": "Check marks",
+    "brief": "One mark in places 1 to 7 has flipped. Check 1 watches places 1, 3, 5, 7. Check 2 watches 2, 3, 6, 7. Check 4 watches 4, 5, 6, 7.",
+    "vars": {"bad": [1, 7, 1]},
+    "controls": [
+      {"id": "flip", "label": "Turn back place", "max": 7}
+    ],
+    "readings": [
+      {"label": "Check 1", "is": "xor(band(bad, 1), band(flip, 1))", "target": 0, "words": ["agrees", "fails"]},
+      {"label": "Check 2", "is": "xor(band(bad, 2), band(flip, 2))", "target": 0, "words": ["agrees", "fails"]},
+      {"label": "Check 4", "is": "xor(band(bad, 4), band(flip, 4))", "target": 0, "words": ["agrees", "fails"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.translation_desk",
+    "title": "Translation desk",
+    "brief": "The page says: print ( ( 3 + 4 ) × 2 ). Give each card its place in the pile, 1 first.",
+    "controls": [
+      {"id": "show", "label": "Print", "min": 1, "max": 3},
+      {"id": "times", "label": "Multiply by 2", "min": 1, "max": 3},
+      {"id": "plus", "label": "Add 3 and 4", "min": 1, "max": 3}
+    ],
+    "readings": [
+      {"label": "Cards that find their number ready", "is": "(plus < times) + (times < show)", "target": 2},
+      {"label": "Printed", "is": "if(and(plus < times, times < show), 14, if(and(times < plus, plus < show), 7, 0))"}
+    ]
+  },
+  {
+    "encounter": "enc.device.rule_crank",
+    "title": "Rule crank",
+    "brief": "The card TWO means: apply a rule twice. THREE means: apply it three times. The crank should end up applying the rule {goal} times.",
+    "vars": {"which": [0, 1, 1]},
+    "lets": {"goal": "pick(which, 8, 27)"},
+    "controls": [
+      {"id": "first", "label": "First card", "words": ["TWO", "THREE"]},
+      {"id": "second", "label": "Second card", "words": ["TWO", "THREE"]},
+      {"id": "how", "label": "Feed them", "words": ["one after the other", "one inside the other", "the first card to the second"]}
+    ],
+    "readings": [
+      {"label": "Times the rule is applied", "is": "pick(how, first + second + 4, (first + 2) * (second + 2), (first + 2) ^ (second + 2))", "target": "goal"}
+    ]
+  },
+  {
+    "encounter": "enc.device.oracle_box",
+    "title": "Oracle box",
+    "brief": "Machine A halts after {steps} steps. Machine B asks the box about itself, then does the opposite of the answer.",
+    "vars": {"steps": [20, 90, 5]},
+    "controls": [
+      {"id": "a", "label": "The box says of A", "words": ["it runs forever", "it stops"]},
+      {"id": "b", "label": "The box says of B", "words": ["it stops", "it runs forever", "no answer can be right"]}
+    ],
+    "readings": [
+      {"label": "The box is right about A", "is": "a", "target": 1, "words": ["no", "yes"]},
+      {"label": "B then", "is": "b", "words": ["runs forever", "stops", "has nothing to contradict"]},
+      {"label": "The box is right about B", "is": "b == 2", "target": 1, "words": ["no", "as right as it can be"]}
+    ]
+  }
+]

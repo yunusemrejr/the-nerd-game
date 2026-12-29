@@ -1,161 +1,123 @@
-//! Deterministic instrument calibration encounter.
+//! The lab device encounter: turn the controls until every reading meets its goal.
+//!
+//! The law is content (`devices*.json`, see [`crate::device_model`]); this file
+//! only runs it. A device that works must hold for a moment before the
+//! encounter ends, so sweeping a slider past the right place is not enough.
 
 use crate::bridge::clean_text;
-use crate::content::{Encounter, Param};
+use crate::content::Encounter;
+use crate::device_model::{DeviceState, ReadingView};
 use crate::interact::{EncounterRuntime, Outcome, RuntimeCtx};
-use nerd_json::Value;
-use nerd_math::Pcg32;
+use nerd_json::{JsonWriter, Value};
 
-struct Control {
-    id: String,
-    min: f32,
-    max: f32,
-    value: f32,
-    weight: f32,
-}
+/// Seconds every reading must stay in range.
+const HOLD_S: f32 = 1.0;
+/// Seconds the finished device stays on screen.
+const SHOW_S: f32 = 1.4;
 
 struct Device {
-    title: String,
-    controls: Vec<Control>,
-    target: f32,
-    tolerance: f32,
+    state: Option<DeviceState>,
     hints: Vec<String>,
-    hints_used: u8,
+    hints_used: usize,
     elapsed: f32,
-    stable: f32,
+    held: f32,
+    solved: bool,
     finished: bool,
 }
 
 pub fn make(encounter: &Encounter, seed: u64) -> Box<dyn EncounterRuntime> {
-    let mut rng = Pcg32::new(seed, 0x4445_5649);
-    let mut controls = Vec::new();
-    for (name, param) in &encounter.params {
-        if matches!(name.as_str(), "target_reading" | "tolerance" | "controls") {
-            continue;
-        }
-        if let Param::Range(min, max) = param {
-            if min.is_finite() && max.is_finite() && min < max {
-                controls.push(Control {
-                    id: clean_text(name),
-                    min: *min,
-                    max: *max,
-                    value: *min,
-                    weight: rng.range(0.5, 1.5),
-                });
-            }
-        }
-    }
-    if let Some(count) = encounter
-        .range("controls")
-        .map(|(_, high)| high)
-        .or_else(|| encounter.number("controls"))
-    {
-        if count.is_finite() && count >= 1.0 {
-            controls.truncate(count as usize);
-        }
-    }
-    if controls.is_empty() {
-        controls.push(Control {
-            id: "control".into(),
-            min: 0.0,
-            max: 1.0,
-            value: 0.0,
-            weight: 1.0,
-        });
-    }
-    let target = encounter
-        .range("target_reading")
-        .map(|(a, b)| (a + b) * 0.5)
-        .or_else(|| encounter.number("target_reading"))
-        .unwrap_or(1.0);
-    let tolerance = encounter
-        .range("tolerance")
-        .map(|(a, b)| (a + b) * 0.5)
-        .or_else(|| encounter.number("tolerance"))
-        .unwrap_or(0.05)
-        .abs();
     Box::new(Device {
-        title: clean_text(&encounter.setup),
-        controls,
-        target,
-        tolerance,
+        state: encounter.device.as_ref().map(|model| model.start(seed)),
         hints: encounter.hints.iter().map(|s| clean_text(s)).collect(),
         hints_used: 0,
         elapsed: 0.0,
-        stable: 0.0,
+        held: 0.0,
+        solved: false,
         finished: false,
     })
 }
 
 impl Device {
-    fn reading(&self) -> f32 {
-        let total: f32 = self.controls.iter().map(|c| c.weight).sum();
-        let fraction: f32 = self
-            .controls
-            .iter()
-            .map(|c| c.weight * (c.value - c.min) / (c.max - c.min))
-            .sum::<f32>()
-            / total;
-        let delta = fraction - 0.5;
-        if delta.abs() <= f32::EPSILON {
-            self.target
-        } else {
-            self.target + delta * (self.target.abs().max(1.0) * 2.0)
-        }
+    fn works(&self) -> bool {
+        self.state.as_ref().is_some_and(DeviceState::works)
     }
-    fn in_band(&self) -> bool {
-        (self.reading() - self.target).abs() <= self.tolerance
-    }
+
     fn send(&self, ctx: &mut RuntimeCtx<'_>) {
+        let Some(state) = &self.state else {
+            return;
+        };
         ctx.ui.send(|w| {
             w.begin_object()
                 .key("t")
                 .str("device")
                 .key("open")
-                .bool(true)
-                .key("title")
-                .str(&self.title)
-                .key("controls")
-                .begin_array();
-            for c in &self.controls {
-                w.begin_object()
-                    .key("id")
-                    .str(&c.id)
-                    .key("label")
-                    .str(&c.id.replace('_', " "))
-                    .key("min")
-                    .f32(c.min)
-                    .key("max")
-                    .f32(c.max)
-                    .key("value")
-                    .f32(c.value)
-                    .end_object();
+                .bool(true);
+            w.key("title").str(state.title());
+            w.key("brief").str(&state.brief());
+            w.key("controls").begin_array();
+            for (control, value) in state.controls() {
+                w.begin_object();
+                w.key("id").str(&control.id);
+                w.key("label").str(&control.label);
+                w.key("min").f64(control.min).key("max").f64(control.max);
+                w.key("step").f64(control.step).key("value").f64(value);
+                w.key("text").str(&control.text(value));
+                if !control.words.is_empty() {
+                    w.key("words").begin_array();
+                    for word in &control.words {
+                        w.str(word);
+                    }
+                    w.end_array();
+                }
+                w.end_object();
             }
-            w.end_array()
-                .key("readings")
-                .begin_array()
-                .begin_object()
-                .key("label")
-                .str("Reading")
-                .key("value")
-                .f32(self.reading())
-                .key("target")
-                .f32(self.target)
-                .key("tol")
-                .f32(self.tolerance)
-                .key("in_band")
-                .bool(self.in_band())
-                .end_object()
-                .end_array()
-                .end_object();
+            w.end_array().key("readings").begin_array();
+            for reading in state.readings() {
+                write_reading(w, &reading);
+            }
+            w.end_array();
+            w.key("hint_level").u64(self.hints_used as u64);
+            w.key("hints_left")
+                .u64((self.hints.len() - self.hints_used) as u64);
+            if let Some(hint) = self
+                .hints_used
+                .checked_sub(1)
+                .and_then(|i| self.hints.get(i))
+            {
+                w.key("hint").str(hint);
+            }
+            w.key("works").bool(self.works());
+            w.key("solved").bool(self.solved).end_object();
         });
     }
+}
+
+fn write_reading(w: &mut JsonWriter, reading: &ReadingView) {
+    w.begin_object();
+    w.key("label").str(&reading.label);
+    w.key("text").str(&reading.text);
+    if let Some(met) = reading.met {
+        w.key("met").bool(met);
+        w.key("goal").str(&reading.goal_text);
+    }
+    if let Some((low, high)) = reading.accepted.filter(|_| !reading.worded) {
+        w.key("value").f64(reading.value);
+        // An open side is left out; JSON has no infinity.
+        if low.is_finite() {
+            w.key("low").f64(low);
+        }
+        if high.is_finite() {
+            w.key("high").f64(high);
+        }
+    }
+    w.end_object();
 }
 
 impl EncounterRuntime for Device {
     fn start(&mut self, _: &Encounter, ctx: &mut RuntimeCtx<'_>) {
         self.send(ctx);
     }
+
     fn command(
         &mut self,
         command: &str,
@@ -166,53 +128,55 @@ impl EncounterRuntime for Device {
             return None;
         }
         match command {
-            "device_set" => {
-                if let (Some(id), Some(number)) = (
-                    value.get("id").and_then(Value::as_str),
-                    value.get("value").and_then(Value::as_f64),
-                ) {
-                    if number.is_finite() {
-                        if let Some(control) = self.controls.iter_mut().find(|c| c.id == id) {
-                            control.value =
-                                number.clamp(f64::from(control.min), f64::from(control.max)) as f32;
-                            if !self.in_band() {
-                                self.stable = 0.0;
-                            }
-                            self.send(ctx);
-                        }
-                    }
+            "device_set" if !self.solved => {
+                let id = value.get("id").and_then(Value::as_str)?;
+                let number = value
+                    .get("value")
+                    .and_then(Value::as_f64)
+                    .filter(|n| n.is_finite())?;
+                if self.state.as_mut()?.set(id, number) {
+                    self.held = 0.0;
+                    self.send(ctx);
                 }
             }
-            "hint" => {
-                if let Some(hint) = self.hints.get(usize::from(self.hints_used)) {
-                    ctx.ui.send_text("toast", hint);
-                    self.hints_used = self.hints_used.saturating_add(1);
-                }
+            "device_hint" if !self.solved && self.hints_used < self.hints.len() => {
+                self.hints_used += 1;
+                self.send(ctx);
             }
             "close" => {
                 self.finished = true;
-                return Some(Outcome::abandoned(self.elapsed));
+                self.close(ctx);
+                // Leaving while the finished device is still on show keeps the success.
+                return Some(self.outcome());
             }
             _ => {}
         }
         None
     }
-    fn update(&mut self, dt: f32, _: &mut RuntimeCtx<'_>) -> Option<Outcome> {
+
+    fn update(&mut self, dt: f32, ctx: &mut RuntimeCtx<'_>) -> Option<Outcome> {
         if self.finished || !dt.is_finite() || dt <= 0.0 {
             return None;
         }
         self.elapsed += dt;
-        if self.in_band() {
-            self.stable += dt;
-        } else {
-            self.stable = 0.0;
-        }
-        if self.stable >= 1.0 {
+        if self.state.is_none() {
+            // Content checks make this impossible; a missing model must still not trap the player.
             self.finished = true;
-            return Some(Outcome::success(self.elapsed, self.hints_used));
+            return Some(Outcome::abandoned(self.elapsed));
+        }
+        self.held = if self.works() { self.held + dt } else { 0.0 };
+        if !self.solved && self.held >= HOLD_S {
+            self.solved = true;
+            self.send(ctx);
+        }
+        if self.solved && self.held >= HOLD_S + SHOW_S {
+            self.finished = true;
+            self.close(ctx);
+            return Some(self.outcome());
         }
         None
     }
+
     fn close(&mut self, ctx: &mut RuntimeCtx<'_>) {
         ctx.ui.send(|w| {
             w.begin_object()
@@ -222,5 +186,15 @@ impl EncounterRuntime for Device {
                 .bool(false)
                 .end_object();
         });
+    }
+}
+
+impl Device {
+    fn outcome(&self) -> Outcome {
+        if self.solved {
+            Outcome::success(self.elapsed, self.hints_used as u8)
+        } else {
+            Outcome::abandoned(self.elapsed)
+        }
     }
 }

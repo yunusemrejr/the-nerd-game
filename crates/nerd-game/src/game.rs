@@ -21,7 +21,10 @@ use crate::world_adapter::WorldAdapter;
 use nerd_brain::rng::Rng;
 use nerd_brain::speech::{SpeechContext, SpeechNet};
 use nerd_json::{parse, JsonWriter, Value};
-use nerd_math::{DVec3, Frustum, Mat4, Pcg32, Vec3};
+use nerd_math::{DVec2, DVec3, Frustum, Mat4, Pcg32, Vec3};
+use nerd_tutor::player::PlayerModel;
+
+mod save;
 
 /// The loaded curriculum and the two systems that read it.
 struct Curriculum {
@@ -43,6 +46,8 @@ struct ActiveEncounter {
     runtime: Box<dyn EncounterRuntime>,
     concept: usize,
     encounter: Encounter,
+    title: String,
+    seed: u64,
     poi_pos: DVec3,
     elapsed: f32,
 }
@@ -381,6 +386,35 @@ impl Game {
         self.settings.quality.level()
     }
 
+    /// Leave the running game for the title flyover. The world stays loaded; the next game resets it.
+    fn quit_to_title(&mut self) {
+        if self.mode == Mode::Title {
+            return;
+        }
+        self.close_surface();
+        self.active = None;
+        self.offer = None;
+        self.poi = None;
+        self.bubble = None;
+        self.prompt_visible = false;
+        bridge::send_prompt(&mut self.ui, None);
+        bridge::close_quest(&mut self.ui);
+        self.mode = Mode::Title;
+        self.hud_timer = 0.0;
+    }
+
+    /// Close whatever surface the open encounter shows: the Margin, a device or a conversation.
+    fn close_surface(&mut self) {
+        if let Some(active) = self.active.as_mut() {
+            let mut ctx = RuntimeCtx {
+                ui: &mut self.ui,
+                player: self.player.pos,
+                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
+            };
+            active.runtime.close(&mut ctx);
+        }
+    }
+
     /// Handle a JSON command from the page. Bad input produces an `error` message, never a panic.
     pub fn ui_command(&mut self, bytes: &[u8]) {
         let parsed = std::str::from_utf8(bytes)
@@ -445,9 +479,10 @@ impl Game {
                     }
                 }
             }
+            "device_hint" => self.forward_command(cmd, &v),
             "close" => self.abandon_encounter(),
             "choose" | "device_set" => self.forward_command(cmd, &v),
-            "quit" => {}
+            "quit" => self.quit_to_title(),
             other if other.starts_with("margin_") => self.forward_command(other, &v),
             // Unknown or newer commands are ignored; the page may outrun the core.
             _ => {}
@@ -483,25 +518,6 @@ impl Game {
         }
     }
 
-    fn build_save(&mut self) {
-        let mut w = JsonWriter::with_capacity(256);
-        w.begin_object().key("v").i64(1);
-        w.key("seed_lo")
-            .u64(self.seed & 0xFFFF_FFFF)
-            .key("seed_hi")
-            .u64(self.seed >> 32);
-        w.key("time").f64(self.sky.time());
-        w.key("x")
-            .f64(self.player.pos.x)
-            .key("z")
-            .f64(self.player.pos.z);
-        w.key("heading").f32(self.player.heading);
-        w.key("quality").i64(self.settings.quality as i64);
-        w.key("invert_y").bool(self.settings.invert_y);
-        w.end_object();
-        self.save_blob = w.into_string().into_bytes();
-    }
-
     /// Queue an `error` message for the page (used by the panic hook before the instance aborts).
     pub fn report_error(&mut self, msg: &str) {
         self.ui.send_text("error", msg);
@@ -516,41 +532,6 @@ impl Game {
     pub fn save_bytes(&mut self) -> &[u8] {
         self.build_save();
         &self.save_blob
-    }
-
-    /// Restore a save blob: 0 ok, 1 not JSON, 2 wrong shape or out-of-range values.
-    pub fn load_blob(&mut self, bytes: &[u8]) -> u32 {
-        let Ok(text) = std::str::from_utf8(bytes) else {
-            return 1;
-        };
-        let Ok(v) = parse(text) else { return 1 };
-        let num = |k: &str| v.get(k).and_then(Value::as_f64).filter(|n| n.is_finite());
-        let (Some(lo), Some(hi), Some(time), Some(x), Some(z)) = (
-            num("seed_lo"),
-            num("seed_hi"),
-            num("time"),
-            num("x"),
-            num("z"),
-        ) else {
-            return 2;
-        };
-        if v.get("v").and_then(Value::as_i64) != Some(1)
-            || !(0.0..4.3e9).contains(&lo)
-            || !(0.0..2.2e6).contains(&hi)
-            || time < 0.0
-            || x.abs() > 1.0e7
-            || z.abs() > 1.0e7
-        {
-            return 2;
-        }
-        self.new_game(lo as u64 | (hi as u64) << 32);
-        self.sky.set_time(time);
-        self.player = Player::new(x, z, num("heading").unwrap_or(0.0) as f32, &self.world);
-        self.camera.snap(self.player.pos, &self.world);
-        if let Some(i) = v.get("invert_y").and_then(Value::as_bool) {
-            self.settings.invert_y = i;
-        }
-        0
     }
 
     fn matrices(&self) -> (Mat4, Mat4, Mat4) {
@@ -994,6 +975,8 @@ impl Game {
             runtime,
             concept: offer.concept,
             encounter: offer.encounter,
+            title: offer.title,
+            seed: offer.seed,
             poi_pos: poi.pos,
             elapsed: 0.0,
         });
@@ -1009,7 +992,7 @@ impl Game {
             return;
         }
         let zone = self.world.zone_at(self.player.pos.x, self.player.pos.z);
-        let (offer, encounter, _concept_id, concept_title, poi_zone) = {
+        let (offer, encounter, poi_zone) = {
             let cur = self.curriculum.as_mut().unwrap();
             let Curriculum {
                 content, director, ..
@@ -1018,21 +1001,43 @@ impl Game {
             let Some(offer) = director.next_offer(content) else {
                 return;
             };
-            let (concept_id, concept_title) = content
+            let concept_id = content
                 .graph
                 .concept(offer.concept)
-                .map(|c| (c.id.clone(), c.title.clone()))
+                .map(|c| c.id.clone())
                 .unwrap_or_default();
             let encounter = content.encounter_for_concept(&concept_id);
             let poi_zone = content
                 .concept_zone(offer.concept)
                 .filter(|z| *z < 8)
                 .unwrap_or(zone.min(7));
-            (offer, encounter, concept_id, concept_title, poi_zone)
+            (offer, encounter, poi_zone)
         };
         let mut rng = Pcg32::new(offer.seed ^ 0x504F_4900, 0x0050_4F49);
         let sites = poi_sites(&self.world, poi_zone, &mut rng);
-        let site = sites[0];
+        let title = if offer.reason == OfferReason::Onboarding {
+            offer.title.clone()
+        } else {
+            encounter.setup.clone()
+        };
+        self.place_offer(offer.concept, encounter, title, offer.seed, sites[0]);
+    }
+
+    /// Stand an offer in the world: its beacon, prompt, map mark and quest card.
+    fn place_offer(
+        &mut self,
+        concept: usize,
+        encounter: Encounter,
+        title: String,
+        seed: u64,
+        site: DVec2,
+    ) {
+        let concept_title = self
+            .curriculum
+            .as_ref()
+            .and_then(|cur| cur.content.graph.concept(concept))
+            .map(|c| c.title.clone())
+            .unwrap_or_default();
         let y = self.world.height_at(site.x, site.y) as f64;
         let kind = encounter.kind;
         let label = prompt_label(&encounter, &concept_title, kind);
@@ -1044,11 +1049,6 @@ impl Game {
             verb: verb_for(kind),
             label: label.clone(),
         });
-        let title = if offer.reason == OfferReason::Onboarding {
-            offer.title.clone()
-        } else {
-            encounter.setup.clone()
-        };
         let steps = match kind {
             EncounterKind::Explore => vec![format!("Go to {}", label)],
             EncounterKind::Discovery => vec!["Inspect the find".to_owned()],
@@ -1060,10 +1060,10 @@ impl Game {
         bridge::send_quest(&mut self.ui, &title, &steps, 0);
         self.map_dirty = true;
         self.offer = Some(ActiveOffer {
-            concept: offer.concept,
+            concept,
             encounter,
             title,
-            seed: offer.seed,
+            seed,
         });
     }
 
@@ -1086,24 +1086,15 @@ impl Game {
 
     /// Leave an open encounter: a recorded soft failure, never a block.
     fn abandon_encounter(&mut self) {
-        let (seconds, outcome) = {
-            let Some(active) = self.active.as_mut() else {
-                return;
-            };
-            let mut ctx = RuntimeCtx {
-                ui: &mut self.ui,
-                player: self.player.pos,
-                grammar: self.curriculum.as_ref().map(|cur| &cur.content.grammar),
-            };
-            active.runtime.close(&mut ctx);
-            (active.elapsed, Outcome::abandoned(active.elapsed))
+        let Some(elapsed) = self.active.as_ref().map(|active| active.elapsed) else {
+            return;
         };
-        let _ = seconds;
-        self.finish_outcome(outcome);
+        self.finish_outcome(Outcome::abandoned(elapsed));
     }
 
     /// Record an outcome, unlock the Eureka card on success and free the loop for the next offer.
     fn finish_outcome(&mut self, outcome: Outcome) {
+        self.close_surface();
         let Some(active) = self.active.take() else {
             return;
         };
@@ -1161,6 +1152,7 @@ impl Game {
             bridge::send_toast(&mut self.ui, message);
         }
         self.offer_cooldown = 1.2;
+        bridge::send_autosave(&mut self.ui);
     }
 
     fn update_prompt(&mut self) {
@@ -1298,6 +1290,10 @@ impl Game {
         }
         let zone = self.world.zone_at(self.player.pos.x, self.player.pos.z);
         if zone != self.last_zone && self.mode == Mode::Playing {
+            // The first zone of a game is where it starts, not a place reached.
+            if self.last_zone != 255 {
+                bridge::send_autosave(&mut self.ui);
+            }
             self.last_zone = zone;
             self.packet.push_audio(3, zone as f32, atm.tod * 24.0, 0.0);
         }

@@ -1,0 +1,435 @@
+[
+  {
+    "encounter": "enc.device.pier_crane",
+    "title": "Pier crane",
+    "brief": "Bucket one holds {one} kg of fish, bucket two {two} kg. Every kilogram is pulled down with 9.8 N.",
+    "vars": {"one": [2, 9, 1], "two": [2, 9, 1]},
+    "controls": [
+      {"id": "a", "label": "Rope pull, bucket one", "unit": "N", "max": 100, "step": 0.2},
+      {"id": "b", "label": "Rope pull, bucket two", "unit": "N", "max": 100, "step": 0.2}
+    ],
+    "readings": [
+      {"label": "Bucket one: pull minus weight", "unit": "N", "is": "a - 9.8*one", "target": 0, "tol": 0.3},
+      {"label": "Bucket two: pull minus weight", "unit": "N", "is": "b - 9.8*two", "target": 0, "tol": 0.3}
+    ]
+  },
+  {
+    "encounter": "enc.device.greenhouse_ripple_tank",
+    "title": "Ripple tank",
+    "brief": "Rings cross this tank at {speed} m/s. The cork and the leaf beside it rise together when the rings are {gap} cm apart.",
+    "vars": {"speed": [0.2, 0.6, 0.1], "goal": [1, 5, 0.5]},
+    "lets": {"gap": "100 * speed / goal"},
+    "controls": [
+      {"id": "beat", "label": "Drips", "unit": "per second", "min": 0.5, "max": 6, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Cork bobs", "unit": "times per second", "is": "beat"},
+      {"label": "Rings apart by", "unit": "cm", "is": "100 * speed / beat", "target": "gap", "tol": "gap / 100"}
+    ]
+  },
+  {
+    "encounter": "enc.device.gauss_coast_test",
+    "title": "Coasting drone",
+    "brief": "The pulse sends Gauss off at {v} m/s. The tile takes 0.5 m/s from that every second, the rug 2 m/s.",
+    "vars": {"v": [1, 3, 0.5]},
+    "controls": [
+      {"id": "tile", "label": "Glide on the tile", "unit": "m", "max": 10, "step": 0.05},
+      {"id": "rug", "label": "Glide on the rug", "unit": "m", "max": 3, "step": 0.05}
+    ],
+    "readings": [
+      {"label": "On the tile Gauss passes the mark by", "unit": "m", "is": "v^2 - tile", "target": 0, "tol": 0.06},
+      {"label": "On the rug by", "unit": "m", "is": "v^2 / 4 - rug", "target": 0, "tol": 0.06}
+    ]
+  },
+  {
+    "encounter": "enc.device.barrel_leak_rig",
+    "title": "Leaking barrel",
+    "brief": "The taps sit {top}, {top + 0.5} and {top + 1} m below the water. A jet leaves as fast as water that fell from the surface to the tap.",
+    "vars": {"top": [0.1, 0.4, 0.1]},
+    "controls": [
+      {"id": "a", "label": "Top jet", "unit": "m/s", "max": 6, "step": 0.1},
+      {"id": "b", "label": "Middle jet", "unit": "m/s", "max": 6, "step": 0.1},
+      {"id": "c", "label": "Lowest jet", "unit": "m/s", "max": 6, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Top jet is off by", "unit": "m/s", "is": "a - sqrt(2 * 9.8 * (top + 0))", "target": 0, "tol": 0.06},
+      {"label": "Middle jet is off by", "unit": "m/s", "is": "b - sqrt(2 * 9.8 * (top + 0.5))", "target": 0, "tol": 0.06},
+      {"label": "Lowest jet is off by", "unit": "m/s", "is": "c - sqrt(2 * 9.8 * (top + 1))", "target": 0, "tol": 0.06}
+    ]
+  },
+  {
+    "encounter": "enc.device.canteen_winch",
+    "title": "Hand winch",
+    "brief": "One turn of the winch does 98 J of work. Crate one has {m} kg, crate two twice as much, and both must rise {h} m.",
+    "vars": {"m": [10, 40, 10], "h": [1, 5, 1]},
+    "controls": [
+      {"id": "a", "label": "Turns for crate one", "max": 20},
+      {"id": "b", "label": "Turns for crate two", "max": 40}
+    ],
+    "readings": [
+      {"label": "Crate one rises", "unit": "m", "is": "98*a / (9.8*m)", "target": "h"},
+      {"label": "Crate two rises", "unit": "m", "is": "98*b / (9.8*2*m)", "target": "h"}
+    ]
+  },
+  {
+    "encounter": "enc.device.cart_spring_bench",
+    "title": "Spring cart",
+    "brief": "Cart one has {m} kg, cart two {2*m} kg. The card asks both to gain {gain} m/s every second.",
+    "vars": {"m": [1, 6, 1], "gain": [0.5, 3, 0.5]},
+    "controls": [
+      {"id": "a", "label": "Pull on cart one", "unit": "N", "max": 20, "step": 0.5},
+      {"id": "b", "label": "Pull on cart two", "unit": "N", "max": 40, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Cart one gains", "unit": "m/s²", "is": "a / m", "target": "gain"},
+      {"label": "Cart two gains", "unit": "m/s²", "is": "b / (2*m)", "target": "gain"}
+    ]
+  },
+  {
+    "encounter": "enc.device.observatory_hoist",
+    "title": "Counterweight hoist",
+    "brief": "The crate has {m} kg and must rise {h} m. Whatever the counterweight gives up in falling, the crate gains.",
+    "vars": {"m": [4, 12, 2], "h": [2, 5, 1]},
+    "controls": [
+      {"id": "weight", "label": "Counterweight", "unit": "kg", "min": 10, "max": 40, "step": 10},
+      {"id": "drop", "label": "It falls", "unit": "m", "max": 8, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Given up by the counterweight", "unit": "J", "is": "weight * 9.8 * drop"},
+      {"label": "Crate rises", "unit": "m", "is": "weight * drop / m", "target": "h", "tol": 0.02}
+    ]
+  },
+  {
+    "encounter": "enc.device.hooke_spring_bench",
+    "title": "Bench spring",
+    "brief": "The spring pulls back with {k} N for every metre of stretch. {m} kg hangs on hook one, {2*m} kg on hook two.",
+    "vars": {"which": [0, 2, 1], "m": [0.5, 1.5, 0.5]},
+    "lets": {"k": "pick(which, 24.5, 49, 98)"},
+    "controls": [
+      {"id": "a", "label": "Stretch at hook one", "unit": "cm", "max": 60},
+      {"id": "b", "label": "Stretch at hook two", "unit": "cm", "max": 120}
+    ],
+    "readings": [
+      {"label": "Hook one: spring pull minus weight", "unit": "N", "is": "k*a/100 - 9.8*m", "target": 0, "tol": 0.1},
+      {"label": "Hook two: spring pull minus weight", "unit": "N", "is": "k*b/100 - 9.8*2*m", "target": 0, "tol": 0.1}
+    ]
+  },
+  {
+    "encounter": "enc.device.canteen_hose_nozzle",
+    "title": "Hose nozzle",
+    "brief": "The pump delivers {flow} litres every second, whatever the nozzle does. Open, the nozzle has 4 cm², squeezed only 2 cm². One cm² passes 0.1 litres a second at 1 m/s.",
+    "vars": {"flow": [0.4, 2, 0.4]},
+    "controls": [
+      {"id": "wide", "label": "Jet from the open nozzle", "unit": "m/s", "max": 12, "step": 0.5},
+      {"id": "tight", "label": "Jet from the squeezed nozzle", "unit": "m/s", "max": 12, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Flow, open", "unit": "L/s", "is": "0.4 * wide", "target": "flow"},
+      {"label": "Flow, squeezed", "unit": "L/s", "is": "0.2 * tight", "target": "flow"}
+    ]
+  },
+  {
+    "encounter": "enc.device.canteen_crank_generator",
+    "title": "Crank and bucket",
+    "brief": "Bucket one holds {m} kg, bucket two {2*m} kg. Both go up 4 m, and the lamp should glow the same both times: {power} W.",
+    "vars": {"m": [5, 15, 5], "t": [4, 14, 1]},
+    "lets": {"power": "m * 9.8 * 4 / t"},
+    "controls": [
+      {"id": "a", "label": "Time for bucket one", "unit": "s", "min": 1, "max": 20},
+      {"id": "b", "label": "Time for bucket two", "unit": "s", "min": 1, "max": 30}
+    ],
+    "readings": [
+      {"label": "Lamp, bucket one", "unit": "W", "is": "m * 9.8 * 4 / a", "target": "power", "tol": "power / 200"},
+      {"label": "Lamp, bucket two", "unit": "W", "is": "2 * m * 9.8 * 4 / b", "target": "power", "tol": "power / 200"}
+    ]
+  },
+  {
+    "encounter": "enc.device.air_track_balls",
+    "title": "Air track",
+    "brief": "Ball one has 0.5 kg, ball two {m} kg. The pair carries {total} kg m/s to the right, half of it on each ball.",
+    "vars": {"m": [1, 2, 1], "total": [1, 4, 1]},
+    "controls": [
+      {"id": "a", "label": "Speed of ball one", "unit": "m/s", "max": 4, "step": 0.25},
+      {"id": "b", "label": "Speed of ball two", "unit": "m/s", "max": 4, "step": 0.25}
+    ],
+    "readings": [
+      {"label": "Motion of the pair", "unit": "kg m/s", "is": "0.5*a + m*b", "target": "total"},
+      {"label": "Ball one carries more by", "unit": "kg m/s", "is": "0.5*a - m*b", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.shutter_lever",
+    "title": "Shutter lever",
+    "brief": "The jammed shutter gives way at {need} N m. A push straight across the bar counts in full, one along the bar not at all.",
+    "vars": {"need": [80, 100, 5]},
+    "controls": [
+      {"id": "hole", "label": "Hole at", "unit": "m", "min": 0.1, "max": 1.2, "step": 0.1},
+      {"id": "push", "label": "Push", "unit": "N", "min": 10, "max": 90, "step": 5},
+      {"id": "angle", "label": "Angle between push and bar", "unit": "°", "max": 90, "step": 15}
+    ],
+    "readings": [
+      {"label": "Turning effect", "unit": "N m", "is": "hole * push * sin(angle)", "at_least": "need"}
+    ]
+  },
+  {
+    "encounter": "enc.device.optics_mirror_bench",
+    "title": "Mirror bench",
+    "brief": "The beam travels level. The target hangs around the corner, {turn}° from the way the beam came in.",
+    "vars": {"turn": [60, 130, 10]},
+    "controls": [
+      {"id": "mirror", "label": "Mirror tilted from the beam by", "unit": "°", "max": 90}
+    ],
+    "readings": [
+      {"label": "Beam arrives, from the square line", "unit": "°", "is": "90 - mirror"},
+      {"label": "Beam leaves turned by", "unit": "°", "is": "2 * mirror", "target": "turn"}
+    ]
+  },
+  {
+    "encounter": "enc.device.orrery",
+    "title": "Orrery",
+    "brief": "On this orrery a ring of size 1 takes 2 days. The card wants a lap of {lap} days and a closest approach of {near}.",
+    "vars": {"a": [2, 6, 0.5], "e": [0.1, 0.4, 0.1]},
+    "lets": {"lap": "2 * a ^ 1.5", "near": "a * (1 - e)"},
+    "controls": [
+      {"id": "size", "label": "Size of the ring", "min": 1, "max": 8, "step": 0.5},
+      {"id": "shape", "label": "Out of round", "max": 0.6, "step": 0.05}
+    ],
+    "readings": [
+      {"label": "One lap", "unit": "days", "is": "2 * size ^ 1.5", "target": "lap", "tol": 0.05},
+      {"label": "Closest approach", "is": "size * (1 - shape)", "target": "near", "tol": 0.01}
+    ]
+  },
+  {
+    "encounter": "enc.device.sounding_rocket",
+    "title": "Escape bench",
+    "brief": "The bench imitates a small moon: radius {r} km, and {g} m/s² of pull at the ground.",
+    "vars": {"r": [800, 2000, 200], "g": [1, 3, 0.5]},
+    "controls": [
+      {"id": "v", "label": "Launch speed", "unit": "m/s", "min": 500, "max": 4000, "step": 10}
+    ],
+    "readings": [
+      {"label": "The rocket", "is": "v^2 >= 2000 * g * r", "target": 1, "words": ["turns around", "leaves for good"]},
+      {"label": "Speed it still has far away", "unit": "m/s", "is": "sqrt(max(0, v^2 - 2000 * g * r))", "at_most": 300}
+    ]
+  },
+  {
+    "encounter": "enc.device.spring_mass_metronome",
+    "title": "Mass and metronome",
+    "brief": "The metronome ticks {beats} times a minute, one tick every {60 / beats} s.",
+    "vars": {"beats": [40, 75, 5]},
+    "controls": [
+      {"id": "k", "label": "Spring stiffness", "unit": "N/m", "min": 2, "max": 20},
+      {"id": "m", "label": "Mass", "unit": "kg", "min": 0.1, "max": 1, "step": 0.05}
+    ],
+    "readings": [
+      {"label": "One bounce takes", "unit": "s", "is": "2 * pi * sqrt(m / k)", "target": "60 / beats", "tol": 0.02}
+    ]
+  },
+  {
+    "encounter": "enc.device.greenhouse_twin_taps",
+    "title": "Twin taps",
+    "brief": "Tap one makes ripples {high} mm high, one every {beat / 10} s.",
+    "vars": {"high": [4, 12, 1], "beat": [6, 20, 2]},
+    "controls": [
+      {"id": "tap", "label": "Ripples from tap two", "unit": "mm high", "min": 2, "max": 14},
+      {"id": "delay", "label": "Tap two starts later by", "unit": "s", "max": 2, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Water in the middle moves", "unit": "mm", "is": "sqrt(max(0, high^2 + tap^2 + 2*high*tap*cos(3600 * delay / beat)))", "at_most": 0.2}
+    ]
+  },
+  {
+    "encounter": "enc.device.observatory_telescope",
+    "title": "Ridge telescope",
+    "brief": "The lens gathers light from very far away at {f} m. The ridge is {far} m off, so its image lies a little farther back.",
+    "vars": {"f": [0.9, 1.4, 0.1], "far": [50, 500, 50]},
+    "controls": [
+      {"id": "slide", "label": "Screen behind the lens", "unit": "m", "min": 0.8, "max": 1.6, "step": 0.005}
+    ],
+    "readings": [
+      {"label": "Edge smeared over", "unit": "mm", "is": "1000 * abs(slide - f*far / (far - f))", "at_most": 3}
+    ]
+  },
+  {
+    "encounter": "enc.device.annex_circuit_bench",
+    "title": "Lamp bench",
+    "brief": "The work order asks for {need} A through the lamp. Volts divided by ohms gives amperes.",
+    "vars": {"need": [0.5, 2.5, 0.5]},
+    "controls": [
+      {"id": "volts", "label": "Supply", "unit": "V", "min": 6, "max": 24},
+      {"id": "ohms", "label": "Lamp", "unit": "Ω", "min": 2, "max": 24, "step": 2}
+    ],
+    "readings": [
+      {"label": "Current", "unit": "A", "is": "volts / ohms", "target": "need", "tol": 0.005}
+    ]
+  },
+  {
+    "encounter": "enc.device.observatory_coil_compass",
+    "title": "Coil and compass",
+    "brief": "At 400 ampere-turns the coil pulls as hard as the Earth, and the needle stands at 45°. The wire may carry 2 A at most.",
+    "vars": {"need": [30, 60, 5]},
+    "controls": [
+      {"id": "turns", "label": "Turns", "min": 50, "max": 400, "step": 50},
+      {"id": "amps", "label": "Current", "unit": "A", "min": 0.2, "max": 4, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Needle", "unit": "°", "is": "atan(turns * amps / 400)", "target": "need", "tol": 1},
+      {"label": "Current", "unit": "A", "is": "amps", "at_most": 2}
+    ]
+  },
+  {
+    "encounter": "enc.device.carnot_flask_gauge",
+    "title": "Sealed flask",
+    "brief": "The flask holds {n} mol of gas in {v} litres and cannot expand. 0 °C is 273 K.",
+    "vars": {"n": [0.1, 0.2, 0.05], "v": [2, 5, 0.5], "goal": [300, 370, 10]},
+    "lets": {"need": "8.314 * n * goal / v"},
+    "controls": [
+      {"id": "heat", "label": "Heater", "unit": "K", "min": 280, "max": 380}
+    ],
+    "readings": [
+      {"label": "Gauge", "unit": "kPa", "is": "8.314 * n * heat / v", "target": "need", "tol": "need * 0.0016"}
+    ]
+  },
+  {
+    "encounter": "enc.device.annex_light_loops",
+    "title": "Emergency lights",
+    "brief": "{lamps} lamps of {ohms} Ω each. When one is pulled, all the others must stay lit, with {need} A through each.",
+    "vars": {"lamps": [3, 6, 1], "ohms": [4, 12, 4], "need": [0.5, 2, 0.5]},
+    "controls": [
+      {"id": "wiring", "label": "Wiring", "words": ["one loop", "a branch for each lamp"]},
+      {"id": "volts", "label": "Supply", "unit": "V", "min": 2, "max": 24, "step": 2}
+    ],
+    "readings": [
+      {"label": "Lit after one is pulled", "is": "if(wiring, lamps - 1, 0)", "target": "lamps - 1"},
+      {"label": "Current through each lamp", "unit": "A", "is": "if(wiring, volts / ohms, volts / (lamps * ohms))", "target": "need"}
+    ]
+  },
+  {
+    "encounter": "enc.device.induction_coil",
+    "title": "Induction coil",
+    "brief": "The magnet is rated {b} T and 5 cm long, and the coil opening is 10 cm². The needle needs {need} V.",
+    "vars": {"b": [0.1, 0.4, 0.1], "need": [0.5, 2, 0.5]},
+    "controls": [
+      {"id": "speed", "label": "Magnet speed", "unit": "m/s", "min": 0.1, "max": 2, "step": 0.1},
+      {"id": "turns", "label": "Turns", "min": 100, "max": 800, "step": 50}
+    ],
+    "readings": [
+      {"label": "Induced voltage", "unit": "V", "is": "turns * b * speed * 0.02", "target": "need", "tol": "need * 0.05"}
+    ]
+  },
+  {
+    "encounter": "enc.device.spark_gap_radio",
+    "title": "Spark gap radio",
+    "brief": "The receiver loop answers to {tune} MHz. Put it exactly one wavelength away: 300 divided by the rate in MHz, in metres.",
+    "vars": {"tune": [80, 150, 5]},
+    "controls": [
+      {"id": "rate", "label": "Spark rate", "unit": "MHz", "min": 50, "max": 200, "step": 5},
+      {"id": "far", "label": "Receiver distance", "unit": "m", "min": 0.5, "max": 6, "step": 0.05}
+    ],
+    "readings": [
+      {"label": "Radio loudness", "unit": "%", "is": "100 / (1 + ((rate - tune) / 5)^2)", "at_least": 90},
+      {"label": "Distance", "unit": "wavelengths", "is": "far * rate / 300", "target": 1, "tol": 0.015}
+    ]
+  },
+  {
+    "encounter": "enc.device.annex_gps_clocks",
+    "title": "Satellite clock",
+    "brief": "The station lost {behind} millionths of a second in one day to the satellite's motion, and {behind * days} since the last check.",
+    "vars": {"v0": [2500, 5500, 500], "days": [5, 40, 5]},
+    "lets": {"behind": "v0^2 * 86400 / 180000000000"},
+    "controls": [
+      {"id": "v", "label": "Satellite speed", "unit": "m/s", "min": 2000, "max": 6000, "step": 100},
+      {"id": "run", "label": "Days since the check", "min": 1, "max": 40}
+    ],
+    "readings": [
+      {"label": "Moving clock behind after a day", "unit": "µs", "is": "v^2 * 86400 / 180000000000", "target": "behind", "tol": 0.05},
+      {"label": "Behind in all", "unit": "µs", "is": "v^2 * 86400 / 180000000000 * run", "target": "behind * days", "tol": "behind / 3"}
+    ]
+  },
+  {
+    "encounter": "enc.device.crt_beam_magnet",
+    "title": "Beam and magnet",
+    "brief": "The electrons fly at {v} × 10⁷ m/s. The mark lies on a circle of {r} cm. Turning the magnet round bends the beam the other way.",
+    "vars": {"v": [1, 3, 0.5], "b": [0.5, 2.5, 0.25], "side": [0, 1, 1]},
+    "lets": {"r": "5.686 * v / b"},
+    "controls": [
+      {"id": "field", "label": "Magnet strength", "unit": "mT", "min": 0.2, "max": 3, "step": 0.05},
+      {"id": "pole", "label": "Pole facing the screen", "words": ["north", "south"]}
+    ],
+    "readings": [
+      {"label": "Beam circle", "unit": "cm", "is": "5.686 * v / field", "target": "r", "tol": "r / 200"},
+      {"label": "Beam bends", "is": "xor(pole, side)", "target": 1, "words": ["away from the mark", "towards the mark"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.coupled_pendulums",
+    "title": "Coupled pendulums",
+    "brief": "The pendulums are {long} m long. The swing must move from one to the other in {need} s.",
+    "vars": {"long": [0.5, 2, 0.5], "need": [8, 24, 2]},
+    "controls": [
+      {"id": "k", "label": "Spring between them", "unit": "N/m", "min": 0.05, "max": 0.8, "step": 0.05, "start": 0.8},
+      {"id": "m", "label": "Each bob", "unit": "kg", "min": 0.1, "max": 0.5, "step": 0.05}
+    ],
+    "readings": [
+      {"label": "Swing has crossed after", "unit": "s", "is": "pi / (sqrt(9.8/long + 2*k/m) - sqrt(9.8/long))", "target": "need", "tol": "need * 0.05"}
+    ]
+  },
+  {
+    "encounter": "enc.device.gauss_gyro",
+    "title": "Balance gyro",
+    "brief": "The rotor is a disk 10 cm in radius. Its axis should circle the post at {need} radians a second.",
+    "vars": {"need": [0.4, 1.6, 0.2]},
+    "controls": [
+      {"id": "spin", "label": "Spin", "unit": "rad/s", "min": 100, "max": 500, "step": 10},
+      {"id": "arm", "label": "Distance to the post", "unit": "m", "min": 0.05, "max": 0.2, "step": 0.01},
+      {"id": "mass", "label": "Rotor", "unit": "kg", "min": 0.2, "max": 1, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Axis circles at", "unit": "rad/s", "is": "2 * 9.8 * arm / (0.01 * spin)", "target": "need", "tol": "need * 0.01"},
+      {"label": "Turning push of the weight", "unit": "N m", "is": "mass * 9.8 * arm"}
+    ]
+  },
+  {
+    "encounter": "enc.device.carnot_cell_scale",
+    "title": "Cell scale",
+    "brief": "The cell fed a {watts} W lamp for one hour. With c rounded to 300 000 km/s, one picogram is worth 90 J.",
+    "vars": {"watts": [5, 40, 5]},
+    "controls": [
+      {"id": "lost", "label": "Mass lost", "unit": "pg", "max": 2000, "step": 10}
+    ],
+    "readings": [
+      {"label": "Energy the lamp used", "unit": "J", "is": "watts * 3600"},
+      {"label": "Energy in the lost mass", "unit": "J", "is": "90 * lost", "target": "watts * 3600"}
+    ]
+  },
+  {
+    "encounter": "enc.device.photocell_door",
+    "title": "Photocell door",
+    "brief": "The cell lets electrons go for light shorter than {limit} nm. The lock wants 0.4 eV in each electron and {need} units of them.",
+    "vars": {"limit": [480, 600, 20], "need": [1, 4, 0.5]},
+    "controls": [
+      {"id": "colour", "label": "Wavelength", "unit": "nm", "min": 380, "max": 750, "step": 5, "start": 700},
+      {"id": "bright", "label": "Brightness", "min": 0.1, "max": 5, "step": 0.1}
+    ],
+    "readings": [
+      {"label": "Energy of each electron", "unit": "eV", "is": "max(0, 1240/colour - 1240/limit)", "at_least": 0.4},
+      {"label": "Electrons set free", "unit": "units", "is": "if(colour < limit, bright, 0)", "target": "need"}
+    ]
+  },
+  {
+    "encounter": "enc.device.archive_wave_cavity",
+    "title": "Electron cavity",
+    "brief": "The wave must fit the cavity with nothing left at the walls. The wall shows {bands} bright bands, the first {first} nm from the end.",
+    "vars": {"bands": [2, 4, 1], "box": [1, 3, 0.5]},
+    "lets": {"first": "box / (2 * bands)"},
+    "controls": [
+      {"id": "size", "label": "Cavity length", "unit": "nm", "min": 0.5, "max": 3, "step": 0.1},
+      {"id": "mode", "label": "Half waves in it", "min": 1, "max": 4}
+    ],
+    "readings": [
+      {"label": "Bright bands", "is": "mode", "target": "bands"},
+      {"label": "First band at", "unit": "nm", "is": "size / (2 * mode)", "target": "first", "tol": 0.005},
+      {"label": "Energy of the electron", "unit": "eV", "is": "0.376 * mode^2 / size^2"}
+    ]
+  }
+]

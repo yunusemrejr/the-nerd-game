@@ -3,8 +3,10 @@
 @import url("paper.css");
 @import url("hud.css");
 @import url("title.css");
+@import url("slots.css");
 @import url("dialogue.css");
 @import url("margin.css");
 @import url("notebook.css");
+@import url("device.css");
 @import url("menus.css");
 @import url("responsive.css");

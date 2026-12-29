@@ -78,8 +78,9 @@ export function renderTitle(ctx) {
       state.screen = 'settings';
       render();
     }),
-    menuButton('Quit', () => cmd('quit')),
   ];
+  // A browser tab cannot close itself; only the native window can quit.
+  if (window.ipc) items.push(menuButton('Quit', () => cmd('quit')));
   nav.append(...items);
   const side = node('div', 'title-side');
   side.append(nav);
