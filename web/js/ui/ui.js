@@ -12,7 +12,7 @@ import { renderDevice } from './screens/device.js';
 import { renderMargin } from './screens/margin.js';
 import { renderError, renderHidden } from './screens/error.js';
 
-export function initUI({ send, onMessage, onLabels }) {
+export function initUI({ send, onMessage, onLabels, onSurface = () => {} }) {
   const root = document.getElementById('ui-root');
   if (!root || typeof send !== 'function' || typeof onMessage !== 'function'
     || typeof onLabels !== 'function') {
@@ -31,6 +31,7 @@ export function initUI({ send, onMessage, onLabels }) {
     slots: [],
     map: null,
     field: 'math',
+    back: null,
     hint: 0,
     strokes: [],
     labels: [],
@@ -39,14 +40,33 @@ export function initUI({ send, onMessage, onLabels }) {
   const cmd = (command, extra = {}) => send({ c: command, ...extra });
   let dialog = null;
   let dialogOpener = null;
+  let pausedByLockAt = -1e9;
+
+  // The core sends HUD frames behind the title too, so a HUD message alone does not mean a game is running.
+  const inPlay = () => !!state.hud && state.hud.mode !== 'title';
 
   function close() {
-    // Closing the Margin walks away from its encounter (a recorded soft
+    // A page opened from the pause menu goes back to it.
+    if (state.back && inPlay()) {
+      state.screen = state.back;
+      state.back = null;
+      render();
+      return;
+    }
+    state.back = null;
+    if (state.screen === 'hidden' && state.beforeHidden !== 'hud') {
+      // Back to whatever was open when the tab went to the background.
+      state.screen = state.beforeHidden;
+      if (state.screen !== 'pause') cmd('resume');
+      render();
+      return;
+    }
+    // Closing the Margin or a device walks away from its encounter (a recorded soft
     // failure); every other surface just resumes play.
-    const leavingMargin = state.screen === 'margin';
-    state.screen = state.hud ? 'hud' : 'title';
-    if (state.hud) {
-      cmd(leavingMargin ? 'close' : 'resume');
+    const leavingEncounter = ['margin', 'device'].includes(state.screen);
+    state.screen = inPlay() ? 'hud' : 'title';
+    if (inPlay()) {
+      cmd(leavingEncounter ? 'close' : 'resume');
     }
     render();
   }
@@ -84,6 +104,7 @@ export function initUI({ send, onMessage, onLabels }) {
   // The key hint stays out of the way of a dialogue, the Margin and every menu.
   function syncChrome() {
     ctx.hud.setSuppressed(state.screen !== 'hud' || ctx.dialogue.open);
+    onSurface(state.screen !== 'hud' ? 'panel' : ctx.dialogue.open ? 'talk' : '');
   }
 
   function render() {
@@ -97,12 +118,13 @@ export function initUI({ send, onMessage, onLabels }) {
     }
     const restoreFocus = !modal && dialogOpener;
     if (!modal) dialogOpener = null;
-    const inGame = state.screen !== 'title' && state.screen !== 'loading';
+    const inGame = inPlay() && state.screen !== 'title' && state.screen !== 'loading';
     if (!inGame) {
       ctx.speechChips.clear();
     }
     root.replaceChildren(...(inGame ? [ctx.hud.el, ctx.speechChips.el, ctx.dialogue.el] : []));
     if (restoreFocus?.isConnected) restoreFocus.focus();
+    syncChrome();
     if (state.screen === 'title') {
       renderTitle(ctx);
       return;
@@ -111,7 +133,6 @@ export function initUI({ send, onMessage, onLabels }) {
       renderLoading(ctx);
       return;
     }
-    syncChrome();
     if (state.screen === 'margin') {
       renderMargin(ctx);
     } else if (state.screen === 'notebook') {
@@ -142,6 +163,7 @@ export function initUI({ send, onMessage, onLabels }) {
         state.screen = 'loading';
         break;
       case 'hud': {
+        const wasInPlay = inPlay();
         state.hud = message;
         ctx.hud.setHud(message);
         const leavesTitle = state.screen === 'title'
@@ -151,6 +173,12 @@ export function initUI({ send, onMessage, onLabels }) {
         if (loadingDone || leavesTitle) {
           state.starting = false;
           state.screen = 'hud';
+          break;
+        }
+        // Quitting a game: the core is back over the title.
+        if (message.mode === 'title' && wasInPlay) {
+          state.back = null;
+          state.screen = 'title';
           break;
         }
         return;
@@ -176,6 +204,11 @@ export function initUI({ send, onMessage, onLabels }) {
         state.notebook = message;
         break;
       case 'device':
+        if (!message.open) {
+          if (state.screen !== 'device') return;
+          state.screen = 'hud';
+          break;
+        }
         state.device = message;
         if (state.screen === 'device') {
           ctx.updateDevice?.();
@@ -193,8 +226,7 @@ export function initUI({ send, onMessage, onLabels }) {
         break;
       case 'settings':
         state.settings = message;
-        root.style.fontSize =
-          `${Math.max(1, Math.min(1.5, Number(message.text_size) || 1))}em`;
+        root.style.setProperty('--text-scale', Math.max(1, Math.min(1.5, Number(message.text_size) || 1)));
         root.classList.toggle('reduce-motion', !!message.reduce_motion);
         if (state.screen === 'settings') {
           ctx.updateSettings?.();
@@ -254,6 +286,7 @@ export function initUI({ send, onMessage, onLabels }) {
     }
     if (event.key === 'Escape') {
       event.preventDefault();
+      if (performance.now() - pausedByLockAt < 300) return;
       if (state.screen === 'hud') {
         state.screen = 'pause';
         cmd('pause');
@@ -263,12 +296,14 @@ export function initUI({ send, onMessage, onLabels }) {
       render();
     } else if (event.key.toLowerCase() === 'n' && state.screen === 'hud') {
       state.screen = 'notebook';
+      cmd('pause');
       render();
     }
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
+    if (document.hidden && inPlay() && !['hidden', 'loading', 'error'].includes(state.screen)) {
+      state.beforeHidden = state.screen;
       state.screen = 'hidden';
       cmd('pause');
       render();
@@ -279,6 +314,14 @@ export function initUI({ send, onMessage, onLabels }) {
   return {
     show(screen) {
       state.screen = screen;
+      render();
+    },
+    /** Escape while looking around: browsers free the pointer and keep the key to themselves. */
+    pointerFreed() {
+      if (state.screen !== 'hud' || ctx.dialogue.open) return;
+      pausedByLockAt = performance.now();
+      state.screen = 'pause';
+      cmd('pause');
       render();
     },
   };

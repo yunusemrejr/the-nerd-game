@@ -1,3 +1,7 @@
+.pause-panel { width: min(360px, 100%); }
+.pause-menu { display: grid; gap: 8px; }
+.pause-menu button { margin: 0; text-align: left; font-weight: 700; }
+
 .title-panel {
   width: min(560px, 100%);
   padding: 32px;
@@ -30,8 +34,22 @@
 
 .settings-grid label {
   display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
   gap: 4px;
 }
+
+.settings-grid label > input,
+.settings-grid label > select {
+  grid-column: 1 / -1;
+}
+
+.settings-grid label > output {
+  grid-area: 1 / 2;
+}
+
+.settings-grid input[type='range'] { min-height: 32px; accent-color: var(--ink); }
+.settings-grid input[type='checkbox'] { justify-self: start; width: 24px; height: 24px; accent-color: var(--ink); }
 
 .settings-grid output { font-weight: 700; }
 .device-control { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 16px 0; }

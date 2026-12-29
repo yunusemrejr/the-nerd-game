@@ -119,3 +119,15 @@ button .ng-icon {
   vertical-align: middle;
   margin-right: 4px;
 }
+
+/* Text size setting: whole panels grow, because their type is set in pixels. The
+   speech bubble and the world labels are placed in screen pixels and stay as they are. */
+.quest,
+.prompt,
+.controls,
+.toast,
+.dialog,
+.dialogue-strip,
+.title-side {
+  zoom: var(--text-scale, 1);
+}
