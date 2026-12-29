@@ -348,7 +348,7 @@ check('symbols inf nabla', () => {
 check('* as multiplication dot', () => {
   const el = mathml('a*b', { dom })
   const row = el.children[0].children[0]
-  assert.ok(row.children.find(c => c.tag === 'mo' && c.children[0].value === '*'))
+  assert.ok(row.children.find(c => c.tag === 'mo' && c.children[0].value === '\u22c5'))
 })
 
 // ---- operators -> <= >= != ----

@@ -205,7 +205,7 @@ function parseMath(expr) {
       const t = peek()
       if (t && t.type === 'op' && t.value === '*') {
         next()
-        node = mrow([node, mo('*'), parsePower()])
+        node = mrow([node, mo('\u22c5'), parsePower()])
         continue
       }
       if (t && t.type === 'op' && t.value === '/') {

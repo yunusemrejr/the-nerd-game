@@ -470,23 +470,41 @@ impl FittedCurve {
     pub fn to_math_markup(&self) -> String {
         let equation = match *self {
             Self::Line { a, b, c, .. } if b.abs() > 1e-12 => {
-                format!("y = {:.4} * x + {:.4}", -a / b, -c / b)
+                format!("y = {}", sum(&[(-a / b, "x"), (-c / b, "")]))
             }
-            Self::Line { a, c, .. } => format!("x = {:.4}", -c / a),
-            Self::Parabola { a, b, c, .. } => format!("y = {a:.4} * x^2 + {b:.4} * x + {c:.4}"),
-            Self::Circle { center, radius, .. } => format!(
-                "(x - {:.4})^2 + (y - {:.4})^2 = {:.4}^2",
-                center.x, center.y, radius
-            ),
+            Self::Line { a, c, .. } => format!("x = {}", number(-c / a)),
+            Self::Parabola { a, b, c, .. } => {
+                format!("y = {}", sum(&[(a, "x^2"), (b, "x"), (c, "")]))
+            }
+            Self::Circle { center, radius, .. } => {
+                let square = |name: &str, middle: f64| {
+                    let inside = sum(&[(1.0, name), (-middle, "")]);
+                    if inside == name {
+                        format!("{name}^2")
+                    } else {
+                        format!("({inside})^2")
+                    }
+                };
+                format!(
+                    "{} + {} = {}^2",
+                    square("x", center.x),
+                    square("y", center.y),
+                    number(radius)
+                )
+            }
             Self::Sine {
                 amplitude,
                 frequency,
                 phase,
                 offset,
                 ..
-            } => format!("y = {amplitude:.4} * sin({frequency:.4} * x + {phase:.4}) + {offset:.4}"),
+            } => {
+                let wave = format!("sin({})", sum(&[(frequency, "x"), (phase, "")]));
+                format!("y = {}", sum(&[(amplitude, &wave), (offset, "")]))
+            }
             Self::Exponential { a, k, offset, .. } => {
-                format!("y = {a:.4} * exp({k:.4} * x) + {offset:.4}")
+                let growth = format!("exp({})", sum(&[(k, "x")]));
+                format!("y = {}", sum(&[(a, &growth), (offset, "")]))
             }
         };
         format!("{{{{m: {equation}}}}}")
@@ -707,6 +725,61 @@ fn exponential(points: &[Vec2]) -> Option<FittedCurve> {
     })
 }
 
+/// A coefficient the way a person writes it: at most three figures that
+/// matter, no trailing zeros. The sketch is read off a hand-drawn line; four
+/// decimals would claim more than it knows.
+fn number(value: f64) -> String {
+    let digits = match value.abs() {
+        size if size >= 100.0 => 0,
+        size if size >= 10.0 => 1,
+        size if size >= 0.1 => 2,
+        _ => 3,
+    };
+    let text = format!("{value:.digits$}");
+    let text = if text.contains('.') {
+        text.trim_end_matches('0').trim_end_matches('.').to_owned()
+    } else {
+        text
+    };
+    if text == "-0" {
+        "0".to_owned()
+    } else {
+        text
+    }
+}
+
+/// `2 * x^2 - x + 3` from `[(2, "x^2"), (-1, "x"), (3, "")]`: terms that round
+/// to nothing are left out, a factor of one goes without saying, and a minus
+/// is a minus.
+fn sum(terms: &[(f64, &str)]) -> String {
+    let mut out = String::new();
+    for (factor, name) in terms {
+        let size = number(factor.abs());
+        if size == "0" {
+            continue;
+        }
+        out.push_str(match (out.is_empty(), *factor < 0.0) {
+            (true, true) => "-",
+            (true, false) => "",
+            (false, true) => " - ",
+            (false, false) => " + ",
+        });
+        match (size.as_str(), *name) {
+            (_, "") => out.push_str(&size),
+            ("1", name) => out.push_str(name),
+            (size, name) => {
+                out.push_str(size);
+                out.push_str(" * ");
+                out.push_str(name);
+            }
+        }
+    }
+    if out.is_empty() {
+        out.push('0');
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -802,6 +875,24 @@ mod tests {
             _ => panic!(),
         }
     }
+    #[test]
+    fn equations_read_like_handwriting() {
+        assert_eq!(
+            sum(&[(2.0, "x^2"), (-1.0, "x"), (3.0, "")]),
+            "2 * x^2 - x + 3"
+        );
+        assert_eq!(sum(&[(-0.00002, "x"), (0.33172, "")]), "0.33");
+        assert_eq!(
+            sum(&[(-0.4249, "x^2"), (0.0, "x"), (-12.34, "")]),
+            "-0.42 * x^2 - 12.3"
+        );
+        assert_eq!(sum(&[(0.0, "x"), (0.0001, "")]), "0");
+        assert_eq!(sum(&[(1.0, "x"), (-1.0, "")]), "x - 1");
+        assert_eq!(number(0.0123), "0.012");
+        assert_eq!(number(250.4), "250");
+        assert_eq!(number(-0.0001), "0");
+    }
+
     #[test]
     fn selection_sampling_and_markup() {
         let points: Vec<_> = (0..80)
