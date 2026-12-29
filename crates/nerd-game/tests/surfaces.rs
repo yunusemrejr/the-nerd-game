@@ -107,3 +107,50 @@ fn quitting_returns_to_the_title_and_play_starts_over() {
     open_next(&mut g);
     assert_eq!(g.offers_served(), 1);
 }
+
+/// A game with the bolt counter open: ten bolts to a bundle, 27 wanted.
+fn at_the_bolt_counter() -> Game {
+    let mut g = Game::new(7, 2);
+    g.new_game(7);
+    let at = g.player_pos();
+    frames(&mut g, 5);
+    let mut save = parse(std::str::from_utf8(g.save_bytes()).unwrap()).unwrap();
+    let offer = format!(
+        r#"{{"concept":"math.arith.place_value","encounter":"enc.device.place_value","title":"Bolts","seed_lo":5,"seed_hi":0,"x":{},"z":{}}}"#,
+        at.x, at.z
+    );
+    let Value::Obj(fields) = &mut save else {
+        panic!("a save is an object");
+    };
+    fields.retain(|(key, _)| key != "offer");
+    fields.push(("offer".to_owned(), parse(&offer).unwrap()));
+    let mut writer = nerd_json::JsonWriter::new();
+    save.write(&mut writer);
+    assert_eq!(g.load_blob(writer.into_string().as_bytes()), 0);
+    frames(&mut g, 60);
+    let (id, _) = g.active_poi().expect("the saved offer stands");
+    g.ui_command(format!(r#"{{"c":"interact","id":{id}}}"#).as_bytes());
+    assert!(g.encounter_open());
+    g
+}
+
+#[test]
+fn closing_a_solved_device_keeps_the_success() {
+    let mut g = at_the_bolt_counter();
+    g.ui_command(br#"{"c":"device_set","id":"tens","value":2}"#);
+    g.ui_command(br#"{"c":"device_set","id":"ones","value":7}"#);
+    frames(&mut g, 75); // held for a second: it says that it works, and stays open to be looked at
+    assert!(g.encounter_open());
+    g.ui_command(br#"{"c":"close"}"#);
+    assert_eq!(g.unlocked_cards(), 1, "the note is earned");
+
+    let mut g = at_the_bolt_counter();
+    g.ui_command(br#"{"c":"device_set","id":"tens","value":2}"#);
+    frames(&mut g, 75);
+    g.ui_command(br#"{"c":"close"}"#);
+    assert_eq!(
+        g.unlocked_cards(),
+        0,
+        "leaving an unsolved one earns nothing"
+    );
+}

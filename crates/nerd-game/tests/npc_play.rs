@@ -61,6 +61,7 @@ fn real_npcs_open_dialogue() {
         assert!(runtime.command("choose", &Value::Null, &mut ctx).is_none());
         let choice = |i: usize| Value::Obj(vec![("index".into(), Value::Num(i as f64))]);
         let mut message = message;
+        assert!(runtime.earned().is_none());
         // Take every wrong turn on the way: each gets its reply and leaves the list.
         for beat in &talk.beats {
             for wrong in &beat.answers[1..] {
@@ -76,6 +77,7 @@ fn real_npcs_open_dialogue() {
             message = next(ctx.ui);
         }
         assert!(runtime.leash().is_infinite(), "the talk is over");
+        assert!(runtime.earned().is_some_and(|outcome| outcome.success));
         assert!(runtime.update(1.0, &mut ctx).is_none(), "time to read");
         let outcome = runtime.command("choose", &choice(0), &mut ctx).unwrap();
         let turns: usize = talk.beats.iter().map(|b| b.answers.len() - 1).sum();

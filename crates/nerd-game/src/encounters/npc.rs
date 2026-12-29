@@ -148,6 +148,11 @@ impl EncounterRuntime for Conversation {
         self.end(ctx, Outcome::success(self.elapsed, self.wrong))
     }
 
+    fn earned(&self) -> Option<Outcome> {
+        self.parting
+            .map(|_| Outcome::success(self.elapsed, self.wrong))
+    }
+
     fn close(&mut self, ctx: &mut RuntimeCtx<'_>) {
         bridge::close_dialogue(ctx.ui);
     }

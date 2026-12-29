@@ -18,10 +18,10 @@ export function stickAxes(dx, dy, radius = RADIUS) {
   return { x: dx * scale, y: dy * scale, run: push >= RUN_AT };
 }
 
-/** Presses a key for the page and the core alike. */
+/** Presses a key for the page and the core alike, where a real one would land: on whatever has the focus. */
 export function pressKey(key, code) {
   for (const type of ['keydown', 'keyup']) {
-    document.dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
+    (document.activeElement ?? document).dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
   }
 }
 

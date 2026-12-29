@@ -143,12 +143,6 @@ impl EncounterRuntime for Device {
                 self.hints_used += 1;
                 self.send(ctx);
             }
-            "close" => {
-                self.finished = true;
-                self.close(ctx);
-                // Leaving while the finished device is still on show keeps the success.
-                return Some(self.outcome());
-            }
             _ => {}
         }
         None
@@ -172,9 +166,14 @@ impl EncounterRuntime for Device {
         if self.solved && self.held >= HOLD_S + SHOW_S {
             self.finished = true;
             self.close(ctx);
-            return Some(self.outcome());
+            return self.earned();
         }
         None
+    }
+
+    fn earned(&self) -> Option<Outcome> {
+        self.solved
+            .then(|| Outcome::success(self.elapsed, self.hints_used as u8))
     }
 
     fn close(&mut self, ctx: &mut RuntimeCtx<'_>) {
@@ -186,15 +185,5 @@ impl EncounterRuntime for Device {
                 .bool(false)
                 .end_object();
         });
-    }
-}
-
-impl Device {
-    fn outcome(&self) -> Outcome {
-        if self.solved {
-            Outcome::success(self.elapsed, self.hints_used as u8)
-        } else {
-            Outcome::abandoned(self.elapsed)
-        }
     }
 }

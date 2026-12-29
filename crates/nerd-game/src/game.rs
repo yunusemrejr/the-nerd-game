@@ -368,19 +368,8 @@ impl Game {
             if let Ok(notebook) = Notebook::new(cur.content.eureka.clone(), &cur.content.graph) {
                 cur.notebook = notebook;
             }
-            let Curriculum {
-                content,
-                director,
-                notebook,
-            } = cur;
-            bridge::send_notebook(
-                &mut self.ui,
-                notebook,
-                &content.graph,
-                director.model(),
-                director.day(),
-            );
         }
+        self.send_notebook();
         bridge::send_loading(&mut self.ui, 1, 4, "Landing on Kelvin Island");
         let quality = match self.settings.quality {
             Quality::Low => "low",
@@ -433,6 +422,19 @@ impl Game {
         }
     }
 
+    /// The notebook as it is now: its cards, the ladders and what is fading.
+    fn send_notebook(&mut self) {
+        if let Some(cur) = self.curriculum.as_ref() {
+            bridge::send_notebook(
+                &mut self.ui,
+                &cur.notebook,
+                &cur.content.graph,
+                cur.director.model(),
+                cur.director.day(),
+            );
+        }
+    }
+
     /// Handle a JSON command from the page. Bad input produces an `error` message, never a panic.
     pub fn ui_command(&mut self, bytes: &[u8]) {
         let parsed = std::str::from_utf8(bytes)
@@ -449,6 +451,8 @@ impl Game {
             "pause" => {
                 if self.mode == Mode::Playing {
                     self.mode = Mode::Paused;
+                    // Notes fade while the player walks; whatever opens now shows today's.
+                    self.send_notebook();
                 }
             }
             "resume" => match self.mode {
@@ -1116,12 +1120,13 @@ impl Game {
         }
     }
 
-    /// Leave an open encounter: a recorded soft failure, never a block.
+    /// Leave an open encounter: a recorded soft failure, never a block, unless it is already won.
     fn abandon_encounter(&mut self) {
-        let Some(elapsed) = self.active.as_ref().map(|active| active.elapsed) else {
+        let Some(active) = self.active.as_ref() else {
             return;
         };
-        self.finish_outcome(Outcome::abandoned(elapsed));
+        let outcome = active.runtime.earned();
+        self.finish_outcome(outcome.unwrap_or_else(|| Outcome::abandoned(active.elapsed)));
     }
 
     /// Record an outcome, unlock the Eureka card on success and free the loop for the next offer.

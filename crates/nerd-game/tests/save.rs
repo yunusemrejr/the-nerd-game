@@ -6,6 +6,7 @@ use nerd_json::{parse, Value};
 use nerd_tutor::player::PlayerModel;
 
 const DT_MS: f32 = 16.667;
+const DAY_SECONDS: f64 = 1200.0;
 
 fn started(seed: u64) -> Game {
     let mut g = Game::new(seed, 2);
@@ -186,4 +187,65 @@ fn learner_save_round_trips_exactly() {
     let back = PlayerModel::from_save(&parse(&text).unwrap(), &content.graph).expect("restores");
     assert_eq!(write(&back), text);
     assert_eq!(back.to_json(), model.to_json());
+}
+
+/// The save with the world's clock, and with it the tutor's, at `time` seconds.
+fn at_time(blob: &[u8], time: f64) -> Vec<u8> {
+    fn set(value: &mut Value, key: &str, to: f64) {
+        let Value::Obj(fields) = value else {
+            panic!("no object around {key}");
+        };
+        let field = fields.iter_mut().find(|(name, _)| name == key).unwrap();
+        field.1 = Value::Num(to);
+    }
+    let mut value = parse(std::str::from_utf8(blob).unwrap()).unwrap();
+    set(&mut value, "time", time);
+    let Value::Obj(fields) = &mut value else {
+        panic!("a save is an object");
+    };
+    let director = fields.iter_mut().find(|(name, _)| name == "director");
+    set(&mut director.unwrap().1, "day", time / DAY_SECONDS);
+    let mut writer = nerd_json::JsonWriter::new();
+    value.write(&mut writer);
+    writer.into_string().into_bytes()
+}
+
+/// Whether the last notebook in `messages` marks its first card as fading.
+fn fading(messages: &[Value]) -> Option<bool> {
+    let notebook = messages.iter().rfind(|m| is(m, "notebook"))?;
+    notebook
+        .get("cards")?
+        .as_array()?
+        .first()?
+        .get("fading")?
+        .as_bool()
+}
+
+#[test]
+fn opening_the_notebook_shows_what_has_faded_since() {
+    let mut g = started(7);
+    finish_first_walk(&mut g);
+    let blob = g.save_bytes().to_vec();
+    let mut h = Game::new(1, 2);
+    // The last ten seconds in which the first note is still fresh.
+    let fresh = (1..400)
+        .map(|n| f64::from(n) * 10.0)
+        .find(|time| {
+            assert_eq!(h.load_blob(&at_time(&blob, time + 10.0)), 0);
+            fading(&drain(&mut h)) == Some(true)
+        })
+        .expect("a note fades in the end");
+    assert_eq!(h.load_blob(&at_time(&blob, fresh)), 0);
+    assert_eq!(fading(&drain(&mut h)), Some(false));
+
+    for _ in 0..200 {
+        h.frame(0.0, 100.0);
+        assert_eq!(
+            fading(&drain(&mut h)),
+            None,
+            "nothing is sent while walking"
+        );
+    }
+    h.ui_command(br#"{"c":"pause"}"#);
+    assert_eq!(fading(&drain(&mut h)), Some(true));
 }

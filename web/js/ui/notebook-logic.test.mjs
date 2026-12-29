@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cardMetadata, filterCards, ladderProgress } from './notebook-logic.mjs';
+import { cardMetadata, filterCards, justLearned, ladderProgress } from './notebook-logic.mjs';
 
 test('filters only the selected field by title or tags without case sensitivity', () => {
   const cards = [{ field: 'math', title: 'Arc', tags: ['Gravity'] },
@@ -20,4 +20,13 @@ test('card metadata handles missing and malformed fields', () => {
 test('clamps malformed ladder values', () => {
   assert.deepEqual(ladderProgress({ tier: 15, progress: -1 }), { tier: 9, progress: 0 });
   assert.deepEqual(ladderProgress({ tier: NaN, progress: Infinity }), { tier: 0, progress: 0 });
+});
+
+test('one new card is something just learned, a refresh changes nothing', () => {
+  const [a, b, c] = ['a', 'b', 'c'].map((id) => ({ id }));
+  assert.equal(justLearned([a], [a, b]), b);
+  assert.equal(justLearned(undefined, [a]), a);
+  assert.equal(justLearned([a, b], [{ id: 'a', fading: true }, b]), undefined, 'the same notes, one fading');
+  assert.equal(justLearned([a], [a, b, c]), null, 'a loaded game');
+  assert.equal(justLearned([a, b], []), null, 'a new game');
 });

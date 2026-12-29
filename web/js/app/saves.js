@@ -61,17 +61,21 @@ function describe(slot, text) {
   return entry;
 }
 
-/** Notes the wall-clock time in the blob; the core has no clock and ignores the field. */
-function stamp(text, now) {
+/** Notes the wall-clock time and the playthrough in the blob; the core knows neither and ignores both. */
+function stamp(text, now, game) {
   const value = parseBlob(text);
   if (!value || !(value.v >= 2)) return text;
-  return JSON.stringify({ ...value, saved_at: now });
+  return JSON.stringify({ ...value, saved_at: now, game });
 }
 
-/** Two blobs belong to the same game when they share a world seed. */
+/** A name for one playthrough: two of them may well share a world seed. */
+const newGameId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
+/** Two blobs belong to the same playthrough: one world and one name, where both have a name. */
 function sameGame(a, b) {
   const [x, y] = [parseBlob(a), parseBlob(b)];
-  return !!x && !!y && x.seed_lo === y.seed_lo && x.seed_hi === y.seed_hi;
+  return !!x && !!y && x.seed_lo === y.seed_lo && x.seed_hi === y.seed_hi
+    && (!x.game || !y.game || x.game === y.game);
 }
 
 /**
@@ -99,6 +103,7 @@ export function createSaves({
   let mode = null; // 'shell' once GET /_save answers with a JSON array, else 'local'
   let ready = null;
   let started = false;
+  let game = newGameId();
 
   const toast = (text) => emit({ t: 'toast', text });
 
@@ -259,7 +264,7 @@ export function createSaves({
     let text = null;
     try { text = blobText(core && core.readSave && core.readSave()); } catch { text = null; }
     if (!text || !parseBlob(text)) return;
-    const stamped = stamp(text, now());
+    const stamped = stamp(text, now(), game);
     enqueue(() => persistAuto(stamped));
   }
 
@@ -280,6 +285,8 @@ export function createSaves({
       let code = 2;
       try { code = core && core.loadSave ? core.loadSave(encoder.encode(safe)) : 2; } catch { code = 2; }
       if (code !== 0) { toast('That save could not be loaded'); return; }
+      const loaded = parseBlob(safe).game;
+      game = typeof loaded === 'string' && loaded ? loaded : newGameId();
       toast('Loaded');
     } catch {
       toast('That save could not be loaded');
@@ -288,6 +295,7 @@ export function createSaves({
 
   /** Intercept a UI command. Returns true when this module owns it. */
   function handleCommand(cmd) {
+    if (cmd && cmd.c === 'new_game') game = newGameId();
     if (!cmd || (cmd.c !== 'save' && cmd.c !== 'load')) return false;
     const slot = slotOf(cmd);
     if (!slot) { toast('That save slot does not exist'); return true; }
@@ -304,7 +312,7 @@ export function createSaves({
     // Copy the snapshot now, at its acknowledgment, so queued saves cannot swap blobs.
     let text = null;
     try { text = blobText(core && core.readSave && core.readSave()); } catch { text = null; }
-    enqueue(() => persist(slot, text && stamp(text, now())));
+    enqueue(() => persist(slot, text && stamp(text, now(), game)));
   }
 
   /** Publish the stored slots once the core and UI are up. */

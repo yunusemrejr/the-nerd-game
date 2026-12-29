@@ -11,6 +11,7 @@ import { renderSlots } from './screens/slots.js';
 import { renderDevice } from './screens/device.js';
 import { renderMargin } from './screens/margin.js';
 import { renderError, renderHidden } from './screens/error.js';
+import { justLearned } from './notebook-logic.mjs';
 
 export function initUI({ send, onMessage, onLabels, onSurface = () => {} }) {
   const root = document.getElementById('ui-root');
@@ -57,7 +58,8 @@ export function initUI({ send, onMessage, onLabels, onSurface = () => {} }) {
     if (state.screen === 'hidden' && state.beforeHidden !== 'hud') {
       // Back to whatever was open when the tab went to the background.
       state.screen = state.beforeHidden;
-      if (state.screen !== 'pause') cmd('resume');
+      // The world stood still behind every page but these two.
+      if (['margin', 'device'].includes(state.screen)) cmd('resume');
       render();
       return;
     }
@@ -203,11 +205,10 @@ export function initUI({ send, onMessage, onLabels, onSurface = () => {} }) {
         syncChrome();
         return;
       case 'notebook': {
-        const before = new Set((state.notebook.cards || []).map((card) => card.id));
-        const fresh = (message.cards || []).filter((card) => !before.has(card.id));
+        const learned = justLearned(state.notebook.cards, message.cards);
         state.notebook = message;
-        // One new card is something just learned; many at once is a loaded game.
-        state.fresh = fresh.length === 1 && state.screen !== 'loading' ? fresh[0] : null;
+        if (learned === undefined) break; // the same notes, only older
+        state.fresh = state.screen !== 'loading' ? learned : null;
         if (state.fresh) ctx.hud.showEureka(state.fresh);
         else ctx.hud.hideEureka();
         break;
@@ -303,6 +304,7 @@ export function initUI({ send, onMessage, onLabels, onSurface = () => {} }) {
         state.screen = 'pause';
         cmd('pause');
       } else {
+        event.stopPropagation(); // the world hears keys again from here on, and Escape means "walk away" there
         close();
       }
       render();
