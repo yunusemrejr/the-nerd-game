@@ -1,0 +1,376 @@
+[
+  {
+    "encounter": "enc.device.place_value",
+    "title": "Bolt counter",
+    "brief": "A bundle holds ten bolts. The crane needs 27.",
+    "controls": [
+      {"id": "tens", "label": "Tens dial", "unit": "bundles", "max": 9},
+      {"id": "ones", "label": "Ones dial", "unit": "bolts", "max": 9}
+    ],
+    "readings": [
+      {"label": "Bolts counted", "unit": "bolts", "is": "10*tens + ones", "target": 27}
+    ]
+  },
+  {
+    "encounter": "enc.device.fractions",
+    "title": "Flatbread cutter",
+    "brief": "One flatbread, four workers, equal pieces and nothing left on the board.",
+    "controls": [
+      {"id": "pieces", "label": "Cut into", "unit": "pieces", "min": 1, "max": 8},
+      {"id": "each", "label": "Give each worker", "unit": "pieces", "min": 1, "max": 3}
+    ],
+    "readings": [
+      {"label": "Pieces left on the board", "is": "pieces - 4*each", "target": 0},
+      {"label": "One share is", "unit": "of the bread", "is": "each / pieces"}
+    ]
+  },
+  {
+    "encounter": "enc.device.perimeter",
+    "title": "Rope reel",
+    "brief": "The paddock is 3 m long and 2 m wide. The rope runs once around the edge.",
+    "controls": [
+      {"id": "rope", "label": "Rope", "unit": "m", "max": 16}
+    ],
+    "readings": [
+      {"label": "Edge without rope", "unit": "m", "is": "max(0, 10 - rope)", "target": 0},
+      {"label": "Rope left over", "unit": "m", "is": "max(0, rope - 10)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.area",
+    "title": "Floor tiles",
+    "brief": "The floor is 3 squares long and 2 squares wide.",
+    "controls": [
+      {"id": "rows", "label": "Rows", "max": 6},
+      {"id": "each", "label": "Tiles in a row", "max": 6}
+    ],
+    "readings": [
+      {"label": "Squares still bare", "is": "6 - min(rows, 2)*min(each, 3)", "target": 0},
+      {"label": "Tiles that do not fit", "is": "rows*each - min(rows, 2)*min(each, 3)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.patterns",
+    "title": "Seed trays",
+    "brief": "The trays hold 2, 4 and 6 seedlings. The count changes by the same amount from tray to tray.",
+    "controls": [
+      {"id": "tray", "label": "Next tray", "unit": "seedlings", "max": 12}
+    ],
+    "readings": [
+      {"label": "More than the tray before", "is": "tray - 6", "target": 2}
+    ]
+  },
+  {
+    "encounter": "enc.device.mean",
+    "title": "Snow leveller",
+    "brief": "The markers stand in 2, 4 and 6 units of snow. Level them without adding or losing any.",
+    "controls": [
+      {"id": "level", "label": "Level for all three", "max": 10, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Snow left over", "is": "12 - 3*level", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.arrangements",
+    "title": "Mug shelf",
+    "brief": "Three different mugs fill three places from left to right. A mug that is used is gone.",
+    "controls": [
+      {"id": "a", "label": "Mugs to choose from for place 1", "min": 1, "max": 3},
+      {"id": "b", "label": "Then for place 2", "min": 1, "max": 3},
+      {"id": "c", "label": "Then for place 3", "min": 1, "max": 3, "start": 3}
+    ],
+    "readings": [
+      {"label": "Choices counted that are already used up", "is": "max(0, b - 2) + max(0, c - 1)", "target": 0},
+      {"label": "Choices missed", "is": "(3 - a) + max(0, 2 - b)", "target": 0},
+      {"label": "Orders", "is": "a*b*c"}
+    ]
+  },
+  {
+    "encounter": "enc.device.and_or",
+    "title": "Lamp wiring",
+    "brief": "The lamp must light only when both switches are on. Wire it, then switch it on.",
+    "controls": [
+      {"id": "rule", "label": "Lamp lights with", "words": ["either switch", "both switches"]},
+      {"id": "a", "label": "Switch A", "words": ["off", "on"]},
+      {"id": "b", "label": "Switch B", "words": ["off", "on"]}
+    ],
+    "readings": [
+      {"label": "Switch settings the lamp gets right", "is": "if(rule, 4, 2)", "target": 4},
+      {"label": "Lamp", "is": "if(rule, and(a, b), or(a, b))", "target": 1, "words": ["dark", "lit"]}
+    ]
+  },
+  {
+    "encounter": "enc.device.variables",
+    "title": "Balance",
+    "brief": "The left pan holds x units, the right pan 5.",
+    "controls": [
+      {"id": "x", "label": "x", "max": 12}
+    ],
+    "readings": [
+      {"label": "Left pan is heavier by", "is": "x - 5", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.sample_space",
+    "title": "Spinner pairs",
+    "brief": "Each spinner stops on red or blue. The first and the second spinner are written in that order.",
+    "controls": [
+      {"id": "lines", "label": "Lines on the list", "max": 9}
+    ],
+    "readings": [
+      {"label": "Pairs without a line", "is": "max(0, 4 - lines)", "target": 0},
+      {"label": "Pairs written twice", "is": "max(0, lines - 4)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.combinations",
+    "title": "Feed scoops",
+    "brief": "Three scoops: oats, seeds, pellets. Oats with seeds is the same pair as seeds with oats.",
+    "controls": [
+      {"id": "pairs", "label": "Pairs on the list", "max": 8}
+    ],
+    "readings": [
+      {"label": "Pairs without a line", "is": "max(0, 3 - pairs)", "target": 0},
+      {"label": "Pairs written twice", "is": "max(0, pairs - 3)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.primes",
+    "title": "Prime sorter",
+    "brief": "A prime has exactly two divisors: 1 and itself.",
+    "controls": [
+      {"id": "n2", "label": "2", "words": ["not prime", "prime"]},
+      {"id": "n3", "label": "3", "words": ["not prime", "prime"]},
+      {"id": "n4", "label": "4", "words": ["not prime", "prime"]},
+      {"id": "n5", "label": "5", "words": ["not prime", "prime"]}
+    ],
+    "readings": [
+      {"label": "Numbers sorted correctly", "is": "n2 + n3 + not(n4) + n5", "target": 4},
+      {"label": "Primes marked", "is": "n2 + n3 + n4 + n5"}
+    ]
+  },
+  {
+    "encounter": "enc.device.sampling",
+    "title": "Floe survey",
+    "brief": "The three floes carry 2, 4 and 6 units of snow.",
+    "controls": [
+      {"id": "a", "label": "Floe with 2", "words": ["skip", "visit"]},
+      {"id": "b", "label": "Floe with 4", "words": ["skip", "visit"]},
+      {"id": "c", "label": "Floe with 6", "words": ["skip", "visit"]}
+    ],
+    "readings": [
+      {"label": "Floes in the sample", "is": "a + b + c", "target": 3},
+      {"label": "Sample mean", "is": "(2*a + 4*b + 6*c) / max(1, a + b + c)", "target": 4}
+    ]
+  },
+  {
+    "encounter": "enc.device.complex_lock",
+    "title": "Turning lock",
+    "brief": "The point starts at {a} + {b}i. Each multiplication by i turns it a quarter turn, multiplying by a plain number stretches it.",
+    "vars": {"a": [1, 4, 1], "b": [1, 4, 1], "k": [1, 3, 1], "s": [1, 3, 1]},
+    "controls": [
+      {"id": "turns", "label": "Times multiplied by i", "max": 3},
+      {"id": "size", "label": "Then multiplied by", "min": 1, "max": 3}
+    ],
+    "readings": [
+      {"label": "Point across", "is": "size * pick(turns, a, -b, -a, b)", "target": "s * pick(k, a, -b, -a, b)"},
+      {"label": "Point up", "is": "size * pick(turns, b, a, -b, -a)", "target": "s * pick(k, b, a, -b, -a)"}
+    ]
+  },
+  {
+    "encounter": "enc.device.logarithms",
+    "title": "Doubling display",
+    "brief": "The display starts at {first} and doubles at every step.",
+    "vars": {"first": [1, 5, 1], "goal": [3, 9, 1]},
+    "controls": [
+      {"id": "steps", "label": "Steps", "max": 10}
+    ],
+    "readings": [
+      {"label": "Display", "is": "first * 2 ^ steps", "target": "first * 2 ^ goal"}
+    ]
+  },
+  {
+    "encounter": "enc.device.derivative",
+    "title": "Steepness gauge",
+    "brief": "The track follows y = x². One marker stays at x = {x0}, the other can come closer.",
+    "vars": {"x0": [1, 4, 1]},
+    "controls": [
+      {"id": "gap", "label": "Gap between the markers", "min": 0.05, "max": 2, "step": 0.05, "start": 2},
+      {"id": "slope", "label": "Your steepness", "max": 10, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Gap", "is": "gap", "at_most": 0.05},
+      {"label": "Slope of the line through both", "is": "2*x0 + gap"},
+      {"label": "Differs from yours by", "is": "2*x0 + gap - slope", "target": 0, "tol": 0.05}
+    ]
+  },
+  {
+    "encounter": "enc.device.integral",
+    "title": "Water meter",
+    "brief": "The flow climbs evenly from 0 to {top} litres a minute in 8 minutes. Strips drawn under the line catch too little, strips over it too much.",
+    "vars": {"top": [2, 6, 1]},
+    "controls": [
+      {"id": "fine", "label": "Strip width", "words": ["4 min", "2 min", "1 min", "30 s"]},
+      {"id": "total", "label": "Total delivered", "unit": "litres", "max": 30}
+    ],
+    "readings": [
+      {"label": "Strips under the line", "unit": "litres", "is": "4*top - top * 4 / 2^fine / 2"},
+      {"label": "Strips over the line", "unit": "litres", "is": "4*top + top * 4 / 2^fine / 2"},
+      {"label": "They disagree by", "unit": "litres", "is": "top * 4 / 2^fine", "at_most": 3},
+      {"label": "Your total misses the middle by", "unit": "litres", "is": "total - 4*top", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.matrices",
+    "title": "Grid arrows",
+    "brief": "The corner one step along each arrow must land on ({p + r}, {q + s}). The corner two steps along the first arrow and one along the second must land on ({2*p + r}, {2*q + s}).",
+    "vars": {"p": [2, 3, 1], "q": [-3, 3, 1], "r": [-3, 3, 1], "s": [-3, 3, 1]},
+    "controls": [
+      {"id": "ax", "label": "First arrow, across", "min": -3, "max": 3, "start": 1},
+      {"id": "ay", "label": "First arrow, up", "min": -3, "max": 3, "start": 0},
+      {"id": "bx", "label": "Second arrow, across", "min": -3, "max": 3, "start": 0},
+      {"id": "by", "label": "Second arrow, up", "min": -3, "max": 3, "start": 1}
+    ],
+    "readings": [
+      {"label": "First corner across", "is": "ax + bx", "target": "p + r"},
+      {"label": "First corner up", "is": "ay + by", "target": "q + s"},
+      {"label": "Second corner across", "is": "2*ax + bx", "target": "2*p + r"},
+      {"label": "Second corner up", "is": "2*ay + by", "target": "2*q + s"}
+    ]
+  },
+  {
+    "encounter": "enc.device.bayes",
+    "title": "Flag monitor",
+    "brief": "Of 100 animals, 20 carry tags. The monitor flags {hit} of those, and by mistake {miss} of the other 80.",
+    "vars": {"hit": [6, 18, 1], "miss": [4, 12, 1]},
+    "controls": [
+      {"id": "share", "label": "Flagged animals that carry a tag", "unit": "%", "max": 100}
+    ],
+    "readings": [
+      {"label": "Animals flagged", "is": "hit + miss"},
+      {"label": "Tagged ones among them, by your share", "is": "share * (hit + miss) / 100", "target": "hit", "tol": 0.16}
+    ]
+  },
+  {
+    "encounter": "enc.device.euler_characteristic",
+    "title": "Dome counter",
+    "brief": "The dome has {v} corners and {f} faces. Stretching it changes no count.",
+    "vars": {"v": [8, 12, 1], "f": [8, 12, 1]},
+    "controls": [
+      {"id": "e", "label": "Edges", "max": 40}
+    ],
+    "readings": [
+      {"label": "Corners − edges + faces", "is": "v - e + f", "target": 2}
+    ]
+  },
+  {
+    "encounter": "enc.device.koch_curve",
+    "title": "Snowflake cutter",
+    "brief": "Every old segment is replaced by equal smaller pieces. Each round must make the outline a third longer.",
+    "controls": [
+      {"id": "pieces", "label": "Pieces for each segment", "min": 1, "max": 8},
+      {"id": "part", "label": "Each piece is one part in", "min": 1, "max": 6}
+    ],
+    "readings": [
+      {"label": "New length for each old one", "is": "pieces / part", "target": "4 / 3", "tol": 0.001},
+      {"label": "Pieces", "is": "pieces", "at_least": 2}
+    ]
+  },
+  {
+    "encounter": "enc.device.determinant",
+    "title": "Stretching square",
+    "brief": "The first side of the square goes to ({a}, 1). Place the end of the second side. Area counts as negative when the corners run the other way round.",
+    "vars": {"a": [2, 3, 1], "size": [2, 8, 1], "flip": [0, 1, 1]},
+    "lets": {"goal": "if(flip, -size, size)"},
+    "controls": [
+      {"id": "x", "label": "Second side, across", "min": -4, "max": 4, "start": 0},
+      {"id": "y", "label": "Second side, up", "min": -4, "max": 4, "start": 0}
+    ],
+    "readings": [
+      {"label": "Signed area", "is": "a*y - x", "target": "goal"}
+    ]
+  },
+  {
+    "encounter": "enc.device.fermats_little_theorem",
+    "title": "Prime dial",
+    "brief": "The dial has {p} marks. A start number is multiplied by itself again and again, and only the remainder shows.",
+    "vars": {"which": [0, 3, 1]},
+    "lets": {"p": "pick(which, 5, 7, 11, 13)"},
+    "controls": [
+      {"id": "k", "label": "Copies multiplied together", "min": 1, "max": 13}
+    ],
+    "readings": [
+      {"label": "Dial, starting from 2", "is": "powmod(2, k, p)", "target": 1},
+      {"label": "Dial, starting from 3", "is": "powmod(3, k, p)", "target": 1}
+    ]
+  },
+  {
+    "encounter": "enc.device.markov_stationary",
+    "title": "Paddock display",
+    "brief": "60 animals graze in the north paddock, {south} in the south. Each day some of them cross over.",
+    "vars": {"south": [20, 40, 10]},
+    "controls": [
+      {"id": "out", "label": "North animals that cross", "unit": "%", "max": 50, "step": 5, "start": 10},
+      {"id": "back", "label": "South animals that cross", "unit": "%", "max": 50, "step": 5, "start": 5}
+    ],
+    "readings": [
+      {"label": "Going south each day", "is": "60 * out / 100", "at_least": 3},
+      {"label": "Change in the north paddock", "is": "south * back / 100 - 60 * out / 100", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.eulerian_paths",
+    "title": "Corridor route",
+    "brief": "Corridors that meet at each junction: A 3, B 2, C 3, D 4, E 2. Every corridor is walked exactly once.",
+    "controls": [
+      {"id": "start", "label": "Start at", "words": ["A", "B", "C", "D", "E"], "start": 1},
+      {"id": "end", "label": "End at", "words": ["A", "B", "C", "D", "E"], "start": 1}
+    ],
+    "readings": [
+      {"label": "Odd junctions left in the middle", "is": "2 - or(start == 0, start == 2) - and(or(end == 0, end == 2), end != start)", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.bayesian_updating",
+    "title": "Pool estimate",
+    "brief": "Four earlier readings average {old} °C. The new one says {fresh} °C. Every reading pulls equally hard.",
+    "vars": {"old": [36, 44, 1], "k": [-1, 1, 2]},
+    "lets": {"fresh": "old + 5*k"},
+    "controls": [
+      {"id": "guess", "label": "Estimate", "unit": "°C", "min": 30, "max": 50, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Pull of the four old readings", "is": "4*(old - guess)"},
+      {"label": "Pull of the new one", "is": "fresh - guess"},
+      {"label": "Pull left over", "is": "4*(old - guess) + fresh - guess", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.incompleteness",
+    "title": "Self-referring panel",
+    "brief": "The panel's rules never prove anything false. Build a sentence that is true and see what the panel can do with it.",
+    "controls": [
+      {"id": "says", "label": "The sentence says of itself", "words": ["I have a proof here", "I have no proof here"]},
+      {"id": "fate", "label": "The panel", "words": ["proves it", "refutes it", "does neither"]}
+    ],
+    "readings": [
+      {"label": "The sentence denies its own proof", "is": "says", "target": 1, "words": ["no", "yes"]},
+      {"label": "Contradictions", "is": "if(says, pick(fate, 1, 1, 0), pick(fate, 0, 1, 1))", "target": 0}
+    ]
+  },
+  {
+    "encounter": "enc.device.normal_distribution",
+    "title": "Ice thickness bell",
+    "brief": "The readings average {mid} cm. About 68 in 100 of them lie between {mid - wide} and {mid + wide} cm.",
+    "vars": {"mid": [15, 35, 1], "wide": [2, 6, 0.5]},
+    "controls": [
+      {"id": "center", "label": "Marker", "unit": "cm", "min": 10, "max": 40},
+      {"id": "width", "label": "Width", "unit": "cm", "min": 1, "max": 8, "step": 0.5}
+    ],
+    "readings": [
+      {"label": "Marker is off the average by", "unit": "cm", "is": "center - mid", "target": 0},
+      {"label": "Readings within one width of the average", "unit": "%", "is": "100 * erf(width / (wide * sqrt(2)))", "target": 68.3, "tol": 1.5}
+    ]
+  }
+]

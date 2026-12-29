@@ -28,7 +28,8 @@ fn main() {
         let dir = content.join(field);
         println!("cargo:rerun-if-changed={}", dir.display());
         for (name, path) in json_files(&dir) {
-            let wanted = ["concepts", "eureka", "encounters"]
+            // `devices*.json` holds the laws of the lab devices in `encounters*.json`.
+            let wanted = ["concepts", "eureka", "encounters", "devices"]
                 .iter()
                 .any(|prefix| name.starts_with(prefix));
             if wanted {

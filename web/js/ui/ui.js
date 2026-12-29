@@ -176,6 +176,11 @@ export function initUI({ send, onMessage, onLabels }) {
         state.notebook = message;
         break;
       case 'device':
+        if (!message.open) {
+          if (state.screen !== 'device') return;
+          state.screen = 'hud';
+          break;
+        }
         state.device = message;
         if (state.screen === 'device') {
           ctx.updateDevice?.();

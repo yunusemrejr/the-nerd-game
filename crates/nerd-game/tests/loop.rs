@@ -68,7 +68,7 @@ fn open_encounter(g: &mut Game, id: u32, x: f64, z: f64) {
 /// to their marked ring; every other kind resolves through its own runtime.
 fn resolve_encounter(g: &mut Game, frame: &mut u32, ui: &mut Vec<String>) {
     // Margin, device, npc and creature encounters need their own play (see
-    // `margin_play.rs` and `device_npc_play.rs`); this loop test only checks the
+    // `margin_play.rs`, `devices.rs` and `npc_play.rs`); this loop test only checks the
     // director keeps serving, so those are closed, which is a recorded soft failure.
     if !matches!(g.offered_kind(), Some("discovery" | "explore")) {
         g.ui_command(br#"{"c":"close"}"#);

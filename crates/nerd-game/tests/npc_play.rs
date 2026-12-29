@@ -1,5 +1,5 @@
 use nerd_game::content::Content;
-use nerd_game::encounters::{device, npc};
+use nerd_game::encounters::npc;
 use nerd_game::interact::RuntimeCtx;
 use nerd_game::ui::UiBridge;
 use nerd_json::{parse, Value};
@@ -19,55 +19,6 @@ fn next(ui: &mut UiBridge) -> Value {
     }
     check(&value);
     value
-}
-
-#[test]
-fn real_devices_can_be_calibrated() {
-    let content = Content::load().unwrap();
-    let mut count = 0;
-    for enc in content
-        .encounters
-        .iter()
-        .filter(|e| e.goal == "device_calibrate")
-    {
-        count += 1;
-        let mut runtime = device::make(enc, 31);
-        let mut ui = UiBridge::default();
-        runtime.start(
-            enc,
-            &mut RuntimeCtx {
-                ui: &mut ui,
-                player: DVec3::ZERO,
-                grammar: None,
-            },
-        );
-        let message = next(&mut ui);
-        assert_eq!(message.get("t").and_then(Value::as_str), Some("device"));
-        let controls = message.get("controls").and_then(Value::as_array).unwrap();
-        assert!(!controls.is_empty());
-        let mut ctx = RuntimeCtx {
-            ui: &mut ui,
-            player: DVec3::ZERO,
-            grammar: None,
-        };
-        assert!(runtime
-            .command("device_set", &Value::Null, &mut ctx)
-            .is_none());
-        for control in controls {
-            let id = control.get("id").unwrap().as_str().unwrap();
-            let min = control.get("min").unwrap().as_f64().unwrap();
-            let max = control.get("max").unwrap().as_f64().unwrap();
-            let command = Value::Obj(vec![
-                ("id".into(), Value::Str(id.into())),
-                ("value".into(), Value::Num((min + max) / 2.0)),
-            ]);
-            assert!(runtime.command("device_set", &command, &mut ctx).is_none());
-            next(ctx.ui);
-        }
-        assert!(runtime.update(0.5, &mut ctx).is_none());
-        assert!(runtime.update(0.5, &mut ctx).unwrap().success, "{}", enc.id);
-    }
-    assert!(count > 0);
 }
 
 #[test]
