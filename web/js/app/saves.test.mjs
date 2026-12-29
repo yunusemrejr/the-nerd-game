@@ -175,6 +175,53 @@ test('load: an oversized blob is rejected before the core sees it', async () => 
   assert.match(lastOf(h.sent, 'toast').text, /could not be loaded/);
 });
 
+const V2 = (seed, notes = 0) => JSON.stringify({
+  v: 2, seed_lo: seed, seed_hi: 0, zone: 'Landing Cove', cards: Array.from({ length: notes }, (_, i) => `eur.${i}`),
+});
+
+test('autosave: writes its own entry with a time and leaves the slots alone', async () => {
+  const memory = memoryStorage({ 'nerd.save.slot-1': '{"v":1}' });
+  const h = harness({ fetch: async () => reply(404), storage: memory, blob: V2(7, 3) });
+  h.saves.autosave();
+  await h.saves.whenIdle();
+  assert.equal(memory.map.get('nerd.save.slot-1'), '{"v":1}');
+  assert.ok(JSON.parse(memory.map.get('nerd.save.auto')).saved_at > 0);
+  const [auto, slot] = lastOf(h.sent, 'saved').slots;
+  assert.equal(auto.slot, 'auto');
+  assert.equal(auto.notes, 3);
+  assert.ok(auto.savedAt > 0);
+  assert.equal(slot.slot, 1);
+  assert.equal(lastOf(h.sent, 'toast'), undefined, 'autosaving is quiet');
+});
+
+for (const kind of ['local', 'shell']) {
+  test(`autosave (${kind}): a new game keeps the last game's autosave aside`, async () => {
+    const memory = memoryStorage();
+    const shell = shellStore();
+    const h = harness({ fetch: kind === 'shell' ? shell.fetch : async () => reply(404), storage: memory, blob: V2(7, 9) });
+    const read = (name) => JSON.parse(kind === 'shell' ? shell.saves.get(name) : memory.map.get(`nerd.save.${name}`));
+    h.saves.autosave();
+    h.core.blob = V2(7, 10);
+    h.saves.autosave();
+    h.core.blob = V2(8, 1);
+    await h.saves.whenIdle();
+    h.saves.autosave();
+    await h.saves.whenIdle();
+    assert.equal(read('auto').cards.length, 1);
+    assert.equal(read('auto-previous').cards.length, 10, 'the newest state of the old game');
+    h.saves.handleCommand({ c: 'load', slot: 'auto-previous' });
+    await h.saves.whenIdle();
+    assert.equal(JSON.parse(h.core.loaded[0]).cards.length, 10);
+  });
+}
+
+test('autosave: a player cannot save over it by hand', async () => {
+  const h = harness({ fetch: async () => reply(404), storage: memoryStorage(), blob: V2(1) });
+  h.saves.handleCommand({ c: 'save', slot: 'auto' });
+  await h.saves.whenIdle();
+  assert.equal(h.forwarded.length, 0);
+});
+
 test('slots: an index outside 1..3 is refused and never forwarded', async () => {
   const h = harness({ fetch: async () => reply(404), storage: memoryStorage() });
 

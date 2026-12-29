@@ -416,6 +416,13 @@ pub fn send_saved(ui: &mut UiBridge, slot_label: Option<&str>) {
     });
 }
 
+/// `{"t":"autosave"}`: progress worth keeping happened; the page reads the blob.
+pub fn send_autosave(ui: &mut UiBridge) {
+    ui.send(|w| {
+        w.begin_object().key("t").str("autosave").end_object();
+    });
+}
+
 /// `{"t":"toast","text":..}`
 pub fn send_toast(ui: &mut UiBridge, message: &str) {
     ui.send_text("toast", message);

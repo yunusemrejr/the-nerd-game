@@ -34,7 +34,7 @@ The Margin overlay (docs/BRIDGE.md) gives the player a gridded page. The puzzle 
 
 ## State and saving
 
-One save blob: world seed, player position, hour, weather seed, `PlayerModel` JSON, unlocked cards, active offer, NPC routine seeds. Three slots. Autosave on zone change and on every Eureka. Saves are validated on load and rejected, never half applied.
+One save blob: world seed, player position, clock, the learner (`PlayerModel`), unlocked cards, the director's place in the offer sequence and the standing offer; an open encounter is saved as its offer. Anything that points into content is stored by id, and ids the build no longer has are skipped, so a content update never invalidates a save. Three slots, plus an autosave after every recorded encounter, on zone change and when the tab is hidden. Saves are validated on load and rejected, never half applied.
 
 ## Surfaces owned by Rust, drawn by JS
 
