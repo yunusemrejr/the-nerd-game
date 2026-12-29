@@ -15,6 +15,7 @@ mod input;
 pub mod interact;
 pub mod net_selector;
 pub mod notebook;
+mod pack;
 mod packet;
 mod player;
 mod sky;

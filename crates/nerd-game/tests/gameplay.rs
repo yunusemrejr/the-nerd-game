@@ -1,6 +1,6 @@
 //! Integration checks for content embedded into the gameplay crate.
 
-use nerd_game::content::{Content, CONTENT_FILES};
+use nerd_game::content::{embedded_files, embedded_text, Content};
 
 #[test]
 fn real_curriculum_links_are_valid() {
@@ -13,7 +13,8 @@ fn real_curriculum_links_are_valid() {
 
 #[test]
 fn invalid_content_names_its_source() {
-    let mut files = CONTENT_FILES.to_vec();
+    let text = embedded_text().unwrap();
+    let mut files = embedded_files(&text).unwrap();
     let index = files
         .iter()
         .position(|(path, _)| path.starts_with("math/eureka"))
@@ -30,27 +31,27 @@ fn invalid_content_names_its_source() {
 
 #[test]
 fn embedded_content_manifest_is_sorted_and_json_parses() {
-    assert!(!CONTENT_FILES.is_empty(), "content manifest is empty");
-    for pair in CONTENT_FILES.windows(2) {
+    let text = embedded_text().unwrap();
+    let files = embedded_files(&text).unwrap();
+    assert!(!files.is_empty(), "content manifest is empty");
+    for pair in files.windows(2) {
         assert!(
             pair[0].0 < pair[1].0,
             "content paths must be sorted and unique"
         );
     }
-    for (path, source) in CONTENT_FILES {
+    for (path, source) in &files {
         nerd_json::parse(source).unwrap_or_else(|error| panic!("{path}: {error}"));
     }
     for field in ["math", "physics", "cs"] {
         for prefix in ["concepts", "eureka"] {
             assert!(
-                CONTENT_FILES
+                files
                     .iter()
                     .any(|(path, _)| path.starts_with(&format!("{field}/{prefix}"))),
                 "missing {field}/{prefix} content"
             );
         }
     }
-    assert!(CONTENT_FILES
-        .iter()
-        .any(|(path, _)| path.starts_with("dialogue/")));
+    assert!(files.iter().any(|(path, _)| path.starts_with("dialogue/")));
 }

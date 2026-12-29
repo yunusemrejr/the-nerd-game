@@ -18,6 +18,7 @@ use nerd_json::Value;
 use nerd_tutor::graph::{ConceptGraph, Field, GraphError};
 
 use crate::director::{EncounterCatalog, EncounterKind, EncounterRef};
+use crate::pack;
 use crate::world::ZONES;
 
 include!(concat!(env!("OUT_DIR"), "/content_files.rs"));
@@ -253,10 +254,30 @@ pub struct Content {
     scenes: Vec<Option<String>>,
 }
 
+fn damaged_block() -> ContentError {
+    ContentError::Shape {
+        file: "embedded content".to_owned(),
+        message: "the block does not unpack".to_owned(),
+    }
+}
+
+/// Every content file compiled into the executable, unpacked into one text.
+pub fn embedded_text() -> Result<String, ContentError> {
+    pack::unpack(CONTENT_BLOCK, CONTENT_SIZE)
+        .and_then(|bytes| String::from_utf8(bytes).ok())
+        .ok_or_else(damaged_block)
+}
+
+/// The `(path, document)` pairs in [`embedded_text`], sorted by path.
+pub fn embedded_files(text: &str) -> Result<Vec<(&str, &str)>, ContentError> {
+    pack::files(text).ok_or_else(damaged_block)
+}
+
 impl Content {
     /// Parse the content compiled into the executable.
     pub fn load() -> Result<Self, ContentError> {
-        Self::from_files(CONTENT_FILES)
+        let text = embedded_text()?;
+        Self::from_files(&embedded_files(&text)?)
     }
 
     /// Parse content documents and check every link between them.
